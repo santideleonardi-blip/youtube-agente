@@ -13,7 +13,7 @@
    "views": 1215,
    "likes": 30,
    "comments": 2,
-   "avg_view_pct": 34.4,
+   "avg_view_pct": 35.5,
    "avg_view_s": 16.0
   },
   {
@@ -28,8 +28,8 @@
    "views": 1183,
    "likes": 24,
    "comments": 0,
-   "avg_view_pct": 44.4,
-   "avg_view_s": 20.0
+   "avg_view_pct": 49.8,
+   "avg_view_s": 23.0
   },
   {
    "date": "2026-11-26",
@@ -40,9 +40,11 @@
    "seconds": 59.9,
    "youtube_id": "9ZXTcLATS3o",
    "publish_at": "2026-11-27T00:00:00Z",
-   "views": 1260,
+   "views": 1261,
    "likes": 58,
-   "comments": 2
+   "comments": 2,
+   "avg_view_pct": 40.9,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-11-27",
@@ -53,7 +55,7 @@
    "seconds": 48.2,
    "youtube_id": "HsvYronXtEQ",
    "publish_at": "2026-11-28T00:00:00Z",
-   "views": 1281,
+   "views": 1283,
    "likes": 33,
    "comments": 0
   },
@@ -66,7 +68,7 @@
    "seconds": 52.6,
    "youtube_id": "-sJwTz-EJM0",
    "publish_at": "2026-11-29T00:00:00Z",
-   "views": 1082,
+   "views": 1093,
    "likes": 19,
    "comments": 1
   },
@@ -78,7 +80,20 @@
    "mood": "jig",
    "seconds": 54.3,
    "youtube_id": "ue2msztww4o",
-   "publish_at": "2026-11-30T00:00:00Z"
+   "publish_at": "2026-11-30T00:00:00Z",
+   "views": 633,
+   "likes": 35,
+   "comments": 2
+  },
+  {
+   "date": "2026-11-30",
+   "story_key": "el-falso-cirujano-demara-1951",
+   "title": "El falso cirujano que salvó a 16 soldados operando sin saber medicina",
+   "hook": "Un falso doctor operó a dieciséis soldados y salvó a todos.",
+   "mood": "playful",
+   "seconds": 43.5,
+   "youtube_id": "GFICE94us_I",
+   "publish_at": "2026-12-01T00:00:00Z"
   }
  ]
 }
