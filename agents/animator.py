@@ -406,7 +406,7 @@ def _ass_time(t):
 
 def _subtitles(words, path, w, h, fmt):
     size = int(h * 0.055) if fmt == "short" else int(h * 0.065)
-    margin_v = int(h * (0.36 if config.MAX_NARRATOR else 0.30)) if fmt == "short" else int(h * 0.08)
+    margin_v = int(h * (0.36 if (config.MAX_NARRATOR and config.MAX_IN_SHORTS) else 0.30)) if fmt == "short" else int(h * 0.08)
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {w}
@@ -526,7 +526,7 @@ def run(script, fmt, job_id):
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", final]
     done = False
-    if config.MAX_NARRATOR:
+    if config.MAX_NARRATOR and (fmt != "short" or config.MAX_IN_SHORTS):
         try:
             _final_with_max(joined, ass, script, wd, w, h, t, enc, scene_meta)
             done = True

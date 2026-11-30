@@ -54,6 +54,10 @@ MAX_LOOK = (
 # va en segunda persona ("If you had...", como los Shorts que funcionaron); Max vive el escenario en las imágenes. Con MAX_NARRATOR=0 se vuelve a solo imágenes
 # y narrador en tercera persona, como antes del 17/11.
 MAX_NARRATOR = os.getenv("MAX_NARRATOR", "1") == "1"
+# 30/11 (decisión de Santi): prueba de Shorts SIN Max en la esquina (los 3 ganadores no lo tenían; desde que está,
+# 13 Shorts seguidos quedaron en 0-37 vistas). La narración sigue en segunda persona y Max sigue en las imágenes.
+# Los largos mantienen a Max narrador. Para volver a ponerlo en los Shorts: variable MAX_IN_SHORTS=1.
+MAX_IN_SHORTS = os.getenv("MAX_IN_SHORTS", "0") == "1"
 # "logo": el Max exacto del logo del canal (elegido por Santi el 18/11). "dibujo": el muñeco vectorial
 # con expresiones y brazos (assets/max_puppet).
 MAX_PUPPET_STYLE = os.getenv("MAX_PUPPET_STYLE", "logo")
