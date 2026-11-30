@@ -94,8 +94,10 @@ def insights(state):
     old = [v for v in done if dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(v["publish_at"].replace("Z", "+00:00")) > dt.timedelta(hours=48)]
     if len(old) < 3:
         return ""
-    old.sort(key=lambda v: (v.get("avg_view_pct") or 0) * 10 + v.get("views", 0), reverse=True)
-    fmt = lambda v: f'- "{v["title"]}" — hook: "{v.get("hook", "")}" — {v.get("views", 0)} views, {v.get("avg_view_pct", "?")}% watched'  # noqa: E731
+    old.sort(key=lambda v: (v.get("avg_view_pct") or 0) * 10 + v.get("views", 0) + 400 * (v.get("likes") or 0) / max(1, v.get("views") or 0) * 10, reverse=True)
+    like = lambda v: round(100 * (v.get("likes") or 0) / max(1, v.get("views") or 0), 1)  # noqa: E731
+    fmt = lambda v: f'- "{v["title"]}" — hook: "{v.get("hook", "")}" — {v.get("views", 0)} views, {v.get("avg_view_pct", "?")}% watched, {like(v)}% liked'  # noqa: E731
     best, worst = old[:3], old[-3:]
     return ("WHAT OUR AUDIENCE LIKED (more of this kind of story and hook):\n" + "\n".join(fmt(v) for v in best) +
-            "\nWHAT DID NOT WORK (avoid this kind):\n" + "\n".join(fmt(v) for v in worst))
+            "\nWHAT DID NOT WORK (avoid this kind):\n" + "\n".join(fmt(v) for v in worst) +
+            "\nRetention is our weak point: people leave at 15-20 s. Hooks that start with the year lose them.")

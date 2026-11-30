@@ -187,16 +187,30 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   { // room: alfombra, estante con libros, cuadro, lámpara, sillas
     const [ox, oz] = ORIGIN.room;
     b.add(boxGeo(V(ox - 2.2, 0.01, oz - 3.2), V(ox + 2.2, 0.03, oz - 0.6)), lam("rug", () => ({ map: stripes("rugT", "#8a3a3a", "#a85a3a").map ?? undefined, color: "#ffffff" })));
-    b.add(boxGeo(V(ox - 5.8, 0, oz - 5.9), V(ox - 3.6, 3.4, oz - 5.3), 1), m.wood);
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 7; j++)
-      b.add(boxGeo(V(ox - 5.7 + j * 0.3, 0.3 + i * 1.05, oz - 5.75), V(ox - 5.48 + j * 0.3, 1.0 + i * 1.05 - (j % 3) * 0.08, oz - 5.35)), lam(`book${(i + j) % 4}`, () => ({ color: ["#c8323a", "#3a6ab0", "#e0b040", "#3a9a5a"][(i + j) % 4] })));
-    b.add(boxGeo(V(ox + 3.2, 1.6, oz - 5.98), V(ox + 5.2, 3.0, oz - 5.9)), m.woodL);
-    b.add(boxGeo(V(ox + 3.35, 1.75, oz - 5.9), V(ox + 5.05, 2.85, oz - 5.86)), lam("painting", () => ({ map: ctex("paintingT", 256, 160, (g) => {
+    // la cámara medium ve ~3,5 m de la pared del fondo: los muebles van cerca de la ventana para que se vean
+    b.add(boxGeo(V(ox - 6, 0, oz - 5.99), V(ox + 6, 1.05, oz - 5.9)), m.wood);                       // zócalo de madera
+    b.add(boxGeo(V(ox - 6, 1.05, oz - 5.99), V(ox + 6, 1.13, oz - 5.86)), m.woodL);                 // moldura
+    for (const sx of [-1, 1]) {                                                                     // cortinas + barral
+      b.add(boxGeo(V(ox + sx * 1.62 - 0.36, 0.95, oz - 5.86), V(ox + sx * 1.62 + 0.36, 3.55, oz - 5.74)), m.red);
+      b.add(boxGeo(V(ox + sx * 1.62 - 0.38, 1.9, oz - 5.73), V(ox + sx * 1.62 + 0.38, 1.98, oz - 5.7)), lam("tieback", () => ({ color: "#e0b040" })));
+    }
+    b.add(new THREE.CylinderGeometry(0.035, 0.035, 4.4, 8).rotateZ(Math.PI / 2).translate(ox, 3.6, oz - 5.8), lam("iron", () => ({ color: "#3a3644" })));
+    b.add(boxGeo(V(ox - 1.0, 0, oz - 5.86), V(ox + 1.0, 0.85, oz - 5.35), 1), m.woodL);           // aparador bajo la ventana
+    b.add(boxGeo(V(ox - 0.95, 0.85, oz - 5.86), V(ox + 0.95, 0.9, oz - 5.3)), m.wood);
+    b.add(new THREE.CylinderGeometry(0.12, 0.09, 0.32, 10).translate(ox - 0.55, 1.06, oz - 5.6), lam("vase", () => ({ color: "#3a6ab0" })));
+    b.add(new THREE.SphereGeometry(0.24, 10, 8).translate(ox - 0.55, 1.36, oz - 5.6), m.leaf[0]);
+    b.add(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 12).translate(ox + 0.5, 0.93, oz - 5.6), lam("candleBase", () => ({ color: "#e0b040" })));
+    b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 8).translate(ox + 0.5, 1.1, oz - 5.6), lam("candle", () => ({ color: "#fff6e0" })));
+    b.add(boxGeo(V(ox - 4.3, 0, oz - 5.9), V(ox - 2.4, 3.4, oz - 5.3), 1), m.wood);                 // biblioteca
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++)
+      b.add(boxGeo(V(ox - 4.2 + j * 0.3, 0.3 + i * 1.05, oz - 5.75), V(ox - 3.98 + j * 0.3, 1.0 + i * 1.05 - (j % 3) * 0.08, oz - 5.28)), lam(`book${(i + j) % 4}`, () => ({ color: ["#c8323a", "#3a6ab0", "#e0b040", "#3a9a5a"][(i + j) % 4] })));
+    b.add(boxGeo(V(ox + 2.45, 1.6, oz - 5.98), V(ox + 4.05, 3.0, oz - 5.86)), m.woodL);             // cuadro
+    b.add(boxGeo(V(ox + 2.6, 1.75, oz - 5.86), V(ox + 3.9, 2.85, oz - 5.82)), lam("painting", () => ({ map: ctex("paintingT", 256, 160, (g) => {
       g.fillStyle = "#8fc0e0"; g.fillRect(0, 0, 256, 160); g.fillStyle = "#5a9a4a"; g.fillRect(0, 100, 256, 60);
       g.fillStyle = "#f0d060"; g.beginPath(); g.arc(190, 45, 22, 0, 7); g.fill();
     }) })));
-    b.add(new THREE.CylinderGeometry(0.05, 0.08, 1.7, 8).translate(ox + 4.8, 0.85, oz - 4.5), lam("iron", () => ({ color: "#3a3644" })));
-    b.add(new THREE.ConeGeometry(0.4, 0.45, 12, 1, true).translate(ox + 4.8, 1.85, oz - 4.5), lam("lampShade", () => ({ color: "#f0e0b0", side: THREE.DoubleSide })));
+    b.add(new THREE.CylinderGeometry(0.05, 0.08, 1.7, 8).translate(ox + 4.4, 0.85, oz - 4.6), lam("iron", () => ({ color: "#3a3644" })));
+    b.add(new THREE.ConeGeometry(0.4, 0.45, 12, 1, true).translate(ox + 4.4, 1.85, oz - 4.6), lam("lampShade", () => ({ color: "#f0e0b0", side: THREE.DoubleSide })));
   }
   { // city: faroles, árboles en la vereda, autos estacionados
     const [ox, oz] = ORIGIN.city;

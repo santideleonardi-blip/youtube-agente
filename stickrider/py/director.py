@@ -14,20 +14,29 @@ ENTER = 40  # cuadros que tarda un personaje en entrar caminando
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
 
 
-def _camera(shot, F, y0, side, set_name):
-    """Encuadre de cada tipo de toma alrededor del punto F (x, z) del sujeto."""
+def _camera(shot, F, y0, side, set_name, span=0.0):
+    """Encuadre de cada tipo de toma alrededor del punto F (x, z) del sujeto.
+    span: ancho (m) entre los personajes que hablan en la línea; en tomas medium/low/wide la cámara se aleja lo justo
+    para que entren TODOS (en 9:16 el cuadro es angosto: a 4,4 m solo entra 1,6 m de ancho)."""
     x, z = F
     s = 0.55 * side
     presets = {
         "wide": ((x + s, y0 + 2.3, z + 9.5), (x, y0 + 1.3, z - 1.5), 40),
         "medium": ((x + s, y0 + 1.75, z + 4.4), (x, y0 + 1.45, z), 36),
-        "close": ((x + 0.3 * s, y0 + 1.8, z + 2.5), (x, y0 + 1.65, z), 34),
+        "close": ((x + 0.3 * s, y0 + 1.68, z + 2.6), (x, y0 + 1.5, z), 34),
         "low": ((x + s, y0 + 0.55, z + 4.0), (x, y0 + 1.8, z), 38),
         "crowd": ((x + s, y0 + 4.0, z + 13.0), (x, y0 + 1.0, z - 5.0), 42),
         "aerial": ((x + s, y0 + 15.0, z + 19.0), (x, y0 + 0.5, z - 6.0), 40),
     }
     pos, look, fov = presets.get(shot, presets["medium"])
     pos = list(pos)
+    if span > 0 and shot in ("medium", "low", "wide"):
+        half = math.tan(math.radians(fov / 2)) * 9 / 16           # media anchura visible por metro de distancia
+        d0 = math.dist(pos, look)
+        need = (span / 2 + 0.55 + abs(s)) / half
+        if need > d0:
+            k = need / d0
+            pos = [look[i] + (pos[i] - look[i]) * k for i in range(3)]
     if set_name in LANE:  # que la cámara no atraviese las casas / paredes
         lim = LANE[set_name] + (0.3 if set_name != "room" else 0.5)
         pos[0] = max(-lim, min(lim, pos[0]))
@@ -155,7 +164,13 @@ def build(script, timings, total_s):
         keys, fx = [], []
         for j, i in enumerate(sc["lines"]):
             ln = lines[i]
-            if ln["focus"] in pos:
+            vis = [pos[o["id"]] for o in ln["on_screen"] if o["id"] in pos]
+            span = 0.0
+            if ln["shot"] != "close" and len(vis) > 1:   # diálogo: encuadrar a todos los que están en la línea
+                xs = [p[0] for p in vis]
+                F = (round((min(xs) + max(xs)) / 2, 2), round(sum(p[1] for p in vis) / len(vis), 2))
+                span = max(xs) - min(xs)
+            elif ln["focus"] in pos:
                 F = pos[ln["focus"]]
             elif ln["focus"] == "crowd" and cl:
                 F = (0.0, -5.0)
@@ -166,13 +181,14 @@ def build(script, timings, total_s):
             if has_stage and ln["focus"] in cast and cast[ln["focus"]]["look"] == "musician":
                 F = (pos[ln["focus"]][0], -8.6)
             yF = 1.1 if (has_stage and ln["focus"] in cast and cast[ln["focus"]]["look"] == "musician") else y0
-            k = _camera(ln["shot"], F, yF, 1 if (i % 2 == 0) else -1, st)
+            k = _camera(ln["shot"], F, yF, 1 if (i % 2 == 0) else -1, st, span)
             k["f"] = 0 if j == 0 else rel(i)
             if j > 0:
                 k["dur"] = 14
             keys.append(k)
             if ln["fx"] != "none":
-                fx.append({"kind": ln["fx"], "x": F[0], "y": yF + 1.95, "z": F[1] + 0.3, "at": rel(i) + 6, "size": 1.0})
+                P = pos.get(ln["focus"], F)
+                fx.append({"kind": ln["fx"], "x": P[0], "y": yF + 1.95, "z": P[1] + 0.3, "at": rel(i) + 6, "size": 1.0})
             if ln["caption"]:
                 end = starts[i + 1] if i + 1 < len(starts) else total
                 captions.append({"a": max(starts[i] + 3, 27), "b": end, "text": ln["caption"]})  # después de la portada del comienzo

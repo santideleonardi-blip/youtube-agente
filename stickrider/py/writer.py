@@ -35,7 +35,7 @@ PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car",
 FX = ["none", "burst", "stars", "puff", "splash"]
 MOODS = ["jig", "playful", "mystery", "tense", "epic"]
 
-STYLE = """Escribes Shorts de YouTube de 40-55 segundos para el canal StickRider: HISTORIAS REALES contadas por un
+STYLE = """Escribes Shorts de YouTube de 35-45 segundos para el canal StickRider: HISTORIAS REALES contadas por un
 narrador masculino sobre dibujos de personajes de palito. Todo en ESPAÑOL NEUTRO latinoamericano (tuteo, nada de
 voseo ni de modismos de un solo país; "ustedes", nunca "vosotros").
 
@@ -55,19 +55,26 @@ a un amigo en voz alta: una historia con principio, medio y final, no una lista 
 - DIÁLOGOS: di siempre quién habla antes de la frase: 'El general le grita al cocinero: "¡Esto es imposible!"'.
 - Oraciones de 6-15 palabras. Una idea por oración.
 
-FÓRMULA DEL GUION (medida en 20 shorts virales del género)
-1. GANCHO (línea 1, 8-15 palabras): la paradoja dicha como un hecho, que se entienda sola, sin introducción, sin
-   "¿sabías que...?", sin pregunta. Ej.: "En mil quinientos dieciocho, una ciudad intentó curar una epidemia de
-   baile... con más baile."
+FÓRMULA DEL GUION (medida en 20 shorts virales del género + lo que aprendimos de nuestro canal)
+1. GANCHO (línea 1, 7-13 palabras): la paradoja dicha como un hecho, que se entienda sola. Las PRIMERAS 3-4
+   PALABRAS ya tienen que ser lo raro (quién + qué cosa imposible). PROHIBIDO empezar con el año, la fecha, el lugar
+   o "En el año...": en nuestro canal TODOS los ganchos empezaban con "En mil...", y la gente se iba en los primeros
+   segundos. El año va en la línea 2 (o no va). Nada de "¿sabías que...?", ni pregunta, ni introducción.
+   Bien: "Un ejército volvió de la guerra con MÁS soldados de los que se fueron."
+   Bien: "Una ciudad intentó curar una epidemia de baile... con más baile."
+   Mal: "En mil ochocientos sesenta y seis, un ejército volvió de la guerra con más soldados."
 2. ESCENA (1-2 líneas): cuándo, dónde y quién, en presente, con algo concreto que se pueda ver.
 3. ESCALADA (3-5 líneas): cada momento más grande que el anterior, conectados con "Pero", "Entonces", "Para colmo".
    Incluye 1 diálogo corto y 1 chiste de exageración.
-4. MISTERIO (1 línea): la pregunta que el espectador ya se está haciendo ("¿Y por qué nadie lo detuvo?").
-5. GIRO: una línea que empieza con "Resulta que" y explica el porqué real, simple, con una comparación de la vida
+4. RE-GANCHO (a la mitad del video, 1 línea corta): una promesa que obliga a quedarse ("Pero lo peor todavía no
+   había pasado.", "Y ahí el plan se volvió todavía más loco."). Es donde la gente suele deslizar.
+5. MISTERIO (1 línea): la pregunta que el espectador ya se está haciendo ("¿Y por qué nadie lo detuvo?").
+6. GIRO: una línea que empieza con "Resulta que" y explica el porqué real, simple, con una comparación de la vida
    cotidiana ("Es como cuando...").
-6. REMATE (última línea): corto, cierra la historia con ironía y deja claro cómo terminó todo. Nada de moraleja ni
-   de pedir likes: el pedido de like y seguir al canal lo agrega el sistema solo, como línea final.
-- 105-145 palabras en total, 10-14 líneas.
+7. REMATE (última línea): corto (máx. 12 palabras), cierra con ironía y, si se puede, vuelve a la imagen del gancho
+   (así el video "cierra el círculo" y dan ganas de verlo otra vez). Nada de moraleja ni de pedir likes: el pedido de
+   like y seguir al canal lo agrega el sistema solo, como línea final.
+- 95-125 palabras en total, 9-12 líneas (unos 35-40 segundos: los videos más cortos se ven completos más veces).
 - Cada línea tiene que poder MOSTRARSE. Los datos tienen que ser verdaderos y coincidir con las fuentes; si los
   historiadores no se ponen de acuerdo en un número, di "algunos dicen" o usa la estimación moderna. Los diálogos
   son dramatizaciones: no inventes citas presentadas como reales.
@@ -125,13 +132,16 @@ sure of, and mark anything uncertain as disputed. Answer as JSON:
 
 def research(state, insights):
     used = [v.get("story_key", "") for v in state.get("videos", [])][-80:]
-    prompt = f"""Find ONE true, little-known, surprising story for a 45-second YouTube Short IN SPANISH for a Spanish-speaking
+    recent = [v.get("title", "") for v in state.get("videos", [])][-4:]
+    prompt = f"""Find ONE true, little-known, surprising story for a 40-second YouTube Short IN SPANISH for a Spanish-speaking
 audience (Latin America and Spain). "All kinds of real stories": history, science, crime that's funny not gory, business
 blunders, weird laws, sports, inventions, disasters with a twist, kings and fools. Mix world stories with stories from
 Latin America and Spain. It must have a paradox or ironic twist, cause and effect you can SHOW with simple
 cartoon characters, and facts verifiable on reputable sites (Britannica, Smithsonian, History.com, BBC, NatGeo,
 university or museum pages, major newspapers, also reputable Spanish-language sources).
 Avoid these stories already used: {json.dumps(used)}
+Our last videos were: {json.dumps(recent, ensure_ascii=False)}. Pick a DIFFERENT KIND of story than the last 2
+(if they were absurd/funny wars, go for a heist, a con, a spy trick, an invention, a mystery, a rescue, a crazy bet...).
 {insights}
 First brainstorm 5 candidate stories and score each 1-10 on: (a) how jaw-dropping the paradox is in ONE sentence,
 (b) how visual and funny it is with simple cartoon characters, (c) how solid the facts are. Pick the best total
@@ -249,11 +259,14 @@ Read the draft OUT LOUD in your head, line by line, as that viewer, and fix ever
    (use "Entonces", "Pero", "Así que", "Para colmo", "Al final"...). Rewrite telegraphic or choppy lines as full,
    natural spoken sentences. Two lines in a row must never sound like separate facts from a list.
 3. HOOK: would a stranger scrolling stop on line 1, and understand it without context? Keep the strongest,
-   simplest paradox (no question, no "sabías que").
+   simplest paradox (no question, no "sabías que"). Line 1 must NOT start with a year, a date, a place or "En el
+   año / En mil..." — the first 3-4 words are already the weird thing. Move the year to line 2.
+3b. RE-HOOK: around the middle there is one short line that promises something even crazier is coming.
+3c. LENGTH: 95-125 words. If the draft is longer, cut the weakest facts, never the hook, the twist or the ending.
 4. Every line adds something new or bigger; cut filler and repetitions; 6-15 words per sentence.
 5. One short dialogue (saying who speaks) and one exaggeration joke in the escalation; the "Resulta que" line
-   explains the real reason simply with an everyday comparison; the last line is a short ironic ending that makes
-   clear how it all ended.
+   explains the real reason simply with an everyday comparison; the last line is a short ironic ending (max 12
+   words) that makes clear how it all ended and, if possible, echoes the hook.
 6. Facts match the notes exactly; numbers and years written in letters; neutral Latin American Spanish.
 7. Visual beats: every line can be SHOWN with the vocabulary; expressions and acts illustrate the words literally;
    shot variety (never the same shot 3 times in a row); fx on the 2-4 strongest moments; era-fitting crowd looks;
@@ -267,6 +280,22 @@ DRAFT:
 
 Return the FULL improved short as JSON in exactly the same format as the draft: the SAME top-level keys
 (story_key, cover, title, description, tags, mood, cast, lines), not wrapped inside another object."""
+
+
+_YEAR_START = re.compile(r"^\s*(en\s+(el\s+año\s+|el\s+)?(mil|dos\s+mil|\d{3,4}|el\s+siglo|los\s+años|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))[^,]*,)\s*", re.I)
+
+
+def fix_hook(text):
+    """Red de seguridad: si el gancho igual arranca con el año ("En mil ochocientos..., X"), se lo saca para que
+    las primeras palabras sean la paradoja. El año queda para la línea 2."""
+    m = _YEAR_START.match(text)
+    if not m:
+        return text
+    rest = text[m.end():].strip()
+    if len(rest.split()) < 5:
+        return text
+    print(f"[guionista] gancho sin el año al principio: {rest}")
+    return rest[0].upper() + rest[1:]
 
 
 def _pick(v, allowed, default):
@@ -308,6 +337,7 @@ def validate(s):
         })
     if len(lines) < 6:
         raise ValueError(f"guion demasiado corto ({len(lines)} líneas)")
+    lines[0]["text"] = fix_hook(lines[0]["text"])
     words = sum(len(l["text"].split()) for l in lines)
     print(f"[guionista] {len(lines)} líneas, {words} palabras: {s.get('title')}")
     return {

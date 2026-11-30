@@ -36,10 +36,10 @@ def save_state(st):
         json.dump(st, f, indent=1, ensure_ascii=False)
 
 
-OUTROS = [
-    "Si esta historia te voló la cabeza, dale like y síguenos para no perderte ninguna.",
-    "Dale like y síguenos: cada día hay una historia real que parece inventada.",
-    "Si te gustó, dale like y síguenos para no perderte la próxima historia.",
+OUTROS = [  # cortos: el pedido de like es donde más gente desliza, y cuenta para el % visto
+    "Dale like y síguenos para más historias reales.",
+    "Síguenos: cada día, una historia real que parece inventada.",
+    "Si te gustó, dale like y síguenos.",
 ]
 
 
