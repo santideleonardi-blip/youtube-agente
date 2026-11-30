@@ -4,6 +4,7 @@ Busca los videos del nicho que más vistas están sacando en los últimos días
 y elige el próximo tema (sin repetir los que ya hicimos).
 """
 import datetime as dt
+import re
 
 import config
 from common import llm
@@ -42,6 +43,22 @@ def _trending_videos(days=10, per_query=15):
         })
     out.sort(key=lambda x: x["views_per_hour"], reverse=True)
     return out[:20]
+
+
+_STOP = {"what", "would", "happen", "if", "you", "your", "a", "an", "the", "had", "have", "for", "of", "like", "in",
+         "on", "to", "and", "were", "was", "could", "did", "only", "all", "with", "every", "one", "days", "day", "hours",
+         "seconds", "minutes", "30", "24", "5", "10", "earth", "suddenly", "became", "real", "got", "power", "powers",
+         "stopped", "stop", "forever", "could", "can", "turned", "made", "lived", "spent", "ate", "drank", "world", "human", "humans"}
+
+
+def _key(topic):
+    return {w for w in re.findall(r"[a-z0-9]+", topic.lower()) if w not in _STOP and len(w) > 2}
+
+
+def _repeats(topic, done):
+    """True si el tema comparte la palabra clave con uno ya hecho (p. ej. 'Chameleon Tongue' largo y después Short)."""
+    k = _key(topic)
+    return any(k & _key(d) for d in done)
 
 
 def run(state, fmt, notes, topic_insights=None, series=None):
@@ -91,6 +108,16 @@ Return JSON: {{"topic": "What would happen if ...?", "angle": "the specific hook
 "why": "short reason based on the data"}}""",
         temperature=1.0,
     )
+    if isinstance(pick, dict) and _repeats(pick.get("topic", ""), done[-40:]):
+        dup = pick.get("topic")
+        print(f"[tendencias] el tema repite uno ya hecho ({dup}): pido otro")
+        retry = llm.ask_json(
+            f"""The topic "{dup}" repeats a video our channel ALREADY made. Our past topics: {done[-40:]}
+Pick a COMPLETELY different "What would happen if ...?" topic (different animal / object / situation), for the series
+"{serie['label']}" ({serie['topic_hint']}), format {fmt}. Same JSON format:
+{{"topic": "What would happen if ...?", "angle": "...", "why": "..."}}""", temperature=1.0)
+        if isinstance(retry, dict) and retry.get("topic") and not _repeats(retry["topic"], done[-40:]):
+            pick = retry
     if isinstance(pick, dict):
         pick["series"] = series or "classic"
     print(f"[tendencias] tema elegido ({series or 'classic'}): {pick.get('topic')} — {pick.get('why')}")

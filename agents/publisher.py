@@ -70,9 +70,9 @@ def apply_hashtags(title, description, fmt, topic_tags, series_tag, requested=()
             tags.append(c)
     tags = tags[:MAX_HASHTAGS]
     base = re.sub(r"\s*#\w+", "", title).strip()          # el título queda sin hashtags y se rearma
-    suffix = [tags[0]] if tags else []
-    if fmt == "short":
-        suffix.append("#shorts")
+    # 30/11: los 3 Shorts que despegaron tenían SOLO "#shorts" en el título; desde que se sumó el hashtag del tema
+    # (#Gecko, #Chameleon...) ninguno pasó de 40 vistas. En los Shorts el hashtag del tema va solo en la descripción.
+    suffix = ["#shorts"] if fmt == "short" else ([tags[0]] if tags else [])
     new_title = base
     for t in suffix:
         if len(f"{new_title} {t}") <= 100:

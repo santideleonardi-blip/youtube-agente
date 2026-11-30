@@ -123,12 +123,15 @@ WINNING_FORMULA = (
     "and the world (e.g. punch like a mantis shrimp, jump like a flea, chimp muscles, cheetah speed, "
     "a gecko's grip, an owl's eyes, a tardigrade's toughness). Pick an animal and ability we have NOT done yet."
 )
-WINNING_FORMULA_SHARE = {"short": 0.75, "long": 0.5}
+# 30/11: los Shorts de animales posteriores al 19/11 quedaron en 0-16 vistas (Gecko, Camaleón, Tardígrado...):
+# la fórmula se saturó. Queda como una opción más, no como regla.
+WINNING_FORMULA_SHARE = {"short": 0.25, "long": 0.25}
 
 # ---------- Formatos ----------
 FORMATS = {
     # Shorts de ~30-38 s (20/11): con 45-53 s la gente veía en promedio un 35%; más cortos = más % visto = más alcance
-    "short": {"width": 1080, "height": 1920, "target_words": (75, 100), "scenes": (5, 7)},
+    # 30/11: los 3 Shorts que despegaron duraban 46-48 s; desde que se acortaron a 30-38 s ninguno pasó de 40 vistas
+    "short": {"width": 1080, "height": 1920, "target_words": (105, 125), "scenes": (6, 8)},
     "long": {"width": 1920, "height": 1080, "target_words": (1100, 1400), "scenes": (28, 40)},
 }
 FPS = 30
