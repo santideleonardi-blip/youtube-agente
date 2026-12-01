@@ -98,6 +98,11 @@ export const outfitOf = (look: Look, v = 0, shoes?: string): Outfit => {
     case "sailor": o = { jacket: "#2a4a8a", pants: "#f2f2f2", boots: INK, skin, hat: "cap", cap: "#f2f2f2", belt: "#f2f2f2" }; break;
     case "pilot": o = { jacket: "#7a5a3a", pants: "#4a4a3a", boots: INK, skin, hat: "helmet", cap: "#5a4030" }; break;
     case "farmer": o = { jacket: ["#c28a2c", "#6a8a3a", "#8a5a3a"][v % 3], pants: "#3a4a6a", boots: "#4a3426", skin, hat: "cap", cap: "#b08040", moustache: v % 2 ? "#5a3b2a" : undefined }; break;
+    case "cowboy": o = { jacket: ["#c8503a", "#3f6fb5", "#d9c49a", "#5d7a3a", "#8c3b4a"][v % 5], pants: ["#3a4a6a", "#6a5a44"][v % 2], boots: "#5a3b22", skin,
+      hat: "cowboy", cap: ["#a8743a", "#6a4a2c", "#d4b07a", "#3a2a22"][v % 4], vest: v % 3 === 2 ? undefined : ["#6a4a2c", "#2e2a26", "#8a6a3a"][v % 3],
+      bandana: v % 2 ? "#c8323a" : "#3a6ab0", moustache: v % 3 === 1 ? HAIRS[v % 5] : undefined }; break;
+    case "sheriff": o = { jacket: ["#e8dcc0", "#a8c0d8", "#d9c49a"][v % 3], pants: "#3a3a44", boots: "#3a2a1c", skin, hat: "cowboy", cap: ["#2e2a26", "#6a4a2c"][v % 2],
+      vest: "#2e2a26", badge: true, moustache: v % 2 ? undefined : "#4a3020", build: v % 3 === 1 ? "stout" : undefined }; break;
     default: o = { jacket: COATS[v % 8], pants: ["#3b3f52", "#5a4a3a", "#2f3a4a"][v % 3], boots: "#4a3426", skin, hat: v % 3 === 0 ? "cap" : "hair", cap: "#8a5a2c", hair: HAIRS[v % 5], moustache: v % 4 === 1 ? "#4a3426" : undefined };
   }
   return shoes ? { ...o, boots: shoes } : o;
@@ -212,7 +217,7 @@ export class World {
       this.moon.scale.setScalar(70); this.moon.lookAt(cam.position);
     }
     {
-      const kind = s.set === "snow" ? "snow" : s.set === "desert" ? "sand" : (s.light === "golden" && s.set !== "room" && s.set !== "city") ? "dust" : night && s.set !== "room" ? "firefly" : "";
+      const kind = s.set === "snow" ? "snow" : (s.set === "desert" || s.set === "western") ? "sand" : (s.light === "golden" && s.set !== "room" && s.set !== "city") ? "dust" : night && s.set !== "room" ? "firefly" : "";
       this.parts.visible = !!kind;
       if (kind) {
         const arr = (this.parts.geometry.getAttribute("position") as THREE.BufferAttribute).array as Float32Array;

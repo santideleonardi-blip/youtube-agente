@@ -9,6 +9,7 @@ import type { SetName, PropSpec } from "./spec";
 export const ORIGIN: Record<SetName, [number, number]> = {
   street: [0, 0], square: [700, 0], road: [1400, 0], shrine: [2100, 0], field: [2800, 0], council: [700, 0],
   sea: [0, 1400], desert: [700, 1400], snow: [1400, 1400], room: [2100, 1400], city: [2800, 1400],
+  western: [0, 2800],
 };
 
 const ground = (b: Batch, x0: number, x1: number, z0: number, z1: number, mat: THREE.Material, tile: number, y = 0) =>
@@ -219,6 +220,111 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   }
 };
 
+// ---------- western (StickRider 01/12): pueblo del Viejo Oeste ----------
+/** wooden false-front facade painted on a canvas: planks, door, windows and a sign board (w x h metres) */
+const westFacade = (key: string, w: number, h: number, wall: string, sign: string, saloon: boolean) => ctex(key, 512, Math.round(512 * h / w), (g, r) => {
+  const W = 512, H = Math.round(512 * h / w), py = (m: number) => H - (m / h) * H, px = (m: number) => (m / w) * W + W / 2;
+  g.fillStyle = wall; g.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 26) { g.fillStyle = `rgba(0,0,0,${0.06 + r() * 0.08})`; g.fillRect(x, 0, 3, H); g.fillStyle = "rgba(255,240,210,.07)"; g.fillRect(x + 4, 0, 8, H); }
+  g.fillStyle = "rgba(40,25,15,.55)"; g.fillRect(0, 0, W, 14);                                                   // remate
+  const sb = [px(-w * 0.4), py(h - 0.25), px(w * 0.4) - px(-w * 0.4), (1.2 / h) * H];                              // cartel
+  g.fillStyle = "#3a2a1c"; g.fillRect(sb[0] - 6, sb[1] - 6, sb[2] + 12, sb[3] + 12);
+  g.fillStyle = "#e9d8a6"; g.fillRect(sb[0], sb[1], sb[2], sb[3]);
+  g.fillStyle = "#3a2216"; g.textAlign = "center"; g.textBaseline = "middle";
+  let fs = sb[3] * 0.72; g.font = `bold ${fs}px Georgia, 'DejaVu Serif', serif`;
+  while (g.measureText(sign).width > sb[2] * 0.9 && fs > 10) { fs -= 2; g.font = `bold ${fs}px Georgia, 'DejaVu Serif', serif`; }
+  g.fillText(sign, W / 2, sb[1] + sb[3] / 2 + 2);
+  const win = (cx: number, y0: number, ww: number, wh: number) => {
+    g.fillStyle = "#3a2a1c"; g.fillRect(px(cx - ww / 2) - 5, py(y0 + wh) - 5, (ww / w) * W + 10, (wh / h) * H + 10);
+    g.fillStyle = "#7fa8c8"; g.fillRect(px(cx - ww / 2), py(y0 + wh), (ww / w) * W, (wh / h) * H);
+    g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(px(cx - ww / 2) + 6, py(y0 + wh) + 6, 10, (wh / h) * H * 0.5);
+    g.fillStyle = "#3a2a1c"; g.fillRect(px(cx) - 3, py(y0 + wh), 6, (wh / h) * H); g.fillRect(px(cx - ww / 2), py(y0 + wh / 2) - 3, (ww / w) * W, 6);
+  };
+  const dw = saloon ? 1.5 : 1.1;
+  g.fillStyle = "#3a2a1c"; g.fillRect(px(-dw / 2) - 6, py(2.4) - 6, (dw / w) * W + 12, (2.4 / h) * H + 6);
+  g.fillStyle = saloon ? "#2a1c14" : "#6a4a2c"; g.fillRect(px(-dw / 2), py(2.4), (dw / w) * W, (2.4 / h) * H);
+  for (const s of [-1, 1]) win(s * w * 0.3, 1.0, Math.min(1.4, w * 0.2), 1.3);
+  if (h > 5.5) for (const s of [-1, 0, 1]) win(s * w * 0.3, 3.4, Math.min(1.1, w * 0.16), 1.2);
+});
+/** copy a local batch into the main one, rotated by yaw and moved to (x, z) */
+const placeIn = (b: Batch, g: Batch, x: number, z: number, yaw: number) => {
+  const grp = new THREE.Group(); g.build(grp);
+  grp.rotation.y = yaw; grp.position.set(x, 0, z); grp.updateMatrixWorld(true);
+  grp.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) b.add(mm.geometry.clone().applyMatrix4(mm.matrixWorld), mm.material as THREE.Material); });
+};
+/** a false-front building; local frame: facade on z = 0 facing +z, w wide, d deep, h tall (facade), porch in front */
+const westBuilding = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, yaw: number, w: number, d: number, h: number, k: number, sign: string) => {
+  const g = new Batch(), walls = ["#b07a4a", "#c9a26a", "#8f6a4a", "#a8584a", "#d4b88a", "#7a8a8a"], wall = walls[k % walls.length];
+  const saloon = sign === "SALOON";
+  g.add(boxGeo(V(-w / 2, 0, -d), V(w / 2, h - 1.6, -0.05)), lam("westBody" + (k % 6), () => ({ color: wall })));
+  g.add(new THREE.PlaneGeometry(w + 0.4, d).rotateX(-Math.PI / 2 + 0.12).translate(0, h - 1.5, -d / 2), lam("westRoof", () => ({ color: "#6a5a4a", side: THREE.DoubleSide })));
+  g.add(quad(V(-w / 2, 0, 0), V(w / 2, 0, 0), V(w / 2, h, 0), V(-w / 2, h, 0)),
+    lam(`westF_${k}_${sign}`, () => ({ map: westFacade(`westFT_${k}_${sign}`, w, h, wall, sign, saloon) })));
+  g.add(boxGeo(V(-w / 2, h - 0.05, -0.15), V(w / 2, h + 0.12, 0.08)), m.wood);                               // remate
+  g.add(boxGeo(V(-w / 2, 0, 0), V(w / 2, 0.22, 2.2), 1), m.planks);                                            // vereda de tablas
+  for (const sx of [-w / 2 + 0.15, w / 2 - 0.15]) g.add(boxGeo(V(sx - 0.08, 0, 2.0), V(sx + 0.08, 3.0, 2.16)), m.wood);
+  g.add(new THREE.PlaneGeometry(w + 0.2, 2.4).rotateX(-Math.PI / 2 + 0.18).translate(0, 3.1, 1.1), lam("westAwning", () => ({ color: "#7a5a3a", side: THREE.DoubleSide })));
+  if (saloon) for (const s of [-1, 1])                                                                           // puertas batientes
+    g.add(boxGeo(V(s * 0.72 - (s > 0 ? 0.64 : 0), 0.7, 0.04), V(s * 0.72 + (s < 0 ? 0.64 : 0), 1.75, 0.1)), m.woodL);
+  if (h > 5.5) {                                                                                                 // balcón
+    g.add(boxGeo(V(-w / 2, 3.18, 0), V(w / 2, 3.3, 1.6)), m.planks);
+    for (let xx = -w / 2 + 0.2; xx <= w / 2; xx += 0.5) g.add(boxGeo(V(xx - 0.03, 3.3, 1.5), V(xx + 0.03, 4.1, 1.56)), m.woodL);
+    g.add(boxGeo(V(-w / 2, 4.05, 1.48), V(w / 2, 4.15, 1.6)), m.wood);
+  }
+  placeIn(b, g, x, z, yaw);
+};
+const cactus = (b: Batch, x: number, z: number, h: number, k: number) => {
+  const c = lam("cactus", () => ({ color: "#4f8a4a" }));
+  b.add(new THREE.CapsuleGeometry(0.28, h - 0.56, 4, 10).translate(x, h / 2, z), c);
+  for (const [s, y0, len] of [[-1, 0.35, 0.3], [1, 0.55, 0.22]] as const) {
+    if (k % 3 === 2 && s > 0) continue;
+    const ax = x + s * 0.6, ay = h * y0;
+    b.add(new THREE.CapsuleGeometry(0.2, 0.5, 4, 8).rotateZ(Math.PI / 2).translate(x + s * 0.35, ay, z), c);
+    b.add(new THREE.CapsuleGeometry(0.2, h * len, 4, 8).translate(ax, ay + h * len / 2, z), c);
+  }
+};
+const mesa = (b: Batch, x: number, z: number, r: number, h: number, k: number) =>
+  b.add(new THREE.CylinderGeometry(r * 0.82, r, h, 9).translate(x, h / 2 - 0.5, z), lam(`mesa${k % 2}`, () => ({ color: ["#b8542e", "#a3462a"][k % 2] })));
+const waterTower = (b: Batch, m: ReturnType<typeof M>, x: number, z: number) => {
+  for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) b.add(boxGeo(V(x + sx * 1.3 - 0.1, 0, z + sz * 1.3 - 0.1), V(x + sx * 1.3 + 0.1, 6, z + sz * 1.3 + 0.1)), m.wood);
+  b.add(new THREE.CylinderGeometry(2.0, 2.0, 3.2, 16).translate(x, 7.6, z), m.woodL);
+  b.add(new THREE.ConeGeometry(2.3, 1.2, 16).translate(x, 9.8, z), lam("westRoof", () => ({ color: "#6a5a4a", side: THREE.DoubleSide })));
+  for (const y of [6.6, 8.6]) b.add(new THREE.CylinderGeometry(2.04, 2.04, 0.12, 16).translate(x, y, z), lam("iron", () => ({ color: "#3a3644" })));
+};
+const horse = (b: Batch, x: number, z: number, yaw: number, k: number) => {
+  const g = new Batch(), col = lam(`horse${k % 3}`, () => ({ color: ["#8a5a34", "#4a3426", "#b07a4a"][k % 3] })), dark = lam("horseHair", () => ({ color: "#2a1e18" }));
+  g.add(new THREE.CapsuleGeometry(0.42, 1.1, 4, 12).rotateZ(Math.PI / 2).translate(0, 1.35, 0), col);
+  for (const [lx, lz] of [[-0.6, -0.2], [-0.6, 0.2], [0.6, -0.2], [0.6, 0.2]]) g.add(new THREE.CylinderGeometry(0.09, 0.07, 1.1, 8).translate(lx, 0.55, lz), col);
+  g.add(new THREE.CylinderGeometry(0.2, 0.28, 0.9, 10).rotateZ(-0.7).translate(1.0, 1.85, 0), col);
+  g.add(new THREE.CapsuleGeometry(0.17, 0.5, 4, 10).rotateZ(Math.PI / 2 + 0.5).translate(1.38, 2.15, 0), col);
+  g.add(new THREE.ConeGeometry(0.12, 0.7, 6).rotateZ(-2.6).translate(-1.05, 1.2, 0), dark);
+  g.add(boxGeo(V(-0.35, 1.72, -0.44), V(0.35, 1.8, 0.44)), lam("saddle", () => ({ color: "#6a2a1c" })));
+  placeIn(b, g, x, z, yaw);
+};
+const hitchRail = (b: Batch, m: ReturnType<typeof M>, x: number, z: number) => {
+  for (const dz of [-1.2, 1.2]) b.add(boxGeo(V(x - 0.07, 0, z + dz - 0.07), V(x + 0.07, 1.1, z + dz + 0.07)), m.wood);
+  b.add(boxGeo(V(x - 0.05, 1.0, z - 1.3), V(x + 0.05, 1.1, z + 1.3)), m.woodL);
+};
+const buildWestern = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
+  const [ox, oz] = ORIGIN.western;
+  ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.sand, 5);
+  ground(b, ox - 7, ox + 7, oz - 120, oz + 40, m.dirt, 4, 0.01);
+  const L = ["SALOON", "SHERIFF", "BANK", "HOTEL", "GENERAL STORE", "BARBER", "POST OFFICE", "SALOON", "STABLES"];
+  let z = oz + 26, i = 0;
+  while (z > oz - 110) {
+    const w = 7 + Math.floor(r() * 3), d = 9, hL = i % 3 === 0 ? 6.4 : 5.0, hR = i % 3 === 1 ? 6.4 : 5.0;
+    westBuilding(b, m, ox - 9, z - w / 2, Math.PI / 2, w, d, hL, i, L[(2 * i) % L.length]);
+    westBuilding(b, m, ox + 9, z - w / 2 - 1.5, -Math.PI / 2, w, d, hR, i + 3, L[(2 * i + 1) % L.length]);
+    z -= w + 1.2; i++;
+  }
+  for (const [x, zz] of [[-6.2, 4], [6.2, -9], [-6.2, -22], [6.2, -40]]) hitchRail(b, m, ox + x, oz + zz);
+  horse(b, ox - 5.4, oz + 4.6, -Math.PI / 2, 0); horse(b, ox + 5.4, oz - 8.4, Math.PI / 2, 1); horse(b, ox - 5.4, oz - 21.4, -Math.PI / 2, 2);
+  for (const [x, zz] of [[-6.4, -3], [6.4, -16], [-6.4, -33]]) barrels(b, m, ox + x, oz + zz);
+  waterTower(b, m, ox + 22, oz - 70);
+  for (let k = 0; k < 14; k++) { const x = (r() < 0.5 ? -1 : 1) * (22 + r() * 40); cactus(b, ox + x, oz + 20 - r() * 140, 2.6 + r() * 2.2, k); }
+  for (const [x, zz, rr, hh, k] of [[-55, -150, 20, 15, 0], [42, -165, 24, 19, 1], [95, -140, 14, 11, 0], [-5, -200, 28, 21, 1]]) mesa(b, ox + x, oz + zz, rr, hh, k);
+};
+
 export const buildSets = (root: THREE.Object3D) => {
   const b = new Batch(), m = M(), r = rng(5);
   // ---------- street: a narrow cobbled lane between gabled houses (runs along z) ----------
@@ -342,6 +448,7 @@ export const buildSets = (root: THREE.Object3D) => {
     }
   }
   dress(b, m, r);
+  buildWestern(b, m, r);
   b.build(root);
 };
 

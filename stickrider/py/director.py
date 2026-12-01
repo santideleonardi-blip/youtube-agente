@@ -6,10 +6,11 @@ continua y la cámara se mueve en ráfagas cortas (ease-out) al comienzo de cada
 import math
 
 FPS = 30
-LANE = {"street": 2.5, "city": 4.2, "sea": 3.4, "room": 5.0}     # media anchura útil de sets angostos
+LANE = {"street": 2.5, "city": 4.2, "sea": 3.4, "room": 5.0, "western": 5.2}     # media anchura útil de sets angostos
 Y0 = {"sea": 1.2}                                                 # altura del piso (cubierta del barco)
 CROWD_N = {"few": 8, "many": 40, "huge": 150}
-CROWD_LOOKS = {"city": ["suit", "woman", "worker"], "sea": ["sailor"], "snow": ["soldier", "townsman"]}
+CROWD_LOOKS = {"city": ["suit", "woman", "worker"], "sea": ["sailor"], "snow": ["soldier", "townsman"],
+               "western": ["cowboy", "townsman", "townswoman"]}
 ENTER = 40  # cuadros que tarda un personaje en entrar caminando
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
 

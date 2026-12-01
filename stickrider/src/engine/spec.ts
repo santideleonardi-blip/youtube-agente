@@ -5,10 +5,11 @@ import type { Expr } from "./toon";
 export type V3 = [number, number, number];
 export type Light = "day" | "golden" | "night";
 /** each set lives in its own corner of the world (sets.ts); x/z of actors are LOCAL to the set's origin */
-export type SetName = "street" | "square" | "road" | "shrine" | "field" | "council" | "sea" | "desert" | "snow" | "room" | "city";
+export type SetName = "street" | "square" | "road" | "shrine" | "field" | "council" | "sea" | "desert" | "snow" | "room" | "city" | "western";
 export type Act = "stand" | "walk" | "dance" | "wave" | "cheer" | "sit" | "fall" | "play";
 export type Look = "townsman" | "townswoman" | "noble" | "musician" | "priest" | "soldier" | "kid"
-  | "king" | "queen" | "worker" | "suit" | "woman" | "scientist" | "sailor" | "pilot" | "farmer" | "doctor";
+  | "king" | "queen" | "worker" | "suit" | "woman" | "scientist" | "sailor" | "pilot" | "farmer" | "doctor"
+  | "cowboy" | "sheriff";
 
 export type ActorSpec = {
   look: Look; v?: number;               // look preset + variant (colours / face)

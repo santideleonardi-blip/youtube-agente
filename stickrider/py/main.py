@@ -140,7 +140,8 @@ def main():
         print(f"[portada] no pude hacerla: {str(e)[:200]}")
     # ---- subir ----
     rec = {"date": dt.date.today().isoformat(), "story_key": script["story_key"], "title": script["title"],
-           "hook": script["lines"][0]["text"], "mood": script["mood"], "seconds": round(total_s, 1)}
+           "hook": script["lines"][0]["text"], "mood": script["mood"], "seconds": round(total_s, 1),
+           "era": script.get("era", "")}
     if dry or not os.getenv("YT_REFRESH_TOKEN"):
         print("[publicador] DRY_RUN o sin credenciales de StickRider: no subo")
         return

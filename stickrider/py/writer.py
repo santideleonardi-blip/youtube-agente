@@ -24,9 +24,10 @@ SETS = {
     "snow": "snowy plain with a pine forest and mountains (winter, polar, cold, Russia, expeditions)",
     "room": "interior room with a window and a door (offices, labs, homes, courtrooms, meetings)",
     "city": "modern city street with tall buildings and cars (1900s-today)",
+    "western": "Old West frontier town: dirt main street, wooden saloon, sheriff's office, bank, horses, cacti, red mesas (1800s cowboys, gold rush, outlaws, Mexico/US frontier)",
 }
 LOOKS = ["townsman", "townswoman", "noble", "musician", "priest", "soldier", "kid", "king", "queen", "worker",
-         "suit", "woman", "scientist", "doctor", "sailor", "pilot", "farmer"]
+         "suit", "woman", "scientist", "doctor", "sailor", "pilot", "farmer", "cowboy", "sheriff"]
 ACTS = ["stand", "walk", "dance", "wave", "cheer", "sit", "fall", "play"]
 EXPRS = ["neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed", "pained",
          "smile", "smile_closed", "yawn"]
@@ -34,6 +35,16 @@ SHOTS = ["wide", "medium", "close", "low", "crowd", "aerial"]
 PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock"]
 FX = ["none", "burst", "stars", "puff", "splash"]
 MOODS = ["jig", "playful", "mystery", "tense", "epic"]
+# StickRider 01/12: épocas para que los videos vayan rotando (el guionista elige una que no se usó hace poco)
+ERAS = {
+    "ancient": "Antiquity (before 500 AD): Egypt, Greece, Rome, China, Maya, Inca...",
+    "medieval": "Middle Ages (500-1499): kings, knights, castles, Vikings, plagues, crusades",
+    "early-modern": "1500-1799: explorers, pirates, conquistadors, colonial Latin America, inventions, early science",
+    "old-west": "Old West / frontier (1800s Americas): cowboys, sheriffs, outlaws, gold rush, gauchos, Mexico-US border, railroads",
+    "1800s": "1800s anywhere else: industrial revolution, Victorian London, Napoleon, early inventions and medicine",
+    "1900s": "1900-1999: world wars, Cold War, space race, cinema, sports, crimes and scams of the century",
+    "today": "2000-today: internet, modern business blunders, recent records, viral events, science news",
+}
 
 STYLE = """Escribes Shorts de YouTube de 35-45 segundos para el canal StickRider: HISTORIAS REALES contadas por un
 narrador masculino sobre dibujos de personajes de palito. Todo en ESPAÑOL NEUTRO latinoamericano (tuteo, nada de
@@ -130,9 +141,31 @@ sure of, and mark anything uncertain as disputed. Answer as JSON:
     return notes, srcs
 
 
+# videos anteriores a la rotación (no tienen "era" guardada)
+OLD_ERAS = {"marathon-st-louis-1904-carvajal": "1900s", "guerra-de-los-pasteles-santa-anna": "1800s",
+            "operacion-mincemeat-huelva-1943": "1900s", "liechtenstein-ejercito-81-soldados-1866": "1800s",
+            "eclipse-colon-jamaica-1504": "early-modern", "guerra-del-cerdo-1859": "1800s",
+            "el-falso-cirujano-demara-1951": "1900s"}
+
+
+def era_hint(state):
+    """Qué épocas usaron los últimos videos y cuáles faltan, para que el canal vaya cambiando de época."""
+    vids = state.get("videos", [])
+    era = lambda v: v.get("era") or OLD_ERAS.get(v.get("story_key", ""), "")  # noqa: E731
+    last = [era(v) for v in vids[-4:] if era(v)]
+    count = {k: sum(1 for v in vids if era(v) == k) for k in ERAS}
+    free = sorted((k for k in ERAS if k not in last), key=lambda k: count[k])
+    menu = "\n".join(f"- {k}: {d} (used {count[k]} times)" for k, d in ERAS.items())
+    return f"""ERA ROTATION (very important, so the channel does not feel repetitive): these are the eras/settings:
+{menu}
+The last videos used: {json.dumps(last)}. Pick a story from an era NOT in that list. Prefer the eras we have used
+least (in this order: {", ".join(free)}). Write which one you chose in the ERA line."""
+
+
 def research(state, insights):
     used = [v.get("story_key", "") for v in state.get("videos", [])][-80:]
     recent = [v.get("title", "") for v in state.get("videos", [])][-4:]
+    eras = era_hint(state)
     prompt = f"""Find ONE true, little-known, surprising story for a 40-second YouTube Short IN SPANISH for a Spanish-speaking
 audience (Latin America and Spain). "All kinds of real stories": history, science, crime that's funny not gory, business
 blunders, weird laws, sports, inventions, disasters with a twist, kings and fools. Mix world stories with stories from
@@ -142,13 +175,15 @@ university or museum pages, major newspapers, also reputable Spanish-language so
 Avoid these stories already used: {json.dumps(used)}
 Our last videos were: {json.dumps(recent, ensure_ascii=False)}. Pick a DIFFERENT KIND of story than the last 2
 (if they were absurd/funny wars, go for a heist, a con, a spy trick, an invention, a mystery, a rescue, a crazy bet...).
+{eras}
 {insights}
-First brainstorm 5 candidate stories and score each 1-10 on: (a) how jaw-dropping the paradox is in ONE sentence,
+First brainstorm 5 candidate stories (all from allowed eras) and score each 1-10 on: (a) how jaw-dropping the paradox is in ONE sentence,
 (b) how visual and funny it is with simple cartoon characters, (c) how solid the facts are. Pick the best total
 (never a story whose facts are shaky). Then research ONLY that one.
 Search the web, verify the key facts and numbers, then answer in plain text with:
 CANDIDATES (the 5, with scores, one line each):
 STORY KEY: a short unique slug
+ERA: one of {", ".join(ERAS)}
 TITLE IDEA:
 WHEN / WHERE:
 WHAT HAPPENED (8-12 bullet facts with numbers, names, dates):
@@ -207,11 +242,13 @@ Rules for beats:
 - "enter": true on an on_screen member makes that character WALK INTO the frame on that line (use it when a new
   person arrives in the story: 1-3 times per video).
 - "crowd.looks": 1-3 LOOKS for the crowd that fit the era and place (e.g. modern city: suit, woman, worker; ancient
-  or medieval: townsman, townswoman, farmer; ship: sailor; army: soldier). Never a medieval crowd in a modern story.
+  or medieval: townsman, townswoman, farmer; ship: sailor; army: soldier; Old West: cowboy, townsman, townswoman).
+  Never a medieval crowd in a modern story.
 
 JSON format:
 {{
  "story_key": "slug-en-ingles",
+ "era": "the ERA code from the research notes ({"|".join(ERAS)})",
  "cover": "TEXTO DE PORTADA en español: 2-5 palabras que den ganas de tocar el video (la paradoja, no el título repetido; ej.: 'CURARON EL BAILE... BAILANDO')",
  "title": "en español, máx. 70 caracteres, genera curiosidad, sin mentir, sin hashtags",
  "description": "2-3 oraciones en español + 'Fuentes:' con 1-3 fuentes de la investigación (la URL si la hay; si no, el nombre del artículo, p. ej. 'Wikipedia: Tulipomanía'). Nunca inventes URLs.",
@@ -236,6 +273,7 @@ Sources you may cite: {json.dumps(sources[:6])}"""
         if isinstance(rev, dict) and "lines" not in rev:  # a veces lo devuelve envuelto: {"short": {...}}
             rev = next((v for v in rev.values() if isinstance(v, dict) and "lines" in v), rev)
         better = validate(rev)
+        better["era"] = better["era"] or draft["era"]
         print("[guionista] guion revisado y mejorado")
         return better
     except Exception as e:  # noqa: BLE001
@@ -279,7 +317,7 @@ DRAFT:
 {draft}
 
 Return the FULL improved short as JSON in exactly the same format as the draft: the SAME top-level keys
-(story_key, cover, title, description, tags, mood, cast, lines), not wrapped inside another object."""
+(story_key, era, cover, title, description, tags, mood, cast, lines), not wrapped inside another object."""
 
 
 _YEAR_START = re.compile(r"^\s*(en\s+(el\s+año\s+|el\s+)?(mil|dos\s+mil|\d{3,4}|el\s+siglo|los\s+años|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))[^,]*,)\s*", re.I)
@@ -345,5 +383,5 @@ def validate(s):
         "title": str(s.get("title", "Una historia real"))[:90], "description": str(s.get("description", "")),
         "cover": " ".join(str(s.get("cover") or s.get("title") or "").split())[:48],
         "tags": [str(t)[:40] for t in s.get("tags", [])][:12], "mood": _pick(s.get("mood"), MOODS, "playful"),
-        "cast": cast, "lines": lines,
+        "cast": cast, "lines": lines, "era": _pick(s.get("era"), ERAS, ""),
     }

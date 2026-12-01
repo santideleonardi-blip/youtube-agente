@@ -18,6 +18,8 @@ export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   build?: Build;
+  /** StickRider: Old West extras (vest colour, red neckerchief colour, sheriff star) */
+  vest?: string; bandana?: string; badge?: boolean;
 };
 type P2 = [number, number];
 
@@ -430,6 +432,22 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.42 * W, 0.045 * HH, shade(col, 0.82), ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "cowboy") {
+    // StickRider: cowboy hat, pinched crown + wide brim curled up at the sides; colour = o.cap
+    const col = o.cap ?? "#a8743a", yb = crown + 0.27 * HH, cw = 0.3 * W, ct = 0.5 * HH;
+    const body = R([...sag(yb, cw).reverse(), [cx - 0.27 * W, yb - 0.82 * ct], [cx - 0.12 * W, yb - ct], [cx, yb - 0.86 * ct],
+      [cx + 0.12 * W, yb - ct], [cx + 0.27 * W, yb - 0.82 * ct]]);
+    p.shadedFill(body, col, mul(col, SH_FELT), light, cw, 0.4);
+    p.clip(body, () => p.band(R([[cx - cw - 4 * u, yb - 0.1 * HH], [cx + cw + 4 * u, yb - 0.1 * HH]]), shade(col, 0.5), 0.08 * HH, 0.8 * u));
+    p.poly(body, null, ow);
+    const lo: P2[] = [], hi: P2[] = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = 2 * (i / 16) - 1, x = cx + 0.64 * W * t, y = yb + 0.05 * HH - 0.17 * HH * t ** 4;
+      lo.push([x, y]); hi.push([x, y - 0.045 * HH * (1 - t * t) - 0.014 * HH]);
+    }
+    const brim = R([...lo, ...hi.reverse()]);
+    p.shadedFill(brim, shade(col, 0.92), mul(col, SH_FELT), light, 0.64 * W, 0.4);
+    p.poly(brim, null, ow);
   } else if (o.hat === "bonnet") {
     const [bx, by] = R([[cx + (side ? 6 * u : 0), crown + 0.16 * HH]])[0];
     p.arc(bx, by, 0.5 * W, 0.2 * HH, 200, 340, 7 * u, BONNET_BRIM);
@@ -437,6 +455,29 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     const cy = hc + H.b * 0.98;
     p.stroke([[cx - 14 * u, cy - 4 * u], [cx, cy + 2 * u], [cx + 14 * u, cy - 4 * u]], 2 * u, BONNET_BRIM);
   }
+};
+
+// ---------------- Old West extras (StickRider 01/12) ----------------
+/** gold five-point sheriff star */
+const star = (p: Pen, x: number, y: number, r: number, u: number) => {
+  const pts: P2[] = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, k = i % 2 ? 0.45 : 1; pts.push([x + r * k * Math.cos(a), y + r * k * Math.sin(a)]); }
+  p.poly(pts, "#f2c23a", 1.4 * u);
+  for (let i = 0; i < 10; i += 2) { const a = -Math.PI / 2 + (i * Math.PI) / 5; p.dot(x + r * Math.cos(a), y + r * Math.sin(a), 1.6 * u, "#f2c23a"); }
+};
+/** vest panels, neckerchief and star on the front torso (drawn inside the torso clip) */
+const westFront = (p: Pen, o: Outfit, tcx: number, ta: number, chin: number, bot: number, HH: number, u: number, facing: number) => {
+  if (o.vest) for (const s of [-1, 1]) {
+    p.poly([[tcx + s * 0.32 * ta, chin - 0.1 * HH], [tcx + s * 1.5 * ta, chin - 0.1 * HH], [tcx + s * 1.5 * ta, bot + 0.1 * HH],
+      [tcx + s * 0.38 * ta, bot - 0.05 * HH], [tcx + s * 0.18 * ta, bot - 0.2 * HH]], o.vest, 1.8 * u);
+  }
+  if (o.bandana) p.poly([[tcx - 0.62 * ta, chin - 0.06 * HH], [tcx + 0.62 * ta, chin - 0.06 * HH], [tcx + 0.04 * ta, chin + 0.2 * HH]], o.bandana, 1.8 * u);
+  if (o.badge) star(p, tcx - (facing || 1) * 0.72 * ta, chin + 0.32 * HH, 10 * u, u);
+};
+const westSide = (p: Pen, o: Outfit, tcx: number, ta: number, chin: number, bot: number, HH: number, u: number) => {
+  if (o.vest) p.poly([[tcx - 1.5 * ta, chin - 0.1 * HH], [tcx + 0.45 * ta, chin - 0.1 * HH], [tcx + 0.3 * ta, bot + 0.1 * HH], [tcx - 1.5 * ta, bot + 0.1 * HH]], o.vest, 1.8 * u);
+  if (o.bandana) p.poly([[tcx - 0.2 * ta, chin - 0.06 * HH], [tcx + 1.2 * ta, chin - 0.06 * HH], [tcx + 0.85 * ta, chin + 0.16 * HH]], o.bandana, 1.8 * u);
+  if (o.badge) star(p, tcx + 0.5 * ta, chin + 0.32 * HH, 9 * u, u);
 };
 
 // ---------------- bodies ----------------
@@ -594,6 +635,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
       }
+      westFront(p, o, tcx, T.a, chin, torsoBot, HH, u, facing);
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
@@ -737,6 +779,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     if (o.belt) p.band([[tcx - 0.65 * T.a, chin - 0.05 * HH], [tcx + 0.75 * T.a, torsoBot - 0.1 * HH]], o.belt!, 5.5 * u, 1.8 * u);
     if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
     if (!o.dress) for (let i = 0; i < 3; i++) { const y = chin + 0.16 * HH + i * 0.24 * HH; p.dot(tcx + 0.8 * T.a, y, 3 * u, INK); p.dot(tcx + 0.8 * T.a, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7)); }
+    westSide(p, o, tcx, T.a, chin, torsoBot, HH, u);
   });
   p.inkRing(tp, ow, thick);
   if (rifle) {
