@@ -696,7 +696,7 @@
       "publish_hour_et": 13,
       "views": 33,
       "likes": 0,
-      "avg_view_pct": 16.8,
+      "avg_view_pct": 16.6,
       "subs_gained": 0,
       "minutes_watched": 3,
       "retention_end": 0.091,
@@ -850,7 +850,7 @@
       "views": 6,
       "likes": 0,
       "comment_id": "UgxK_YSvQA6O2qTkcF54AaABAg",
-      "avg_view_pct": 13.9,
+      "avg_view_pct": 38.0,
       "subs_gained": 0,
       "minutes_watched": 0
     },
@@ -936,9 +936,9 @@
       "views": 7,
       "likes": 0,
       "comment_id": "UgyN7CGnbcNjfJqPq894AaABAg",
-      "avg_view_pct": 0.0,
+      "avg_view_pct": 77.3,
       "subs_gained": 0,
-      "minutes_watched": 0
+      "minutes_watched": 1
     },
     {
       "job_id": "20261122_204054",
@@ -1263,8 +1263,30 @@
       "publish_hour_et": 15,
       "first_comment": "How long do you think you could survive soaking in a bathtub? 👇",
       "comment_id": "UgzQW259qUYuTOj_pYt4AaABAg",
-      "views": 37,
-      "likes": 2
+      "views": 38,
+      "likes": 2,
+      "avg_view_pct": 51.4,
+      "subs_gained": 0,
+      "minutes_watched": 4,
+      "retention_end": 0.214,
+      "drops": [
+        {
+          "second": 1.0,
+          "drop_pct": 7.2,
+          "narration": "If you stayed submerged in water for thirty days, your skin would start dissolving off your body!"
+        },
+        {
+          "second": 10.1,
+          "drop_pct": 7.2,
+          "narration": "By day five, extreme maceration turns your hands into mush, but that is not even the worst part."
+        },
+        {
+          "second": 5.2,
+          "drop_pct": 7.2,
+          "narration": "If you stayed submerged in water for thirty days, your skin would start dissolving off your body!"
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261127_195458",
@@ -1418,7 +1440,10 @@
       "first_comment": "Where would you end up sliding if all friction vanished right now? 👇",
       "views": 0,
       "likes": 0,
-      "comment_id": "UgwuxZ0iymWgI_l4mdN4AaABAg"
+      "comment_id": "UgwuxZ0iymWgI_l4mdN4AaABAg",
+      "avg_view_pct": 0.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261128_185336",
@@ -1458,8 +1483,8 @@
       "publish_at": "2026-11-29T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Would you visit the Mariana Trench floor if you were guaranteed to survive? Yes or no? 🌊",
-      "views": 0,
-      "likes": 0,
+      "views": 28,
+      "likes": 1,
       "comment_id": "UgzEBi0byELW-FLJTw14AaABAg"
     },
     {
@@ -1499,20 +1524,56 @@
       "uploaded_at": "2026-11-29T19:28:46.256297+00:00",
       "publish_at": "2026-11-30T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Would you risk breaking your neck for a flying burger? Yes or no? 👇"
+      "first_comment": "Would you risk breaking your neck for a flying burger? Yes or no? 👇",
+      "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
+      "views": 18,
+      "likes": 0
+    },
+    {
+      "job_id": "20261201_000226",
+      "youtube_id": "gWNqF40RFdA",
+      "title": "What Would Happen If You Drank Energy Drinks For 30 Days? #shorts",
+      "topic": "What would happen if you only drank energy drinks for 30 days?",
+      "format": "short",
+      "series": "curiosity",
+      "duration": 50.81,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you swapped all water for energy drinks, a single gulp would send your heart pounding like an explosive jackhammer."
+        },
+        {
+          "start": 6.94,
+          "narration": "Within days, massive caffeine acid strips your stomach lining, turning everyday digestion into raw liquid fire."
+        },
+        {
+          "start": 14.57,
+          "narration": "Your eyes twitch violently as sleep vanishes, but your melting tooth enamel isn't even the worst part."
+        },
+        {
+          "start": 21.21,
+          "narration": "Two weeks in, extreme chemical overload sparks waking nightmares, tricking your fried brain into seeing shadowy monsters."
+        },
+        {
+          "start": 29.11,
+          "narration": "By day twenty-five, savage dehydration crystalizes inside your kidneys, brewing razor-sharp stones that drop you in agony."
+        },
+        {
+          "start": 37.61,
+          "narration": "On day thirty, your exhausted heart rhythm dangerously misfires, begging for a single drop of clean water..."
+        },
+        {
+          "start": 44.51,
+          "narration": "...right before you crack open another neon can, restarting that explosive jackhammer in your chest."
+        }
+      ],
+      "uploaded_at": "2026-12-01T00:16:05.985822+00:00",
+      "publish_at": "2026-12-01T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "How many energy drinks do you drink in a week? Be honest! ⚡"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-17T19:52:46.173213+00:00",
-      "notes": [
-        "Hook the viewer within the first 2 seconds with a visceral, high-stakes visual or question before explaining any science.",
-        "Avoid slow intros or background definitions; dive straight into the hypothetical chaos immediately.",
-        "Use frequent pattern interrupts (sound effects, sudden scale shifts, or animation changes) to keep attention high through the mid-point.",
-        "Open loop questions early in the video to incentivize viewers to stay until the final payoff."
-      ],
-      "reason": "We currently have an imbalance with three shorts and only one long video (25% long format), but recent short performance (like the flea jumping video with 455 views) indicates strong immediate traction that we need to capture before focusing heavily on long-form again."
-    },
     {
       "date": "2026-11-17T22:12:52.900550+00:00",
       "notes": [
@@ -1701,12 +1762,22 @@
         "Keep open loops active throughout the video by deferring the most lethal or shocking consequence to the final 3 seconds."
       ],
       "reason": "Long-form videos represent ~19% of all channel uploads (4 of 21), perfectly matching the target 20% mix. Additionally, two of the last four uploads were long-form experiments that gained negligible reach (0-2 views), so returning to Shorts is essential to reignite viewer discovery."
+    },
+    {
+      "date": "2026-12-01T00:06:45.801690+00:00",
+      "notes": [
+        "Hook viewers within the first 1-2 seconds with immediate graphic or high-stakes phrasing rather than repeating the title question.",
+        "Avoid descriptive lulls around seconds 5-10; use a pattern interrupt or open loop before teasing 'the worst part' to prevent early drop-offs.",
+        "Focus script concepts on visceral bodily impacts and extreme survival consequences, which consistently hold higher retention.",
+        "Maintain fast pacing in Shorts narration—get straight into day-by-day progression without repeating introductory hook premises."
+      ],
+      "reason": "Shorts are driving 100% of channel discovery and view velocity (175 avg views vs 2 for long-form). Given the channel size (9 subscribers), Shorts must continue to lead to establish an audience baseline before expanding long-form."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 17,
-      "avg_views": 182
+      "count": 18,
+      "avg_views": 175
     },
     "long": {
       "count": 4,
@@ -1717,43 +1788,44 @@
     15
   ],
   "topic_insights": [
-    "Biomechanical animal superpower hypotheticals ('Electric Eel' at 65.1% retention, 'Dung Beetle' at 47.0%, 'Cheetah' at 38.2%) consistently drive the channel's strongest retention.",
-    "Extreme human endurance and survival challenges ('Stayed Underwater For 30 Days' with 37 views) deliver peak top-of-funnel reach, cementing Challenge (16 avg views) and Adventure (14 avg views) well above Curiosity (4 avg views).",
-    "Abstract or impersonal environmental hypotheticals ('Friction Disappeared', 'Earth Stopped') fail to generate interest compared to bodily, character-driven scenarios.",
-    "Long-form content remains stalled in discovery (2 avg views vs. 182 avg views for Shorts), confirming that Shorts must continue to lead channel growth."
+    "Extreme human endurance and survival challenges ('Stayed Underwater For 30 Days', '30 Days In Darkness') generate peak reach and strong overall retention.",
+    "Biomechanical animal superpower hypotheticals ('Eagle Vision' at 77.3% retention, 'Dung Beetle' at 47.0%, 'Tardigrade') reliably maintain high audience retention.",
+    "Abstract or impersonal environmental hypotheticals ('Friction Disappeared', 'Earth Stopped') fail to generate initial clicks or interest compared to personal, bodily scenarios.",
+    "Challenge (21 avg views) and Adventure (14 avg views) series significantly outperform Curiosity (4 avg views) and Classic (5 avg views) themes.",
+    "Shorts continue to drive virtually all channel reach (175 avg views vs. 2 avg views for Longs), making Shorts the mandatory engine for early subscriber growth."
   ],
   "strategy": {
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Pausar la fórmula de poderes de animales ('What Would Happen If You Had [Animal]...'): generó saturación (Gecko Grip y Chameleon Tongue quedaron en 0-2 vistas). Diversificar temas hacia física cotidiana y límites del cuerpo humano.",
-      "Apalancar la alta retención de 'Dietas/Límites Extremos': 'Only Ate Sugar' logró 88.6% de retención. Explorar escenarios como 'What Would Happen If You Only Drank Energy Drinks?' o 'What Would Happen If You Ate Only Raw Meat?'.",
-      "Lanzar el primer video largo (3-4 minutos): las horas de reproducción siguen en 0.0. Desarrollar un formato cronológico estructurado por etapas (ej. 'What Would Happen If You Stopped Sleeping for 11 Days?' pasando por Hora 24, Día 3, Día 7, Día 11) con Max sufriendo transformaciones visuales progresivas.",
-      "Hook inmediato 'in media res' en Shorts: los videos más vistos promedian apenas 36-38% de retención porque tardan en arrancar. Eliminar la lectura del título al inicio; Max debe sufrir la consecuencia o el impacto cómico visual dentro de los primeros 1.5 segundos."
+      "Priorizar el contenido de Videos Largos (3-5 minutos): Las horas de reproducción están en 0.0. Lanzar videos largos enfocados en 'Límites del cuerpo humano en el tiempo' (ej. 7-30 días) divididos en fases visuales ordenadas por días/horas con la transformación física de Max para empezar a sumar las 8,000 horas requeridas.",
+      "Refinar la temática de poderes animales hacia impacto/fuerza cinético: Los datos muestran que 'Punched Like A Mantis Shrimp' (1.2k vistas) y 'Chimp Muscles' (1.1k vistas) ganaron suscriptores y vistas, mientras que rasgos pasivos ('Gecko Grip', 'Chameleon Tongue') cayeron a 0 vistas. Abandonar rasgos estáticos y priorizar fuerza destructiva o velocidad extrema.",
+      "Explotar el nicho de 'Dietas y Hábitos Extremos': Con 'Only Ate Sugar' alcanzando un 88.6% de retención, desarrollar Shorts sobre consumo extremo (ej. 'What Would Happen If You Only Drank Energy Drinks?', 'What Would Happen If You Only Ate Fast Food for a Month?').",
+      "Evitar penalizaciones de duplicación de YouTube variando la estructura narrativa: Para evitar que el canal se perciba como automatizado o repetitivo, alternar entre 3 formatos de guion (cronológico por días, simulación de supervivencia, y análisis científico cómico en 3 partes)."
     ],
     "cadence_changed_at": "2026-11-23T22:38:50.354424+00:00",
-    "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
+    "cadence_reason": "se mantiene en 1/día (mediana de vistas 1 vs 13)",
     "long_share_reason": "canal chico (9 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
       "subs": 9,
       "watch_hours_365d": 0.0,
-      "shorts_views_90d": 3051,
-      "total_views": 3103,
-      "video_count": 20,
+      "shorts_views_90d": 3097,
+      "total_views": 3126,
+      "video_count": 22,
       "long_minutes_28d": 1.0,
-      "shorts_views_28d": 3051
+      "shorts_views_28d": 3097
     },
     "pace": {
-      "views_day": 117.8,
+      "views_day": 119.6,
       "subs_day": 0.5,
       "long_hours_day": 0.0,
-      "shorts_views_day": 109,
+      "shorts_views_day": 111,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-11-29T19:11:36.397095+00:00",
-    "experiment": "Probar 'Hook de Acción Inmediata' vs 'Hook de Pregunta': en 4 Shorts consecutivos, iniciar el video directamente con el sonido de impacto y Max sufriendo el efecto del escenario (sin leer la pregunta inicial). El experimento se considerará exitoso si el porcentaje promedio visto supera el 50% (frente al 37% de la línea de base).",
-    "summary_es": "El canal viene rindiendo bien cuando tocamos temas del cuerpo humano, pero la fórmula fija de animales se estancó y todavía tenemos las horas de videos largos en cero. Esta semana vamos a cortar con los títulos repetitivos para probar situaciones de supervivencia extrema y mejorar los primeros dos segundos de cada Short para que la gente no se vaya antes de tiempo. Además, vamos a sacar el primer video largo para empezar a sumar horas de visualización reales."
+    "last_run": "2026-12-01T00:02:26.280638+00:00",
+    "experiment": "Probar un formato largo de 3 minutos con narrativa en 4 etapas ('Hora 1, Día 1, Día 3, Día 7') usando el tema 'What Would Happen If You Stopped Sleeping?'. Mediremos el éxito si el video largo supera el 40% de retención promedio y genera más de 2.0 horas de reproducción acumuladas en sus primeros 7 días.",
+    "summary_es": "El canal viene sumando vistas y suscriptores a través de Shorts de impacto físico y superpoderes animales, pero las horas de reproducción en videos largos están congeladas en cero. Esta semana lanzaremos nuestro primer video largo estructurado en etapas cronológicas para impulsar las horas de visualización requeridas para monetizar, mientras mantenemos la racha de Shorts enfocados en límites del cuerpo humano."
   },
   "growth_history": [
     {
@@ -1899,6 +1971,15 @@
       "views_day": 117.8,
       "daily_target": 1,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-01",
+      "subs": 9,
+      "watch_hours_365d": 0.0,
+      "shorts_views_90d": 3097,
+      "views_day": 119.6,
+      "daily_target": 1,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -1913,8 +1994,8 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-11-29",
-    "images": 6,
+    "date": "2026-12-01",
+    "images": 7,
     "exhausted": false
   },
   "series_stats": {
@@ -1923,11 +2004,11 @@
       "avg_views": 14
     },
     "challenge": {
-      "count": 3,
-      "avg_views": 16
+      "count": 4,
+      "avg_views": 21
     },
     "curiosity": {
-      "count": 4,
+      "count": 5,
       "avg_views": 4
     },
     "classic": {
