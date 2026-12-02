@@ -1,0 +1,38 @@
+name: StickRider — publicar ya un video programado
+
+on:
+  workflow_dispatch:
+    inputs:
+      youtube_id:
+        description: "ID del video de YouTube (lo que va después de youtu.be/)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stickrider
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install google-api-python-client google-auth google-auth-httplib2
+      - name: Publicar
+        env:
+          YT_CLIENT_ID: ${{ secrets.SR_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.SR_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.SR_YT_REFRESH_TOKEN }}
+        run: python -u stickrider/py/publish_now.py "${{ inputs.youtube_id }}"
+      - name: Guardar la memoria del canal
+        run: |
+          git config user.name "stickrider-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stickrider/data/
+          git diff --cached --quiet || git commit -m "StickRider: publicado a mano [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
