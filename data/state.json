@@ -1263,7 +1263,7 @@
       "publish_hour_et": 15,
       "first_comment": "How long do you think you could survive soaking in a bathtub? 👇",
       "comment_id": "UgzQW259qUYuTOj_pYt4AaABAg",
-      "views": 38,
+      "views": 43,
       "likes": 2,
       "avg_view_pct": 49.6,
       "subs_gained": 0,
@@ -1483,7 +1483,7 @@
       "publish_at": "2026-11-29T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Would you visit the Mariana Trench floor if you were guaranteed to survive? Yes or no? 🌊",
-      "views": 28,
+      "views": 43,
       "likes": 1,
       "comment_id": "UgzEBi0byELW-FLJTw14AaABAg",
       "avg_view_pct": 75.0,
@@ -1529,8 +1529,8 @@
       "publish_hour_et": 15,
       "first_comment": "Would you risk breaking your neck for a flying burger? Yes or no? 👇",
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
-      "views": 18,
-      "likes": 0
+      "views": 151,
+      "likes": 2
     },
     {
       "job_id": "20261201_000226",
@@ -1574,19 +1574,51 @@
       "publish_at": "2026-12-01T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "How many energy drinks do you drink in a week? Be honest! ⚡",
-      "comment_id": "Ugx3GYIHB8DR6kU0Zh94AaABAg"
+      "comment_id": "Ugx3GYIHB8DR6kU0Zh94AaABAg",
+      "views": 28,
+      "likes": 0
+    },
+    {
+      "job_id": "20261202_122504",
+      "youtube_id": "SLetpmTzFxo",
+      "title": "What Would Happen If You Didn't Sleep For 30 Days? #shorts",
+      "topic": "What would happen if you didn't sleep for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 38.1,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you never slept for thirty days, a single hallucination would make you tear your own skin off!"
+        },
+        {
+          "start": 5.93,
+          "narration": "By day five, your brain eats itself in a desperate panic, and shadow people start whispering your name."
+        },
+        {
+          "start": 12.13,
+          "narration": "Day twelve hits like a freight train. Your immune system crashes, and your blood pressure goes completely wild."
+        },
+        {
+          "start": 18.76,
+          "narration": "By week three, total psychosis sets in. You forget your own name and start talking to kitchen appliances."
+        },
+        {
+          "start": 25.56,
+          "narration": "Day twenty-seven brings the ultimate horror: micro-sleeps freeze you standing up while your organs begin failing."
+        },
+        {
+          "start": 32.5,
+          "narration": "And on day thirty, your brain completely shuts down forever... unless you wake up right now!"
+        }
+      ],
+      "uploaded_at": "2026-12-02T12:33:15.559825+00:00",
+      "publish_at": "2026-12-02T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Could you survive 3 days without sleep, let alone 30? Drop your guess below! 🧠"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-17T22:12:52.900550+00:00",
-      "notes": [
-        "Hook the viewer in the first 2 seconds by immediately posing the extreme physical consequence rather than starting with setup or definitions.",
-        "Use rapid pattern interrupts and visual scale shifts every 3 to 4 seconds to maintain attention in short-form content.",
-        "Open a curiosity loop early in the video and delay the final payoff until the very end to maximize view duration."
-      ],
-      "reason": "Shorts are currently outperforming long-form videos significantly in views (averaging 200 views vs 4 views), and we need to continue building baseline audience momentum in the shorts algorithm while maintaining our 1-in-3 long video ratio on upcoming uploads."
-    },
     {
       "date": "2026-11-18T19:26:56.693597+00:00",
       "notes": [
@@ -1776,11 +1808,21 @@
         "Maintain fast pacing in Shorts narration—get straight into day-by-day progression without repeating introductory hook premises."
       ],
       "reason": "Shorts are driving 100% of channel discovery and view velocity (175 avg views vs 2 for long-form). Given the channel size (9 subscribers), Shorts must continue to lead to establish an audience baseline before expanding long-form."
+    },
+    {
+      "date": "2026-12-02T12:25:04.161053+00:00",
+      "notes": [
+        "Hook the viewer in the first 2 seconds with an extreme visual or high-stakes question to prevent early drop-off.",
+        "Open loops early in the script to maintain curiosity and prevent viewers from swiping away mid-video.",
+        "Avoid slow introductions or unnecessary context setting; jump straight into the hypothetical scenario.",
+        "Use frequent pattern interrupts (sound effects, visual scale changes) to boost average view percentage, building on the success of high-retention animal superpower shorts."
+      ],
+      "reason": "The channel currently has 9 subscribers and Shorts drive virtually all channel reach (175 avg views vs 2 avg views for Longs). Following the 80/20 strategy for a small channel, Shorts remain the essential engine for early growth before allocating more effort to long-form content."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 18,
+      "count": 19,
       "avg_views": 175
     },
     "long": {
@@ -1793,9 +1835,9 @@
   ],
   "topic_insights": [
     "Extreme human endurance and survival challenges ('Stayed Underwater For 30 Days', '30 Days In Darkness') generate peak reach and strong overall retention.",
-    "Biomechanical animal superpower hypotheticals ('Eagle Vision' at 77.3% retention, 'Dung Beetle' at 47.0%, 'Tardigrade') reliably maintain high audience retention.",
+    "Biomechanical animal superpower hypotheticals ('Eagle Vision' at 77.3% retention, 'Tardigrade' at 75.0%) reliably maintain high audience retention.",
     "Abstract or impersonal environmental hypotheticals ('Friction Disappeared', 'Earth Stopped') fail to generate initial clicks or interest compared to personal, bodily scenarios.",
-    "Challenge (21 avg views) and Adventure (14 avg views) series significantly outperform Curiosity (4 avg views) and Classic (5 avg views) themes.",
+    "Challenge and Adventure series significantly outperform Curiosity and Classic themes.",
     "Shorts continue to drive virtually all channel reach (175 avg views vs. 2 avg views for Longs), making Shorts the mandatory engine for early subscriber growth."
   ],
   "strategy": {
@@ -2007,18 +2049,18 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-01",
-    "images": 7,
+    "date": "2026-12-02",
+    "images": 6,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 3,
-      "avg_views": 14
+      "count": 4,
+      "avg_views": 21
     },
     "challenge": {
       "count": 4,
-      "avg_views": 21
+      "avg_views": 22
     },
     "curiosity": {
       "count": 5,
