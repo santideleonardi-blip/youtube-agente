@@ -9,6 +9,7 @@ import { NOINK } from "./ink";
 import { cloudHD, ctex } from "./paint";
 import { buildSets, ORIGIN, propObject } from "./sets";
 import { Spec, ShotSpec, ActorSpec, Look, Act, camAt, V3 } from "./spec";
+import { drawAnimal, isAnimal, ANIMAL_SIZE, AnimalOpts, AnimalMode } from "./animals";
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -46,6 +47,8 @@ class Pool {
 const blank = (() => { const c = document.createElement("canvas"); c.width = c.height = 2; return new THREE.CanvasTexture(c); })();
 const SU = 0.00216; // metres per design unit: 1000 units = 2.16 m
 const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
+// StickRider 02/12: los animales se dibujan en un lienzo más ancho (1400 x 1000 unidades, mismo suelo)
+const WIDE = (() => { const g = new THREE.PlaneGeometry(1400 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
 const CARD = new THREE.PlaneGeometry(1, 1);
 class Actor {
   mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; dmat: THREE.MeshDepthMaterial; r: Req | null = null;
@@ -110,7 +113,7 @@ export const outfitOf = (look: Look, v = 0, shoes?: string): Outfit => {
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
-type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number };
+type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number; wide?: boolean };
 type FxPlaced = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; blob?: boolean };
 
 const actAt = (a: ActorSpec, f: number): Act => { let act = a.act ?? "stand"; for (const [t, x] of a.actAt ?? []) if (f >= t) act = x; return act; };
@@ -266,9 +269,9 @@ export class World {
       return Math.round(Math.atan2(sy, sx) / (Math.PI / 4)) * (Math.PI / 4);
     };
     const places: Placed[] = [], fx: FxPlaced[] = [];
-    const contact = (x: number, z: number, sc2: number, y = 0) => {
+    const contact = (x: number, z: number, sc2: number, y = 0, wd = 0.6) => {
       const col = s.light === "golden" ? "#7a6a8a" : s.light === "night" ? "#30304a" : "#5a5a78";
-      fx.push({ key: `blob|contact|${col}`, cw: 128, ch: 128, draw: (p) => fxContact(p, col), x, y: y + 0.022, z, w: 0.6 * sc2, h: 0.45 * sc2, flat: true, blob: true });
+      fx.push({ key: `blob|contact|${col}`, cw: 128, ch: 128, draw: (p) => fxContact(p, col), x, y: y + 0.022, z, w: wd * sc2, h: (wd > 0.6 ? 0.5 : 0.45) * sc2, flat: true, blob: true });
     };
     const person = (a: ActorSpec, idx: number, fx2: number) => {
       if (a.from !== undefined && fs < a.from) return;
@@ -282,6 +285,18 @@ export class World {
       const o = outfitOf(a.look, a.v ?? idx, a.shoes), okey = JSON.stringify(o);
       const blink = act === "dance" ? 0 : lidAt(f, idx);
       const tt = fx2 / this.spec.fps;
+      if (isAnimal(a.look)) {
+        // animales: siempre de perfil; miran hacia donde caminan o hacia quien les habla
+        const walking = act === "walk" && !!a.to && (a.walk ? fs >= a.walk[0] && fs <= a.walk[1] : true);
+        const mirror = a.mirror ?? (walking && a.to ? a.to[0] < a.x : a.facing === -1);
+        const mode: AnimalMode = act === "walk" ? "walk" : act === "dance" || act === "cheer" ? "hop" : act === "sit" ? "sit" : act === "fall" ? "fall"
+          : act === "wave" || act === "play" ? "wag" : "stand";
+        const ao: AnimalOpts = { mode, phase: q((tt * (mode === "walk" ? 1.3 : mode === "hop" ? 1.1 : 0.6) + ph) % 1, 24), expr, blink: blink >= 1 ? 1 : 0, light: light2D(mirror), v: a.v ?? idx };
+        const sp = a.look;
+        places.push({ key: `A|${sp}|${JSON.stringify(ao)}`, draw: (p) => drawAnimal(p, sp, ao), x, y: y0, z, mirror, size: [Math.round(w * 1400 / 600), h, k], scale: sc2, wide: true });
+        contact(x, z, sc2, y0, ANIMAL_SIZE[sp].shadow);
+        return;
+      }
       if (a.side) {
         const mirror = !!a.mirror, so: SideOpts = { expr, mode: act === "walk" ? "march" : "stand", phase: q((tt * 1.0 + ph) % 1), stride: 0.8, light: light2D(mirror), seed, blink };
         places.push({ key: `S|${okey}|${JSON.stringify(so)}`, draw: (p) => bodySide(p, o, so), x, y: y0, z, mirror, size: [w, h, k], scale: sc2 });
@@ -350,6 +365,7 @@ export class World {
       const a = this.actor(ai++);
       a.r = this.pool.req(p.key, p.size[0], p.size[1], p.size[2], p.draw);
       a.mesh.visible = true; a.mesh.position.set(p.x, p.y, p.z);
+      a.mesh.geometry = p.wide ? WIDE : BODY;
       a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
       a.mesh.scale.set(p.mirror ? -p.scale : p.scale, p.scale, p.scale);
       if (a.mat.emissiveMap) a.mat.emissive.set(tint);

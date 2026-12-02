@@ -25,14 +25,14 @@ def next_slot(state, now=None):
     return now + dt.timedelta(hours=3)
 
 
-def upload(video, script, state, thumb=None):
+def upload(video, script, state, thumb=None, at=None):
     from googleapiclient.http import MediaFileUpload
     from common.youtube_auth import youtube
     title = script["title"][:95]
     if "#shorts" not in title.lower() and len(title) < 88:
         title = f"{title} #shorts"
     desc = script.get("description", "").strip() + "\n\n#shorts #historia #historiasreales #curiosidades #stickrider"
-    t = next_slot(state)
+    t = at or next_slot(state)
     body = {
         "snippet": {"title": title, "description": desc[:4900], "tags": script.get("tags", [])[:15], "categoryId": "27",
                     "defaultLanguage": "es", "defaultAudioLanguage": "es"},
@@ -52,6 +52,20 @@ def upload(video, script, state, thumb=None):
         except Exception as e:  # noqa: BLE001
             print(f"[publicador] YouTube no aceptó la portada ({str(e)[:200]}): queda la que elige YouTube")
     return resp["id"], t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def remove(vid):
+    """Borra un video que quedó reemplazado (si YouTube no deja borrarlo, lo deja privado y sin programar)."""
+    from common.youtube_auth import youtube
+    yt = youtube()
+    try:
+        yt.videos().delete(id=vid).execute()
+        print(f"[publicador] borrado el video viejo {vid}")
+    except Exception as e:  # noqa: BLE001
+        print(f"[publicador] no pude borrar {vid} ({str(e)[:160]}): lo dejo privado y sin programar")
+        item = yt.videos().list(part="status", id=vid).execute()["items"][0]
+        st = item["status"]; st.pop("publishAt", None); st["privacyStatus"] = "private"
+        yt.videos().update(part="status", body={"id": vid, "status": st}).execute()
 
 
 def refresh_stats(state):

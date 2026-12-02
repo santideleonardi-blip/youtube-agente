@@ -12,10 +12,13 @@ CROWD_N = {"few": 8, "many": 40, "huge": 150}
 CROWD_LOOKS = {"city": ["suit", "woman", "worker"], "sea": ["sailor"], "snow": ["soldier", "townsman"],
                "western": ["cowboy", "townsman", "townswoman"], "castle": ["noble", "soldier", "townswoman"]}
 ENTER = 40  # cuadros que tarda un personaje en entrar caminando
+# StickRider 02/12: animales (se dibujan de perfil, más bajos que una persona): altura de la cabeza en metros
+ANIMAL_HEAD = {"pig": 0.6, "dog": 0.75, "chicken": 0.5, "sheep": 0.7, "cow": 1.3, "horse": 1.75}
+HUMAN_HEAD = 1.5
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
 
 
-def _camera(shot, F, y0, side, set_name, span=0.0):
+def _camera(shot, F, y0, side, set_name, span=0.0, dy=0.0, far=1.0):
     """Encuadre de cada tipo de toma alrededor del punto F (x, z) del sujeto.
     span: ancho (m) entre los personajes que hablan en la línea; en tomas medium/low/wide la cámara se aleja lo justo
     para que entren TODOS (en 9:16 el cuadro es angosto: a 4,4 m solo entra 1,6 m de ancho)."""
@@ -30,7 +33,12 @@ def _camera(shot, F, y0, side, set_name, span=0.0):
         "aerial": ((x + s, y0 + 15.0, z + 19.0), (x, y0 + 0.5, z - 6.0), 40),
     }
     pos, look, fov = presets.get(shot, presets["medium"])
-    pos = list(pos)
+    pos, look = list(pos), list(look)
+    if dy and shot in ("close", "medium", "low"):   # sujeto animal: bajar la cámara a la altura de su cabeza
+        pos[1] = max(y0 + 0.25, pos[1] + dy)
+        look[1] = max(y0 + 0.2, look[1] + dy)
+    if far != 1.0 and shot in ("close", "medium"):  # un animal es largo: alejarse para que entre entero
+        pos = [look[i] + (pos[i] - look[i]) * far for i in range(3)]
     if span > 0 and shot in ("medium", "low", "wide"):
         half = math.tan(math.radians(fov / 2)) * 9 / 16           # media anchura visible por metro de distancia
         d0 = math.dist(pos, look)
@@ -182,14 +190,29 @@ def build(script, timings, total_s):
             if has_stage and ln["focus"] in cast and cast[ln["focus"]]["look"] == "musician":
                 F = (pos[ln["focus"]][0], -8.6)
             yF = 1.1 if (has_stage and ln["focus"] in cast and cast[ln["focus"]]["look"] == "musician") else y0
-            k = _camera(ln["shot"], F, yF, 1 if (i % 2 == 0) else -1, st, span)
+            # ¿la línea muestra solo animales? → cámara a la altura de su cabeza
+            vis_ids = [o["id"] for o in ln["on_screen"] if o["id"] in pos]
+            subj = vis_ids if (ln["shot"] != "close" and len(vis_ids) > 1) else ([ln["focus"]] if ln["focus"] in pos else vis_ids[:1])
+            heads = [ANIMAL_HEAD.get(cast[c]["look"], HUMAN_HEAD) for c in subj if c in cast]
+            dy, far = 0.0, 1.0
+            if heads and all(cast[c]["look"] in ANIMAL_HEAD for c in subj if c in cast):
+                dy = max(heads) - HUMAN_HEAD
+                far = 1.9 if ln["shot"] == "close" else 1.2
+                sitting = any(o["act"] == "sit" for o in ln["on_screen"] if o["id"] in subj)
+                if sitting:  # sentado, la cabeza queda más alta y más atrás
+                    dy += 0.25
+                if ln["shot"] == "close" and len(subj) == 1 and not sitting:   # la cabeza va adelante del cuerpo
+                    d = next((a_.get("facing") for a_ in actors if a_["x"] == F[0]), 0)
+                    F = (round(F[0] + (-0.2 if d == -1 else 0.2), 2), F[1])
+            k = _camera(ln["shot"], F, yF, 1 if (i % 2 == 0) else -1, st, span, dy, far)
             k["f"] = 0 if j == 0 else rel(i)
             if j > 0:
                 k["dur"] = 14
             keys.append(k)
             if ln["fx"] != "none":
                 P = pos.get(ln["focus"], F)
-                fx.append({"kind": ln["fx"], "x": P[0], "y": yF + 1.95, "z": P[1] + 0.3, "at": rel(i) + 6, "size": 1.0})
+                hf = ANIMAL_HEAD.get(cast[ln["focus"]]["look"], 1.5) if ln["focus"] in cast else 1.5
+                fx.append({"kind": ln["fx"], "x": P[0], "y": yF + hf + 0.45, "z": P[1] + 0.3, "at": rel(i) + 6, "size": 1.0})
             if ln["caption"]:
                 end = starts[i + 1] if i + 1 < len(starts) else total
                 captions.append({"a": max(starts[i] + 3, 27), "b": end, "text": ln["caption"]})  # después de la portada del comienzo

@@ -13,6 +13,14 @@ on:
         description: "Prueba: genera el video pero NO lo sube (se descarga en Artifacts)"
         type: boolean
         default: true
+      script:
+        description: "Opcional: guion ya escrito (ej. stickrider/examples/cerda-falaise.es.script.json), sin Gemini"
+        required: false
+        default: ""
+      replace_id:
+        description: "Opcional: ID de YouTube de un video programado a rehacer (el nuevo sale al mismo horario y el viejo se borra)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -72,6 +80,8 @@ jobs:
           REMOTION_GL: swangle
           REMOTION_CONCURRENCY: "4"
           SR_SCALE: ${{ vars.SR_SCALE || '1' }}
+          SR_SCRIPT: ${{ github.event_name == 'workflow_dispatch' && inputs.script || '' }}
+          SR_REPLACE: ${{ github.event_name == 'workflow_dispatch' && inputs.replace_id || '' }}
         timeout-minutes: 310
         run: python -u stickrider/py/main.py
 

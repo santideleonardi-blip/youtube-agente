@@ -1,0 +1,369 @@
+{
+ "story_key": "juicio-cerdo-medieval-francia-1386",
+ "era": "medieval",
+ "cover": "LA CERDA FUE A JUICIO",
+ "title": "La cerda que fue a juicio... y la vistieron de persona",
+ "description": "En 1386, en el pueblo de Falaise (Francia), una cerda fue arrestada, juzgada y condenada como si fuera una persona. Todavía existe el recibo que le pagaron al verdugo, con un extra por unos guantes nuevos.\n\nFuentes: E. P. Evans, 'The Criminal Prosecution and Capital Punishment of Animals' (1906); Hampton L. Carson, 'The Trial of Animals and Insects' (1917); JSTOR Daily: 'When Societies Put Animals on Trial'.",
+ "tags": [
+  "historia",
+  "historias reales",
+  "curiosidades",
+  "edad media",
+  "juicio",
+  "cerdo",
+  "francia",
+  "historia medieval",
+  "datos curiosos",
+  "animales"
+ ],
+ "mood": "playful",
+ "cast": [
+  {
+   "id": "cerda",
+   "look": "pig",
+   "v": 0
+  },
+  {
+   "id": "juez",
+   "look": "priest",
+   "v": 1
+  },
+  {
+   "id": "cerda_vestida",
+   "look": "pig",
+   "v": 8
+  },
+  {
+   "id": "perro",
+   "look": "dog",
+   "v": 0
+  },
+  {
+   "id": "verdugo",
+   "look": "farmer",
+   "v": 2
+  }
+ ],
+ "lines": [
+  {
+   "text": "Una cerda fue arrestada, juzgada y condenada, como cualquier criminal.",
+   "set": "square",
+   "light": "day",
+   "shot": "crowd",
+   "focus": "cerda",
+   "on_screen": [
+    {
+     "id": "cerda",
+     "act": "walk",
+     "expr": "nervous",
+     "enter": true
+    }
+   ],
+   "crowd": {
+    "size": "many",
+    "act": "stand",
+    "expr": "shock",
+    "looks": [
+     "townsman",
+     "townswoman",
+     "farmer"
+    ]
+   },
+   "props": [],
+   "fx": "burst",
+   "caption": ""
+  },
+  {
+   "text": "Pasó en Falaise, un pueblo de Francia, en mil trescientos ochenta y seis.",
+   "set": "square",
+   "light": "day",
+   "shot": "wide",
+   "focus": "cerda",
+   "on_screen": [
+    {
+     "id": "cerda",
+     "act": "stand",
+     "expr": "smile",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "many",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": [
+     "townsman",
+     "townswoman",
+     "farmer"
+    ]
+   },
+   "props": [],
+   "fx": "none",
+   "caption": "1386"
+  },
+  {
+   "text": "La cerda andaba suelta y atacó a un bebé en su cuna, que no sobrevivió.",
+   "set": "street",
+   "light": "day",
+   "shot": "medium",
+   "focus": "cerda",
+   "on_screen": [
+    {
+     "id": "cerda",
+     "act": "stand",
+     "expr": "stern",
+     "enter": true
+    }
+   ],
+   "crowd": {
+    "size": "few",
+    "act": "stand",
+    "expr": "shock",
+    "looks": [
+     "townsman",
+     "townswoman"
+    ]
+   },
+   "props": [
+    "barrel"
+   ],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Así que la metieron presa, igual que a una persona.",
+   "set": "street",
+   "light": "day",
+   "shot": "close",
+   "focus": "cerda",
+   "on_screen": [
+    {
+     "id": "cerda",
+     "act": "stand",
+     "expr": "shock",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": []
+   },
+   "props": [],
+   "fx": "puff",
+   "caption": ""
+  },
+  {
+   "text": "Y hubo un juicio de verdad: juez, testigos y sentencia.",
+   "set": "room",
+   "light": "day",
+   "shot": "medium",
+   "focus": "juez",
+   "on_screen": [
+    {
+     "id": "juez",
+     "act": "stand",
+     "expr": "stern",
+     "enter": false
+    },
+    {
+     "id": "cerda",
+     "act": "stand",
+     "expr": "nervous",
+     "enter": true
+    }
+   ],
+   "crowd": {
+    "size": "few",
+    "act": "stand",
+    "expr": "shock",
+    "looks": [
+     "townsman",
+     "townswoman"
+    ]
+   },
+   "props": [
+    "table"
+   ],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "El juez dijo: culpable, será colgada en la plaza.",
+   "set": "room",
+   "light": "day",
+   "shot": "close",
+   "focus": "juez",
+   "on_screen": [
+    {
+     "id": "juez",
+     "act": "stand",
+     "expr": "stern",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": []
+   },
+   "props": [],
+   "fx": "burst",
+   "caption": ""
+  },
+  {
+   "text": "Pero lo que vino después fue todavía más raro.",
+   "set": "room",
+   "light": "day",
+   "shot": "close",
+   "focus": "cerda",
+   "on_screen": [
+    {
+     "id": "cerda",
+     "act": "fall",
+     "expr": "dazed",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": []
+   },
+   "props": [],
+   "fx": "stars",
+   "caption": ""
+  },
+  {
+   "text": "Según cuentan, la vistieron con ropa de hombre: chaqueta, pantalón y guantes.",
+   "set": "square",
+   "light": "golden",
+   "shot": "medium",
+   "focus": "cerda_vestida",
+   "on_screen": [
+    {
+     "id": "cerda_vestida",
+     "act": "walk",
+     "expr": "smile",
+     "enter": true
+    }
+   ],
+   "crowd": {
+    "size": "many",
+    "act": "stand",
+    "expr": "laugh",
+    "looks": [
+     "townsman",
+     "townswoman",
+     "farmer"
+    ]
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Resulta que la ley decía: quien causa una muerte, paga. Y los animales no eran la excepción.",
+   "set": "room",
+   "light": "night",
+   "shot": "medium",
+   "focus": "juez",
+   "on_screen": [
+    {
+     "id": "juez",
+     "act": "stand",
+     "expr": "stern",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": []
+   },
+   "props": [
+    "table"
+   ],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Es como si hoy enjuiciaran a tu perro por romper el sillón.",
+   "set": "room",
+   "light": "night",
+   "shot": "close",
+   "focus": "perro",
+   "on_screen": [
+    {
+     "id": "perro",
+     "act": "sit",
+     "expr": "nervous",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": []
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Y todavía existe el recibo del verdugo.",
+   "set": "square",
+   "light": "golden",
+   "shot": "medium",
+   "focus": "verdugo",
+   "on_screen": [
+    {
+     "id": "verdugo",
+     "act": "stand",
+     "expr": "grin",
+     "enter": true
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": []
+   },
+   "props": [
+    "crate"
+   ],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Cobró su sueldo... y aparte, unos guantes nuevos.",
+   "set": "square",
+   "light": "golden",
+   "shot": "close",
+   "focus": "verdugo",
+   "on_screen": [
+    {
+     "id": "verdugo",
+     "act": "wave",
+     "expr": "smile_closed",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral",
+    "looks": []
+   },
+   "props": [],
+   "fx": "stars",
+   "caption": ""
+  }
+ ]
+}

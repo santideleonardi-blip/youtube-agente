@@ -9,7 +9,8 @@ export type SetName = "street" | "square" | "road" | "shrine" | "field" | "counc
 export type Act = "stand" | "walk" | "dance" | "wave" | "cheer" | "sit" | "fall" | "play";
 export type Look = "townsman" | "townswoman" | "noble" | "musician" | "priest" | "soldier" | "kid"
   | "king" | "queen" | "worker" | "suit" | "woman" | "scientist" | "sailor" | "pilot" | "farmer" | "doctor"
-  | "cowboy" | "sheriff";
+  | "cowboy" | "sheriff"
+  | "pig" | "dog" | "chicken" | "sheep" | "cow" | "horse";   // StickRider 02/12: animales (animals.ts)
 
 export type ActorSpec = {
   look: Look; v?: number;               // look preset + variant (colours / face)

@@ -29,6 +29,27 @@ SETS = {
 }
 LOOKS = ["townsman", "townswoman", "noble", "musician", "priest", "soldier", "kid", "king", "queen", "worker",
          "suit", "woman", "scientist", "doctor", "sailor", "pilot", "farmer", "cowboy", "sheriff"]
+# StickRider 02/12: animales que el motor dibuja como animales de verdad (animals.ts)
+ANIMALS = ["pig", "dog", "chicken", "sheep", "cow", "horse"]
+LOOKS = LOOKS + ANIMALS
+_ANIMAL_WORDS = {  # palabras completas (para que "caballero" o "Stephen" no se vuelvan animales)
+    "pig": r"cerd[oa]s?|cerdit[oa]s?|chanch[oa]s?|puerc[oa]s?|marran[oa]s?|cochin[oa]s?|lech[oó]n|pigs?|piglet|sows?|hogs?|swine|boar|jabal[ií]",
+    "dog": r"perr[oa]s?|perrit[oa]s?|cachorr[oa]s?|dogs?|hound|pupp(y|ies)|doggo",
+    "chicken": r"gallinas?|gallos?|poll[oa]s?|chickens?|hens?|rooster",
+    "sheep": r"ovejas?|corder[oa]s?|carneros?|sheep|lambs?",
+    "cow": r"vacas?|toros?|bueye?s?|terner[oa]s?|cows?|bulls?|ox|cattle",
+    "horse": r"caballos?|caballit[oa]s?|yeguas?|potr[oa]s?|pony|horses?|mare|stallion",
+}
+
+
+def animal_of(*names):
+    """Si el id/nombre de un personaje es un animal, devuelve su look (red de seguridad: el cerdo nunca sale humano)."""
+    for n in names:
+        for tok in re.split(r"[^a-záéíóúñ]+", str(n or "").lower()):
+            for sp, rx in _ANIMAL_WORDS.items():
+                if tok and re.fullmatch(rx, tok):
+                    return sp
+    return None
 ACTS = ["stand", "walk", "dance", "wave", "cheer", "sit", "fall", "play"]
 EXPRS = ["neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed", "pained",
          "smile", "smile_closed", "yawn"]
@@ -246,6 +267,9 @@ LIGHT: day | golden (sunset, warm) | night (use for the "You see," explanation o
 SHOT: wide (establish, show the place) | medium (one or two characters, waist up) | close (a face, for reactions,
   dialogue and jokes) | low (hero/dramatic, from below) | crowd (many people) | aerial (from above, scale, numbers)
 LOOKS (character costumes): {", ".join(LOOKS)}
+  ANIMALS ({", ".join(ANIMALS)}) are drawn as real animals, not people. If an animal is a character of the story
+  (a pig on trial, a hero dog, a horse...), put it in the cast with its ANIMAL look, never a human look. Animal acts:
+  stand, walk, sit, fall (collapsed), dance (jumping around), wave (wagging); expressions work on animals too.
 ACTS: {", ".join(ACTS)}   (play = playing a drum/instrument; fall = lying on the ground)
 EXPRESSIONS: {", ".join(EXPRS)}
 PROPS (optional, max 2 per line): {", ".join(PROPS)}
@@ -381,7 +405,12 @@ def validate(s):
     cast = []
     for c in s.get("cast", [])[:5]:
         cid = re.sub(r"[^a-z0-9_]", "", str(c.get("id", "")).lower()) or f"c{len(cast)}"
-        cast.append({"id": cid, "look": _pick(c.get("look"), LOOKS, "townsman"), "v": int(c.get("v", len(cast))) % 10})
+        look = _pick(c.get("look"), LOOKS, "townsman")
+        sp = animal_of(c.get("id"), c.get("name"), c.get("role"))
+        if sp and look not in ANIMALS:
+            print(f"[guionista] {cid} es un animal ({sp}), no una persona: lo dibujo como animal")
+            look = sp
+        cast.append({"id": cid, "look": look, "v": int(c.get("v", len(cast))) % 10})
     ids = {c["id"] for c in cast}
     era = _pick(s.get("era"), ERAS, "")
     royal = any(c["look"] in ROYALS for c in cast)

@@ -3,6 +3,7 @@
 Uso:  python stickrider/py/main.py                (corrida normal)
       DRY_RUN=1 python stickrider/py/main.py      (genera el video pero no lo sube)
       SR_SCRIPT=archivo.json ...                  (usa un guion ya escrito, sin Gemini)
+      SR_REPLACE=<id de YouTube> ...              (rehace ese video: sube el nuevo al mismo horario y borra el viejo)
 """
 import datetime as dt
 import json
@@ -141,9 +142,24 @@ def main():
     if dry or not os.getenv("YT_REFRESH_TOKEN"):
         print("[publicador] DRY_RUN o sin credenciales de StickRider: no subo")
         return
-    vid, at = publish.upload(video, script, state, thumb)
+    # SR_REPLACE=<id de YouTube>: rehacer un video ya programado (mismo horario; el viejo se borra)
+    old = next((v for v in state["videos"] if os.getenv("SR_REPLACE") and v.get("youtube_id") == os.environ["SR_REPLACE"]), None)
+    slot = None
+    if old and old.get("publish_at"):
+        t_old = dt.datetime.fromisoformat(old["publish_at"].replace("Z", "+00:00"))
+        if t_old - dt.datetime.now(dt.timezone.utc) > dt.timedelta(minutes=20):
+            slot = t_old
+    vid, at = publish.upload(video, script, state if not old else {"videos": [v for v in state["videos"] if v is not old]}, thumb, slot)
     rec.update(youtube_id=vid, publish_at=at)
-    state["videos"].append(rec)
+    if old:
+        rec["replaces"] = old["youtube_id"]
+        try:
+            publish.remove(old["youtube_id"])
+        except Exception as e:  # noqa: BLE001
+            print(f"[publicador] ⚠️ no pude sacar el video viejo: {str(e)[:200]}")
+        state["videos"][state["videos"].index(old)] = rec
+    else:
+        state["videos"].append(rec)
     save_state(state)
 
 
