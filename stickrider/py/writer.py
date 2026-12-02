@@ -25,6 +25,7 @@ SETS = {
     "room": "interior room with a window and a door (offices, labs, homes, courtrooms, meetings)",
     "city": "modern city street with tall buildings and cars (1900s-today)",
     "western": "Old West frontier town: dirt main street, wooden saloon, sheriff's office, bank, horses, cacti, red mesas (1800s cowboys, gold rush, outlaws, Mexico/US frontier)",
+    "castle": "castle courtyard: stone walls with battlements, towers, banners, a throne on a dais and a red carpet (kings, queens, nobles, knights, royal courts, palaces of any era before 1800)",
 }
 LOOKS = ["townsman", "townswoman", "noble", "musician", "priest", "soldier", "kid", "king", "queen", "worker",
          "suit", "woman", "scientist", "doctor", "sailor", "pilot", "farmer", "cowboy", "sheriff"]
@@ -45,6 +46,33 @@ ERAS = {
     "1900s": "1900-1999: world wars, Cold War, space race, cinema, sports, crimes and scams of the century",
     "today": "2000-today: internet, modern business blunders, recent records, viral events, science news",
 }
+
+# StickRider 01/12 (pedido de Santi): el FONDO tiene que ser de la época de la historia. Sets permitidos por época
+# (el primero es el de "reemplazo" cuando el guion pide uno que no corresponde).
+ERA_SETS = {
+    "ancient": ["desert", "castle", "field", "road", "sea", "room", "snow"],
+    "medieval": ["castle", "street", "square", "shrine", "field", "road", "sea", "snow", "room"],
+    "early-modern": ["street", "castle", "square", "shrine", "sea", "field", "road", "snow", "desert", "room"],
+    "old-west": ["western", "road", "field", "desert", "snow", "room"],
+    "1800s": ["street", "square", "room", "sea", "field", "road", "snow", "shrine", "desert", "castle"],
+    "1900s": ["city", "room", "field", "sea", "snow", "road", "desert"],
+    "today": ["city", "room", "field", "sea", "snow", "road", "desert"],
+}
+ROYALS = {"king", "queen", "noble"}
+ROYAL_SETS = {"street", "square", "room", "desert"}  # lugares "de pueblo" que se cambian por el castillo si hay reyes
+
+
+def era_set(st, era, royal):
+    """Devuelve un set que corresponda a la época (y castillo si es una historia de reyes antes de 1800)."""
+    allowed = ERA_SETS.get(era)
+    if not allowed:
+        return st
+    if st not in allowed:
+        st = allowed[0]
+    if royal and era in ("ancient", "medieval", "early-modern") and st in ROYAL_SETS and not (era == "ancient" and st == "desert"):
+        st = "castle"
+    return st
+
 
 STYLE = """Escribes Shorts de YouTube de 35-45 segundos para el canal StickRider: HISTORIAS REALES contadas por un
 narrador masculino sobre dibujos de personajes de palito. Todo en ESPAÑOL NEUTRO latinoamericano (tuteo, nada de
@@ -200,6 +228,7 @@ DISPUTED POINTS (what historians/sources disagree on):"""
 
 def write(notes, sources, insights=""):
     sets = "\n".join(f"- {k}: {v}" for k, v in SETS.items())
+    era_sets = "; ".join(f"{k}: {', '.join(v)}" for k, v in ERA_SETS.items())
     prompt = f"""{STYLE}
 
 RESEARCH NOTES (the only facts you may use):
@@ -224,6 +253,10 @@ FX (optional cartoon effect on the focus character): {", ".join(FX)}
 MUSIC MOOD (whole video): {", ".join(MOODS)}
 
 Rules for beats:
+- THE BACKGROUND MUST MATCH THE ERA AND THE STORY (the viewer must recognise the era at a glance): kings, queens,
+  nobles, knights or a royal court -> "castle"; cowboys, sheriffs, outlaws, gold rush -> "western"; Egypt or ancient
+  deserts -> "desert"; 1900s-today -> "city" or "room"; medieval/old towns -> "street"/"square". Allowed sets per
+  era: {era_sets}. Never put a modern city in an old story or a medieval lane in a modern one.
 - Keep the SAME set for consecutive lines that happen in the same place (the camera then moves continuously
   between lines instead of cutting). Change set only when the story changes place (max 4 sets per video).
 - Vary the SHOT from line to line (never the same shot 3 times in a row). Hook: crowd/wide/low with action.
@@ -309,6 +342,8 @@ Read the draft OUT LOUD in your head, line by line, as that viewer, and fix ever
 7. Visual beats: every line can be SHOWN with the vocabulary; expressions and acts illustrate the words literally;
    shot variety (never the same shot 3 times in a row); fx on the 2-4 strongest moments; era-fitting crowd looks;
    new characters "enter"; at most 4 sets and 3 light changes; 1-3 captions on key numbers.
+7b. BACKGROUND = ERA: every "set" must look like the era and the story (kings/queens/nobles/knights -> castle;
+   cowboys/sheriffs/gold rush -> western; Egypt -> desert; 1900s-today -> city/room). Fix any set that doesn't fit.
 8. Title: makes people curious without lying, max 70 characters.
 Allowed values for the beats (keep using ONLY these codes): sets {sets}; light day|golden|night;
 shot {shots}; looks {looks}; acts {acts}; expressions {exprs}; props {props}; fx {fx}; mood {moods}.
@@ -348,12 +383,14 @@ def validate(s):
         cid = re.sub(r"[^a-z0-9_]", "", str(c.get("id", "")).lower()) or f"c{len(cast)}"
         cast.append({"id": cid, "look": _pick(c.get("look"), LOOKS, "townsman"), "v": int(c.get("v", len(cast))) % 10})
     ids = {c["id"] for c in cast}
+    era = _pick(s.get("era"), ERAS, "")
+    royal = any(c["look"] in ROYALS for c in cast)
     lines, prev_set = [], None
     for ln in s.get("lines", []):
         text = str(ln.get("text", "")).strip()
         if not text:
             continue
-        st = _pick(ln.get("set"), SETS, prev_set or "street")
+        st = era_set(_pick(ln.get("set"), SETS, prev_set or "street"), era, royal)
         prev_set = st
         on = []
         for o in ln.get("on_screen", [])[:4]:
@@ -383,5 +420,5 @@ def validate(s):
         "title": str(s.get("title", "Una historia real"))[:90], "description": str(s.get("description", "")),
         "cover": " ".join(str(s.get("cover") or s.get("title") or "").split())[:48],
         "tags": [str(t)[:40] for t in s.get("tags", [])][:12], "mood": _pick(s.get("mood"), MOODS, "playful"),
-        "cast": cast, "lines": lines, "era": _pick(s.get("era"), ERAS, ""),
+        "cast": cast, "lines": lines, "era": era,
     }

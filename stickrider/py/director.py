@@ -10,7 +10,7 @@ LANE = {"street": 2.5, "city": 4.2, "sea": 3.4, "room": 5.0, "western": 5.2}    
 Y0 = {"sea": 1.2}                                                 # altura del piso (cubierta del barco)
 CROWD_N = {"few": 8, "many": 40, "huge": 150}
 CROWD_LOOKS = {"city": ["suit", "woman", "worker"], "sea": ["sailor"], "snow": ["soldier", "townsman"],
-               "western": ["cowboy", "townsman", "townswoman"]}
+               "western": ["cowboy", "townsman", "townswoman"], "castle": ["noble", "soldier", "townswoman"]}
 ENTER = 40  # cuadros que tarda un personaje en entrar caminando
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
 

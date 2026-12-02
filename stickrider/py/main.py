@@ -36,11 +36,7 @@ def save_state(st):
         json.dump(st, f, indent=1, ensure_ascii=False)
 
 
-OUTROS = [  # cortos: el pedido de like es donde más gente desliza, y cuenta para el % visto
-    "Dale like y síguenos para más historias reales.",
-    "Síguenos: cada día, una historia real que parece inventada.",
-    "Si te gustó, dale like y síguenos.",
-]
+OUTRO = "Dale like y síguenos: cada día, una historia real que parece inventada."  # pedido de Santi 01/12: frase fija
 
 
 def add_outro(script):
@@ -52,7 +48,7 @@ def add_outro(script):
     if not on and script["cast"]:
         on = [{"id": script["cast"][0]["id"], "act": "wave", "expr": "smile", "enter": False}]
     script["lines"].append({
-        "text": OUTROS[abs(hash(script["story_key"])) % len(OUTROS)], "set": last["set"], "light": last["light"],
+        "text": OUTRO, "set": last["set"], "light": last["light"],
         "shot": "medium" if last["shot"] != "medium" else "wide", "focus": on[0]["id"] if on else "crowd",
         "on_screen": on, "crowd": {"size": "none", "act": "stand", "expr": "neutral", "looks": []},
         "props": [], "fx": "none", "caption": ""})

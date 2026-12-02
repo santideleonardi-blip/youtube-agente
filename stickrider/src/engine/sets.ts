@@ -9,7 +9,7 @@ import type { SetName, PropSpec } from "./spec";
 export const ORIGIN: Record<SetName, [number, number]> = {
   street: [0, 0], square: [700, 0], road: [1400, 0], shrine: [2100, 0], field: [2800, 0], council: [700, 0],
   sea: [0, 1400], desert: [700, 1400], snow: [1400, 1400], room: [2100, 1400], city: [2800, 1400],
-  western: [0, 2800],
+  western: [0, 2800], castle: [700, 2800],
 };
 
 const ground = (b: Batch, x0: number, x1: number, z0: number, z1: number, mat: THREE.Material, tile: number, y = 0) =>
@@ -325,6 +325,92 @@ const buildWestern = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   for (const [x, zz, rr, hh, k] of [[-55, -150, 20, 15, 0], [42, -165, 24, 19, 1], [95, -140, 14, 11, 0], [-5, -200, 28, 21, 1]]) mesa(b, ox + x, oz + zz, rr, hh, k);
 };
 
+
+// ---------- castle (StickRider 01/12): patio de un castillo, para historias de reyes, reinas y nobles ----------
+const banner = (b: Batch, x: number, y: number, z: number, yaw: number, k: number) => {
+  const cols = [["#b8282e", "#f2c23a"], ["#2a4aa8", "#f2c23a"], ["#2a7a4a", "#f4eedf"]][k % 3];
+  const mat = lam(`bannerM${k % 3}`, () => ({ map: ctex(`bannerT${k % 3}`, 128, 320, (g) => {
+    g.fillStyle = cols[0]; g.fillRect(0, 0, 128, 320);
+    g.fillStyle = cols[1]; g.fillRect(0, 0, 128, 14); g.fillRect(10, 0, 8, 320); g.fillRect(110, 0, 8, 320);
+    g.beginPath(); g.moveTo(64, 90); g.lineTo(96, 150); g.lineTo(64, 210); g.lineTo(32, 150); g.closePath(); g.fill();   // emblema
+    g.fillStyle = cols[0]; g.beginPath(); g.moveTo(0, 320); g.lineTo(64, 270); g.lineTo(128, 320); g.fill();             // punta
+  }), side: THREE.DoubleSide }));
+  const g = new Batch();
+  g.add(new THREE.PlaneGeometry(1.6, 4).translate(0, -2, 0.08), mat);
+  g.add(new THREE.CylinderGeometry(0.06, 0.06, 2, 6).rotateZ(Math.PI / 2).translate(0, 0.05, 0.1), lam("iron", () => ({ color: "#3a3644" })));
+  const grp = new THREE.Group(); g.build(grp);
+  grp.rotation.y = yaw; grp.position.set(x, y, z); grp.updateMatrixWorld(true);
+  grp.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) b.add(mm.geometry.clone().applyMatrix4(mm.matrixWorld), mm.material as THREE.Material); });
+};
+const torch = (b: Batch, x: number, y: number, z: number) => {
+  b.add(new THREE.CylinderGeometry(0.06, 0.04, 0.7, 6).translate(x, y, z), lam("woodDark", () => ({ color: "#8a5a3c" })));
+  b.add(new THREE.ConeGeometry(0.16, 0.45, 8).translate(x, y + 0.55, z), lam("flame", () => ({ color: "#ffb43a", emissive: new THREE.Color("#c05a10") })));
+};
+/** wall from (x0,z0) to (x1,z1), axis-aligned, thickness t, height h, with merlons on top */
+const castleWall = (b: Batch, mat: THREE.Material, x0: number, z0: number, x1: number, z1: number, t: number, h: number) => {
+  const alongX = Math.abs(x1 - x0) > Math.abs(z1 - z0);
+  const [ax0, ax1] = alongX ? [Math.min(x0, x1), Math.max(x0, x1)] : [x0 - t / 2, x0 + t / 2];
+  const [az0, az1] = alongX ? [z0 - t / 2, z0 + t / 2] : [Math.min(z0, z1), Math.max(z0, z1)];
+  b.add(boxGeo(V(ax0, 0, az0), V(ax1, h, az1), 3), mat);
+  const len = alongX ? ax1 - ax0 : az1 - az0;
+  for (let u = 0.5; u < len - 0.5; u += 2) {
+    if (alongX) b.add(boxGeo(V(ax0 + u, h, az0), V(ax0 + u + 1, h + 1, az1), 3), mat);
+    else b.add(boxGeo(V(ax0, h, az0 + u), V(ax1, h + 1, az0 + u + 1), 3), mat);
+  }
+};
+const castleTower = (b: Batch, mat: THREE.Material, roof: THREE.Material, x: number, z: number, r: number, h: number) => {
+  b.add(new THREE.CylinderGeometry(r, r * 1.08, h, 18).translate(x, h / 2, z), mat);
+  b.add(new THREE.CylinderGeometry(r * 1.12, r * 1.12, 0.6, 18).translate(x, h + 0.3, z), mat);
+  b.add(new THREE.ConeGeometry(r * 1.25, r * 2.2, 18).translate(x, h + 0.6 + r * 1.1, z), roof);
+  b.add(boxGeo(V(x - 0.04, h + 0.6 + r * 2.2, z - 0.04), V(x + 0.04, h + 2.4 + r * 2.2, z + 0.04)), lam("iron", () => ({ color: "#3a3644" })));
+  b.add(new THREE.PlaneGeometry(1.2, 0.7).translate(x + 0.62, h + 2.0 + r * 2.2, z), lam("flagRed", () => ({ color: "#c8323a", side: THREE.DoubleSide })));
+  for (const a of [0.3, 2.4, 4.4]) b.add(boxGeo(V(-0.18, -0.6, -0.05), V(0.18, 0.6, 0.05)).rotateY(-a).translate(x + Math.sin(a) * (r + 0.02), h * 0.6, z + Math.cos(a) * (r + 0.02)), lam("slit", () => ({ color: "#2a2230" })));
+};
+const buildCastle = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
+  const [ox, oz] = ORIGIN.castle;
+  const wall = lam("castleStone", () => ({ map: stoneHD("castleStoneT", ["#b9b2a6", "#aaa296", "#c4bdb0", "#9f978b"], "#7d766c") }));
+  const roofBlue = lam("castleRoof", () => ({ color: "#3a4f9a" }));
+  const dark = lam("slit", () => ({ color: "#2a2230" }));
+  ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.grass, 4);
+  ground(b, ox - 22, ox + 22, oz - 32, oz + 34, m.cobble, 4, 0.01);
+  // murallas: fondo, costados (el frente queda abierto detrás de la cámara)
+  castleWall(b, wall, ox - 22, oz - 32, ox + 22, oz - 32, 2.4, 9);
+  for (const s of [-1, 1]) castleWall(b, wall, ox + s * 22, oz - 32, ox + s * 22, oz + 34, 2.4, 9);
+  for (const [x, z] of [[-22, -32], [22, -32], [-22, 34], [22, 34]]) castleTower(b, wall, roofBlue, ox + x, oz + z, 3.4, 15);
+  // torre del homenaje (al fondo, sobre la muralla) con portón y ventanas
+  const kx = ox, kz = oz - 38;
+  b.add(boxGeo(V(kx - 9, 0, kz - 7), V(kx + 9, 20, kz + 7), 3), wall);
+  for (let u = -8.5; u < 8.5; u += 2) b.add(boxGeo(V(kx + u, 20, kz + 6), V(kx + u + 1, 21.2, kz + 7)), wall);
+  castleTower(b, wall, roofBlue, kx - 9, kz + 6, 2.6, 24); castleTower(b, wall, roofBlue, kx + 9, kz + 6, 2.6, 24);
+  b.add(boxGeo(V(kx - 2.4, 0, oz - 30.7), V(kx + 2.4, 5.2, oz - 30.6)), dark);                                     // portón
+  b.add(new THREE.CylinderGeometry(2.4, 2.4, 0.1, 20, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(kx, 5.2, oz - 30.65), dark);
+  b.add(boxGeo(V(kx - 2.6, 0, oz - 30.55), V(kx + 2.6, 0.25, oz - 30.5)), m.wood);
+  for (const x of [-5.5, 5.5]) for (const y of [11, 15]) b.add(boxGeo(V(kx + x - 0.6, y, kz + 7.01), V(kx + x + 0.6, y + 2, kz + 7.05)), dark);
+  // trono sobre una tarima, alfombra roja hasta el centro del patio
+  const gold = lam("gold", () => ({ color: "#f2c23a" }));
+  for (let k = 0; k < 3; k++) b.add(boxGeo(V(ox - 3.2 + k * 0.5, 0, oz - 27 + k * 0.4), V(ox + 3.2 - k * 0.5, 0.3 + k * 0.3, oz - 23.6 - k * 0.4)), wall);
+  b.add(boxGeo(V(ox - 0.8, 0.9, oz - 26.2), V(ox + 0.8, 1.5, oz - 24.8)), m.red);
+  b.add(boxGeo(V(ox - 0.8, 1.5, oz - 26.4), V(ox + 0.8, 4.0, oz - 26.1)), m.red);
+  for (const s of [-1, 1]) b.add(boxGeo(V(ox + s * 0.9 - 0.12, 0.9, oz - 26.4), V(ox + s * 0.9 + 0.12, 2.3, oz - 24.8)), gold);
+  b.add(new THREE.SphereGeometry(0.32, 12, 10).translate(ox, 4.15, oz - 26.25), gold);
+  b.add(quad(V(ox - 1.1, 0.02, oz + 8), V(ox + 1.1, 0.02, oz + 8), V(ox + 1.1, 0.02, oz - 23.6), V(ox - 1.1, 0.02, oz - 23.6), 1, 6), lam("carpet", () => ({ color: "#a8202a" })));
+  // estandartes y antorchas en las murallas
+  for (const [x, k] of [[-16, 0], [-4, 1], [4, 1], [16, 0]] as const) banner(b, ox + x, 8.6, oz - 30.5, 0, k);
+  for (let z = -24; z < 30; z += 10) for (const s of [-1, 1]) {
+    banner(b, ox + s * 20.8, 8.2, oz + z, -s * Math.PI / 2, (z / 10 + (s > 0 ? 1 : 0)) & 1 ? 2 : 0);
+    torch(b, ox + s * 20.7, 3.2, oz + z + 5);
+  }
+  // detalles del patio: pozo, barriles, carreta de heno, árboles
+  b.add(new THREE.CylinderGeometry(1.3, 1.4, 1.0, 16, 1, true).translate(ox + 11, 0.5, oz - 8), wall);
+  for (const s of [-1, 1]) b.add(boxGeo(V(ox + 11 + s * 1.2 - 0.08, 0, oz - 8.08), V(ox + 11 + s * 1.2 + 0.08, 2.6, oz - 7.92)), m.wood);
+  b.add(new THREE.ConeGeometry(1.8, 1.0, 4).rotateY(Math.PI / 4).translate(ox + 11, 3.0, oz - 8), m.roof);
+  barrels(b, m, ox - 16, oz - 18); barrels(b, m, ox + 16, oz + 6);
+  haystack(b, ox - 15, oz + 10, 1.4);
+  for (let k = 0; k < 18; k++) { const x = (r() < 0.5 ? -1 : 1) * (32 + r() * 60); tree(b, m, ox + x, oz + 30 - r() * 120, 6 + r() * 4, k); }
+  hill(b, m, ox - 90, oz - 160, 70, 26); hill(b, m, ox + 100, oz - 180, 80, 30);
+  mountain(b, m, ox - 60, oz - 330, 110, 170); mountain(b, m, ox + 90, oz - 360, 120, 200);
+};
+
 export const buildSets = (root: THREE.Object3D) => {
   const b = new Batch(), m = M(), r = rng(5);
   // ---------- street: a narrow cobbled lane between gabled houses (runs along z) ----------
@@ -449,6 +535,7 @@ export const buildSets = (root: THREE.Object3D) => {
   }
   dress(b, m, r);
   buildWestern(b, m, r);
+  buildCastle(b, m, r);
   b.build(root);
 };
 
