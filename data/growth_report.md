@@ -1,9 +1,9 @@
 # Reporte de crecimiento — WhatWouldHappenIf?
 
-_Actualizado: 30/11/2026 21:02 (Argentina). Lo escribe solo el agente Estratega una vez por día._
+_Actualizado: 02/12/2026 05:54 (Argentina). Lo escribe solo el agente Estratega una vez por día._
 
 ## Resumen
-El canal viene sumando vistas y suscriptores a través de Shorts de impacto físico y superpoderes animales, pero las horas de reproducción en videos largos están congeladas en cero. Esta semana lanzaremos nuestro primer video largo estructurado en etapas cronológicas para impulsar las horas de visualización requeridas para monetizar, mientras mantenemos la racha de Shorts enfocados en límites del cuerpo humano.
+Vemos que los Shorts sobre fuerza extrema y hábitos del cuerpo están trayendo las primeras vistas y suscriptores, pero las horas en videos largos siguen en cero. Esta semana vamos a lanzar videos largos de 3 a 5 minutos enfocados en transformaciones de 30 días con Max para empezar a sumar las 8.000 horas necesarias para monetizar. También vamos a variar los formatos de guion para asegurar que YouTube no nos rechace la monetización por contenido repetitivo.
 
 ## Camino a la monetización (reglas desde el 1/2/2027)
 Hacen falta **1.000 suscriptores** y además **una** de estas dos: 8.000 horas de videos largos en 12 meses **o** 20 millones de vistas de Shorts en 90 días.
@@ -12,7 +12,7 @@ Hacen falta **1.000 suscriptores** y además **una** de estas dos: 8.000 horas d
 |---|---|---|---|---|
 | Suscriptores | 9 | 1.000 | `░░░░░░░░░░░░░░░░░░░░ 0.9%` | ~1983 días al ritmo actual |
 | Horas de videos largos (12 meses) | 0 | 8.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | sin ritmo todavía |
-| Vistas de Shorts (90 días) | 3.097 | 20.000.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | ritmo: 0.0% del objetivo cada 90 días |
+| Vistas de Shorts (90 días) | 3.115 | 20.000.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | ritmo: 0.1% del objetivo cada 90 días |
 
 Primer escalón (membresías y Super Thanks, sin anuncios): 500 suscriptores + 3.000 h o 3M de vistas de Shorts — suscriptores 9/500.
 
@@ -22,25 +22,25 @@ Primer escalón (membresías y Super Thanks, sin anuncios): 500 suscriptores + 3
 - Horas de videos largos por día: **0,0**
 
 ## Plan de producción
-- Videos por día: **1** — se mantiene en 1/día (mediana de vistas 1 vs 13)
+- Videos por día: **1** — se mantiene en 1/día (mediana de vistas 2 vs 9)
 - Videos largos: **20%** — canal chico (9 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía
-- Experimento de la semana: Probar un formato largo de 3 minutos con narrativa en 4 etapas ('Hora 1, Día 1, Día 3, Día 7') usando el tema 'What Would Happen If You Stopped Sleeping?'. Mediremos el éxito si el video largo supera el 40% de retención promedio y genera más de 2.0 horas de reproducción acumuladas en sus primeros 7 días.
+- Experimento de la semana: Comparar dos estructuras en videos largos: formato 'Línea de Tiempo Día a Día' frente a 'Escala de Gravedad (Nivel 1 al 5)'. Mediremos el éxito observando cuál logra un porcentaje promedio visto superior al 50% y genera más de 15 horas de reproducción acumuladas en sus primeros 7 días.
 
 ### Series de Max (vistas promedio, videos con +48 h)
 - Max's Adventures: 14 vistas en 3 videos
-- Max's Challenges: 16 vistas en 3 videos
-- Max's Curiosities: 4 vistas en 4 videos
+- Max's Challenges: 21 vistas en 4 videos
+- Max's Curiosities: 4 vistas en 5 videos
 - What Would Happen If?: 5 vistas en 3 videos
 
 ### Notas de foco para el investigador y el guionista
-- Priorizar el contenido de Videos Largos (3-5 minutos): Las horas de reproducción están en 0.0. Lanzar videos largos enfocados en 'Límites del cuerpo humano en el tiempo' (ej. 7-30 días) divididos en fases visuales ordenadas por días/horas con la transformación física de Max para empezar a sumar las 8,000 horas requeridas.
-- Refinar la temática de poderes animales hacia impacto/fuerza cinético: Los datos muestran que 'Punched Like A Mantis Shrimp' (1.2k vistas) y 'Chimp Muscles' (1.1k vistas) ganaron suscriptores y vistas, mientras que rasgos pasivos ('Gecko Grip', 'Chameleon Tongue') cayeron a 0 vistas. Abandonar rasgos estáticos y priorizar fuerza destructiva o velocidad extrema.
-- Explotar el nicho de 'Dietas y Hábitos Extremos': Con 'Only Ate Sugar' alcanzando un 88.6% de retención, desarrollar Shorts sobre consumo extremo (ej. 'What Would Happen If You Only Drank Energy Drinks?', 'What Would Happen If You Only Ate Fast Food for a Month?').
-- Evitar penalizaciones de duplicación de YouTube variando la estructura narrativa: Para evitar que el canal se perciba como automatizado o repetitivo, alternar entre 3 formatos de guion (cronológico por días, simulación de supervivencia, y análisis científico cómico en 3 partes).
+- Priorizar 'Superpoderes Animales de Impacto y Fuerza Cinética': Explotar habilidades animales de ataque, velocidad o impacto físico (ej. la patada del mantis o la fuerza del chimpancé) y descartar rasgos estáticos o pasivos (camaleón, gecko), ya que los datos demuestran que atraen clics y suscriptores.
+- Lanzar Videos Largos (3-5 min) sobre 'Transformaciones Extremas del Cuerpo': Estructurar los videos largos requeridos para la monetización en formato de experimentos cronológicos (ej. '30 días comiendo comida rápida', '7 días sin agua'), mostrando la degradación física de Max día a día para sumar las 8.000 horas de reproducción.
+- Variar Estructuras Narrativas para Proteger la Monetización: Evitar patrones de guion idénticos alternando entre 3 formatos (línea de tiempo cronológica, escala de peligro por niveles de 1 a 5, y simulación de supervivencia interactiva) para garantizar valor añadido frente a las políticas de contenido repetitivo de YouTube.
+- Humanizar y Dar Más Personalidad a Max: Utilizar al personaje Max con reacciones cómicas, comentarios en voz alta y transformaciones visuales exageradas para que el canal no parezca una granja de contenido masivo automatizada.
 
 ## Mejores videos
 - What Would Happen If You Punched Like A Mantis Shrimp? #shorts — 1.248 vistas, 36.5% visto, +5 subs
 - What Would Happen If You Had Chimp Muscles? #shorts — 1.134 vistas, 37.9% visto, +5 subs
 - What Would Happen If You Jumped Like A Flea? #shorts — 530 vistas, 35.0% visto, +2 subs
-- What Would Happen If You Stayed Underwater For 30 Days? #Underwater #shorts — 37 vistas, 51.4% visto
+- What Would Happen If You Stayed Underwater For 30 Days? #Underwater #shorts — 38 vistas, 49.6% visto
 - What Would Happen If A Blue Whale Swallowed You? #BlueWhale #shorts — 33 vistas, 16.6% visto
