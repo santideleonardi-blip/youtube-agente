@@ -1,0 +1,46 @@
+name: StickRider — subir a Facebook un video ya hecho
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Corrida de GitHub que hizo el video (su artifact tiene el mp4)"
+        required: true
+      youtube_id:
+        description: "ID de YouTube del video (para la hora y la memoria)"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: art
+      - name: Subir el reel
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.SR_FB_PAGE_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.SR_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.SR_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.SR_YT_REFRESH_TOKEN }}
+        run: |
+          export SR_YT_CHANNEL=$(python -c "import sys; sys.path.insert(0,'stickrider/py'); import facebook; print(facebook.yt_channel_url())")
+          python -u stickrider/tools/fb_post.py art ${{ inputs.youtube_id }}
+      - name: Guardar en la memoria del canal
+        run: |
+          git config user.name "stickrider-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stickrider/data/state.json
+          git diff --cached --quiet || git commit -m "StickRider: reel de Facebook [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && break; sleep 5; done
