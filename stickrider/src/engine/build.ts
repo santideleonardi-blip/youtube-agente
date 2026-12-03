@@ -3,6 +3,7 @@
 // hills and CC0 Kenney props (trees, lanterns, stalls, hedges).
 import * as THREE from "three";
 import { REAL, realMaterial } from "./real";
+import { realTree, realBush } from "./veg";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 const D0 = 0;
 import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD } from "./paint";
@@ -112,6 +113,7 @@ export class Batch {
     for (const [mat, list] of this.g) {
       const mesh = new THREE.Mesh(mergeGeometries(list, false), mat);
       mesh.castShadow = cast; mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
+      if (mat.userData.depth) mesh.customDepthMaterial = mat.userData.depth;   // hojas recortadas: sombra con su forma
       parent.add(mesh);
     }
     this.g.clear();
@@ -435,6 +437,11 @@ export const prop = (b: Batch, kit: Kit, name: string, x: number, y: number, z: 
     const rad = vegRad(vk, h);
     if (inTheWay(x - rad, x + rad, y, y + h, z - rad, z + rad, true)) return;
     const d = Math.hypot(x, z);
+    if (REAL.on && vk !== "hedge") {   // mundo real: árboles y arbustos con hojas y corteza de verdad (veg.ts)
+      if (vk === "bush") realBush(b, x, y, z, h, x * 92.7 + z * 31.3);
+      else realTree(b, x, y, z, h, x * 92.7 + z * 31.3 + yaw * 1000, vk === "tall" || vk === "cone" ? "tall" : vk === "fat" ? "fat" : "round", d > 200);
+      return;
+    }
     addVeg(b, vk, x, y, z, h, x * 92.7 + z * 31.3 + yaw * 1000, d > 200 ? 2 : Math.abs(z) > 45 && d > 60 ? 1 : 0);
     return;
   }

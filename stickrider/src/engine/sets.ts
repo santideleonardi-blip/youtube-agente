@@ -5,6 +5,8 @@ import * as THREE from "three";
 import { Batch, lam, house, boxGeo, quad, V } from "./build";
 import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./paint";
 import type { SetName, PropSpec } from "./spec";
+import { REAL } from "./real";
+import { realTree } from "./veg";
 
 export const ORIGIN: Record<SetName, [number, number]> = {
   street: [0, 0], square: [700, 0], road: [1400, 0], shrine: [2100, 0], field: [2800, 0], council: [700, 0],
@@ -83,6 +85,7 @@ const pine = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number
 };
 
 const tree = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number, k: number) => {
+  if (REAL.on) { realTree(b, x, 0, z, h, x * 13.1 + z * 7.7 + k, k % 4 === 3 ? "tall" : "round"); return; }   // 03/12: árbol real
   b.add(new THREE.CylinderGeometry(0.18 * h / 6, 0.26 * h / 6, h * 0.45, 8).translate(x, h * 0.225, z), m.wood);
   b.add(new THREE.SphereGeometry(h * 0.3, 12, 9).scale(1, 1.15, 1).translate(x, h * 0.68, z), m.leaf[k % 3]);
   b.add(new THREE.SphereGeometry(h * 0.2, 10, 8).translate(x + h * 0.15, h * 0.85, z - h * 0.05), m.leaf[(k + 1) % 3]);
