@@ -1,8 +1,12 @@
 """StickRider — Voz: un narrador masculino en español, claro y fluido.
 
 La voz se genera por PÁRRAFOS (varias líneas juntas), no línea por línea: así la entonación sigue el hilo de la
-historia en vez de "reiniciarse" en cada oración. Después se busca en el audio la pausa que corresponde a cada
-cambio de línea, para que las imágenes caigan justo con lo que se dice."""
+historia en vez de "reiniciarse" en cada oración.
+
+03/12: el modelo dice además CUÁNDO suena cada fonema (una copia del modelo con la salida "duration" a la vista,
+ver timed_model). Con eso sabemos el momento exacto de cada PALABRA: los cortes de línea caen entre palabras, la
+cámara puede ir a lo que se nombra justo cuando se nombra, y los subtítulos van palabra por palabra.
+Si el modelo con tiempos no está, se vuelve al método viejo (buscar las pausas en el audio)."""
 import os
 
 import numpy as np
@@ -12,7 +16,8 @@ MODELS = os.getenv("KOKORO_DIR") or os.path.join(os.path.dirname(os.path.dirname
 VOICE = os.getenv("SR_VOICE") or "em_alex"          # español; alternativa: em_santa
 SPEED = float(os.getenv("SR_VOICE_SPEED") or "1.1")
 MAX_CHARS = 260  # largo de cada párrafo que se genera de una vez
-LANG = os.getenv("SR_LANG") or "es"
+# 03/12: "es" en espeak es español de España (pronuncia la z y la c como θ: "θeɾða"). "es-419" = latinoamericano.
+LANG = os.getenv("SR_LANG") or "es-419"
 
 
 def _voice(k, spec):
@@ -71,26 +76,99 @@ def _split_points(a, sr, texts):
     return cuts
 
 
+def timed_model(base):
+    """Copia del modelo de Kokoro que además devuelve la duración de cada fonema (la red ya la calcula por dentro,
+    en /encoder/Gather_output_0; solo se la expone como salida "duration"). Se genera una vez y queda al lado."""
+    out = base.replace(".onnx", ".timed.onnx")
+    if os.path.exists(out):
+        return out
+    try:
+        import onnx
+        from onnx import TensorProto, helper
+        m = onnx.load(base)
+        src = "/encoder/Gather_output_0"
+        if not any(src in n.output for n in m.graph.node):
+            return base
+        m.graph.node.append(helper.make_node("Identity", [src], ["duration"]))
+        m.graph.output.append(helper.make_tensor_value_info("duration", TensorProto.INT64, None))
+        onnx.save(m, out + ".tmp")
+        os.replace(out + ".tmp", out)
+        return out
+    except Exception as e:  # noqa: BLE001
+        print(f"[voz] sin tiempos por palabra (no pude preparar el modelo: {str(e)[:120]})")
+        return base
+
+
+def _word_times(k, text, timings):
+    """[(palabra, inicio, fin)] a partir de los tiempos de cada fonema. Cada palabra del texto se fonetiza sola para
+    saber cuántas "palabras fonéticas" ocupa (un número como 1386 se dice en varias)."""
+    groups, cur = [], []
+    for t in timings:
+        if t.phoneme == " ":
+            if cur:
+                groups.append(cur); cur = []
+        else:
+            cur.append(t)
+    if cur:
+        groups.append(cur)
+    words = text.split()
+    counts = [max(1, len(k.tokenizer.phonemize(w, LANG).split())) for w in words]
+    if sum(counts) != len(groups):
+        return None
+    out, g = [], 0
+    for w, n in zip(words, counts):
+        seg = [t for grp in groups[g:g + n] for t in grp if t.phoneme.strip() and t.phoneme not in ',.;:?!¿¡"—-…()']
+        seg = seg or groups[g]
+        out.append((w, seg[0].start, seg[-1].end))
+        g += n
+    return out
+
+
 def speak(lines, out_wav):
     """Genera la voz por párrafos. Devuelve [{start, end}] en segundos para cada línea."""
     from kokoro_onnx import Kokoro
-    k = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
+    k = Kokoro(timed_model(os.path.join(MODELS, "kokoro-v1.0.onnx")), os.path.join(MODELS, "voices-v1.0.bin"))
     voice = _voice(k, VOICE)
     parts, meta, t, sr = [], [None] * len(lines), 0.0, 24000
+    exact = 0
     for g in _chunks(lines):
         texts = [lines[i].strip() for i in g]
-        a, sr = k.create(" ".join(texts), voice=voice, speed=SPEED, lang=LANG)
+        text = " ".join(texts)
+        if getattr(k, "has_timings", False):
+            a, sr, tm = k.create_timed(text, voice=voice, speed=SPEED, lang=LANG)
+        else:
+            (a, sr), tm = k.create(text, voice=voice, speed=SPEED, lang=LANG), []
         nz = np.where(np.abs(a) > 0.01)[0]
+        off = 0
         if len(nz):
-            a = a[max(0, nz[0] - 200): nz[-1] + 400]
-        cuts = _split_points(a, sr, texts)
-        bounds = [0.0] + cuts + [len(a) / sr]
+            off = max(0, nz[0] - 200)
+            a = a[off: nz[-1] + 400]
+        dur = len(a) / sr
+        wt = _word_times(k, text, tm) if tm else None
+        if wt:
+            wt = [(w, max(0.0, s0 - off / sr), min(dur, e0 - off / sr)) for w, s0, e0 in wt]
+            exact += 1
+            # corte de línea = en el medio del hueco entre la última palabra de una línea y la primera de la otra
+            n_w = [len(x.split()) for x in texts]
+            cuts, acc = [], 0
+            for n in n_w[:-1]:
+                acc += n
+                cuts.append((wt[acc - 1][2] + wt[acc][1]) / 2)
+        else:
+            cuts = _split_points(a, sr, texts)
+        bounds = [0.0] + cuts + [dur]
+        acc = 0
         for j, i in enumerate(g):
             meta[i] = {"start": round(t + bounds[j], 3), "end": round(t + bounds[j + 1], 3)}
+            n = len(texts[j].split())
+            if wt:
+                meta[i]["words"] = [{"w": w, "a": round(float(t + s0), 3), "b": round(float(t + e0), 3)} for w, s0, e0 in wt[acc:acc + n]]
+            acc += n
         gap = 0.32  # respiración entre párrafos
         parts += [a, np.zeros(int(gap * sr), dtype=a.dtype)]
         t += len(a) / sr + gap
     sf.write(out_wav, np.concatenate(parts), sr)
     words = sum(len(x.split()) for x in lines)
-    print(f"[voz] {t:.1f}s, {words} palabras, {words / t:.2f} palabras/s, {len(_chunks(lines))} párrafos")
+    print(f"[voz] {t:.1f}s, {words} palabras, {words / t:.2f} palabras/s, {len(_chunks(lines))} párrafos"
+          f" ({exact} con tiempo exacto por palabra), acento {LANG}")
     return meta, t

@@ -52,7 +52,7 @@ jobs:
 
       - name: Instalar dependencias
         run: |
-          pip install -r requirements.txt kokoro-onnx soundfile scipy
+          pip install -r requirements.txt kokoro-onnx soundfile scipy onnx
           cd stickrider && npm ci --no-audit --no-fund
 
       - name: Cache del modelo de voz (Kokoro)

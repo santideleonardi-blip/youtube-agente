@@ -22,7 +22,31 @@ if (typeof document !== "undefined") {
   const h = delayRender("caption font");
   new FontFace("Luckiest Guy", `url(${staticFile("fonts/luckiest-guy-latin-400-normal.woff2")})`).load()
     .then((ff) => { document.fonts.add(ff); continueRender(h); }).catch(() => continueRender(h));
+  // subtítulos (03/12): Montserrat Black, OFL
+  const h2 = delayRender("subtitle font");
+  new FontFace("Montserrat", `url(${staticFile("fonts/montserrat-latin-900-normal.woff2")})`, { weight: "900" }).load()
+    .then((ff) => { document.fonts.add(ff); continueRender(h2); }).catch(() => continueRender(h2));
 }
+
+/** Subtítulo: 1-2 palabras blancas con borde negro grueso, abajo del centro (fuera de la zona de botones de Shorts).
+ *  Cada grupo entra con un pequeño "pop"; la palabra resaltada (la del golpe de cámara, números) va en amarillo y
+ *  un poco más grande. No aparece en el primer 0,9 s (ahí va la portada). */
+const Subtitle: React.FC<{ spec: Spec; f: number }> = ({ spec, f }) => {
+  const g = (spec.subs ?? []).find((s) => f >= s.a && f < s.b);
+  if (!g || f < 27) return null;
+  const k = Math.min(1, (f - g.a) / 4);
+  const pop = 0.82 + 0.18 * (1 - (1 - k) ** 3) + (k < 1 ? 0 : 0);
+  const big = g.em.some(Boolean);
+  return (
+    <div style={{ position: "absolute", top: 1235, width: "100%", textAlign: "center", padding: "0 70px", boxSizing: "border-box" }}>
+      <span style={{ display: "inline-block", transform: `scale(${pop * (big ? 1.12 : 1)})`, fontFamily: "Montserrat, Arial Black, sans-serif",
+        fontWeight: 900, fontSize: 104, lineHeight: 1.1, letterSpacing: 1, WebkitTextStroke: "20px #0d0d10", paintOrder: "stroke",
+        textShadow: "0 8px 0 rgba(0,0,0,0.35)" }}>
+        {g.t.map((w, i) => <span key={i} style={{ color: g.em[i] ? "#ffd23f" : "#ffffff" }}>{(i ? " " : "") + w}</span>)}
+      </span>
+    </div>
+  );
+};
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -94,6 +118,7 @@ export const Short: React.FC<ShortProps> = ({ spec, onlyShot, lead = 0 }) => {
         <div style={{ position: "absolute", top: 230, width: "100%", textAlign: "center", fontFamily: "Luckiest Guy, Arial Black, sans-serif",
           fontSize: 120, color: "#fff7e6", WebkitTextStroke: "14px #241726", letterSpacing: 4, paintOrder: "stroke", opacity: capIn, transform: `scale(${0.85 + 0.15 * capIn})` }}>{cap}</div>
       ) : null}
+      <Subtitle spec={spec} f={f} />
     </AbsoluteFill>
   );
 };

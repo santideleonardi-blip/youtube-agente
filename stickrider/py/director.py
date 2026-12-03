@@ -4,6 +4,7 @@ Gramática de cámara medida en la referencia: casi sin cortes. Las líneas segu
 continua y la cámara se mueve en ráfagas cortas (ease-out) al comienzo de cada línea; cambiar de lugar = fundido.
 """
 import math
+import re
 
 FPS = 30
 LANE = {"street": 2.5, "city": 4.2, "sea": 3.4, "room": 5.0, "western": 5.2}     # media anchura útil de sets angostos
@@ -16,6 +17,99 @@ ENTER = 40  # cuadros que tarda un personaje en entrar caminando
 ANIMAL_HEAD = {"pig": 0.6, "dog": 0.75, "chicken": 0.5, "sheep": 0.7, "cow": 1.3, "horse": 1.75}
 HUMAN_HEAD = 1.5
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
+# 03/12 — cámara a la palabra ("punch"): cuando el narrador dice la palabra, la cámara va rápido a la cara o al objeto
+SCARED = {"shock", "nervous", "pained", "dazed"}
+PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carros?|carruajes?|vagon(es)?|vagón",
+              "table": r"mesas?|escritorios?", "statue": r"estatuas?", "chest": r"cofres?|baul(es)?|baúl|tesoros?",
+              "car": r"autos?|coches?|carros?|automóvil(es)?", "tent": r"carpas?|tiendas?", "rock": r"rocas?|piedras?",
+              "crate": r"cajas?|cajones?|cajón", "stage": r"escenarios?|tarimas?"}
+PUNCH_DUR = 9          # cuadros que tarda la cámara en llegar (rápido: es un golpe)
+MIN_BEFORE, MIN_AFTER = 10, 16   # no pegar el golpe al movimiento de comienzo de línea ni al de la siguiente
+
+
+def _norm(w):
+    import unicodedata
+    w = unicodedata.normalize("NFD", str(w).lower())
+    return re.sub(r"[^a-z0-9ñ]", "", "".join(c for c in w if unicodedata.category(c) != "Mn"))
+
+
+def _prop_cam(p, y0):
+    x, z = p["x"], p["z"]
+    return {"pos": [round(x + 0.35, 3), round(y0 + 1.25, 3), round(z + 2.5, 3)], "look": [x, round(y0 + 0.55, 3), z], "fov": 34, "cInf": 14}
+
+
+def _word_frame(tm, word):
+    for w in tm.get("words", []):
+        if word and _norm(w["w"]) == word:
+            return round(w["a"] * FPS)
+    return None
+
+
+def _punch(ln, tm, props, pos, cast, y0, st):
+    """¿A qué palabra de la línea va la cámara, y a dónde? Devuelve (pose, cuadro de la palabra, palabra) o None.
+    Lo pide el guion ("punch"); si no, automático: el objeto que se nombra, o la cara del que se asusta."""
+    if not tm.get("words"):
+        return None
+    p = ln.get("punch") or {}
+    word, tgt = p.get("word") or "", p.get("target") or ""
+    toks = [_norm(w["w"]) for w in tm["words"]]
+    if not word:
+        for pr in props:      # se nombra un objeto que está en el lugar
+            rx = PROP_WORDS.get(pr["kind"])
+            hit = next((t for t in toks if rx and re.fullmatch(rx, t)), None)
+            if hit:
+                word, tgt = hit, pr["kind"]
+                break
+    if not word:              # el personaje se asusta / se sorprende: a su cara
+        me = next((o for o in ln["on_screen"] if o["id"] == ln["focus"]), None)
+        if me and me["expr"] in SCARED and ln["shot"] != "close" and ln["focus"] in pos:
+            raw = [w["w"] for w in tm["words"]]
+            bang = next((k for k, w in enumerate(raw) if w.endswith(("!", "?"))), None)
+            if bang is None:
+                half = list(range(len(raw) // 2, len(raw)))
+                bang = max(half, key=lambda k: len(toks[k])) if half else None
+            if bang is not None:
+                word, tgt = toks[bang], ln["focus"]
+    if not word:
+        return None
+    wf = _word_frame(tm, word)
+    if wf is None:
+        return None
+    tgt = tgt or (ln["focus"] if ln["focus"] in pos else "")
+    pr = next((x for x in props if x["kind"] == tgt), None)
+    if pr:
+        pose = _prop_cam(pr, y0)
+    elif tgt in pos:
+        look = cast[tgt]["look"]
+        dy, far = (ANIMAL_HEAD[look] - HUMAN_HEAD, 1.9) if look in ANIMAL_HEAD else (0.0, 1.0)
+        pose = _camera("close", pos[tgt], y0, 1, st, 0.0, dy, far)
+        if ln["shot"] == "close":     # ya estaba cerca: más cerca todavía
+            pose["pos"] = [round(pose["look"][q] + (pose["pos"][q] - pose["look"][q]) * 0.7, 3) for q in range(3)]
+            pose["fov"] = 30
+    else:
+        return None
+    return pose, wf, word
+
+
+def subtitle_groups(words):
+    """Palabras → grupos de 1-2 para los subtítulos (una palabra corta va con la siguiente; nunca se cruza un punto
+    o una coma). words: [{a, b, t, em}] en cuadros."""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        txt = " ".join(x["t"] for x in cur)
+        stop = w["t"][-1] in ".,;:?!…" or w["em"]
+        if stop or len(cur) == 2 or (len(cur) == 1 and len(_norm(w["t"])) > 3) or len(txt) > 11:
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    groups = []
+    for k, g in enumerate(out):
+        a = g[0]["a"]
+        b = out[k + 1][0]["a"] if k + 1 < len(out) else g[-1]["b"] + 9
+        b = min(b, g[-1]["b"] + 12)  # en una pausa larga el subtítulo se va
+        groups.append({"a": a, "b": max(b, a + 4), "t": [x["t"] for x in g], "em": [x["em"] for x in g]})
+    return groups
 
 
 def _camera(shot, F, y0, side, set_name, span=0.0, dy=0.0, far=1.0):
@@ -67,7 +161,7 @@ def build(script, timings, total_s):
             scenes[-1]["lines"].append(i)
         else:
             scenes.append({"set": ln["set"], "light": ln["light"], "lines": [i]})
-    shots, captions = [], []
+    shots, captions, punches, sfx = [], [], set(), []
     for si, sc in enumerate(scenes):
         a = 0 if si == 0 else starts[sc["lines"][0]]
         b = total if si == len(scenes) - 1 else starts[scenes[si + 1]["lines"][0]]
@@ -129,6 +223,13 @@ def build(script, timings, total_s):
             if first != sc["lines"][0]:
                 a_spec["from"] = max(0, rel(first) - 2)
             actors.append(a_spec)
+        for a_spec in actors:   # caídas y pasos (sonidos de cosas que pasan de verdad en la imagen)
+            if a_spec.get("walk"):
+                sfx.append({"f": a + a_spec["walk"][0], "k": "steps", "d": a_spec["walk"][1] - a_spec["walk"][0],
+                            "animal": a_spec["look"] in ANIMAL_HEAD})
+            evs = ([[a_spec.get("from", 0), a_spec["act"]]] if a_spec["act"] == "fall" else []) + [e for e in a_spec["actAt"] if e[1] == "fall"]
+            for f0, _ in evs:
+                sfx.append({"f": a + f0 + 4, "k": "thud"})
         # ---- multitud ----
         crowd = []
         cl = [i for i in sc["lines"] if lines[i]["crowd"]["size"] != "none"]
@@ -172,6 +273,10 @@ def build(script, timings, total_s):
         # ---- cámara y efectos por línea ----
         keys, fx = [], []
         for j, i in enumerate(sc["lines"]):
+            # sonidos de la línea (pedidos por el guion)
+            if lines[i].get("sfx", "none") != "none":
+                w = _word_frame(timings[i], (lines[i].get("punch") or {}).get("word"))
+                sfx.append({"f": w if w is not None else starts[i] + 6, "k": lines[i]["sfx"]})
             ln = lines[i]
             vis = [pos[o["id"]] for o in ln["on_screen"] if o["id"] in pos]
             span = 0.0
@@ -209,10 +314,25 @@ def build(script, timings, total_s):
             if j > 0:
                 k["dur"] = 14
             keys.append(k)
+            # ---- cámara a la palabra ----
+            pp = _punch(ln, timings[i], props, pos, cast, yF, st)
+            if pp:
+                pose, wf, word = pp
+                f = wf - a - 1
+                nxt = (starts[i + 1] if i + 1 < len(starts) else total) - a
+                if f - k["f"] < MIN_BEFORE and j > 0:      # la palabra está al comienzo: la línea arranca ya ahí
+                    k.update(pose)
+                    punches.add((i, word))
+                elif f - k["f"] >= MIN_BEFORE and nxt - f >= MIN_AFTER:
+                    keys.append({**pose, "f": f, "dur": PUNCH_DUR})
+                    punches.add((i, word))
             if ln["fx"] != "none":
                 P = pos.get(ln["focus"], F)
                 hf = ANIMAL_HEAD.get(cast[ln["focus"]]["look"], 1.5) if ln["focus"] in cast else 1.5
                 fx.append({"kind": ln["fx"], "x": P[0], "y": yF + hf + 0.45, "z": P[1] + 0.3, "at": rel(i) + 6, "size": 1.0})
+                sfx.append({"f": a + rel(i) + 6, "k": ln["fx"]})
+            if ln["crowd"]["size"] != "none" and ln["crowd"]["act"] in ("cheer", "dance"):
+                sfx.append({"f": starts[i], "k": "cheer", "d": max(30, (starts[i + 1] if i + 1 < len(starts) else total) - starts[i])})
             if ln["caption"]:
                 end = starts[i + 1] if i + 1 < len(starts) else total
                 captions.append({"a": max(starts[i] + 3, 27), "b": end, "text": ln["caption"]})  # después de la portada del comienzo
@@ -224,6 +344,16 @@ def build(script, timings, total_s):
             shot["xfade"] = 8 if prev["set"] != st else 6
         shots.append(shot)
     flash = [starts[1]] if len(starts) > 1 and len(scenes) > 0 else []
-    spec = {"title": script["title"], "fps": FPS, "total": total, "shots": shots, "captions": captions, "flash": flash}
-    print(f"[director] {len(shots)} tomas, {total} cuadros ({total / FPS:.1f}s), {len(captions)} títulos")
+    # ---- subtítulos palabra por palabra (03/12) ----
+    words = []
+    for i, tm in enumerate(timings):
+        pw = (lines[i].get("punch") or {}).get("word")
+        for w in tm.get("words", []):
+            t = w["w"]
+            em = bool(pw and _norm(t) == pw) or (i, _norm(t)) in punches or any(c.isdigit() for c in t) or t.endswith("!")
+            words.append({"a": round(w["a"] * FPS), "b": round(w["b"] * FPS), "t": t, "em": em})
+    spec = {"title": script["title"], "fps": FPS, "total": total, "shots": shots, "captions": captions, "flash": flash,
+            "subs": subtitle_groups(words), "sfx": sorted(sfx, key=lambda e: e["f"])}
+    print(f"[director] {len(shots)} tomas, {total} cuadros ({total / FPS:.1f}s), {len(captions)} títulos, "
+          f"{len(punches)} golpes de cámara, {len(spec['subs'])} subtítulos, {len(sfx)} sonidos")
     return spec

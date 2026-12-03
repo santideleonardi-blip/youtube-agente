@@ -57,6 +57,22 @@ SHOTS = ["wide", "medium", "close", "low", "crowd", "aerial"]
 PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock"]
 FX = ["none", "burst", "stars", "puff", "splash"]
 MOODS = ["jig", "playful", "mystery", "tense", "epic"]
+# 03/12: sonidos de cosas que pasan en la línea (además de los automáticos: caídas, pasos, efectos, multitud)
+SFX = ["none", "bell", "knock", "coins", "crash", "boing"]
+LEARN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "aprendizaje.md")
+
+
+def lessons():
+    """Lo que Santi dijo que le gustó y lo que no (data/aprendizaje.md). El guionista y el editor lo leen antes de
+    cada video: así cada video sale mejor que el anterior."""
+    try:
+        with open(LEARN, encoding="utf-8") as f:
+            txt = f.read().strip()
+    except OSError:
+        return ""
+    return f"""LESSONS FROM THE CHANNEL OWNER (feedback on previous videos; follow ALL of them, they override the
+general rules if they disagree):
+{txt[-4000:]}"""
 # StickRider 01/12: épocas para que los videos vayan rotando (el guionista elige una que no se usó hace poco)
 ERAS = {
     "ancient": "Antiquity (before 500 AD): Egypt, Greece, Rome, China, Maya, Inca...",
@@ -257,6 +273,8 @@ RESEARCH NOTES (the only facts you may use):
 
 {insights}
 
+{lessons()}
+
 Now write the short as JSON. The spoken "text", the "title", the "description" and the "tags" are in SPANISH (neutral
 Latin American). The vocabulary values below stay exactly as written (they are codes for the animation engine).
 Every line gets a visual "beat" built ONLY from this vocabulary:
@@ -296,6 +314,14 @@ Rules for beats:
   the acts change during the video (walk, wave, cheer, fall, sit, dance), never a whole video of people standing.
   Use "fx" on the 2-4 funniest or most surprising moments (burst = shock/impact, stars = dizzy/defeat,
   puff = disappearing/failure, splash = water). Use era-fitting props to dress the place (1-2 per scene).
+- "punch" (CAMERA TO THE WORD, use it on 3-5 lines): {{"word": "one word copied EXACTLY from that line's text",
+  "target": "a cast id or one of the line's props"}}. Exactly when the narrator says that word the camera rushes to
+  the target: to the FACE of a character when he gets scared/surprised or says something key, or to the OBJECT
+  being named ("...y abrieron el COFRE" -> word "cofre", target "chest"). That word is also highlighted in the
+  subtitles. Pick the word that carries the surprise, not "el" or "y".
+- "sfx" (optional sound of a physical event in the line): {", ".join(SFX)} (bell = church/school bell, knock =
+  door knock or judge's gavel, coins = money, crash = something breaks/falls, boing = comic jump/bounce). Falls,
+  footsteps, crowds and fx already have their own sound: use sfx only 1-3 times per video.
 - "enter": true on an on_screen member makes that character WALK INTO the frame on that line (use it when a new
   person arrives in the story: 1-3 times per video).
 - "crowd.looks": 1-3 LOOKS for the crowd that fit the era and place (e.g. modern city: suit, woman, worker; ancient
@@ -315,7 +341,7 @@ JSON format:
   {{"text": "línea hablada en español", "set": "street", "light": "day", "shot": "wide", "focus": "anna or crowd",
     "on_screen": [{{"id": "anna", "act": "dance", "expr": "dazed", "enter": false}}],
     "crowd": {{"size": "none", "act": "stand", "expr": "neutral", "looks": ["townsman", "townswoman"]}},
-    "props": [], "fx": "none", "caption": ""}}
+    "props": [], "fx": "none", "caption": "", "punch": {{"word": "", "target": ""}}, "sfx": "none"}}
  ]
 }}
 Sources you may cite: {json.dumps(sources[:6])}"""
@@ -325,7 +351,8 @@ Sources you may cite: {json.dumps(sources[:6])}"""
     try:
         rev = llm.ask_json(REVIEW.format(style=STYLE, notes=notes, draft=json.dumps(out, ensure_ascii=False),
                                          sets="|".join(SETS), shots="|".join(SHOTS), looks="|".join(LOOKS), acts="|".join(ACTS),
-                                         exprs="|".join(EXPRS), props="|".join(PROPS), fx="|".join(FX), moods="|".join(MOODS)),
+                                         exprs="|".join(EXPRS), props="|".join(PROPS), fx="|".join(FX), moods="|".join(MOODS),
+                                         sfx="|".join(SFX), lessons=lessons()),
                            system=sysmsg, temperature=0.6)
         if isinstance(rev, dict) and "lines" not in rev:  # a veces lo devuelve envuelto: {"short": {...}}
             rev = next((v for v in rev.values() if isinstance(v, dict) and "lines" in v), rev)
@@ -365,15 +392,20 @@ Read the draft OUT LOUD in your head, line by line, as that viewer, and fix ever
 6. Facts match the notes exactly; numbers and years written in letters; neutral Latin American Spanish.
 7. Visual beats: every line can be SHOWN with the vocabulary; expressions and acts illustrate the words literally;
    shot variety (never the same shot 3 times in a row); fx on the 2-4 strongest moments; era-fitting crowd looks;
-   new characters "enter"; at most 4 sets and 3 light changes; 1-3 captions on key numbers.
+   new characters "enter"; at most 4 sets and 3 light changes; 1-3 captions on key numbers; 3-5 "punch" (camera
+   to the word: the face of the scared/surprised character or the object named, with the word copied exactly from
+   the line, also after you rewrite it); sfx only on physical events (bell, knock, coins, crash, boing), 1-3 times.
 7b. BACKGROUND = ERA: every "set" must look like the era and the story (kings/queens/nobles/knights -> castle;
    cowboys/sheriffs/gold rush -> western; Egypt -> desert; 1900s-today -> city/room). Fix any set that doesn't fit.
 8. Title: makes people curious without lying, max 70 characters.
 Allowed values for the beats (keep using ONLY these codes): sets {sets}; light day|golden|night;
-shot {shots}; looks {looks}; acts {acts}; expressions {exprs}; props {props}; fx {fx}; mood {moods}.
+shot {shots}; looks {looks}; acts {acts}; expressions {exprs}; props {props}; fx {fx}; mood {moods};
+sfx {sfx}.
 
 DRAFT:
 {draft}
+
+{lessons}
 
 Return the FULL improved short as JSON in exactly the same format as the draft: the SAME top-level keys
 (story_key, era, cover, title, description, tags, mood, cast, lines), not wrapped inside another object."""
@@ -398,6 +430,26 @@ def fix_hook(text):
 def _pick(v, allowed, default):
     v = str(v or "").strip().lower()
     return v if v in allowed else default
+
+
+def _norm(w):
+    import unicodedata
+    w = unicodedata.normalize("NFD", str(w).lower())
+    return re.sub(r"[^a-z0-9ñ]", "", "".join(c for c in w if unicodedata.category(c) != "Mn"))
+
+
+def _punch(p, text, ids, props):
+    """Cámara a la palabra: la palabra tiene que estar en la línea y el objetivo ser un personaje o un prop de la línea."""
+    if not isinstance(p, dict):
+        return None
+    word = _norm(p.get("word"))
+    if not word or word not in [_norm(w) for w in text.split()]:
+        return None
+    tgt = str(p.get("target") or "").strip().lower()
+    tgt = re.sub(r"[^a-z0-9_]", "", tgt)
+    if tgt not in ids and tgt not in props:
+        tgt = ""
+    return {"word": word, "target": tgt}
 
 
 def validate(s):
@@ -438,6 +490,7 @@ def validate(s):
             "on_screen": on, "crowd": {"size": size, "act": _pick(cr.get("act"), ACTS, "stand"), "expr": _pick(cr.get("expr"), EXPRS, "neutral"),
                       "looks": [x for x in (_pick(v, LOOKS, "") for v in (cr.get("looks") or [])[:3]) if x]},
             "props": props, "fx": _pick(ln.get("fx"), FX, "none"), "caption": str(ln.get("caption", "") or "")[:8],
+            "punch": _punch(ln.get("punch"), text, ids, props), "sfx": _pick(ln.get("sfx"), SFX, "none"),
         })
     if len(lines) < 6:
         raise ValueError(f"guion demasiado corto ({len(lines)} líneas)")

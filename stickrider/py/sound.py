@@ -9,6 +9,7 @@ import soundfile as sf
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio"))
 from dsp import SR, ns, rng, place, pan, colored, bp, fades, make_ir, convolve_st  # noqa: E402
+import foley  # noqa: E402
 from instruments import fife, pluck, snare, brush, pad, m2f, vibes, musicbox, timpani, brass, glock  # noqa: E402
 
 # escalas (MIDI) por clima; cada canción se arma con una semilla distinta para que no se repita
@@ -112,9 +113,8 @@ def mix(voice_wav, spec, mood, seed, out_wav):
     tail = ns(0.6)
     mus[:, -tail:] *= np.linspace(1, 0, tail)
     sfx = np.zeros((2, N))
+    # 03/12: whoosh solo en los cambios de lugar (antes sonaba en cada movimiento de cámara y se gastaba)
     for sh in spec["shots"]:
-        for k in sh["cam"][1:]:
-            place(sfx, pan(whoosh(r, 0.35), 0.0), (sh["a"] + k["f"]) / fps - 0.15, 0.6)
         if sh.get("xfade"):
             place(sfx, pan(whoosh(r, 0.5), 0.0), sh["a"] / fps - 0.3, 1.0)
     for c in spec.get("captions", []):
@@ -123,7 +123,12 @@ def mix(voice_wav, spec, mood, seed, out_wav):
     rms = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12)  # noqa: E731
     mus *= (rms(voice) / max(rms(mus), 1e-9)) * 10 ** (-9.0 / 20)
     sfx *= (rms(voice) / max(rms(sfx), 1e-9)) * 10 ** (-16.0 / 20)
-    out = voice + mus + sfx
+    # 03/12: efectos de cosas que pasan en la imagen (caídas, pasos, golpes, multitud, campanas...)
+    fol = foley.render(spec.get("sfx", []), fps, N, r)
+    on = np.abs(fol).max(0) > 1e-4
+    if on.any():
+        fol *= (rms(voice) / max(np.sqrt(np.mean(fol[:, on] ** 2)), 1e-9)) * 10 ** (-11.0 / 20)
+    out = voice + mus + sfx + fol
     out /= max(1.0, np.abs(out).max() / 0.95)
     sf.write(out_wav, out.T, SR, subtype="PCM_24")
     print(f"[sonido] mezcla {N / SR:.1f}s, clima {mood}")
