@@ -1024,7 +1024,7 @@
       "publish_hour_et": 15,
       "first_comment": "Would you trade normal hands for gecko grip even if you got stuck to everything? 👇",
       "comment_id": "Ugz-DVVOtO6758Cy8hN4AaABAg",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "avg_view_pct": 0.0,
       "subs_gained": 0,
@@ -1263,7 +1263,7 @@
       "publish_hour_et": 15,
       "first_comment": "How long do you think you could survive soaking in a bathtub? 👇",
       "comment_id": "UgzQW259qUYuTOj_pYt4AaABAg",
-      "views": 43,
+      "views": 44,
       "likes": 2,
       "avg_view_pct": 49.6,
       "subs_gained": 0,
@@ -1486,9 +1486,28 @@
       "views": 43,
       "likes": 1,
       "comment_id": "UgzEBi0byELW-FLJTw14AaABAg",
-      "avg_view_pct": 75.0,
+      "avg_view_pct": 44.0,
       "subs_gained": 0,
-      "minutes_watched": 2
+      "minutes_watched": 4,
+      "retention_end": 0.182,
+      "drops": [
+        {
+          "second": 9.3,
+          "drop_pct": 18.2,
+          "narration": "As you plunge into the crushing dark, ocean pressure heavy enough to flatten a tank slams your chest."
+        },
+        {
+          "second": 13.2,
+          "drop_pct": 9.1,
+          "narration": "As you plunge into the crushing dark, ocean pressure heavy enough to flatten a tank slams your chest."
+        },
+        {
+          "second": 8.1,
+          "drop_pct": 9.1,
+          "narration": "As you plunge into the crushing dark, ocean pressure heavy enough to flatten a tank slams your chest."
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261129_191136",
@@ -1529,8 +1548,30 @@
       "publish_hour_et": 15,
       "first_comment": "Would you risk breaking your neck for a flying burger? Yes or no? 👇",
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
-      "views": 151,
-      "likes": 2
+      "views": 252,
+      "likes": 5,
+      "avg_view_pct": 34.8,
+      "subs_gained": 0,
+      "minutes_watched": 8,
+      "retention_end": 0.135,
+      "drops": [
+        {
+          "second": 7.2,
+          "drop_pct": 13.5,
+          "narration": "Minute one: you spot lunch across the room and unleash your spring-loaded tongue like a fleshy harpoon."
+        },
+        {
+          "second": 4.8,
+          "drop_pct": 10.8,
+          "narration": "If you had the tongue of a chameleon, a simple snack would violently snap your neck!"
+        },
+        {
+          "second": 8.5,
+          "drop_pct": 10.8,
+          "narration": "Minute one: you spot lunch across the room and unleash your spring-loaded tongue like a fleshy harpoon."
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261201_000226",
@@ -1575,7 +1616,7 @@
       "publish_hour_et": 15,
       "first_comment": "How many energy drinks do you drink in a week? Be honest! ⚡",
       "comment_id": "Ugx3GYIHB8DR6kU0Zh94AaABAg",
-      "views": 28,
+      "views": 40,
       "likes": 0
     },
     {
@@ -1615,20 +1656,56 @@
       "uploaded_at": "2026-12-02T12:33:15.559825+00:00",
       "publish_at": "2026-12-02T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Could you survive 3 days without sleep, let alone 30? Drop your guess below! 🧠"
+      "first_comment": "Could you survive 3 days without sleep, let alone 30? Drop your guess below! 🧠",
+      "comment_id": "UgyF-lZ8XAzmpVOr0D14AaABAg",
+      "views": 1,
+      "likes": 0
+    },
+    {
+      "job_id": "20261203_131825",
+      "youtube_id": "yOknylXnj2Y",
+      "title": "What Would Happen If Gravity Doubled? #shorts",
+      "topic": "What would happen if the Earth's gravity doubled right now?",
+      "format": "short",
+      "series": "classic",
+      "duration": 49.7,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "What would happen if the Earth's gravity doubled right now? Every bone in your body instantly snaps under your own weight!"
+        },
+        {
+          "start": 6.9,
+          "narration": "Your legs buckle, your spine compresses into dust, and you are pinned instantly to the floor unable to even lift a finger."
+        },
+        {
+          "start": 14.4,
+          "narration": "Outside, things get infinitely worse as the world's oceans immediately flatten out into terrifying, miles-wide walls of rushing water."
+        },
+        {
+          "start": 23.22,
+          "narration": "Skyscrapers groan and shatter under their own doubled mass, collapsing into apocalyptic piles of twisted concrete and steel."
+        },
+        {
+          "start": 31.52,
+          "narration": "Atmospheric pressure skyrockets too, making every single breath feel like inhaling molten lead through a tiny straw."
+        },
+        {
+          "start": 39.04,
+          "narration": "The Earth's core heats up from the crushing pressure, turning the planet into a ticking time bomb."
+        },
+        {
+          "start": 44.57,
+          "narration": "You wanted a heavier workout, but what would happen if the Earth's gravity doubled right now?"
+        }
+      ],
+      "uploaded_at": "2026-12-03T13:25:37.542327+00:00",
+      "publish_at": "2026-12-03T18:00:00+00:00",
+      "publish_hour_et": 13,
+      "first_comment": "Could you survive standing up if gravity doubled right now? Yes or no? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-18T19:26:56.693597+00:00",
-      "notes": [
-        "Deliver the central visual hook within the first 2 seconds (e.g., show immediate catastrophic outcome) without setup or channel intros.",
-        "Incorporate visual pattern interrupts (fast zoom-ins, graphic pop-ups, sound effects) every 3 to 5 seconds to hold passive attention.",
-        "Avoid disclaimers, preamble, or lengthy scientific explanations; jump straight into the consequence.",
-        "Build open loops mid-script (e.g., 'But the dynamic changes entirely when...') to drive full video completion."
-      ],
-      "reason": "The target mix calls for approximately 33% long-form content (1 long video for every 2-3 shorts). Since three short videos have been published since the last long video, the next upload should be a long format video to maintain the intended testing strategy."
-    },
     {
       "date": "2026-11-18T21:50:55.388449+00:00",
       "notes": [
@@ -1818,12 +1895,21 @@
         "Use frequent pattern interrupts (sound effects, visual scale changes) to boost average view percentage, building on the success of high-retention animal superpower shorts."
       ],
       "reason": "The channel currently has 9 subscribers and Shorts drive virtually all channel reach (175 avg views vs 2 avg views for Longs). Following the 80/20 strategy for a small channel, Shorts remain the essential engine for early growth before allocating more effort to long-form content."
+    },
+    {
+      "date": "2026-12-03T13:19:12.937637+00:00",
+      "notes": [
+        "Cut the preamble completely: avoid lengthy setup sentences like 'Minute one: you spot lunch across the room' because data shows immediate drop-offs around seconds 4 to 8.",
+        "Make the opening hook punchy and instantly physical—lead directly with the extreme consequence (e.g., your neck snapping or body turning to glass) in the very first 2 seconds.",
+        "Repeat the high-performing biological superpower theme ('Chameleon', 'Tardigrade') but accelerate the pacing of the narrative right after the hook to prevent mid-video retention bleed."
+      ],
+      "reason": "Shorts consistently dominate the channel's reach (averaging 172 views compared to 2 for long-form), and with the channel in early-stage growth, Shorts remain the mandatory format to build initial subscribers before pushing long-form content."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 19,
-      "avg_views": 175
+      "count": 20,
+      "avg_views": 172
     },
     "long": {
       "count": 4,
@@ -1831,47 +1917,47 @@
     }
   },
   "publish_slots_et": [
+    13,
     15
   ],
   "topic_insights": [
-    "Extreme human endurance and survival challenges ('Stayed Underwater For 30 Days', '30 Days In Darkness') generate peak reach and strong overall retention.",
-    "Biomechanical animal superpower hypotheticals ('Eagle Vision' at 77.3% retention, 'Tardigrade' at 75.0%) reliably maintain high audience retention.",
-    "Abstract or impersonal environmental hypotheticals ('Friction Disappeared', 'Earth Stopped') fail to generate initial clicks or interest compared to personal, bodily scenarios.",
-    "Challenge and Adventure series significantly outperform Curiosity and Classic themes.",
-    "Shorts continue to drive virtually all channel reach (175 avg views vs. 2 avg views for Longs), making Shorts the mandatory engine for early subscriber growth."
+    "Biomechanical animal superpower hypotheticals ('Chameleon Tongue' with 252 views, 'Eagle Vision' at 77.3% retention) drive the highest overall volume and initial click-through rates.",
+    "Personal bodily transformation scenarios heavily outperform abstract environmental hypotheticals, generating immediate audience engagement.",
+    "Challenge and Adventure series significantly outperform Curiosity and Classic themes in overall reach and retention.",
+    "Shorts continue to drive virtually all channel reach (172 avg views vs. 2 avg views for Longs), making Shorts the mandatory engine for early subscriber growth."
   ],
   "strategy": {
-    "daily_target": 1,
+    "daily_target": 2,
     "long_share": 0.2,
     "focus_notes": [
-      "Priorizar 'Superpoderes Animales de Impacto y Fuerza Cinética': Explotar habilidades animales de ataque, velocidad o impacto físico (ej. la patada del mantis o la fuerza del chimpancé) y descartar rasgos estáticos o pasivos (camaleón, gecko), ya que los datos demuestran que atraen clics y suscriptores.",
-      "Lanzar Videos Largos (3-5 min) sobre 'Transformaciones Extremas del Cuerpo': Estructurar los videos largos requeridos para la monetización en formato de experimentos cronológicos (ej. '30 días comiendo comida rápida', '7 días sin agua'), mostrando la degradación física de Max día a día para sumar las 8.000 horas de reproducción.",
-      "Variar Estructuras Narrativas para Proteger la Monetización: Evitar patrones de guion idénticos alternando entre 3 formatos (línea de tiempo cronológica, escala de peligro por niveles de 1 a 5, y simulación de supervivencia interactiva) para garantizar valor añadido frente a las políticas de contenido repetitivo de YouTube.",
-      "Humanizar y Dar Más Personalidad a Max: Utilizar al personaje Max con reacciones cómicas, comentarios en voz alta y transformaciones visuales exageradas para que el canal no parezca una granja de contenido masivo automatizada."
+      "Doblar la apuesta en 'Superpoderes Animales de Impacto y Fuerza Cinética' (ej. tiburón martillo, abeja asesina, gorila) y vetar rasgos pasivos de bajo rendimiento como el gecko o el camaleón.",
+      "Lanzar el primer video largo de 3-5 minutos usando la estructura de niveles de peligro (Ej: '¿Qué pasaría si sobrevivieras 7 días en la Antártida sin ropa? Nivel 1 al 5') para cumplir con las 8,000 horas sin repetir el formato cronológico.",
+      "Variar los ganchos visuales de los Shorts incorporando a Max experimentando el dolor o la transformación física en el segundo 1, alejándose de las preguntas estáticas.",
+      "Detener la producción de temas abstractos o de cultura pop (ej. física de GTA 6, fricción global) que arrojaron cero visualizaciones, enfocándose exclusivamente en anatomía humana y biología extrema."
     ],
-    "cadence_changed_at": "2026-11-23T22:38:50.354424+00:00",
-    "cadence_reason": "se mantiene en 1/día (mediana de vistas 2 vs 9)",
+    "cadence_changed_at": "2026-12-03T13:18:25.982248+00:00",
+    "cadence_reason": "sube a 2/día: la mediana de vistas por video se sostuvo (43 vs 6 la semana anterior), así que más volumen = más alcance",
     "long_share_reason": "canal chico (9 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
       "subs": 9,
       "watch_hours_365d": 0.0,
-      "shorts_views_90d": 3115,
-      "total_views": 3232,
-      "video_count": 23,
+      "shorts_views_90d": 3199,
+      "total_views": 3444,
+      "video_count": 24,
       "long_minutes_28d": 1.0,
-      "shorts_views_28d": 3115
+      "shorts_views_28d": 3199
     },
     "pace": {
-      "views_day": 120.3,
+      "views_day": 123.5,
       "subs_day": 0.5,
       "long_hours_day": 0.0,
-      "shorts_views_day": 111,
+      "shorts_views_day": 114,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.001
     },
-    "last_run": "2026-12-02T08:54:39.645392+00:00",
-    "experiment": "Comparar dos estructuras en videos largos: formato 'Línea de Tiempo Día a Día' frente a 'Escala de Gravedad (Nivel 1 al 5)'. Mediremos el éxito observando cuál logra un porcentaje promedio visto superior al 50% y genera más de 15 horas de reproducción acumuladas en sus primeros 7 días.",
-    "summary_es": "Vemos que los Shorts sobre fuerza extrema y hábitos del cuerpo están trayendo las primeras vistas y suscriptores, pero las horas en videos largos siguen en cero. Esta semana vamos a lanzar videos largos de 3 a 5 minutos enfocados en transformaciones de 30 días con Max para empezar a sumar las 8.000 horas necesarias para monetizar. También vamos a variar los formatos de guion para asegurar que YouTube no nos rechace la monetización por contenido repetitivo."
+    "last_run": "2026-12-03T13:18:25.982248+00:00",
+    "experiment": "Probar un gancho interactivo de elección rápida en un Short de superpoderes (ej: '¿Elegirías la fuerza de una hormiga o la velocidad de una cucaracha?') y medir si la retención en el segundo 5 supera el promedio actual del 37% para validar mayor engagement inicial.",
+    "summary_es": "Che, venimos creciendo de a poco con los cortos de animales fuertes como el camarón mantis, pero los temas abstractos pincharon y todavía nos falta arrancar con los videos largos para sumar horas. Para la próxima semana vamos a explotar los superpoderes de impacto y lanzar nuestro primer video largo estructurado por niveles de peligro para ganarle al algoritmo y evitar que nos marquen como contenido repetitivo."
   },
   "growth_history": [
     {
@@ -2035,6 +2121,15 @@
       "views_day": 120.3,
       "daily_target": 1,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-03",
+      "subs": 9,
+      "watch_hours_365d": 0.0,
+      "shorts_views_90d": 3199,
+      "views_day": 123.5,
+      "daily_target": 2,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -2049,8 +2144,8 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-02",
-    "images": 6,
+    "date": "2026-12-03",
+    "images": 7,
     "exhausted": false
   },
   "series_stats": {
@@ -2059,8 +2154,8 @@
       "avg_views": 21
     },
     "challenge": {
-      "count": 4,
-      "avg_views": 22
+      "count": 5,
+      "avg_views": 69
     },
     "curiosity": {
       "count": 5,
@@ -2080,5 +2175,6 @@
     "classic": "PLFrw1F30jgfo",
     "curiosity": "PLTvtBZK6cdQA"
   },
-  "slot_explored_at": 12
+  "slot_explored_at": 24,
+  "slot_exploring": 13
 }
