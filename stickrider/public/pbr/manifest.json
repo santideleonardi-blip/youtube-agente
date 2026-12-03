@@ -1,0 +1,95 @@
+{
+ "license": "CC0 (Poly Haven, polyhaven.com)",
+ "textures": {
+  "cobble": {
+   "slug": "cobblestone_floor_01",
+   "diff": "2k",
+   "nor": "2k",
+   "rough": "2k"
+  },
+  "grass": {
+   "slug": "sparse_grass",
+   "diff": "2k",
+   "nor": "2k",
+   "rough": "2k"
+  },
+  "dirt": {
+   "slug": "dirt",
+   "diff": "2k",
+   "nor": "2k",
+   "rough": "2k"
+  },
+  "sand": {
+   "slug": "aerial_beach_01",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "snow": {
+   "slug": "snow_02",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "planks": {
+   "slug": "wood_floor_deck",
+   "diff": "2k",
+   "nor": "2k",
+   "rough": "2k"
+  },
+  "floor": {
+   "slug": "wood_floor",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "castle": {
+   "slug": "castle_wall_slates",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "plaster": {
+   "slug": "painted_plaster_wall",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "brick": {
+   "slug": "red_brick_03",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "roof": {
+   "slug": "roof_tiles",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "asphalt": {
+   "slug": "asphalt_02",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "rock": {
+   "slug": "rock_wall",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  },
+  "wood": {
+   "slug": "wood_table_001",
+   "diff": "1k",
+   "nor": "1k",
+   "rough": "1k"
+  }
+ },
+ "hdri": {
+  "day": "kloofendal_48d_partly_cloudy_puresky",
+  "golden": "kloofendal_misty_morning_puresky",
+  "night": "kloppenheim_02_puresky",
+  "interior": "brown_photostudio_02"
+ }
+}
