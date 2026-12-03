@@ -1,0 +1,19 @@
+name: StickRider — probar Facebook
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install requests
+      - name: Probar la página (sube un borrador y lo borra)
+        env:
+          FB_PAGE_ID: ${{ secrets.SR_FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.SR_FB_PAGE_TOKEN }}
+        run: python -u stickrider/tools/fb_test.py
