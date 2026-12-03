@@ -10,13 +10,11 @@ import requests
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "py"))
 import facebook  # noqa: E402
 
-page, tok = os.environ["FB_PAGE_ID"].strip(), os.environ["FB_PAGE_TOKEN"].strip()
+tok = os.environ["FB_PAGE_TOKEN"].strip()
+page = facebook.page_id(tok)
 G = facebook.GRAPH
 me = requests.get(f"{G}/me", params={"fields": "id,name", "access_token": tok}, timeout=60).json()
-print("[fb-test] el token es de:", me, "| id cargado en SR_FB_PAGE_ID tiene", len(page.strip()), "caracteres;",
-      "coincide con el token" if me.get("id") == page.strip() else "NO coincide con el dueño del token")
-acc = requests.get(f"{G}/me/accounts", params={"fields": "id,name", "access_token": tok}, timeout=60).json()
-print("[fb-test] páginas que ve el token:", acc.get("data", acc))
+print("[fb-test] el token es de:", me)
 info = requests.get(f"{G}/{page}", params={"fields": "id,name,followers_count", "access_token": tok}, timeout=60).json()
 print("[fb-test] página:", info)
 if "error" in info:

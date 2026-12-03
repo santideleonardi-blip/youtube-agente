@@ -15,7 +15,15 @@ GRAPH = f"https://graph.facebook.com/{API}"
 
 
 def enabled():
-    return bool(os.getenv("FB_PAGE_ID") and os.getenv("FB_PAGE_TOKEN"))
+    return bool(os.getenv("FB_PAGE_TOKEN"))
+
+
+def page_id(tok):
+    """El id de la página sale del propio token de página (/me). Así no importa si SR_FB_PAGE_ID quedó mal."""
+    me = requests.get(f"{GRAPH}/me", params={"fields": "id,name", "access_token": tok}, timeout=60).json()
+    if me.get("id"):
+        return me["id"]
+    return (os.getenv("FB_PAGE_ID") or "").strip()
 
 
 def description(script, yt_channel):
@@ -36,7 +44,8 @@ def _post(url, **data):
 
 def publish_reel(video, script, publish_at=None, yt_channel=""):
     """Sube el video como reel. publish_at: datetime UTC (se programa) o None (se publica ya). Devuelve el id."""
-    page, tok = os.environ["FB_PAGE_ID"], os.environ["FB_PAGE_TOKEN"]
+    tok = os.environ["FB_PAGE_TOKEN"].strip()
+    page = page_id(tok)
     start = _post(f"{GRAPH}/{page}/video_reels", upload_phase="start", access_token=tok)
     vid = start["video_id"]
     size = os.path.getsize(video)
