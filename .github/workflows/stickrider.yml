@@ -219,6 +219,8 @@ jobs:
           KOKORO_DIR: models
           SR_SCRIPT: ${{ github.event_name == 'workflow_dispatch' && inputs.script || '' }}
           SR_REPLACE: ${{ github.event_name == 'workflow_dispatch' && inputs.replace_id || '' }}
+          FB_PAGE_ID: ${{ secrets.SR_FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.SR_FB_PAGE_TOKEN }}
           SR_STAGE: finish
           SR_JOB: ${{ needs.prepare.outputs.job }}
         timeout-minutes: 310

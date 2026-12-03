@@ -199,6 +199,15 @@ def main():
     else:
         state["videos"].append(rec)
     save_state(state)
+    # ---- Facebook (03/12): el mismo video como reel, a la misma hora, invitando a seguir el canal de YouTube ----
+    import facebook
+    if facebook.enabled() and not old:
+        try:
+            when = dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
+            rec["facebook_id"] = facebook.publish_reel(video, script, when, facebook.yt_channel_url())
+            save_state(state)
+        except Exception as e:  # noqa: BLE001
+            print(f"[facebook] ⚠️ no pude subir el reel: {str(e)[:300]}")
 
 
 if __name__ == "__main__":
