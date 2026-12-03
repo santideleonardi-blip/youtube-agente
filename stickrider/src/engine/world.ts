@@ -1,6 +1,7 @@
 // StickRider generic world: sky, sun, every set (sets.ts), props and the cast, posed per frame from the spec.
 // Lighting, cards, ink and lens are the look engine of the MIT "claude-animated-shorts" (Mr omi), reused as is.
 import * as THREE from "three";
+import { REAL, REAL_LIGHT, realSkies } from "./real";
 import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, Outfit, FrontOpts, SideOpts, Expr, INK } from "./toon";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
@@ -136,6 +137,7 @@ export class World {
   private props = new THREE.Group(); private propKey = "";
   // StickRider 26/11: cielo de noche (estrellas + luna) y partículas de ambiente (nieve, arena, polvo dorado)
   private stars!: THREE.Points; private moon!: THREE.Mesh; private parts!: THREE.Points; private partMat!: THREE.PointsMaterial;
+  private skies: Record<string, THREE.Texture> | null = null;
   private sunDir = new THREE.Vector3(); private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere();
 
   constructor(private spec: Spec) {
@@ -159,6 +161,8 @@ export class World {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: this.cloudMaps.day[i % 4], color: new THREE.Color(1.1, 1.1, 1.1), transparent: true, depthWrite: false, fog: false }));
       m.layers.set(NOINK); m.userData.k = i; this.clouds.push(m); R.add(m);
     }
+    REAL.on = spec.look === "real";   // 03/12: mundo con materiales reales y cielo HDRI (personajes siguen dibujados)
+    if (REAL.on) this.skies = realSkies();
     buildSets(R);
     R.add(this.props);
     const dot = (soft: number) => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d")!;
@@ -243,6 +247,19 @@ export class World {
       }
     }
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar; scene.fog = this.fog; scene.background = null;
+    if (this.skies) {
+      // mundo real: el cielo de verdad ilumina, se refleja y se ve de fondo; la niebla solo para la distancia
+      const RL = REAL_LIGHT[s.light], sky = this.skies[s.light];
+      scene.environment = s.set === "room" ? this.skies.interior : sky; scene.environmentIntensity = RL.env;
+      scene.background = sky; scene.backgroundIntensity = RL.bg; scene.backgroundBlurriness = 0;
+      const yaw = Math.atan2(this.sunDir.x, this.sunDir.z);
+      scene.backgroundRotation.set(0, yaw, 0); scene.environmentRotation.set(0, yaw, 0);
+      this.sky.visible = false; this.stars.visible = false; this.moon.visible = false;
+      for (const m of this.clouds) m.visible = false;
+      this.sun.intensity = RL.sun; this.hemi.intensity = RL.hemi;
+      this.fog.near = Math.max(60, L.fogNear * 2.5); this.fog.far = Math.max(700, L.fogFar * 2.5);
+      this.sun.shadow.radius = 4; this.sun.shadow.blurSamples = 16;
+    }
     for (const m of this.clouds) {
       const i = m.userData.k as number, a = (i / 10) * Math.PI * 2 + 0.3 + t * 0.004, d = 620 + (i % 3) * 60, w = 130 + (i % 4) * 30;
       m.position.set(cam.position.x + Math.cos(a) * d, 120 + (i % 4) * 38, cam.position.z + Math.sin(a) * d); m.scale.set(w, w / 2, 1);

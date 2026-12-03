@@ -23,6 +23,13 @@ Todo se dibuja con código (three.js dentro de Remotion): sin IA de video, grati
 `world.ts` (cielo, luz day/golden/night, personajes y efectos), `Short.tsx` (post: tinta → desenfoque → bloom → tone
 map → grade). Basado en el motor MIT de Mr omi / Crea con LuisPa (`claude-animated-shorts`, `shorts-animados-claude`).
 
+## Mundo real (03/12)
+`spec.look = "real"` (por defecto; `SR_LOOK=toon` vuelve al mundo dibujado): el decorado usa texturas y cielos de verdad
+de Poly Haven (CC0, en `public/pbr/`, se bajan con el workflow "StickRider — bajar texturas"), con luz física y el
+cielo HDRI como fondo e iluminación; los personajes siguen siendo dibujos planos (`src/engine/real.ts`).
+Además: tiempos exactos por palabra (Kokoro con la salida "duration"), cámara a la palabra (`punch`), subtítulos de
+1-2 palabras, efectos de sonido (`py/foley.py`) y `data/aprendizaje.md` (lo que Santi opina de cada video).
+
 ## Secrets de GitHub
 `SR_YT_CLIENT_ID`, `SR_YT_CLIENT_SECRET`, `SR_YT_REFRESH_TOKEN` (canal StickRider, proyecto de Google Cloud propio,
 con `python auth_setup.py client_secret.json`) y `SR_GEMINI_API_KEY` (si falta, usa `GEMINI_API_KEY`).

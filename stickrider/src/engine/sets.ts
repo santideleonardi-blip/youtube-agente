@@ -496,8 +496,8 @@ export const buildSets = (root: THREE.Object3D) => {
   {
     const [ox, oz] = ORIGIN.desert;
     ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.sand, 5);
-    for (let k = 0; k < 8; k++) b.add(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(25 + r() * 30, 5 + r() * 6, 20 + r() * 20).translate(ox + (r() - 0.5) * 260, -0.3, oz - 40 - r() * 200), m.sand);
-    for (const [px, pz, sz] of [[-60, -200, 70], [30, -260, 90], [110, -230, 50]]) b.add(new THREE.ConeGeometry(sz, sz * 0.8, 4).rotateY(Math.PI / 4).translate(ox + px, sz * 0.4 - 0.5, oz + pz), m.sand);
+    for (let k = 0; k < 8; k++) b.add(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(25 + r() * 30, 5 + r() * 6, 20 + r() * 20).translate(ox + (r() - 0.5) * 260, -0.3, oz - 40 - r() * 200), lam("sandDune", () => ({ map: (m.sand as THREE.MeshLambertMaterial).map ?? undefined })));
+    for (const [px, pz, sz] of [[-60, -200, 70], [30, -260, 90], [110, -230, 50]]) b.add(new THREE.ConeGeometry(sz, sz * 0.8, 4).rotateY(Math.PI / 4).translate(ox + px, sz * 0.4 - 0.5, oz + pz), lam("pyramidStone", () => ({ map: (m.sand as THREE.MeshLambertMaterial).map ?? undefined })));
     for (let k = 0; k < 10; k++) b.add(new THREE.DodecahedronGeometry(0.6 + r() * 1.4).translate(ox + (r() - 0.5) * 60, 0.3, oz - 8 - r() * 40), m.rock);
   }
   // ---------- snow: snowy plain, pine forest, mountains ----------

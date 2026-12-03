@@ -2,6 +2,7 @@
 // (chains, rails), and the town on both banks: gabled houses with painted facades, church, mill + chimneys, quay,
 // hills and CC0 Kenney props (trees, lanterns, stalls, hedges).
 import * as THREE from "three";
+import { REAL, realMaterial } from "./real";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 const D0 = 0;
 import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD } from "./paint";
@@ -23,7 +24,8 @@ export const lam = (key: string, make: () => THREE.MeshLambertMaterialParameters
       const c = twoTone(new THREE.MeshPhongMaterial({ color: "#7a8490", specular: "#6c727b", shininess: 30 }));
       CHAIN_MATS.add(c);
       m = c as unknown as THREE.MeshLambertMaterial;
-    } else m = twoTone(new THREE.MeshLambertMaterial(make()));
+    } else if (REAL.on) m = realMaterial(key, make()) as unknown as THREE.MeshLambertMaterial;   // 03/12: mundo real
+    else m = twoTone(new THREE.MeshLambertMaterial(make()));
     mats.set(key, m);
   }
   return m;
@@ -39,7 +41,8 @@ const toLambert = (m: THREE.Material) => {
   if (!l) {
     const s = m as THREE.MeshStandardMaterial;
     const col = m.name === "leafsGreen" ? GREENS[lamOf.size % 3] : RECOLOR[m.name];
-    l = twoTone(new THREE.MeshLambertMaterial({ color: col ? new THREE.Color(col) : s.color?.clone() ?? new THREE.Color("#ffffff"), map: s.map ?? null, side: s.side, alphaTest: s.alphaTest }));
+    const pr = { color: col ? new THREE.Color(col) : s.color?.clone() ?? new THREE.Color("#ffffff"), map: s.map ?? null, side: s.side, alphaTest: s.alphaTest };
+    l = REAL.on ? realMaterial("glb_" + m.name, pr) as unknown as THREE.MeshLambertMaterial : twoTone(new THREE.MeshLambertMaterial(pr));
     lamOf.set(m.uuid, l);
   }
   return l;

@@ -15,3 +15,5 @@ Agregar una línea nueva cada vez que Santi opine de un video (lo que le gustó 
 - 02/12: un animal que salía como un hombrecito (la cerda del juicio). Si un animal es personaje, va con su look de animal.
 - 03/12: no tiene que haber un protagonista fijo del canal. Cada historia tiene sus propios personajes.
 - 03/12: más movimiento de cámara con lo que se dice: que la cámara vaya a la cara del que se asusta y al objeto que se nombra (campo "punch").
+- 03/12: la calidad que quiere es la de los canales grandes del nicho: personajes dibujados (como los nuestros) dentro de un mundo 3D que parece real (pasto, piedra, madera, autos y cielo de verdad, luz suave). Desde el 03/12 el motor usa materiales y cielos reales (spec.look = "real").
+- 03/12: subtítulos grandes de una o dos palabras, blancos con borde negro, abajo del centro.

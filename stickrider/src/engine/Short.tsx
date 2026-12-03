@@ -67,16 +67,17 @@ const Inner: React.FC<{ i: number; spec: Spec; lead: number }> = ({ i, spec, lea
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
   }), [camera, scene]);
+  const real = spec.look === "real";   // 03/12: en el mundo real no hay tinta en el decorado
   const post = useMemo(() => (
     <EffectComposer multisampling={4}>
-      <primitive object={fx.ink} dispose={null} />
+      {real ? null : <primitive object={fx.ink} dispose={null} />}
       <primitive object={fx.lens.pre} dispose={null} />
       <primitive object={fx.lens.main} dispose={null} />
       <primitive object={fx.bloom} dispose={null} />
       <primitive object={fx.tone} dispose={null} />
       <primitive object={fx.grade} dispose={null} />
     </EffectComposer>
-  ), [fx]);
+  ), [fx, real]);
   const s = spec.shots[i];
   const cam = camera as THREE.PerspectiveCamera;
   const target = world.update(s, f, cam, scene);

@@ -4,6 +4,7 @@ Gramática de cámara medida en la referencia: casi sin cortes. Las líneas segu
 continua y la cámara se mueve en ráfagas cortas (ease-out) al comienzo de cada línea; cambiar de lugar = fundido.
 """
 import math
+import os
 import re
 
 FPS = 30
@@ -352,7 +353,7 @@ def build(script, timings, total_s):
             t = w["w"]
             em = bool(pw and _norm(t) == pw) or (i, _norm(t)) in punches or any(c.isdigit() for c in t) or t.endswith("!")
             words.append({"a": round(w["a"] * FPS), "b": round(w["b"] * FPS), "t": t, "em": em})
-    spec = {"title": script["title"], "fps": FPS, "total": total, "shots": shots, "captions": captions, "flash": flash,
+    spec = {"look": os.getenv("SR_LOOK") or "real", "title": script["title"], "fps": FPS, "total": total, "shots": shots, "captions": captions, "flash": flash,
             "subs": subtitle_groups(words), "sfx": sorted(sfx, key=lambda e: e["f"])}
     print(f"[director] {len(shots)} tomas, {total} cuadros ({total / FPS:.1f}s), {len(captions)} títulos, "
           f"{len(punches)} golpes de cámara, {len(spec['subs'])} subtítulos, {len(sfx)} sonidos")

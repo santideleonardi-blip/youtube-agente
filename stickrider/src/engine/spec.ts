@@ -50,7 +50,7 @@ export type ShotSpec = {
 export type Caption = { a: number; b: number; text: string };
 /** 03/12: subtítulos palabra por palabra (1-2 palabras por grupo, em = palabra resaltada) */
 export type Sub = { a: number; b: number; t: string[]; em: boolean[] };
-export type Spec = { title: string; fps: number; total: number; shots: ShotSpec[]; flash?: number[]; captions?: Caption[]; subs?: Sub[] };
+export type Spec = { look?: "real" | "toon"; title: string; fps: number; total: number; shots: ShotSpec[]; flash?: number[]; captions?: Caption[]; subs?: Sub[] };
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
