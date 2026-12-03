@@ -55,16 +55,44 @@ def add_outro(script):
         "props": [], "fx": "none", "caption": ""})
 
 
+def _gh_out(**kw):
+    """Valores para los siguientes jobs del workflow (render en paralelo)."""
+    path = os.getenv("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a") as f:
+            for k, v in kw.items():
+                f.write(f"{k}={v}\n")
+    print("[stickrider]", " ".join(f"{k}={v}" for k, v in kw.items()))
+
+
+def render_part():
+    """SR_STAGE=render: esta máquina renderiza solo su parte de los tramos (SR_PART de SR_PARTS)."""
+    wd = os.path.join(OUT, os.environ["SR_JOB"])
+    with open(os.path.join(wd, "spec.json")) as f:
+        spec = json.load(f)
+    k, n = int(os.environ["SR_PART"]), int(os.environ["SR_PARTS"])
+    mine = render.parts(spec, n, int(os.getenv("SR_CHUNK", render.CHUNK)))[k]
+    t0 = time.time()
+    print(f"[render] parte {k + 1}/{n}: tramos {mine}")
+    if mine:
+        render.render(spec, os.path.join(wd, "render"), float(os.getenv("SR_SCALE", "1")), only=set(mine))
+    print(f"[render] parte {k + 1}/{n} lista en {(time.time() - t0) / 60:.1f} min")
+
+
 def main():
     t0 = time.time()
+    stage = os.getenv("SR_STAGE", "all")   # all | prepare | render | finish (03/12: render en paralelo)
+    if stage == "render":
+        return render_part()
     dry = os.getenv("DRY_RUN") == "1"
     state = load_state()
     if os.getenv("GITHUB_EVENT_NAME") == "schedule" and not dry:
         now = dt.datetime.now(dt.timezone.utc)
         pend = [v for v in state.get("videos", []) if v.get("publish_at")
                 and dt.datetime.fromisoformat(v["publish_at"].replace("Z", "+00:00")) > now]
-        if pend:  # hay varias corridas programadas por día (por si GitHub atrasa una): si ya hay un video esperando, no hago otro
+        if pend and stage != "finish":  # hay varias corridas programadas por día (por si GitHub atrasa una): si ya hay un video esperando, no hago otro
             print(f"[stickrider] ya hay un video programado ({pend[-1]['publish_at']}): no hago otro")
+            _gh_out(skip=1)
             return
     try:
         publish.refresh_stats(state)
@@ -107,12 +135,22 @@ def main():
         json.dump(script, f, indent=1, ensure_ascii=False)
     # ---- voz, director, sonido ----
     wav = os.path.join(wd, "voice.wav")
-    timings, total_s = voice.speak([l["text"] for l in script["lines"]], wav)
-    spec = director.build(script, timings, total_s)
-    with open(os.path.join(wd, "spec.json"), "w") as f:
-        json.dump(spec, f, indent=1)
     mix = os.path.join(wd, "mix.wav")
-    sound.mix(wav, spec, script["mood"], abs(hash(script["story_key"])) % 10_000, mix)
+    if stage == "finish" and os.path.exists(os.path.join(wd, "spec.json")) and os.path.exists(mix):
+        with open(os.path.join(wd, "spec.json")) as f:   # ya lo hizo el job "prepare"
+            spec = json.load(f)
+        total_s = spec["total"] / spec["fps"]
+    else:
+        timings, total_s = voice.speak([l["text"] for l in script["lines"]], wav)
+        spec = director.build(script, timings, total_s)
+        with open(os.path.join(wd, "spec.json"), "w") as f:
+            json.dump(spec, f, indent=1)
+        sound.mix(wav, spec, script["mood"], abs(hash(script["story_key"])) % 10_000, mix)
+    if stage == "prepare":
+        n = int(os.getenv("SR_PARTS", "1"))
+        busy = [p for p in render.parts(spec, n, int(os.getenv("SR_CHUNK", render.CHUNK))) if p]
+        _gh_out(skip=0, job=job, parts=json.dumps(list(range(len(busy)))), nparts=len(busy))
+        return
     # ---- render ----
     segs = render.render(spec, os.path.join(wd, "render"), float(os.getenv("SR_SCALE", "1")))
     video = os.path.join(OUT, f"stickrider_{job}.mp4")

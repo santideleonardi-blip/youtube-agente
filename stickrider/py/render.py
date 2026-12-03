@@ -32,24 +32,48 @@ def _frames(path):
     return int(r.stdout.strip().strip(",") or 0)
 
 
-def render(spec, wd, scale=1.0):
-    os.makedirs(wd, exist_ok=True)
-    srv = bundle(wd)
-    shots = spec["shots"]
-    segs = []  # (path, frames, xfade_in)
+def plan(spec, chunk=CHUNK):
+    """Los tramos a renderizar: [(toma, inicio, fin, fundido de entrada)]."""
+    shots, out = spec["shots"], []
     for i, sh in enumerate(shots):
         xin = sh.get("xfade", 0) if i > 0 else 0
         xout = shots[i + 1].get("xfade", 0) if i + 1 < len(shots) else 0
         s0, s1 = sh["a"] - xin // 2, sh["b"] + (xout - xout // 2)
-        props = os.path.join(wd, f"props_{i:02d}.json")
-        with open(props, "w") as f:
-            json.dump({"spec": spec, "onlyShot": i, "lead": LEAD}, f)
-        start = s0
-        first = True
-        while start < s1:
-            end = min(s1, start + CHUNK)
-            out = os.path.join(wd, f"shot_{i:02d}_{start:05d}.mp4")
+        n = max(1, round((s1 - s0) / chunk))          # tramos parejos (ninguno queda muy corto)
+        cuts = [s0 + (s1 - s0) * j // n for j in range(n + 1)]
+        for j in range(n):
+            out.append((i, cuts[j], cuts[j + 1], xin if j == 0 else 0))
+    return out
+
+
+def parts(spec, n, chunk):
+    """Reparte los tramos entre n máquinas (03/12: render en paralelo en GitHub). Devuelve lista de listas de índices."""
+    pl = plan(spec, chunk)
+    order = sorted(range(len(pl)), key=lambda k: -(pl[k][2] - pl[k][1]))
+    load, out = [0] * n, [[] for _ in range(n)]
+    for k in order:
+        j = load.index(min(load))
+        out[j].append(k); load[j] += pl[k][2] - pl[k][1] + 40   # +40: arranque de Chrome y calentamiento
+    return out
+
+
+def render(spec, wd, scale=1.0, only=None, chunk=None):
+    """Renderiza los tramos (todos, o solo los índices de `only`). Los que ya existen completos no se repiten."""
+    os.makedirs(wd, exist_ok=True)
+    chunk = chunk or int(os.getenv("SR_CHUNK", CHUNK))
+    pl = plan(spec, chunk)
+    todo = [k for k in range(len(pl)) if only is None or k in only]
+    srv = None
+    segs = []  # (path, frames, xfade_in)
+    for k, (i, start, end, xin) in enumerate(pl):
+        out = os.path.join(wd, f"shot_{i:02d}_{start:05d}.mp4")
+        if k in todo:
+            props = os.path.join(wd, f"props_{i:02d}.json")
+            if not os.path.exists(props):
+                with open(props, "w") as f:
+                    json.dump({"spec": spec, "onlyShot": i, "lead": LEAD}, f)
             if not (os.path.exists(out) and _frames(out) == end - start + WARM):
+                srv = srv or bundle(wd)
                 tmp = out + ".tmp.mp4"
                 cmd = ["npx", "remotion", "render", srv, "Short", tmp, f"--props={props}",
                        f"--frames={start - WARM + LEAD}-{end - 1 + LEAD}", f"--scale={scale}", "--codec=h264", "--crf=16",
@@ -68,9 +92,7 @@ def render(spec, wd, scale=1.0):
                             raise
                         print(f"[render] falló el tramo, reintento ({intento + 2}/3)", flush=True)
                 os.replace(tmp, out)
-            segs.append((out, end - start, xin if first else 0))
-            first = False
-            start = end
+        segs.append((out, end - start, xin))
     return segs
 
 
