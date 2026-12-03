@@ -35,15 +35,17 @@ HDRI = {
     "interior": ["brown_photostudio_02", "lebombo", "small_empty_room_1", "artist_workshop"],
 }
 
-# modelos 3D (glTF, 1k): árboles y arbustos reales. rol: ([nombres a probar], [palabras para buscar])
+# vegetación real: los modelos de Poly Haven tienen millones de polígonos (no entran en el render por software), así
+# que de cada uno se bajan SOLO sus texturas de hojas / corteza / pasto (1k) a public/pbr/veg/ y el motor arma sus
+# propios árboles livianos (tronco + racimos de hojas recortadas) con esas fotos. rol: [nombres a probar]
 MODELS = {
-    "tree_a": (["island_tree_01", "tree_small_02", "island_tree_02"], ["tree"]),
-    "tree_b": (["island_tree_02", "island_tree_03", "jacaranda_tree"], ["tree"]),
-    "pine": (["fir_tree_01", "pine_tree_01", "fir_sapling", "pine_sapling_small"], ["pine", "fir"]),
-    "bush": (["shrub_01", "shrub_02", "searsia_lucida", "shrub_04"], ["shrub", "bush"]),
-    "grass": (["grass_medium_01", "grass_medium_02", "grass_bermuda_01"], ["grass"]),
+    "tree": ["island_tree_01", "tree_small_02", "island_tree_02"],
+    "tree2": ["tree_small_02", "island_tree_03", "jacaranda_tree"],
+    "pine": ["fir_tree_01", "pine_tree_01", "fir_sapling_medium"],
+    "bush": ["shrub_01", "shrub_02", "wild_rooibos_bush"],
+    "grass": ["grass_medium_01", "grass_medium_02", "grass_bermuda_01"],
 }
-
+VEG_WORDS = ("leaf", "leaves", "bark", "trunk", "twig", "branch", "needle", "grass", "foliage", "shrub", "atlas")
 
 def get(url):
     req = urllib.request.Request(url, headers=UA)
@@ -95,36 +97,36 @@ def main():
             f.write(get(node["hdr"]["url"]))
         man["hdri"][role] = slug
         print(f"[pbr] cielo {role}: {slug}")
-    # modelos
+    # vegetación: solo texturas
     md = json.loads(get("https://api.polyhaven.com/assets?t=models"))
-    man["catalog_models"] = {k: {"cat": v.get("categories"), "tags": v.get("tags"), "poly": v.get("polycount")}
-                             for k, v in md.items() if any(w in k for w in ("tree", "shrub", "bush", "plant", "grass", "fern", "pine", "fir", "rock", "boulder", "car", "lamp", "lantern", "candle"))}
-    man["models"] = {}
+    man["veg"] = {}
+    vdir = os.path.join(OUT, "veg")
+    os.makedirs(vdir, exist_ok=True)
     used = set()
-    for role, (names, words) in MODELS.items():
-        slug = pick({k: 1 for k in md if k not in used}, names, words)
+    for role, names in MODELS.items():
+        slug = next((n for n in names if n in md and n not in used), None)
         if not slug:
-            print(f"[pbr] modelo {role}: no encontré"); continue
+            print(f"[pbr] veg {role}: no encontré"); continue
         used.add(slug)
         try:
             files = json.loads(get(f"https://api.polyhaven.com/files/{slug}"))
             node = files["gltf"].get("1k") or next(iter(files["gltf"].values()))
-            g = node["gltf"]
-            dst = os.path.join(OUT, "models", role)
-            os.makedirs(dst, exist_ok=True)
-            with open(os.path.join(dst, "model.gltf"), "wb") as f:
-                f.write(get(g["url"]))
-            for rel, inc in g.get("include", {}).items():
-                fp = os.path.join(dst, rel)
-                os.makedirs(os.path.dirname(fp), exist_ok=True)
-                with open(fp, "wb") as f:
-                    f.write(get(inc["url"]))
-            # el .gltf referencia los archivos por su nombre original: lo dejamos tal cual (mismas rutas relativas)
-            info = json.loads(get(f"https://api.polyhaven.com/info/{slug}"))
-            man["models"][role] = {"slug": slug, "polycount": info.get("polycount"), "dimensions": info.get("dimensions")}
-            print(f"[pbr] modelo {role}: {slug} {man['models'][role]}")
+            inc = node["gltf"].get("include", {})
+            got = []
+            for rel, f in inc.items():
+                base = os.path.basename(rel).lower()
+                if not base.endswith((".jpg", ".png")) or not any(w in base for w in VEG_WORDS):
+                    continue
+                if not any(t in base for t in ("diff", "alpha", "nor_gl", "rough", "opacity", "color")):
+                    continue
+                out = f"{role}__{base}"
+                with open(os.path.join(vdir, out), "wb") as fh:
+                    fh.write(get(f["url"]))
+                got.append(out)
+            man["veg"][role] = {"slug": slug, "all": sorted(os.path.basename(r) for r in inc), "got": got}
+            print(f"[pbr] veg {role}: {slug} -> {got}")
         except Exception as e:  # noqa: BLE001
-            print(f"[pbr] modelo {role}: {slug} falló: {e}")
+            print(f"[pbr] veg {role}: {slug} falló: {e}")
     with open(os.path.join(OUT, "manifest.json"), "w") as f:
         json.dump(man, f, indent=1)
     total = sum(os.path.getsize(os.path.join(d, x)) for d, _, fs in os.walk(OUT) for x in fs) / 1e6
