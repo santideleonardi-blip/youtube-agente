@@ -1548,7 +1548,7 @@
       "publish_hour_et": 15,
       "first_comment": "Would you risk breaking your neck for a flying burger? Yes or no? 👇",
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
-      "views": 252,
+      "views": 249,
       "likes": 5,
       "avg_view_pct": 34.8,
       "subs_gained": 0,
@@ -1658,7 +1658,7 @@
       "publish_hour_et": 15,
       "first_comment": "Could you survive 3 days without sleep, let alone 30? Drop your guess below! 🧠",
       "comment_id": "UgyF-lZ8XAzmpVOr0D14AaABAg",
-      "views": 1,
+      "views": 2,
       "likes": 0
     },
     {
@@ -1702,19 +1702,52 @@
       "uploaded_at": "2026-12-03T13:25:37.542327+00:00",
       "publish_at": "2026-12-03T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "Could you survive standing up if gravity doubled right now? Yes or no? 👇"
+      "first_comment": "Could you survive standing up if gravity doubled right now? Yes or no? 👇",
+      "comment_id": "UgxP-bZGQf-yj1q0dXp4AaABAg",
+      "views": 1,
+      "likes": 0
+    },
+    {
+      "job_id": "20261203_192904",
+      "youtube_id": "K5lrWDhGoJQ",
+      "title": "What Would Happen If You Ate Only Ghost Peppers? #shorts",
+      "topic": "What would happen if Max ate only extremely spicy ghost peppers for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 38.89,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you ate only ghost peppers for thirty days, your tongue would literally melt off on day one!"
+        },
+        {
+          "start": 5.6,
+          "narration": "Hour twenty-four: pure capsaicin floods your stomach, burning a hole straight through your gut lining while you sweat fire."
+        },
+        {
+          "start": 12.84,
+          "narration": "But the absolute worst nightmare happens on day ten, when your digestive tract stages a total mutiny!"
+        },
+        {
+          "start": 19.64,
+          "narration": "By day twenty, your taste buds are permanently dead, and every single meal feels like swallowing liquid hot lava."
+        },
+        {
+          "start": 27.14,
+          "narration": "Day thirty arrives, and your body turns into a human flamethrower. But that is not even the final surprise!"
+        },
+        {
+          "start": 33.94,
+          "narration": "You survive, but your spice tolerance is shattered forever. Think you could handle it?"
+        }
+      ],
+      "uploaded_at": "2026-12-03T19:36:27.020740+00:00",
+      "publish_at": "2026-12-04T18:00:00+00:00",
+      "publish_hour_et": 13,
+      "first_comment": "Could you survive eating just ONE ghost pepper? Yes or no? 🔥"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-18T21:50:55.388449+00:00",
-      "notes": [
-        "Trim the hook down: viewers are dropping off around the 4-to-5-second mark during the initial premise of the flea jump.",
-        "Deliver the core visual or answer faster in the first 2 seconds; avoid repeating the long question setup.",
-        "Repeat the success formula of high-impact biological superpower comparisons (like the Mantis Shrimp and Flea jumps) while cutting preamble."
-      ],
-      "reason": "The growth strategist target mix requires approximately 33% long-form content (1 out of every 3 videos) during this testing phase to gather balanced performance data across formats, despite current short-form view momentum."
-    },
     {
       "date": "2026-11-19T00:16:37.454527+00:00",
       "notes": [
@@ -1904,12 +1937,22 @@
         "Repeat the high-performing biological superpower theme ('Chameleon', 'Tardigrade') but accelerate the pacing of the narrative right after the hook to prevent mid-video retention bleed."
       ],
       "reason": "Shorts consistently dominate the channel's reach (averaging 172 views compared to 2 for long-form), and with the channel in early-stage growth, Shorts remain the mandatory format to build initial subscribers before pushing long-form content."
+    },
+    {
+      "date": "2026-12-03T19:29:05.158653+00:00",
+      "notes": [
+        "Hook viewers within the first 2 seconds with immediate visual impact (e.g., direct shot of the physical transformation occurring) rather than background setup.",
+        "Use open loops every 10-15 seconds (e.g., 'But the worst part happens at day 10...') to maintain viewer curiosity through the middle section.",
+        "Include rapid pattern interrupts (zoom-ins, sound effects, dynamic screen shakes) every 4-5 seconds to prevent scrolling.",
+        "Focus script concepts on immediate sensory/body experiences ('What happens to your eyes/stomach/muscles') over passive observations."
+      ],
+      "reason": "Shorts generate virtually all channel reach (164 avg views vs 2 avg views on Longs) and are essential for accumulating initial subscribers at this 9-subscriber stage before long-form discovery activates."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 20,
-      "avg_views": 172
+      "count": 21,
+      "avg_views": 164
     },
     "long": {
       "count": 4,
@@ -1921,10 +1964,10 @@
     15
   ],
   "topic_insights": [
-    "Biomechanical animal superpower hypotheticals ('Chameleon Tongue' with 252 views, 'Eagle Vision' at 77.3% retention) drive the highest overall volume and initial click-through rates.",
-    "Personal bodily transformation scenarios heavily outperform abstract environmental hypotheticals, generating immediate audience engagement.",
-    "Challenge and Adventure series significantly outperform Curiosity and Classic themes in overall reach and retention.",
-    "Shorts continue to drive virtually all channel reach (172 avg views vs. 2 avg views for Longs), making Shorts the mandatory engine for early subscriber growth."
+    "Biomechanical animal superpower hypotheticals ('Chameleon Tongue' with 249 views, 'Eagle Vision' with 77.3% retention) consistently outperform abstract physics topics.",
+    "Personal bodily transformation and survival scenarios ('Stayed Underwater 30 Days') heavily outperform macro-environmental hypotheticals ('Earth Stopped', 'Friction Disappeared').",
+    "The 'Challenge' series generates dramatically higher audience reach (68 avg views) compared to 'Curiosity' (4 avg views) and 'Classic' (5 avg views).",
+    "Shorts remain the sole driver of top-of-funnel discovery (164 avg views vs 2 avg views for Longs), making them essential for testing concepts before committing to long format."
   ],
   "strategy": {
     "daily_target": 2,
@@ -2145,7 +2188,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-03",
-    "images": 7,
+    "images": 13,
     "exhausted": false
   },
   "series_stats": {
@@ -2155,7 +2198,7 @@
     },
     "challenge": {
       "count": 5,
-      "avg_views": 69
+      "avg_views": 68
     },
     "curiosity": {
       "count": 5,
