@@ -3,7 +3,7 @@
 // hills and CC0 Kenney props (trees, lanterns, stalls, hedges).
 import * as THREE from "three";
 import { REAL, realMaterial } from "./real";
-import { realTree, realBush } from "./veg";
+import { realTree, realBush, realPine } from "./veg";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 const D0 = 0;
 import { brick, rng, ctex, rep, facadeHD, roofHD, stoneHD } from "./paint";
@@ -439,6 +439,7 @@ export const prop = (b: Batch, kit: Kit, name: string, x: number, y: number, z: 
     const d = Math.hypot(x, z);
     if (REAL.on && vk !== "hedge") {   // mundo real: árboles y arbustos con hojas y corteza de verdad (veg.ts)
       if (vk === "bush") realBush(b, x, y, z, h, x * 92.7 + z * 31.3);
+      else if (vk === "cone") realPine(b, x, y, z, h, x * 92.7 + z * 31.3 + yaw * 1000, false, d > 200);   // 04/12: abeto real
       else realTree(b, x, y, z, h, x * 92.7 + z * 31.3 + yaw * 1000, vk === "tall" || vk === "cone" ? "tall" : vk === "fat" ? "fat" : "round", d > 200);
       return;
     }

@@ -140,3 +140,91 @@ export const realBush = (b: Batch, x: number, y: number, z: number, h: number, s
     card(b, m, p, c, h * 0.75 * (0.8 + r() * 0.4), r);
   }
 };
+
+// ---------------- pinos / abetos (StickRider 04/12, mejora diaria) ----------------
+// Antes: tres conos verdes lisos. Ahora: tronco con corteza de abeto escaneada + pisos de ramas; cada rama es un
+// cuadrado con la textura de una rama de abeto (public/pbr/veg/pinespray_*.png, tools/make_pine.py) que sale del
+// tronco y cae un poco, más un segundo cuadrado cruzado para que tenga volumen. Con nieve: la cara de arriba de las
+// ramas lleva nieve acumulada.
+const pineMat = (v: "a" | "b" | "snow", tint: string) => {
+  const key = "pine" + v + tint;
+  let m = mats.get(key);
+  if (!m) {
+    const map = tex(`pinespray_${v}.png`, true);
+    const s = new THREE.MeshStandardMaterial({ map, alphaTest: 0.3, side: THREE.DoubleSide, roughness: 1, metalness: 0 });
+    const tc = new THREE.Color(tint); s.color.setRGB(tc.r, tc.g, tc.b, THREE.SRGBColorSpace);
+    s.envMapIntensity = 1.1;
+    s.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\n normal *= faceDirection;\n#endif");
+    };
+    s.customProgramCacheKey = () => "leafcard";
+    s.userData.depth = new THREE.MeshDepthMaterial({ map, alphaTest: 0.3, depthPacking: THREE.RGBADepthPacking });
+    m = s; mats.set(key, m);
+  }
+  return m;
+};
+const firBarkMat = () => {
+  let m = mats.get("firbark");
+  if (!m) {
+    const d = tex("pine__fir_tree_01_bark_diff_1k.jpg", true).clone(), n = tex("pine__fir_tree_01_bark_nor_gl_1k.jpg", false).clone();
+    d.repeat.set(1, 4); n.repeat.set(1, 4); d.needsUpdate = n.needsUpdate = true;
+    m = new THREE.MeshStandardMaterial({ map: d, normalMap: n, color: "#a89888", roughness: 0.95, metalness: 0 });
+    mats.set("firbark", m);
+  }
+  return m;
+};
+
+/** una rama: cuadrado que arranca en el tronco (a) y va en la dirección u (largo L); w = eje del ancho.
+ *  La textura tiene el tallo en v = 0.5 y la base en u = 0. Normales: hacia afuera del árbol y arriba. */
+const branchCard = (b: Batch, mat: THREE.Material, a: THREE.Vector3, u: THREE.Vector3, w: THREE.Vector3, L: number, axis: THREE.Vector3) => {
+  const half = w.clone().multiplyScalar(L / 2), tip = a.clone().addScaledVector(u, L);
+  const P = [a.clone().sub(half), tip.clone().sub(half), tip.clone().add(half), a.clone().add(half)];
+  const UV = [[0, 0], [1, 0], [1, 1], [0, 1]];
+  const pos: number[] = [], nor: number[] = [], uv: number[] = [];
+  for (const i of [0, 1, 2, 0, 2, 3]) {
+    const p = P[i]; pos.push(p.x, p.y, p.z);
+    const out = V(p.x - axis.x, 0, p.z - axis.z).normalize().multiplyScalar(0.8).add(V(0, 0.6, 0)).normalize();
+    nor.push(out.x, out.y, out.z); uv.push(UV[i][0], UV[i][1]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  b.add(g, mat);
+};
+
+/** abeto: base en (x, y, z), alto h. snow = ramas con nieve arriba. far = más liviano (lejos de cámara) */
+export const realPine = (b: Batch, x: number, y: number, z: number, h: number, seed: number, snow = false, far = false) => {
+  const r = rng(Math.abs(Math.floor(seed * 6151)) % 200000 + 7);
+  const axis = V(x, y, z);
+  const tint = ["#ffffff", "#eef4ea", "#f4f0e2"][Math.floor(r() * 3)];
+  const mA = pineMat("a", tint), mB = pineMat("b", tint), mS = snow ? pineMat("snow", tint) : null;
+  // tronco: se ve abajo, entre las ramas bajas
+  const tr = 0.035 * h;
+  const g = new THREE.CylinderGeometry(tr * 0.25, tr, h * 0.95, 8, 1, true).translate(x, y + h * 0.475 - 0.1, z);
+  b.add(g, firBarkMat());
+  const R0 = h * 0.34, tiers = far ? 10 : 13, y0 = h * 0.16;
+  for (let i = 0; i < tiers; i++) {
+    const t = i / (tiers - 1), yy = y + y0 + (h * 0.97 - y0) * t;
+    const L = R0 * Math.pow(1 - t * 0.92, 1.05) * (0.9 + r() * 0.2) + h * 0.03;
+    const n = Math.max(5, Math.round((far ? 8 : 10) - t * 4)), off = r() * 6.28;
+    for (let k = 0; k < n; k++) {
+      const ang = off + (k / n) * 6.28 + (r() - 0.5) * 0.4;
+      const droop = 0.18 + 0.35 * (1 - t) + (r() - 0.5) * 0.12;          // las de abajo caen más
+      const dir = V(Math.cos(ang) * Math.cos(droop), -Math.sin(droop), Math.sin(ang) * Math.cos(droop));
+      const side = V(-Math.sin(ang), 0, Math.cos(ang));                     // ancho de la rama, horizontal
+      const a = V(x, yy, z).addScaledVector(dir, tr * 0.5);
+      const top = mS && r() < 0.85 ? mS : r() < 0.5 ? mA : mB;
+      branchCard(b, top, a, dir, side, L, axis);
+      {   // segundo cuadrado, inclinado: volumen (la rama no es una hoja de papel)
+        const tilt = side.clone().applyAxisAngle(dir, 1.0 * (r() < 0.5 ? 1 : -1));
+        branchCard(b, r() < 0.5 ? mA : mB, a.clone().add(V(0, -L * 0.04, 0)), dir, tilt, L * 0.85, axis);
+      }
+    }
+  }
+  // punta: dos ramitas cruzadas hacia arriba
+  for (const s of [0, Math.PI / 2]) {
+    const up = V(0, 1, 0), wv = V(Math.cos(s), 0, Math.sin(s));
+    branchCard(b, mS ?? mA, V(x, y + h * 0.9, z), up, wv, h * 0.14, axis);
+  }
+};

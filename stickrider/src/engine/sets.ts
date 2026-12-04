@@ -6,7 +6,7 @@ import { Batch, lam, house, boxGeo, quad, V } from "./build";
 import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./paint";
 import type { SetName, PropSpec } from "./spec";
 import { REAL } from "./real";
-import { realTree } from "./veg";
+import { realTree, realPine } from "./veg";
 
 export const ORIGIN: Record<SetName, [number, number]> = {
   street: [0, 0], square: [700, 0], road: [1400, 0], shrine: [2100, 0], field: [2800, 0], council: [700, 0],
@@ -79,7 +79,8 @@ const building = (b: Batch, x: number, z: number, w: number, d: number, h: numbe
   b.add(boxGeo(V(x - w / 2, 0, z - d / 2), V(x + w / 2, h, z + d / 2)), m);
   b.add(boxGeo(V(x - w / 2 - 0.2, h, z - d / 2 - 0.2), V(x + w / 2 + 0.2, h + 0.5, z + d / 2 + 0.2)), lam("roofTrim", () => ({ color: "#6a6470" })));
 };
-const pine = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number, snow: boolean) => {
+const pine = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number, snow: boolean, far = false) => {
+  if (REAL.on) { realPine(b, x, 0, z, h, x * 17.3 + z * 5.1, snow, far); return; }   // 04/12: abeto real
   b.add(new THREE.CylinderGeometry(0.15, 0.22, h * 0.25, 6).translate(x, h * 0.125, z), m.wood);
   for (let k = 0; k < 3; k++) b.add(new THREE.ConeGeometry(h * (0.32 - k * 0.07), h * 0.4, 8).translate(x, h * (0.35 + k * 0.2), z), k === 2 && snow ? m.snow : m.pine);
 };
@@ -90,7 +91,78 @@ const tree = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number
   b.add(new THREE.SphereGeometry(h * 0.3, 12, 9).scale(1, 1.15, 1).translate(x, h * 0.68, z), m.leaf[k % 3]);
   b.add(new THREE.SphereGeometry(h * 0.2, 10, 8).translate(x + h * 0.15, h * 0.85, z - h * 0.05), m.leaf[(k + 1) % 3]);
 };
+// 04/12 (mejora diaria): montañas de verdad para el look "real". Antes eran conos lisos de 7 caras; ahora una malla
+// con crestas y valles (ruido), laderas cóncavas, la cima corrida del centro y una capa de nieve que baja más por
+// las canaletas y tiene el borde irregular. La roca usa la textura real triplanar (real.ts, clave "rock").
+const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vnoise = (x: number, y: number) => {
+  const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+  const a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+};
+const fbm = (x: number, y: number, o = 5) => { let s = 0, a = 0.5, f = 1; for (let i = 0; i < o; i++) { s += a * vnoise(x * f, y * f); a *= 0.5; f *= 2.03; } return s; };
+const realMountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: number, h: number) => {
+  const NR = 34, NS = 72, sd = (x * 0.37 + z * 0.11) % 97;
+  const px = (hash(sd, 1) - 0.5) * r * 0.3, pz = (hash(sd, 2) - 0.5) * r * 0.2;   // cima corrida
+  const P: THREE.Vector3[][] = [], snowL: number[] = [];
+  for (let j = 0; j <= NS; j++) {
+    const a = (j / NS) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+    // crestas: el radio varía con el ángulo (aristas que bajan de la cima)
+    const ridge = 0.75 + 0.5 * fbm(ca * 1.6 + sd, sa * 1.6 + sd, 4) + 0.18 * Math.abs(Math.sin(a * 3 + sd));
+    snowL[j] = 0.56 + 0.16 * fbm(ca * 2.5 + 40 + sd, sa * 2.5, 3);
+    const col: THREE.Vector3[] = [];
+    for (let i = 0; i <= NR; i++) {
+      const t = i / NR;                                   // 0 = cima, 1 = base
+      const rr = r * ridge * Math.pow(t, 0.9);
+      let y = h * Math.pow(1 - t, 1.35);
+      const gx = ca * rr, gz = sa * rr;
+      // relieve: ruido "crestado" (1 - |2n - 1|) da aristas filosas y canaletas, más fuerte a media ladera
+      const rn = 1 - Math.abs(2 * fbm(gx / r * 2.2 + sd, gz / r * 2.2, 6) - 1);
+      const fine = fbm(gx / r * 9 + 7, gz / r * 9 + sd, 4) - 0.5;
+      const k = Math.sin(Math.PI * Math.min(1, t * 1.4));
+      y += h * k * (0.26 * (rn - 0.6) + 0.07 * fine);
+      col.push(V(x + gx + px * (1 - t), y - 2, z + gz + pz * (1 - t)));
+    }
+    P.push(col);
+  }
+  // normales suaves: malla con índices para calcularlas, después se copian a cada triángulo (roca y nieve)
+  const grid = new THREE.BufferGeometry(), gp: number[] = [], gi: number[] = [], id = (j: number, i: number) => j * (NR + 1) + i;
+  for (let j = 0; j <= NS; j++) for (let i = 0; i <= NR; i++) gp.push(P[j][i].x, P[j][i].y, P[j][i].z);
+  for (let j = 0; j < NS; j++) for (let i = 0; i < NR; i++) gi.push(id(j, i), id(j + 1, i + 1), id(j + 1, i), id(j, i), id(j, i + 1), id(j + 1, i + 1));
+  grid.setAttribute("position", new THREE.Float32BufferAttribute(gp, 3)); grid.setIndex(gi); grid.computeVertexNormals();
+  const GN = grid.getAttribute("normal") as THREE.BufferAttribute;
+  // la costura (j = 0 y j = NS son el mismo borde): promedio para que no se vea una línea
+  for (let i = 0; i <= NR; i++) {
+    const a = id(0, i), c = id(NS, i), n = V(GN.getX(a) + GN.getX(c), GN.getY(a) + GN.getY(c), GN.getZ(a) + GN.getZ(c)).normalize();
+    GN.setXYZ(a, n.x, n.y, n.z); GN.setXYZ(c, n.x, n.y, n.z);
+  }
+  const rock = { p: [] as number[], n: [] as number[] }, snow = { p: [] as number[], n: [] as number[] };
+  const put = (o: typeof rock, j: number, i: number, lift = 0) => {
+    const v = P[j][i], k = id(j, i), nx = GN.getX(k), ny = GN.getY(k), nz = GN.getZ(k);
+    o.p.push(v.x + nx * lift, v.y + ny * lift, v.z + nz * lift); o.n.push(nx, ny, nz);
+  };
+  const quadAt = (o: typeof rock, j: number, i: number, lift = 0) => {
+    for (const [jj, ii] of [[j, i], [j + 1, i + 1], [j + 1, i], [j, i], [j, i + 1], [j + 1, i + 1]]) put(o, jj, ii, lift);
+  };
+  for (let j = 0; j < NS; j++) for (let i = 0; i < NR; i++) {
+    quadAt(rock, j, i);
+    // nieve: arriba de la línea de nieve (con ruido) y donde la ladera no es un paredón; un poco despegada de la roca
+    const line = h * snowL[j] - 2, avg = (P[j][i].y + P[j][i + 1].y + P[j + 1][i].y + P[j + 1][i + 1].y) / 4;
+    const flat = GN.getY(id(j, i));
+    if (avg > line - (flat - 0.5) * h * 0.25) quadAt(snow, j, i, r * 0.004);
+  }
+  for (const [o, mat] of [[rock, m.rock], [snow, m.snow]] as const) {
+    if (!o.p.length) continue;
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(o.p, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(o.n, 3));
+    const uv = new Float32Array((o.p.length / 3) * 2);
+    for (let k = 0; k < o.p.length / 3; k++) { uv[k * 2] = o.p[k * 3] / 20; uv[k * 2 + 1] = o.p[k * 3 + 1] / 20; }
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    b.add(g, mat);
+  }
+};
 const mountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: number, h: number) => {
+  if (REAL.on) { realMountain(b, m, x, z, r, h); return; }
   b.add(new THREE.ConeGeometry(r, h, 7).translate(x, h / 2 - 2, z), m.rock);
   b.add(new THREE.ConeGeometry(r * 0.32, h * 0.32, 7).translate(x, h - h * 0.16 - 2 + 0.05, z), m.snow);
 };
@@ -507,7 +579,7 @@ export const buildSets = (root: THREE.Object3D) => {
   {
     const [ox, oz] = ORIGIN.snow;
     ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.snowG, 5);
-    for (let k = 0; k < 50; k++) { const x = ox + (r() - 0.5) * 140, z = oz - 12 - r() * 120; if (Math.abs(x - ox) < 6 && z > oz - 30) continue; pine(b, m, x, z, 6 + r() * 6, true); }
+    for (let k = 0; k < 50; k++) { const x = ox + (r() - 0.5) * 140, z = oz - 12 - r() * 120; if (Math.abs(x - ox) < 6 && z > oz - 30) continue; pine(b, m, x, z, 6 + r() * 6, true, z < oz - 70); }
     mountain(b, m, ox - 70, oz - 280, 120, 200); mountain(b, m, ox + 90, oz - 320, 130, 230);
   }
   // ---------- room: an interior 12 x 10 m, window on the back wall, door, open to +z ----------
