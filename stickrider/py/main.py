@@ -40,11 +40,23 @@ def save_state(st):
 OUTRO = "Dale like y síguenos: cada día, una historia real que parece inventada."  # pedido de Santi 01/12: frase fija
 
 
+QUESTIONS = ["¿Tú qué hubieras hecho en su lugar?", "¿De qué lado hubieras estado tú?", "¿Tú lo hubieras creído?"]
+
+
 def add_outro(script):
-    """Cierre fijo después del remate: pedir like y seguir al canal (los personajes saludan a cámara)."""
+    """Cierre: una pregunta al espectador para que comente (04/12) y después la frase fija pidiendo like y seguir
+    al canal (pedido de Santi 01/12; los personajes saludan a cámara)."""
     if any("síguenos" in l["text"].lower() for l in script["lines"]):
         return
     last = script["lines"][-1]
+    q = script.get("question") or QUESTIONS[len(script.get("story_key", "")) % len(QUESTIONS)]
+    script["question"] = q
+    looking = [{"id": o["id"], "act": "stand", "expr": "smile", "enter": False} for o in last["on_screen"][:3]]
+    script["lines"].append({
+        "text": q, "set": last["set"], "light": last["light"], "shot": "close" if looking else "wide",
+        "focus": looking[0]["id"] if looking else "crowd", "on_screen": looking,
+        "crowd": {"size": "none", "act": "stand", "expr": "neutral", "looks": []},
+        "props": [], "fx": "none", "caption": ""})
     on = [{"id": o["id"], "act": "wave", "expr": "smile", "enter": False} for o in last["on_screen"][:3]]
     if not on and script["cast"]:
         on = [{"id": script["cast"][0]["id"], "act": "wave", "expr": "smile", "enter": False}]
@@ -98,6 +110,12 @@ def main():
         publish.refresh_stats(state)
     except Exception as e:  # noqa: BLE001
         print(f"[estadísticas] no pude actualizar: {str(e)[:200]}")
+    if stage in ("all", "finish") and not dry:   # solo el job que guarda la memoria (si no, comentaría dos veces)
+        try:
+            publish.post_pending_comments(state)
+            save_state(state)
+        except Exception as e:  # noqa: BLE001
+            print(f"[publicador] comentarios: {str(e)[:200]}")
     job = os.getenv("SR_JOB") or dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M")
     wd = os.path.join(OUT, job)
     os.makedirs(wd, exist_ok=True)
@@ -176,7 +194,8 @@ def main():
     # ---- subir ----
     rec = {"date": dt.date.today().isoformat(), "story_key": script["story_key"], "title": script["title"],
            "hook": script["lines"][0]["text"], "mood": script["mood"], "seconds": round(total_s, 1),
-           "era": script.get("era", "")}
+           "era": script.get("era", ""), "series": script.get("series", ""), "question": script.get("question", ""),
+           "first_comment": script.get("first_comment") or script.get("question", "")}
     if dry or not os.getenv("YT_REFRESH_TOKEN"):
         print("[publicador] DRY_RUN o sin credenciales de StickRider: no subo")
         return

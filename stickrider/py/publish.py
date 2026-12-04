@@ -31,7 +31,10 @@ def upload(video, script, state, thumb=None, at=None):
     title = script["title"][:95]
     if "#shorts" not in title.lower() and len(title) < 88:
         title = f"{title} #shorts"
-    desc = script.get("description", "").strip() + "\n\n#shorts #historia #historiasreales #curiosidades #stickrider"
+    name, tag = _series(script)
+    desc = (script.get("description", "").strip() + (f"\n\nSerie: {name}" if name else "")
+            + (f"\n{script['question']} Te leo en los comentarios 👇" if script.get("question") else "")
+            + f"\n\n{tag + ' ' if tag else ''}#shorts #historia #historiasreales #curiosidades #stickrider")
     t = at or next_slot(state)
     body = {
         "snippet": {"title": title, "description": desc[:4900], "tags": script.get("tags", [])[:15], "categoryId": "27",
@@ -51,7 +54,60 @@ def upload(video, script, state, thumb=None, at=None):
             print("[publicador] portada propia puesta")
         except Exception as e:  # noqa: BLE001
             print(f"[publicador] YouTube no aceptó la portada ({str(e)[:200]}): queda la que elige YouTube")
+    if name:
+        try:
+            add_to_series(resp["id"], script["series"], state)
+        except Exception as e:  # noqa: BLE001
+            print(f"[publicador] no pude agregarlo a la lista de la serie: {str(e)[:200]}")
     return resp["id"], t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _series(script):
+    from writer import SERIES
+    return SERIES.get(script.get("series") or "", ("", ""))
+
+
+def add_to_series(vid, code, state):
+    """Cada serie tiene su lista de reproducción pública (se crea la primera vez; el id queda en state.json)."""
+    from common.youtube_auth import youtube
+    from writer import SERIES
+    yt = youtube()
+    lists = state.setdefault("playlists", {})
+    if code not in lists:
+        name = SERIES[code][0]
+        pl = yt.playlists().insert(part="snippet,status", body={
+            "snippet": {"title": f"{name} | Historias reales", "defaultLanguage": "es",
+                        "description": f"{name}: historias reales que parecen inventadas. Un Short nuevo cada día en StickRider."},
+            "status": {"privacyStatus": "public"}}).execute()
+        lists[code] = pl["id"]
+        print(f"[publicador] lista nueva: {name} ({pl['id']})")
+    yt.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": lists[code],
+                              "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+    print(f"[publicador] agregado a la lista de la serie {code}")
+
+
+def post_pending_comments(state, now=None):
+    """Cuando el video ya es público, el canal deja el primer comentario con una pregunta (más comentarios = más
+    interacción). Mientras está programado (privado) YouTube no deja comentar. Hasta 3 intentos por video."""
+    from common.youtube_auth import youtube
+    now = now or dt.datetime.now(dt.timezone.utc)
+    yt = None
+    for v in state.get("videos", []):
+        text = (v.get("first_comment") or "").strip()
+        if not text or v.get("comment_id") or not v.get("youtube_id") or v.get("comment_tries", 0) >= 3:
+            continue
+        live = v.get("publish_at")
+        if not live or dt.datetime.fromisoformat(live.replace("Z", "+00:00")) > now:
+            continue
+        try:
+            yt = yt or youtube()
+            res = yt.commentThreads().insert(part="snippet", body={"snippet": {
+                "videoId": v["youtube_id"], "topLevelComment": {"snippet": {"textOriginal": text[:500]}}}}).execute()
+            v["comment_id"] = res.get("id")
+            print(f"[publicador] comentario publicado en {v['youtube_id']}: {text}")
+        except Exception as e:  # noqa: BLE001
+            v["comment_tries"] = v.get("comment_tries", 0) + 1
+            print(f"[publicador] no pude comentar en {v['youtube_id']}: {str(e)[:200]}")
 
 
 def remove(vid):

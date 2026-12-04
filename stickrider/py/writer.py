@@ -53,6 +53,16 @@ def animal_of(*names):
 ACTS = ["stand", "walk", "dance", "wave", "cheer", "sit", "fall", "play"]
 EXPRS = ["neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed", "pained",
          "smile", "smile_closed", "yawn"]
+# 04/12: series fijas (videos de la misma familia comparten palabras: YouTube los recomienda juntos)
+SERIES = {
+    "juicios": ("Juicios absurdos", "#JuiciosAbsurdos"),
+    "guerras": ("Guerras absurdas", "#GuerrasAbsurdas"),
+    "inventos": ("Inventos por accidente", "#InventosPorAccidente"),
+    "enganos": ("Engaños históricos", "#EngañosHistóricos"),
+    "locuras": ("Locuras de la historia", "#LocurasDeLaHistoria"),
+    "animales": ("Animales que hicieron historia", "#AnimalesEnLaHistoria"),
+    "desastres": ("Desastres absurdos", "#DesastresAbsurdos"),
+}
 SHOTS = ["wide", "medium", "close", "low", "crowd", "aerial"]
 PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock"]
 FX = ["none", "burst", "stars", "puff", "splash"]
@@ -336,6 +346,9 @@ JSON format:
  "title": "en español, máx. 70 caracteres, genera curiosidad, sin mentir, sin hashtags",
  "description": "2-3 oraciones en español + 'Fuentes:' con 1-3 fuentes de la investigación (la URL si la hay; si no, el nombre del artículo, p. ej. 'Wikipedia: Tulipomanía'). Nunca inventes URLs.",
  "tags": ["8-12 tags en español"], "mood": "jig",
+ "series": "the SERIES code this story belongs to ({"|".join(SERIES)}): {"; ".join(f"{k} = {v[0]}" for k, v in SERIES.items())}. Use "locuras" only if no other fits.",
+ "question": "UNA pregunta de opinión en español, máx. 12 palabras, que el narrador le hace al espectador al final para que responda en los comentarios (elegir un bando, qué hubiera hecho, a quién culpa). Ej.: '¿Tú la hubieras declarado culpable?'. Nada de '¿Te gustó?'",
+ "first_comment": "el primer comentario del canal debajo del video: otra pregunta corta y divertida para responder (máx. 120 caracteres, 0-1 emoji, sin links, sin pedir suscripción). Ej.: '¿Culpable o inocente? 👇'",
  "cast": [{{"id": "anna", "look": "townswoman", "v": 1}}],
  "lines": [
   {{"text": "línea hablada en español", "set": "street", "light": "day", "shot": "wide", "focus": "anna or crowd",
@@ -397,7 +410,8 @@ Read the draft OUT LOUD in your head, line by line, as that viewer, and fix ever
    the line, also after you rewrite it); sfx only on physical events (bell, knock, coins, crash, boing), 1-3 times.
 7b. BACKGROUND = ERA: every "set" must look like the era and the story (kings/queens/nobles/knights -> castle;
    cowboys/sheriffs/gold rush -> western; Egypt -> desert; 1900s-today -> city/room). Fix any set that doesn't fit.
-8. Title: makes people curious without lying, max 70 characters.
+8. Title: makes people curious without lying, max 70 characters. Keep "series", and make "question" a real
+   opinion question (pick a side / what would you do / who is to blame) and "first_comment" a short question too.
 Allowed values for the beats (keep using ONLY these codes): sets {sets}; light day|golden|night;
 shot {shots}; looks {looks}; acts {acts}; expressions {exprs}; props {props}; fx {fx}; mood {moods};
 sfx {sfx}.
@@ -408,7 +422,7 @@ DRAFT:
 {lessons}
 
 Return the FULL improved short as JSON in exactly the same format as the draft: the SAME top-level keys
-(story_key, era, cover, title, description, tags, mood, cast, lines), not wrapped inside another object."""
+(story_key, era, cover, title, description, tags, mood, series, question, first_comment, cast, lines), not wrapped inside another object."""
 
 
 _YEAR_START = re.compile(r"^\s*(en\s+(el\s+año\s+|el\s+)?(mil|dos\s+mil|\d{3,4}|el\s+siglo|los\s+años|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))[^,]*,)\s*", re.I)
@@ -503,4 +517,16 @@ def validate(s):
         "cover": " ".join(str(s.get("cover") or s.get("title") or "").split())[:48],
         "tags": [str(t)[:40] for t in s.get("tags", [])][:12], "mood": _pick(s.get("mood"), MOODS, "playful"),
         "cast": cast, "lines": lines, "era": era,
+        "series": _pick(s.get("series"), list(SERIES), "locuras"),
+        "question": _question(s.get("question")),
+        "first_comment": " ".join(str(s.get("first_comment") or "").split())[:200],
     }
+
+
+def _question(q):
+    """La pregunta del final (04/12, para que comenten): una sola oración corta con signos de pregunta."""
+    q = " ".join(str(q or "").split()).strip()
+    if not q or len(q.split()) > 16:
+        return ""
+    q = q.rstrip("?").lstrip("¿")
+    return f"¿{q[0].upper()}{q[1:]}?"
