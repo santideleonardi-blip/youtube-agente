@@ -1767,8 +1767,9 @@
       "publish_at": "2026-12-04T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive eating just ONE ghost pepper? Yes or no? 🔥",
-      "views": 0,
-      "likes": 0
+      "views": 2,
+      "likes": 0,
+      "comment_id": "Ugy05xSZUabTtOrn82V4AaABAg"
     },
     {
       "job_id": "20261204_110131",
@@ -1811,20 +1812,55 @@
       "uploaded_at": "2026-12-04T11:23:14.544953+00:00",
       "publish_at": "2026-12-04T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "What plastic item would you miss the absolute most if it vanished today? 👇"
+      "first_comment": "What plastic item would you miss the absolute most if it vanished today? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261204_194219",
+      "youtube_id": "uBSbecurUtA",
+      "title": "What Would Happen If You Fell Into A Volcano? #shorts",
+      "topic": "What would happen if you fell into a volcano?",
+      "format": "short",
+      "series": "adventure",
+      "duration": 51.14,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you fell into an active volcano, your body wouldn't sink—you’d slap onto solid rock and instantly ignite."
+        },
+        {
+          "start": 7.0,
+          "narration": "Because molten lava is heavy as asphalt, you float right on top. But the real horror begins three seconds later."
+        },
+        {
+          "start": 14.5,
+          "narration": "The intense surface heat boils all the water inside your body into superheated steam at lightning speed."
+        },
+        {
+          "start": 21.23,
+          "narration": "That expanding steam builds insane pressure beneath your skin until your own fluids detonate like a mini grenade!"
+        },
+        {
+          "start": 28.53,
+          "narration": "Meanwhile, your organic fats instantly ignite, turning your floating torso into a roaring, jet-fueled biological campfire."
+        },
+        {
+          "start": 36.83,
+          "narration": "Gas pockets trapping oxygen around you trigger small lava geysers, blasting you right back toward the crater rim!"
+        },
+        {
+          "start": 44.13,
+          "narration": "Crawling out crispy but alive, you realize Hollywood lied. So, what would happen if you fell into a volcano?"
+        }
+      ],
+      "uploaded_at": "2026-12-04T19:51:41.380719+00:00",
+      "publish_at": "2026-12-05T00:00:00+00:00",
+      "publish_hour_et": 19,
+      "first_comment": "Did you always think you'd sink into lava like in the movies? Be honest! 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-19T19:34:06.805820+00:00",
-      "notes": [
-        "Hook viewers within the first 2 seconds with an immediate, visceral statement or visual rather than introducing the concept slowly.",
-        "Eliminate intros, channel greetings, or filler transitions—jump straight into the core hypothetical scenario.",
-        "Create open loops early in the script by promising an unexpected or extreme final consequence near the end.",
-        "Include pattern interrupts every 3 to 5 seconds (zooms, audio stingers, or rapid visual shifts) to maintain high visual pacing."
-      ],
-      "reason": "The growth strategist target mix calls for roughly 33% long-form videos during the testing phase. With 6 shorts and only 1 long video currently published (14%), producing a long video aligns with the targeted ratio to gather baseline performance and retention data for long-form content."
-    },
     {
       "date": "2026-11-19T22:06:54.565030+00:00",
       "notes": [
@@ -2014,12 +2050,22 @@
         "Frame scenarios around first-person visceral experiences ('You') rather than third-person theoretical concepts."
       ],
       "reason": "With only 9 subscribers and Shorts outperforming Longs by 157 average views to 2, Shorts are the primary driver of channel growth and concept testing. Maintaining a Short format aligns with building top-of-funnel reach before expanding long-form output."
+    },
+    {
+      "date": "2026-12-04T19:42:19.762857+00:00",
+      "notes": [
+        "Deliver the core hypothetical hook within the first 2 seconds (e.g., jump directly into the visual action/transformation) without intros or preamble.",
+        "Use pattern interrupts (sound effects, visual zooms, fast cuts) every 3-4 seconds to prevent drop-off in animated Shorts.",
+        "Plant an open loop early in the script (e.g., 'At day 10 things get weird, but by day 30 your body does this...') to drive retention past the 50% mark.",
+        "Focus script copy on high-stakes, visceral, personal consequences rather than dry scientific explanations or abstract theory."
+      ],
+      "reason": "Shorts average 150 views versus 2 views for long-form videos. At this channel size, Shorts are necessary to build top-of-funnel reach, gain subscribers, and test topics prior to expanding into 20% long-form production."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 22,
-      "avg_views": 157
+      "count": 23,
+      "avg_views": 150
     },
     "long": {
       "count": 4,
@@ -2031,10 +2077,10 @@
     19
   ],
   "topic_insights": [
-    "Biomechanical animal superpower hypotheticals ('Chameleon Tongue' with 249 views) and personal bodily survival scenarios ('Stayed Underwater 30 Days' with 52.8% retention) consistently outperform abstract physics hypotheticals ('Friction Disappeared', 'Gravity Doubled').",
+    "Biomechanical animal superpower hypotheticals ('Chameleon Tongue' with 249 views) and personal survival scenarios ('Stayed Underwater 30 Days' with 52.8% retention) consistently outperform abstract physics topics.",
     "Personal bodily transformations and extreme physical challenges heavily outperform macro-environmental hypotheticals ('Earth Stopped', 'Friction Disappeared').",
     "The 'Challenge' series generates dramatically higher audience reach (68 avg views) compared to 'Curiosity' (10 avg views) and 'Classic' (5 avg views).",
-    "Shorts remain the sole driver of top-of-funnel discovery (157 avg views vs 2 avg views for Longs), making them essential for testing concepts before committing to long format."
+    "Shorts remain the primary driver of top-of-funnel discovery (150 avg views vs 2 avg views for Longs), serving as the ideal format for testing high-performing concept hooks."
   ],
   "strategy": {
     "daily_target": 2,
@@ -2264,7 +2310,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-04",
-    "images": 7,
+    "images": 14,
     "exhausted": false
   },
   "series_stats": {
