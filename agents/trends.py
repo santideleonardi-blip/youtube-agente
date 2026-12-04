@@ -75,10 +75,14 @@ def run(state, fmt, notes, topic_insights=None, series=None):
     import random
 
     formula = random.random() < config.WINNING_FORMULA_SHARE.get(fmt, 0.5)
+    # 04/12: los temas sobre TU cuerpo (bebidas energéticas 40, 30 días bajo el agua 45, tardígrado 43 vistas) le ganan
+    # a los del mundo o la física abstracta (fricción 0, la Tierra frenada 1, gravedad 8, la Tierra sin girar 1).
     formula_rule = (f"\nTHIS VIDEO MUST USE OUR WINNING FORMULA (it is what our viewers watch): {config.WINNING_FORMULA} "
                     f"Make it fit the series treatment below.\n" if formula else
                     "\nThis time explore a DIFFERENT kind of topic than animal abilities (keep testing new ideas), "
-                    "still visceral and physical: what happens to the body or the world.\n")
+                    "but it MUST be about what happens to YOUR OWN BODY (a habit, a food or drink, an extreme situation "
+                    "you survive, a change in your body). NEVER a topic about the Earth, gravity, physics laws, the sun, "
+                    "the planet or 'everything in the world' changing: on our channel those get 0-8 views.\n")
     print(f"[tendencias] {'fórmula ganadora (animales)' if formula else 'tema de exploración'}")
     pick = llm.ask_json(
         f"""You are the trend researcher of a faceless YouTube channel.
@@ -108,15 +112,20 @@ Return JSON: {{"topic": "What would happen if ...?", "angle": "the specific hook
 "why": "short reason based on the data"}}""",
         temperature=1.0,
     )
-    if isinstance(pick, dict) and _repeats(pick.get("topic", ""), done[-40:]):
+    # 04/12: hasta 3 intentos. Antes, si el segundo tema también repetía, se quedaba con el PRIMERO (el repetido):
+    # así salió "Gravity Doubled" el 03/12, que ya se había hecho el 14/11.
+    for _ in range(3):
+        if not (isinstance(pick, dict) and _repeats(pick.get("topic", ""), done[-60:])):
+            break
         dup = pick.get("topic")
         print(f"[tendencias] el tema repite uno ya hecho ({dup}): pido otro")
         retry = llm.ask_json(
-            f"""The topic "{dup}" repeats a video our channel ALREADY made. Our past topics: {done[-40:]}
+            f"""The topic "{dup}" repeats a video our channel ALREADY made. Our past topics: {done[-60:]}
 Pick a COMPLETELY different "What would happen if ...?" topic (different animal / object / situation), for the series
 "{serie['label']}" ({serie['topic_hint']}), format {fmt}. Same JSON format:
 {{"topic": "What would happen if ...?", "angle": "...", "why": "..."}}""", temperature=1.0)
-        if isinstance(retry, dict) and retry.get("topic") and not _repeats(retry["topic"], done[-40:]):
+        if isinstance(retry, dict) and retry.get("topic"):
+            retry.setdefault("angle", pick.get("angle")); retry.setdefault("why", pick.get("why"))
             pick = retry
     if isinstance(pick, dict):
         pick["series"] = series or "classic"

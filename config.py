@@ -102,8 +102,9 @@ SERIES = {
         "label": "Max's Curiosities",
         "playlist": "Max's Curiosities — What Would Happen If?",
         "hashtag": "#MaxCuriosities",
-        "topic_hint": "a strange, funny or mind-bending tweak to everyday life, the body or physics that Max "
-                      "can try out (e.g. shrinking to the size of an ant, having no friction, swapping senses with a bat).",
+        "topic_hint": "a strange, funny or mind-bending change to YOUR OWN BODY or senses that Max "
+                      "can try out in everyday life (e.g. shrinking to the size of an ant, swapping senses with a bat, "
+                      "having no pain at all). Not physics or planet-wide changes (04/12: those get 0-8 views).",
         "script_rules": "CURIOSITY episode: Max experiments with the strange idea in everyday situations, almost "
                         "like a playful science experiment. Lots of surprising facts, comparisons and 'wait, what?' "
                         "moments, light humour, Max discovering things step by step. End with the most surprising "
@@ -113,8 +114,9 @@ SERIES = {
         "label": "What Would Happen If?",
         "playlist": "What Would Happen If? — The Big Questions",
         "hashtag": "#WhatWouldHappenIf",
-        "topic_hint": "a big 'what if' about the planet, space, history or humanity as a whole "
-                      "(e.g. the Moon disappearing, all plastic vanishing, Earth spinning twice as fast).",
+        "topic_hint": "a big 'what if' about what would happen to YOUR BODY in an extreme situation "
+                      "(e.g. falling from space, being struck by lightning, staying underwater for 30 days). "
+                      "Not about the planet, gravity or physics changing for everyone (04/12: those get 0-8 views).",
         "script_rules": "CLASSIC episode: the big-picture consequences of the scenario, minute by minute or "
                         "stage by stage, seen through Max's eyes as he lives through it.",
     },
@@ -155,3 +157,6 @@ STATE_FILE = os.path.join(DATA_DIR, "state.json")
 WORK_DIR = os.path.join(ROOT, "work")
 OUTPUT_DIR = os.path.join(ROOT, "output")
 FONT_BOLD = os.getenv("FONT_BOLD", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+
+# 04/12: efectos de sonido (whoosh sintetizado) en cada cambio de escena; variable de GitHub SCENE_SFX=0 para sacarlos
+SCENE_SFX = os.getenv("SCENE_SFX", "1") != "0"

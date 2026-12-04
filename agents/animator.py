@@ -518,6 +518,9 @@ def run(script, fmt, job_id):
         f.writelines(f"file '{c}'\n" for c in clips)
     joined = os.path.join(wd, "joined.mp4")
     _run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat, "-c", "copy", joined])
+    if config.SCENE_SFX:   # 04/12: whoosh suave en cada cambio de escena (retención)
+        from agents import sfx
+        joined = sfx.add_to_video(joined, [m["start"] for m in scene_meta[1:]], t, wd)
 
     ass = os.path.join(wd, "subs.ass")
     _subtitles(all_words, ass, w, h, fmt)
