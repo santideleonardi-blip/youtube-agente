@@ -6,7 +6,7 @@ import { Batch, lam, house, boxGeo, quad, V } from "./build";
 import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./paint";
 import type { SetName, PropSpec } from "./spec";
 import { REAL } from "./real";
-import { realTree, realPine } from "./veg";
+import { realTree, realPine, realGrass } from "./veg";
 
 export const ORIGIN: Record<SetName, [number, number]> = {
   street: [0, 0], square: [700, 0], road: [1400, 0], shrine: [2100, 0], field: [2800, 0], council: [700, 0],
@@ -488,6 +488,7 @@ const buildCastle = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
 
 export const buildSets = (root: THREE.Object3D) => {
   const b = new Batch(), m = M(), r = rng(5);
+  const gb = new Batch();   // 04/12: pasto 3D en primer plano (look real), sin sombra propia
   // ---------- street: a narrow cobbled lane between gabled houses (runs along z) ----------
   {
     const [ox, oz] = ORIGIN.street;
@@ -529,6 +530,7 @@ export const buildSets = (root: THREE.Object3D) => {
       tree(b, m, x, z, 5 + r() * 4, k);
     }
     hill(b, m, ox - 70, oz - 120, 50, 18); hill(b, m, ox + 80, oz - 160, 60, 24); hill(b, m, ox - 20, oz - 230, 70, 20);
+    if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 101, (x) => Math.abs(x - ox) < 2.9);
     mountain(b, m, ox - 60, oz - 330, 90, 160); mountain(b, m, ox + 70, oz - 300, 80, 130); mountain(b, m, ox + 10, oz - 380, 120, 200);
   }
   // ---------- shrine: a chapel on a green hilltop, mountains behind ----------
@@ -544,6 +546,8 @@ export const buildSets = (root: THREE.Object3D) => {
     b.add(boxGeo(V(tx - 0.08, 17, oz - 15.48), V(tx + 0.08, 19.2, oz - 15.32)), m.wood);
     b.add(boxGeo(V(tx - 0.7, 18.2, oz - 15.48), V(tx + 0.7, 18.36, oz - 15.32)), m.wood);
     for (let k = 0; k < 14; k++) tree(b, m, ox + (k % 2 ? 1 : -1) * (10 + r() * 25), oz - 10 - r() * 40, 5 + r() * 3, k);
+    if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 202, (x, z) => (Math.abs(x - ox) < 2.7 && z > oz - 13) ||
+      (Math.abs(x - ox) < 5.8 && z > oz - 26.5 && z < oz - 13.5) || (Math.abs(x - ox - 6.6) < 2 && z > oz - 17.5 && z < oz - 13.3));
     mountain(b, m, ox - 80, oz - 260, 110, 180); mountain(b, m, ox + 90, oz - 300, 120, 210); mountain(b, m, ox, oz - 360, 140, 240);
   }
   // ---------- field: open countryside ----------
@@ -553,6 +557,7 @@ export const buildSets = (root: THREE.Object3D) => {
     for (let k = 0; k < 25; k++) tree(b, m, ox + (r() - 0.5) * 160, oz - 20 - r() * 120, 5 + r() * 4, k);
     hill(b, m, ox - 60, oz - 140, 60, 20); hill(b, m, ox + 70, oz - 150, 70, 26);
     mountain(b, m, ox, oz - 340, 130, 190);
+    if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 303);
   }
   // ---------- sea: open water, a wooden ship deck at the origin (deck top y = 1.2), coast far away ----------
   {
@@ -612,6 +617,7 @@ export const buildSets = (root: THREE.Object3D) => {
   buildWestern(b, m, r);
   buildCastle(b, m, r);
   b.build(root);
+  { const gg = new THREE.Group(); gb.build(gg, false); gg.traverse((o) => { o.receiveShadow = false; }); root.add(gg); }
 };
 
 // ---------- props (per shot, built on demand and cached by key) ----------

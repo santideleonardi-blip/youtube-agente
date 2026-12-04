@@ -228,3 +228,66 @@ export const realPine = (b: Batch, x: number, y: number, z: number, h: number, s
     branchCard(b, mS ?? mA, V(x, y + h * 0.9, z), up, wv, h * 0.14, axis);
   }
 };
+
+// ---------------- pasto 3D en primer plano (StickRider 04/12, mejora diaria) ----------------
+// Antes el piso de pasto era una alfombra plana (textura sobre un plano): de cerca se veía como un césped pintado.
+// Ahora, cerca de donde actúan los personajes, salen matas de pasto de verdad: cada mata son 2 cuadrados cruzados con
+// hojas dibujadas una por una (public/pbr/veg/grasstuft_a/b/c.png, tools/make_grass.py, colores de las matas
+// escaneadas de Poly Haven). Normales hacia arriba: se iluminan igual que el piso y no "brillan" de costado.
+// No tiran sombra (más barato y sin manchas) y van en su propio Batch (sets.ts).
+const grassMat = (v: "a" | "b" | "c") => {
+  const key = "grass" + v;
+  let m = mats.get(key);
+  if (!m) {
+    // sin mipmaps: al achicarse, el promedio de las hojas finitas daba un "manchón" sólido color pasto alrededor
+    // de cada mata (la parte densa de abajo pasaba el alphaTest como un bloque)
+    const map = tex(`grasstuft_${v}.png`, true);
+    map.generateMipmaps = false; map.minFilter = THREE.LinearFilter;
+    const s = new THREE.MeshStandardMaterial({ map, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1, metalness: 0 });
+    s.color.setRGB(1.45, 1.8, 0.95);        // matas escaneadas algo oliva -> el verde del piso (grassHD real)
+    s.envMapIntensity = 1.0;
+    s.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\n normal *= faceDirection;\n#endif");
+    };
+    s.customProgramCacheKey = () => "leafcard";
+    s.userData.depth = new THREE.MeshDepthMaterial({ map, alphaTest: 0.4, depthPacking: THREE.RGBADepthPacking });
+    m = s; mats.set(key, m);
+  }
+  return m;
+};
+
+/** una mata: base en (x, z), ancho w (alto = w * 0.625, la proporción de la textura), tres cuadrados a 60° (con dos
+ *  se veían "V" repetidas en el piso) */
+const tuftAt = (b: Batch, mat: THREE.Material, x: number, y: number, z: number, w: number, yaw: number) => {
+  const h = w * 0.625;
+  for (const a of [yaw, yaw + Math.PI / 3, yaw + (2 * Math.PI) / 3]) {
+    const dx = Math.cos(a) * w / 2, dz = Math.sin(a) * w / 2;
+    const P = [V(x - dx, y - 0.05, z - dz), V(x + dx, y - 0.05, z + dz), V(x + dx, y + h, z + dz), V(x - dx, y + h, z - dz)];
+    const UV = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    const pos: number[] = [], nor: number[] = [], uv: number[] = [];
+    for (const i of [0, 1, 2, 0, 2, 3]) {
+      pos.push(P[i].x, P[i].y, P[i].z); nor.push(0, 1, 0); uv.push(UV[i][0], UV[i][1]);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    b.add(g, mat);
+  }
+};
+
+/** pasto alrededor de (cx, cz): denso hasta r0, ralea hasta r1 (afuera queda el piso plano, que de lejos ya se ve
+ *  bien). skip(x, z) = true donde no va pasto (caminos, edificios). */
+export const realGrass = (b: Batch, cx: number, cz: number, r0: number, r1: number, seed: number, skip: (x: number, z: number) => boolean = () => false) => {
+  const r = rng(seed);
+  const mA = grassMat("a"), mB = grassMat("b"), mC = grassMat("c");
+  const step = 0.4;
+  for (let x = cx - r1; x < cx + r1; x += step) for (let z = cz - r1; z < cz + r1; z += step) {
+    const px = x + (r() - 0.5) * step * 1.2, pz = z + (r() - 0.5) * step * 1.2;
+    const d = Math.hypot(px - cx, pz - cz);
+    const keep = d < r0 ? 1 : d < r1 ? 1 * (1 - (d - r0) / (r1 - r0)) : 0;
+    const roll = r(), w = 0.28 + r() * 0.36, yaw = r() * 3.14, pick = r();
+    if (roll > keep || skip(px, pz)) continue;
+    tuftAt(b, pick < 0.55 ? mA : pick < 0.88 ? mB : mC, px, 0, pz, w * (d > r0 ? 1.25 : 1), yaw);
+  }
+};
