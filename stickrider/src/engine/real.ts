@@ -9,10 +9,12 @@ import { staticFile, delayRender, continueRender } from "remotion";
 export const REAL = { on: false };
 
 /** painted-material key (build.ts lam keys) -> real material role, texture repeat multiplier, colour tint */
-type Role = { r: string; k?: number; tint?: string; rough?: number; tri?: number; c?: number };
+type Role = { r: string; k?: number; tint?: string; rough?: number; tri?: number; c?: number; macro?: boolean };
 const ROLE: [RegExp, Role][] = [
+  // 05/12: colinas reales (sets.realHill): pasto a dos escalas + manchas grandes de color (verde oscuro, oliva, seco)
+  [/^hillReal$/, { r: "grass", tri: 5, tint: "#5f8a3c", c: 1.3, macro: true }],
   [/^hill$/, { r: "grass", tri: 6, tint: "#5a8c38", c: 1.8 }],
-  [/^grassHD$/, { r: "grass", k: 1.6, tint: "#6a9a40", c: 1.8 }],
+  [/^grassHD$/, { r: "grass", tri: 3, tint: "#5f8a3c", c: 1.4, macro: true }],   // 05/12: mismas manchas que las colinas
   [/^cobbleHD$/, { r: "cobble", k: 2.6 }],
   [/^dirt$/, { r: "dirt", k: 1.2 }],
   [/^planksHD$|^hull$/, { r: "planks", k: 1 }],
@@ -74,7 +76,8 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
   } else if (role && role.tri) {
     const t = pbr(role.r);
     m.map = null; m.color.set(role.tint ?? "#ffffff");
-    triplanar(m, t.diff, 1 / role.tri, role.tint ? MEAN[role.r] ?? 0.3 : 0, role.c ?? 1);
+    if (role.macro) macroGrass(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1);
+    else triplanar(m, t.diff, 1 / role.tri, role.tint ? MEAN[role.r] ?? 0.3 : 0, role.c ?? 1);
     m.roughness = 0.95;
   } else if (role) {
     const t = pbr(role.r), src = (p.map as THREE.Texture | undefined) ?? null;
@@ -142,6 +145,37 @@ function triplanar(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: num
           : "diffuseColor.rgb *= tp;"}`);
   };
   m.customProgramCacheKey = () => `tri_${scale}_${mean}_${contrast}`;
+}
+
+/** 05/12: pasto de colina visto de lejos. La foto proyectada a dos escalas (así no se ve la grilla repetida que
+ *  parecía "surcos") y manchas grandes de color sacadas de ruido del mundo: verde oscuro, verde, oliva y pasto
+ *  seco, como un campo de verdad. Las laderas empinadas van un poco más oscuras. */
+function macroGrass(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: number, mean: number, contrast: number) {
+  const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTri = { value: tex }; sh.uniforms.uTriS = { value: scale };
+    sh.vertexShader = "varying vec3 vTriP; varying vec3 vTriN;\n" + sh.vertexShader.replace("#include <project_vertex>",
+      "#include <project_vertex>\n vTriP = (modelMatrix * vec4(transformed, 1.0)).xyz; vTriN = normalize(mat3(modelMatrix) * objectNormal);");
+    sh.fragmentShader = `uniform sampler2D uTri; uniform float uTriS; varying vec3 vTriP; varying vec3 vTriN;
+      float hgH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float hgN(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hgH(i), hgH(i + vec2(1.0, 0.0)), u.x), mix(hgH(i + vec2(0.0, 1.0)), hgH(i + vec2(1.0, 1.0)), u.x), u.y); }
+      vec3 hgTri(vec3 bw, float s) { return texture2D(uTri, vTriP.zy * s).rgb * bw.x + texture2D(uTri, vTriP.xz * s).rgb * bw.y + texture2D(uTri, vTriP.xy * s).rgb * bw.z; }
+      ` + sh.fragmentShader.replace(
+      "#include <map_fragment>",
+      `vec3 hn = normalize(vTriN); vec3 bw = pow(abs(hn), vec3(4.0)); bw /= (bw.x + bw.y + bw.z);
+       float l1 = dot(hgTri(bw, uTriS), vec3(0.299, 0.587, 0.114)), l2 = dot(hgTri(bw, uTriS * 0.21), vec3(0.299, 0.587, 0.114));
+       float tl = 0.55 * l1 + 0.45 * l2;
+       vec2 q = vTriP.xz;
+       float n1 = hgN(q * 0.018) * 0.6 + hgN(q * 0.05 + 7.3) * 0.3 + hgN(q * 0.16 + 3.1) * 0.1;
+       float n2 = hgN(q * 0.03 + 19.7) * 0.7 + hgN(q * 0.11 + 5.5) * 0.3;
+       vec3 col = mix(${lin("#3b5e29")}, ${lin("#5a843a")}, smoothstep(0.3, 0.52, n1));
+       col = mix(col, ${lin("#7c8b44")}, smoothstep(0.52, 0.7, n1) * 0.85);
+       col = mix(col, ${lin("#a0965e")}, smoothstep(0.6, 0.78, n2) * 0.6);
+       col *= mix(0.78, 1.0, smoothstep(0.55, 0.95, hn.y));            // laderas empinadas, más oscuras
+       diffuseColor.rgb = col * clamp(1.0 + (tl / ${mean.toFixed(4)} - 1.0) * ${contrast.toFixed(2)}, 0.4, 1.6);`);
+  };
+  m.customProgramCacheKey = () => `hillgrass_${scale}_${mean}_${contrast}`;
 }
 
 // ---- real sky (HDRI): light + reflections + background ----

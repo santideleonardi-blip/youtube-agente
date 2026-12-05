@@ -80,13 +80,13 @@ const building = (b: Batch, x: number, z: number, w: number, d: number, h: numbe
   b.add(boxGeo(V(x - w / 2 - 0.2, h, z - d / 2 - 0.2), V(x + w / 2 + 0.2, h + 0.5, z + d / 2 + 0.2)), lam("roofTrim", () => ({ color: "#6a6470" })));
 };
 const pine = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number, snow: boolean, far = false) => {
-  if (REAL.on) { realPine(b, x, 0, z, h, x * 17.3 + z * 5.1, snow, far); return; }   // 04/12: abeto real
+  if (REAL.on) { realPine(b, x, hillY(x, z), z, h, x * 17.3 + z * 5.1, snow, far); return; }   // 04/12: abeto real
   b.add(new THREE.CylinderGeometry(0.15, 0.22, h * 0.25, 6).translate(x, h * 0.125, z), m.wood);
   for (let k = 0; k < 3; k++) b.add(new THREE.ConeGeometry(h * (0.32 - k * 0.07), h * 0.4, 8).translate(x, h * (0.35 + k * 0.2), z), k === 2 && snow ? m.snow : m.pine);
 };
 
 const tree = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number, k: number) => {
-  if (REAL.on) { realTree(b, x, 0, z, h, x * 13.1 + z * 7.7 + k, k % 4 === 3 ? "tall" : "round"); return; }   // 03/12: árbol real
+  if (REAL.on) { realTree(b, x, hillY(x, z), z, h, x * 13.1 + z * 7.7 + k, k % 4 === 3 ? "tall" : "round"); return; }   // 03/12: árbol real
   b.add(new THREE.CylinderGeometry(0.18 * h / 6, 0.26 * h / 6, h * 0.45, 8).translate(x, h * 0.225, z), m.wood);
   b.add(new THREE.SphereGeometry(h * 0.3, 12, 9).scale(1, 1.15, 1).translate(x, h * 0.68, z), m.leaf[k % 3]);
   b.add(new THREE.SphereGeometry(h * 0.2, 10, 8).translate(x + h * 0.15, h * 0.85, z - h * 0.05), m.leaf[(k + 1) % 3]);
@@ -166,8 +166,52 @@ const mountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: nu
   b.add(new THREE.ConeGeometry(r, h, 7).translate(x, h / 2 - 2, z), m.rock);
   b.add(new THREE.ConeGeometry(r * 0.32, h * 0.32, 7).translate(x, h - h * 0.16 - 2 + 0.05, z), m.snow);
 };
-const hill = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, rx: number, h: number) =>
+// 05/12 (mejora diaria): colinas reales para el look "real". Antes eran medias esferas lisas con borde duro contra
+// el piso; ahora una loma que nace del piso sin escalón (perfil de campana), contorno irregular, ondulaciones,
+// pasto con manchas de color (real.ts, "hillReal") y unos árboles sueltos en las laderas. HILLS guarda cada loma
+// para que los árboles que caen encima se apoyen en la ladera en vez de quedar enterrados.
+const HILLS: { x: number; z: number; rx: number; h: number; sd: number }[] = [];
+const hillShape = (L: (typeof HILLS)[number], px: number, pz: number) => {
+  const dx = (px - L.x) / (L.rx * 1.3), dz = (pz - L.z) / (L.rx * 0.7 * 1.3), a = Math.atan2(dz, dx);
+  const edge = 0.85 + 0.3 * fbm(Math.cos(a) * 1.3 + L.sd, Math.sin(a) * 1.3 + L.sd, 3);      // contorno irregular
+  const t = Math.hypot(dx, dz) / edge;
+  if (t >= 1) return 0;
+  const bell = Math.pow(0.5 + 0.5 * Math.cos(Math.PI * t), 1.25);
+  const und = fbm(px / L.rx * 2.4 + L.sd, pz / L.rx * 2.4, 4) - 0.5;                         // ondulaciones
+  return L.h * bell * (1 + 0.35 * und) + L.h * 0.05 * und * Math.sin(Math.PI * t);
+};
+export const hillY = (x: number, z: number) => { let y = 0; for (const L of HILLS) y = Math.max(y, hillShape(L, x, z)); return y; };
+const realHill = (b: Batch, x: number, z: number, rx: number, h: number) => {
+  const L = { x, z, rx, h, sd: (x * 0.13 + z * 0.07) % 53 }; HILLS.push(L);
+  const NR = 30, NS = 64, R = rx * 1.3 * 1.15;
+  const gp: number[] = [], gi: number[] = [];
+  for (let j = 0; j <= NS; j++) for (let i = 0; i <= NR; i++) {
+    const a = (j / NS) * Math.PI * 2, t = Math.pow(i / NR, 0.85);
+    const px = x + Math.cos(a) * R * t, pz = z + Math.sin(a) * R * t * 0.7;
+    const y = hillShape(L, px, pz);
+    gp.push(px, y > 0 ? y : -0.15, pz);
+  }
+  const id = (j: number, i: number) => j * (NR + 1) + i;
+  for (let j = 0; j < NS; j++) for (let i = 0; i < NR; i++) gi.push(id(j, i), id(j + 1, i + 1), id(j, i + 1), id(j, i), id(j + 1, i), id(j + 1, i + 1));
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(gp, 3)); g.setIndex(gi);
+  g.computeVertexNormals();
+  const GN = g.getAttribute("normal") as THREE.BufferAttribute;
+  for (let i = 0; i <= NR; i++) {   // costura
+    const p = id(0, i), c = id(NS, i), n = V(GN.getX(p) + GN.getX(c), GN.getY(p) + GN.getY(c), GN.getZ(p) + GN.getZ(c)).normalize();
+    GN.setXYZ(p, n.x, n.y, n.z); GN.setXYZ(c, n.x, n.y, n.z);
+  }
+  b.add(g, lam("hillReal", () => ({ color: "#5f8a3c" })));
+  // árboles sueltos y en grupitos sobre las laderas (lejos: versión liviana)
+  for (let k = 0; k < 7; k++) {
+    const a = hash(L.sd, k * 3.1) * 6.28, d = 0.25 + 0.5 * hash(k * 1.7, L.sd);
+    const tx = x + Math.cos(a) * rx * d, tz = z + Math.sin(a) * rx * 0.7 * d;
+    realTree(b, tx, hillY(tx, tz) - 0.3, tz, 6 + hash(k, L.sd + 2) * 5, tx * 3.1 + tz, k % 3 === 2 ? "tall" : "round", true);
+  }
+};
+const hill = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, rx: number, h: number) => {
+  if (REAL.on) { realHill(b, x, z, rx, h); return; }
   b.add(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(rx, h, rx * 0.7).translate(x, -0.2, z), m.hill);
+};
 
 
 // ---------- set dressing (StickRider 26/11: más detalle en cada lugar) ----------
@@ -481,13 +525,14 @@ const buildCastle = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   b.add(new THREE.ConeGeometry(1.8, 1.0, 4).rotateY(Math.PI / 4).translate(ox + 11, 3.0, oz - 8), m.roof);
   barrels(b, m, ox - 16, oz - 18); barrels(b, m, ox + 16, oz + 6);
   haystack(b, ox - 15, oz + 10, 1.4);
-  for (let k = 0; k < 18; k++) { const x = (r() < 0.5 ? -1 : 1) * (32 + r() * 60); tree(b, m, ox + x, oz + 30 - r() * 120, 6 + r() * 4, k); }
   hill(b, m, ox - 90, oz - 160, 70, 26); hill(b, m, ox + 100, oz - 180, 80, 30);
+  for (let k = 0; k < 18; k++) { const x = (r() < 0.5 ? -1 : 1) * (32 + r() * 60); tree(b, m, ox + x, oz + 30 - r() * 120, 6 + r() * 4, k); }
   mountain(b, m, ox - 60, oz - 330, 110, 170); mountain(b, m, ox + 90, oz - 360, 120, 200);
 };
 
 export const buildSets = (root: THREE.Object3D) => {
   const b = new Batch(), m = M(), r = rng(5);
+  HILLS.length = 0;
   const gb = new Batch();   // 04/12: pasto 3D en primer plano (look real), sin sombra propia
   // ---------- street: a narrow cobbled lane between gabled houses (runs along z) ----------
   {
@@ -525,11 +570,11 @@ export const buildSets = (root: THREE.Object3D) => {
     const [ox, oz] = ORIGIN.road;
     ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.grass, 4);
     ground(b, ox - 2.4, ox + 2.4, oz - 260, oz + 40, m.dirt, 4, 0.01);
+    hill(b, m, ox - 70, oz - 120, 50, 18); hill(b, m, ox + 80, oz - 160, 60, 24); hill(b, m, ox - 20, oz - 230, 70, 20);
     for (let k = 0; k < 40; k++) {
       const side = k % 2 ? 1 : -1, x = ox + side * (6 + r() * 30), z = oz + 20 - k * 7 - r() * 4;
       tree(b, m, x, z, 5 + r() * 4, k);
     }
-    hill(b, m, ox - 70, oz - 120, 50, 18); hill(b, m, ox + 80, oz - 160, 60, 24); hill(b, m, ox - 20, oz - 230, 70, 20);
     if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 101, (x) => Math.abs(x - ox) < 2.9);
     mountain(b, m, ox - 60, oz - 330, 90, 160); mountain(b, m, ox + 70, oz - 300, 80, 130); mountain(b, m, ox + 10, oz - 380, 120, 200);
   }
@@ -554,8 +599,8 @@ export const buildSets = (root: THREE.Object3D) => {
   {
     const [ox, oz] = ORIGIN.field;
     ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.grass, 4);
-    for (let k = 0; k < 25; k++) tree(b, m, ox + (r() - 0.5) * 160, oz - 20 - r() * 120, 5 + r() * 4, k);
     hill(b, m, ox - 60, oz - 140, 60, 20); hill(b, m, ox + 70, oz - 150, 70, 26);
+    for (let k = 0; k < 25; k++) tree(b, m, ox + (r() - 0.5) * 160, oz - 20 - r() * 120, 5 + r() * 4, k);
     mountain(b, m, ox, oz - 340, 130, 190);
     if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 303);
   }
