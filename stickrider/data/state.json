@@ -10,7 +10,7 @@
    "youtube_id": "Qo3-Duqh-F0",
    "publish_at": "2026-11-25T00:14:00Z",
    "published_manually": true,
-   "views": 1221,
+   "views": 1222,
    "likes": 31,
    "comments": 2,
    "avg_view_pct": 36.2,
@@ -25,7 +25,7 @@
    "seconds": 45.9,
    "youtube_id": "trH_paJJxzc",
    "publish_at": "2026-11-26T00:00:00Z",
-   "views": 1188,
+   "views": 1189,
    "likes": 25,
    "comments": 0,
    "avg_view_pct": 50.0,
@@ -40,7 +40,7 @@
    "seconds": 59.9,
    "youtube_id": "9ZXTcLATS3o",
    "publish_at": "2026-11-27T00:00:00Z",
-   "views": 1265,
+   "views": 1268,
    "likes": 60,
    "comments": 2,
    "avg_view_pct": 40.7,
@@ -55,10 +55,10 @@
    "seconds": 48.2,
    "youtube_id": "HsvYronXtEQ",
    "publish_at": "2026-11-28T00:00:00Z",
-   "views": 1298,
+   "views": 1301,
    "likes": 36,
    "comments": 0,
-   "avg_view_pct": 48.5,
+   "avg_view_pct": 48.2,
    "avg_view_s": 23.0
   },
   {
@@ -70,10 +70,10 @@
    "seconds": 52.6,
    "youtube_id": "-sJwTz-EJM0",
    "publish_at": "2026-11-29T00:00:00Z",
-   "views": 1211,
+   "views": 1213,
    "likes": 33,
    "comments": 1,
-   "avg_view_pct": 54.8,
+   "avg_view_pct": 55.2,
    "avg_view_s": 29.0
   },
   {
@@ -85,10 +85,10 @@
    "seconds": 54.3,
    "youtube_id": "ue2msztww4o",
    "publish_at": "2026-11-30T00:00:00Z",
-   "views": 1193,
+   "views": 1194,
    "likes": 59,
    "comments": 2,
-   "avg_view_pct": 57.4,
+   "avg_view_pct": 56.5,
    "avg_view_s": 31.0
   },
   {
@@ -100,11 +100,11 @@
    "seconds": 43.5,
    "youtube_id": "GFICE94us_I",
    "publish_at": "2026-12-01T00:00:00Z",
-   "views": 1034,
-   "likes": 35,
+   "views": 1038,
+   "likes": 36,
    "comments": 0,
-   "avg_view_pct": 64.4,
-   "avg_view_s": 28.0
+   "avg_view_pct": 57.0,
+   "avg_view_s": 25.0
   },
   {
    "date": "2026-12-01",
@@ -117,9 +117,11 @@
    "youtube_id": "IAsYrcDs9ow",
    "publish_at": "2026-12-02T00:46:42Z",
    "published_manually": true,
-   "views": 1017,
-   "likes": 24,
-   "comments": 2
+   "views": 1025,
+   "likes": 25,
+   "comments": 2,
+   "avg_view_pct": 56.7,
+   "avg_view_s": 23.0
   },
   {
    "date": "2026-12-02",
@@ -132,8 +134,8 @@
    "youtube_id": "pYk-1z9Gv-o",
    "publish_at": "2026-12-03T00:00:00Z",
    "replaces": "hLSts-PBRbU",
-   "views": 1050,
-   "likes": 22,
+   "views": 1063,
+   "likes": 23,
    "comments": 2
   },
   {
@@ -147,8 +149,8 @@
    "youtube_id": "AHiubvreG_E",
    "publish_at": "2026-12-04T00:00:00Z",
    "facebook_id": "1720767146256537",
-   "views": 318,
-   "likes": 17,
+   "views": 1179,
+   "likes": 67,
    "comments": 0
   },
   {
@@ -161,7 +163,27 @@
    "era": "today",
    "youtube_id": "vWirBdGjQ9U",
    "publish_at": "2026-12-05T00:00:00Z",
-   "facebook_id": "2245328376402532"
+   "facebook_id": "2245328376402532",
+   "views": 1079,
+   "likes": 29,
+   "comments": 0
+  },
+  {
+   "date": "2026-12-05",
+   "story_key": "robo-joyas-corona-thomas-blood-1671",
+   "title": "El ladrón que aplastó la corona real... ¡y el rey le dio un sueldo!",
+   "hook": "Un ladrón aplastó la corona real y el rey le pagó un sueldo.",
+   "mood": "playful",
+   "seconds": 45.3,
+   "era": "early-modern",
+   "series": "enganos",
+   "question": "¿Tú habrías perdonado al ladrón o lo mandabas a la horca?",
+   "first_comment": "¿Premio al descaro o alta traición? Los leo abajo 👇",
+   "youtube_id": "O04mswT3N98",
+   "publish_at": "2026-12-06T00:00:00Z"
   }
- ]
+ ],
+ "playlists": {
+  "enganos": "PLOZwBimxhd4Y"
+ }
 }
