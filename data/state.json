@@ -1263,7 +1263,7 @@
       "publish_hour_et": 15,
       "first_comment": "How long do you think you could survive soaking in a bathtub? 👇",
       "comment_id": "UgzQW259qUYuTOj_pYt4AaABAg",
-      "views": 46,
+      "views": 47,
       "likes": 2,
       "avg_view_pct": 51.3,
       "subs_gained": 0,
@@ -1548,7 +1548,7 @@
       "publish_hour_et": 15,
       "first_comment": "Would you risk breaking your neck for a flying burger? Yes or no? 👇",
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
-      "views": 254,
+      "views": 255,
       "likes": 5,
       "avg_view_pct": 36.0,
       "subs_gained": 0,
@@ -1773,9 +1773,28 @@
       "publish_at": "2026-12-04T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive eating just ONE ghost pepper? Yes or no? 🔥",
-      "views": 187,
+      "views": 210,
       "likes": 4,
-      "comment_id": "Ugy05xSZUabTtOrn82V4AaABAg"
+      "comment_id": "Ugy05xSZUabTtOrn82V4AaABAg",
+      "retention_end": 0.163,
+      "drops": [
+        {
+          "second": 5.8,
+          "drop_pct": 7.0,
+          "narration": "Hour twenty-four: pure capsaicin floods your stomach, burning a hole straight through your gut lining while you sweat fire."
+        },
+        {
+          "second": 7.0,
+          "drop_pct": 7.0,
+          "narration": "Hour twenty-four: pure capsaicin floods your stomach, burning a hole straight through your gut lining while you sweat fire."
+        },
+        {
+          "second": 5.1,
+          "drop_pct": 4.7,
+          "narration": "If you ate only ghost peppers for thirty days, your tongue would literally melt off on day one!"
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261204_110131",
@@ -2058,7 +2077,8 @@
       "publish_hour_et": 15,
       "first_comment": "Could you survive 30 days in sub-zero cold for $1,000,000, or are you tapping out on Day 1? 🥶",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "UgxZcw8iz9gJFsdL_4Z4AaABAg"
     },
     {
       "job_id": "20261206_191510",
@@ -2101,20 +2121,51 @@
       "uploaded_at": "2026-12-06T19:35:44.585598+00:00",
       "publish_at": "2026-12-07T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Could you stay calm and survive the 30-minute race for antivenom? 👇"
+      "first_comment": "Could you stay calm and survive the 30-minute race for antivenom? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261206_214718",
+      "youtube_id": "NaL1fqA1wSQ",
+      "title": "What Would Happen If You Ate Only Carrots For 30 Days? #shorts",
+      "topic": "What would happen if you ate only carrots for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 45.99,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you ate only carrots for thirty days, your skin would actually turn as bright orange as a neon basketball!"
+        },
+        {
+          "start": 7.2,
+          "narration": "By day seven, over twenty thousand milligrams of beta-carotene flood your blood, staining your palms, soles, and nose first."
+        },
+        {
+          "start": 15.02,
+          "narration": "Your liver panics, overwhelmed by ten times your daily Vitamin A allowance, but the real nightmare is just starting."
+        },
+        {
+          "start": 22.32,
+          "narration": "By day fifteen, zero healthy fats or protein drop your internal body temperature, leaving you shivering, weak, and exhausted."
+        },
+        {
+          "start": 30.45,
+          "narration": "Your stomach explodes with cramps as four hundred grams of pure fiber daily completely wrecks your entire digestive system."
+        },
+        {
+          "start": 38.48,
+          "narration": "By day thirty, you survive carotenemia fully orange, proving that variety is what actually keeps your body alive."
+        }
+      ],
+      "uploaded_at": "2026-12-06T22:15:21.193999+00:00",
+      "publish_at": "2026-12-07T22:00:00+00:00",
+      "publish_hour_et": 17,
+      "first_comment": "Would you eat only carrots for 30 days if it turned you orange? 🥕"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-21T18:03:17.820036+00:00",
-      "notes": [
-        "Deliver the core hook in the first 2 seconds with immediate kinetic visuals and direct physical consequences rather than setup or backstory.",
-        "Insert visual pattern interrupts (scene cuts, screen shakes, fast SFX) every 2-3 seconds to prevent swipe-aways and push completion rates higher.",
-        "Plant an open loop within the first 5 seconds (e.g., '...but the final side effect will completely destroy your skeleton') to drive viewers past the 50% mark.",
-        "Avoid passive phrasing or broad educational facts; frame every hypothetical around visceral, first-person body impacts."
-      ],
-      "reason": "Shorts are currently driving all subscriber growth (11 subs gained) and algorithm traction (up to 1,245 views), whereas Long videos average only 2 views. At 9 total subscribers, the strategy prioritizes Shorts to build an initial audience base before scaling Long-form content."
-    },
     {
       "date": "2026-11-21T20:28:22.312374+00:00",
       "notes": [
@@ -2306,12 +2357,22 @@
         "Prioritize immediate visceral and bodily sensations over abstract physics or numerical explanations to keep viewers emotionally invested."
       ],
       "reason": "Long-form content was published just two uploads ago ('Friction Disappeared') and current long videos average only 1 view. To maintain the 80/20 mix while capitalizing on Shorts as the primary discovery funnel, the next video should be a Short."
+    },
+    {
+      "date": "2026-12-06T21:47:19.396006+00:00",
+      "notes": [
+        "Avoid hyper-exaggerated or scientifically impossible statements in hooks (e.g., 'tongue would literally melt off' at 5.1s caused a immediate 4.7% drop). Viewers bounce when scientific hypotheticals cross into obvious absurd falsehoods.",
+        "Streamline mid-video descriptions: vivid visceral descriptions of internal body reactions (capsaicin flooding gut lining) caused consecutive 7.0% drops around seconds 5.8 to 7.0—keep pacing snappy and transition quickly to open loops rather than lingering on graphic pain details.",
+        "Focus hooks immediately on the core scenario within the first 2 seconds; avoid preamble or slow multi-frame intros on Shorts.",
+        "Double down on body-transformation and biological endurance hooks, as visceral personal consequences hold initial viewer curiosity far better than environmental physics."
+      ],
+      "reason": "Long videos currently average only 1 view and generate 0 subscribers, whereas Shorts drive almost all channel traffic (avg 143 views). Given the small audience size (11 subs) and the fact that recent Long formats (Friction, Sub-Zero) scored 0 views, producing a Short is necessary to maintain momentum and acquire subscribers before launching another Long video."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 25,
-      "avg_views": 148
+      "count": 26,
+      "avg_views": 143
     },
     "long": {
       "count": 5,
@@ -2323,10 +2384,9 @@
     17
   ],
   "topic_insights": [
-    "Extreme bodily mutations and visceral challenges ('Chameleon Tongue' with 254 views, 'Ate Only Ghost Peppers' with 187 views) decisively dominate macro-scale physics hypotheticals ('Gravity Doubled' with 9 views, 'Friction Disappeared' with 0 views).",
-    "The 'Challenge' series remains the channel's top performer by a wide margin, averaging 77 views per video compared to 'Adventure' (21 views), 'Curiosity' (10 views), and 'Classic' (6 views).",
-    "Multi-day endurance and survival scenarios produce the strongest Short retention, demonstrated by 'Stayed Underwater For 30 Days' leading the catalog with a 51.3% average view duration.",
-    "Shorts remain the sole engine of discovery and reach for the channel (148 average views vs. 1 average view on Longs), making them the primary vehicle for building subscriber momentum."
+    "Extreme bodily mutations and visceral endurance challenges ('Chameleon Tongue' with 255 views, 'Ate Only Ghost Peppers' with 210 views) decisively dominate macro-scale physics hypotheticals ('Gravity Doubled' with 9 views, 'Friction Disappeared' with 0 views).",
+    "The 'Challenge' series remains the channel's top performer by a wide margin, averaging 80 views per video compared to 'Adventure' (21 views), 'Curiosity' (10 views), and 'Classic' (8 views).",
+    "Shorts remain the sole engine of reach and growth (143 average views vs. 1 average view on Longs), making them essential for acquiring initial subscriber momentum while the channel is small (11 subscribers)."
   ],
   "strategy": {
     "daily_target": 2,
@@ -2574,7 +2634,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-06",
-    "images": 7,
+    "images": 13,
     "exhausted": false
   },
   "series_stats": {
@@ -2584,15 +2644,15 @@
     },
     "challenge": {
       "count": 7,
-      "avg_views": 77
+      "avg_views": 80
     },
     "curiosity": {
       "count": 6,
       "avg_views": 10
     },
     "classic": {
-      "count": 4,
-      "avg_views": 6
+      "count": 5,
+      "avg_views": 8
     }
   },
   "failures": [
