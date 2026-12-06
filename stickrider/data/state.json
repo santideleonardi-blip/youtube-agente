@@ -103,8 +103,8 @@
    "views": 1038,
    "likes": 36,
    "comments": 0,
-   "avg_view_pct": 57.0,
-   "avg_view_s": 25.0
+   "avg_view_pct": 55.8,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-12-01",
@@ -120,8 +120,8 @@
    "views": 1025,
    "likes": 25,
    "comments": 2,
-   "avg_view_pct": 56.7,
-   "avg_view_s": 23.0
+   "avg_view_pct": 46.2,
+   "avg_view_s": 18.0
   },
   {
    "date": "2026-12-02",
@@ -136,7 +136,9 @@
    "replaces": "hLSts-PBRbU",
    "views": 1063,
    "likes": 23,
-   "comments": 2
+   "comments": 2,
+   "avg_view_pct": 53.8,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-12-03",
@@ -149,7 +151,7 @@
    "youtube_id": "AHiubvreG_E",
    "publish_at": "2026-12-04T00:00:00Z",
    "facebook_id": "1720767146256537",
-   "views": 1179,
+   "views": 1196,
    "likes": 67,
    "comments": 0
   },
@@ -164,7 +166,7 @@
    "youtube_id": "vWirBdGjQ9U",
    "publish_at": "2026-12-05T00:00:00Z",
    "facebook_id": "2245328376402532",
-   "views": 1079,
+   "views": 1067,
    "likes": 29,
    "comments": 0
   },
@@ -180,10 +182,29 @@
    "question": "¿Tú habrías perdonado al ladrón o lo mandabas a la horca?",
    "first_comment": "¿Premio al descaro o alta traición? Los leo abajo 👇",
    "youtube_id": "O04mswT3N98",
-   "publish_at": "2026-12-06T00:00:00Z"
+   "publish_at": "2026-12-06T00:00:00Z",
+   "views": 975,
+   "likes": 26,
+   "comments": 0,
+   "comment_id": "UgzEta8pfxsvtB9hc214AaABAg"
+  },
+  {
+   "date": "2026-12-06",
+   "story_key": "gallinas-sagradas-batalla-drepana",
+   "title": "¿Tirarías tus propios oráculos al mar antes de luchar?",
+   "hook": "Un almirante romano ahogó a sus gallinas y perdió su flota.",
+   "mood": "playful",
+   "seconds": 49.4,
+   "era": "ancient",
+   "series": "guerras",
+   "question": "¿Habrías atacado sin importar la profecía de las gallinas?",
+   "first_comment": "¿Respetabas la señal o tirabas todo al mar como este almirante? 👇",
+   "youtube_id": "OpZBdaBU4zQ",
+   "publish_at": "2026-12-07T00:00:00Z"
   }
  ],
  "playlists": {
-  "enganos": "PLOZwBimxhd4Y"
+  "enganos": "PLOZwBimxhd4Y",
+  "guerras": "PLF9FH5a2SmmE"
  }
 }
