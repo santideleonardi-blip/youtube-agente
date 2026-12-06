@@ -7,6 +7,7 @@ import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./
 import type { SetName, PropSpec } from "./spec";
 import { REAL } from "./real";
 import { realTree, realPine, realGrass } from "./veg";
+import { cityBuilding, car, CAR_COLORS } from "./city";
 
 export const ORIGIN: Record<SetName, [number, number]> = {
   street: [0, 0], square: [700, 0], road: [1400, 0], shrine: [2100, 0], field: [2800, 0], council: [700, 0],
@@ -64,21 +65,6 @@ const M = () => ({
   bld: [lam("bldA", () => ({ color: "#c98a5a" })), lam("bldB", () => ({ color: "#8fa0b8" })), lam("bldC", () => ({ color: "#d8c49a" })), lam("bldD", () => ({ color: "#a0685a" }))],
 });
 
-/** modern building: a box with a window grid painted on */
-const winTex = (key: string, wall: string, cols: number, rows: number) => ctex(key, 512, 1024, (g) => {
-  g.fillStyle = wall; g.fillRect(0, 0, 512, 1024);
-  const cw = 512 / cols, rh = 1024 / rows;
-  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-    g.fillStyle = (i * 7 + j * 3) % 5 === 0 ? "#ffe9a8" : "#5b7fb0"; g.fillRect(i * cw + cw * 0.2, j * rh + rh * 0.2, cw * 0.6, rh * 0.55);
-    g.strokeStyle = "rgba(30,20,40,.7)"; g.lineWidth = 4; g.strokeRect(i * cw + cw * 0.2, j * rh + rh * 0.2, cw * 0.6, rh * 0.55);
-  }
-});
-const building = (b: Batch, x: number, z: number, w: number, d: number, h: number, k: number) => {
-  const walls = ["#c98a5a", "#8fa0b8", "#d8c49a", "#a0685a", "#9a8ab0"], wall = walls[k % walls.length];
-  const m = lam(`bld_${k % 5}_${Math.round(h)}`, () => ({ map: winTex(`bldT_${k % 5}_${Math.round(h)}`, wall, Math.max(2, Math.round(w / 3)), Math.max(2, Math.round(h / 3.2))) }));
-  b.add(boxGeo(V(x - w / 2, 0, z - d / 2), V(x + w / 2, h, z + d / 2)), m);
-  b.add(boxGeo(V(x - w / 2 - 0.2, h, z - d / 2 - 0.2), V(x + w / 2 + 0.2, h + 0.5, z + d / 2 + 0.2)), lam("roofTrim", () => ({ color: "#6a6470" })));
-};
 const pine = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number, snow: boolean, far = false) => {
   if (REAL.on) { realPine(b, x, hillY(x, z), z, h, x * 17.3 + z * 5.1, snow, far); return; }   // 04/12: abeto real
   b.add(new THREE.CylinderGeometry(0.15, 0.22, h * 0.25, 6).translate(x, h * 0.125, z), m.wood);
@@ -336,6 +322,14 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
     const [ox, oz] = ORIGIN.city;
     for (let z = 30; z > -200; z -= 14) { lampPost(b, m, ox - 6.2, oz + z, true); lampPost(b, m, ox + 6.2, oz + z - 7, true); }
     for (let z = 23; z > -200; z -= 14) { tree(b, m, ox - 7.4, oz + z, 5.5, Math.abs(z)); tree(b, m, ox + 7.4, oz + z - 7, 5.5, Math.abs(z) + 1); }
+    // 06/12: cordón de la vereda y autos estacionados (lejos de la acción: la gente camina entre z = +5 y -20)
+    const curb = lam("cityCurb", () => ({ color: "#b9b4ab" }));
+    for (const s of [-1, 1]) b.add(boxGeo(V(ox + s * 5 - (s > 0 ? 0 : 0.25), 0, oz - 300), V(ox + s * 5 + (s > 0 ? 0.25 : 0), 0.15, oz + 60)), curb);
+    let k = 0;
+    for (const s of [-1, 1]) for (let z = -26 - r() * 4; z > -210; z -= 5.6 + r() * 4, k++) {
+      if (r() < 0.25) continue;
+      car(b, ox + s * 3.95, oz + z, s < 0 ? Math.PI : 0, CAR_COLORS[k % CAR_COLORS.length], String(k % CAR_COLORS.length));
+    }
   }
 };
 
@@ -653,8 +647,8 @@ export const buildSets = (root: THREE.Object3D) => {
     let z = oz + 40, k = 0;
     while (z > oz - 260) {
       const w = 12 + Math.floor(r() * 3) * 4, h = 12 + Math.floor(r() * 6) * 4;
-      building(b, ox - 9 - 7, z - w / 2, 14, w, h, k);
-      building(b, ox + 9 + 7, z - w / 2 - 2, 14, w, h + (k % 3) * 4, k + 2);
+      cityBuilding(b, ox - 9, z - w / 2, w, h, k, -1);                 // 06/12: edificios realistas (city.ts)
+      cityBuilding(b, ox + 9, z - w / 2 - 2, w, h + (k % 3) * 4, k + 2, 1);
       z -= w + 1; k++;
     }
   }
@@ -700,9 +694,7 @@ export const propObject = (p: PropSpec): THREE.Object3D | null => {
       b.add(new THREE.CylinderGeometry(0.4, 0.4, 1.2, 12, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(0, 0.6, 0), m.wood);
       b.add(boxGeo(V(-0.1, 0.4, 0.4), V(0.1, 0.65, 0.44)), lam("gold", () => ({ color: "#f2c23a" })));
     } else if (p.kind === "car") {
-      b.add(boxGeo(V(-0.9, 0.35, -2), V(0.9, 1.0, 2)), lam("carRed", () => ({ color: "#c8323a" })));
-      b.add(boxGeo(V(-0.8, 1.0, -1), V(0.8, 1.55, 0.9)), m.glass);
-      for (const sx of [-1, 1]) for (const sz of [-1.3, 1.3]) b.add(new THREE.CylinderGeometry(0.36, 0.36, 0.25, 14).rotateZ(Math.PI / 2).translate(sx * 0.9, 0.36, sz), lam("tyre", () => ({ color: "#2a2a30" })));
+      car(b, 0, 0, 0, "#9e1f26", "Red");                                  // 06/12: auto de verdad (city.ts)
     } else if (p.kind === "tent") {
       b.add(new THREE.ConeGeometry(2.2, 2.8, 4).rotateY(Math.PI / 4).translate(0, 1.4, 0), lam("tentCloth", () => ({ color: "#d8c8a0" })));
     } else if (p.kind === "rock") {

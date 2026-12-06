@@ -36,6 +36,8 @@ def _norm(w):
 
 def _prop_cam(p, y0):
     x, z = p["x"], p["z"]
+    if p.get("kind") == "car":   # 06/12: el auto es largo (4,7 m): verlo entero, de tres cuartos de frente, desde el centro de la calle
+        return {"pos": [round(x + (-3.0 if x > 0 else 3.0), 3), round(y0 + 1.9, 3), round(z + 8.6, 3)], "look": [x, round(y0 + 0.75, 3), round(z + 0.2, 3)], "fov": 34, "cInf": 10}
     return {"pos": [round(x + 0.35, 3), round(y0 + 1.25, 3), round(z + 2.5, 3)], "look": [x, round(y0 + 0.55, 3), z], "fov": 34, "cInf": 14}
 
 
@@ -141,6 +143,7 @@ def _camera(shot, F, y0, side, set_name, span=0.0, dy=0.0, far=1.0):
         if need > d0:
             k = need / d0
             pos = [look[i] + (pos[i] - look[i]) * k for i in range(3)]
+            pos[1] = max(y0 + 0.3, pos[1])   # 06/12: la toma "low" al alejarse se metía bajo el piso (se veía el auto flotando)
     if set_name in LANE:  # que la cámara no atraviese las casas / paredes
         lim = LANE[set_name] + (0.3 if set_name != "room" else 0.5)
         pos[0] = max(-lim, min(lim, pos[0]))

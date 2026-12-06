@@ -9,6 +9,7 @@ import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { cloudHD, ctex } from "./paint";
 import { buildSets, ORIGIN, propObject } from "./sets";
+import { NIGHT_GLOW } from "./city";
 import { Spec, ShotSpec, ActorSpec, Look, Act, camAt, V3 } from "./spec";
 import { drawAnimal, isAnimal, ANIMAL_SIZE, AnimalOpts, AnimalMode } from "./animals";
 
@@ -218,13 +219,14 @@ export class World {
     const night = s.light === "night";
     this.stars.visible = night; this.stars.position.copy(cam.position);
     this.moon.visible = night;
+    for (const gm of NIGHT_GLOW) (gm as THREE.MeshStandardMaterial).emissiveIntensity = night ? 1.6 : 0;   // 06/12: ventanas encendidas
     if (night) {
       const md = this.sunDir.clone().setY(0).normalize().multiplyScalar(-1).applyAxisAngle(V(0, 1, 0), 0.5);
       this.moon.position.copy(cam.position).addScaledVector(md, 900).setY(cam.position.y + 330);
       this.moon.scale.setScalar(70); this.moon.lookAt(cam.position);
     }
     {
-      const kind = s.set === "snow" ? "snow" : (s.set === "desert" || s.set === "western") ? "sand" : (s.light === "golden" && s.set !== "room" && s.set !== "city") ? "dust" : night && s.set !== "room" ? "firefly" : "";
+      const kind = s.set === "snow" ? "snow" : (s.set === "desert" || s.set === "western") ? "sand" : (s.light === "golden" && s.set !== "room" && s.set !== "city") ? "dust" : night && s.set !== "room" && s.set !== "city" ? "firefly" : "";
       this.parts.visible = !!kind;
       if (kind) {
         const arr = (this.parts.geometry.getAttribute("position") as THREE.BufferAttribute).array as Float32Array;

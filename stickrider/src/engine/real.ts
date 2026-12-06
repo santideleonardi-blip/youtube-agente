@@ -30,6 +30,7 @@ const ROLE: [RegExp, Role][] = [
   [/^waterFlat$|^water/, { r: "water", k: 1 }],
   [/^woodDark$/, { r: "wood", k: 1, tint: "#a07050" }],
   [/^woodLight$/, { r: "wood", k: 1, tint: "#e0b890" }],
+  [/^cityBrick$/, { r: "brick", tri: 1.6 }],   // 06/12: ciudad realista (city.ts)
   [/^sidewalk$/, { r: "plaster", k: 1, tint: "#d9d4cc" }],
   [/^wallpaper$/, { r: "plaster", k: 1 }],
 ];
@@ -88,6 +89,12 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     m.normalScale.set(1.2, 1.2);
     m.color.set(role.tint ?? "#ffffff");
     if (role.tint) { m.color.set(role.tint); lumDetail(m, null, MEAN[role.r] ?? 0.3, role.c ?? 0.9); }
+  } else if (/^carPaint/.test(key)) {
+    m.roughness = 0.22; m.metalness = 0.35;         // 06/12: pintura de auto brillante (refleja el cielo)
+  } else if (/^chrome$/.test(key)) {
+    m.roughness = 0.12; m.metalness = 1;
+  } else if (/^tyre$|^carGrille$/.test(key)) {
+    m.roughness = 0.85;
   } else if (/glass/i.test(key)) {
     m.roughness = 0.08; m.metalness = 0.4;          // vidrio: refleja el cielo
   } else if (/lamp|emiss|fire|candle/i.test(key)) {
