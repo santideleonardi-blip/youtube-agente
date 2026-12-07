@@ -32,7 +32,7 @@ const ROLE: [RegExp, Role][] = [
   [/^woodLight$/, { r: "wood", k: 1, tint: "#e0b890" }],
   [/^cityBrick$/, { r: "brick", tri: 1.6 }],   // 06/12: ciudad realista (city.ts)
   [/^sidewalk$/, { r: "plaster", k: 1, tint: "#d9d4cc" }],
-  [/^wallpaper$/, { r: "plaster", k: 1 }],
+  [/^wallpaper$/, { r: "plaster", k: 1, tint: "#e6d6b8", c: 0.7 }],   // 07/12: pared cálida (antes gris cemento)
 ];
 
 type Maps = { diff: THREE.Texture; nor: THREE.Texture; rough: THREE.Texture };

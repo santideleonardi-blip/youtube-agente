@@ -8,7 +8,7 @@ import { TONE, CHAR, untone } from "./shade";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { cloudHD, ctex } from "./paint";
-import { buildSets, ORIGIN, propObject } from "./sets";
+import { buildSets, ORIGIN, propObject, ROOM_LIGHTS } from "./sets";
 import { NIGHT_GLOW } from "./city";
 import { Spec, ShotSpec, ActorSpec, Look, Act, camAt, V3 } from "./spec";
 import { drawAnimal, isAnimal, ANIMAL_SIZE, AnimalOpts, AnimalMode } from "./animals";
@@ -176,7 +176,7 @@ const lidAt = (f: number, i: number) => {
 export class World {
   root = new THREE.Group();
   private pool = new Pool(); private actors: Actor[] = []; private fxs: Fx[] = [];
-  private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight;
+  private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight; private warm: THREE.PointLight[] = [];
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial; private fog = new THREE.Fog("#bccbec", 25, 420);
   private clouds: THREE.Mesh[] = []; private cloudMaps: Record<"day" | "golden" | "night", THREE.Texture[]>;
   private props = new THREE.Group(); private propKey = "";
@@ -207,6 +207,10 @@ export class World {
       m.layers.set(NOINK); m.userData.k = i; this.clouds.push(m); R.add(m);
     }
     REAL.on = spec.look === "real";   // 03/12: mundo con materiales reales y cielo HDRI (personajes siguen dibujados)
+    if (REAL.on) {   // 07/12: luz cálida de la lámpara y la vela del cuarto (solo se prende de noche en el cuarto)
+      const [rx, rz] = ORIGIN.room;
+      for (const [x, y, z] of ROOM_LIGHTS) { const pl = new THREE.PointLight("#ffa850", 0, 14, 1.4); pl.position.set(rx + x, y, rz + z); this.warm.push(pl); R.add(pl); }
+    }
     if (REAL.on) this.skies = realSkies();
     buildSets(R);
     R.add(this.props);
@@ -297,6 +301,9 @@ export class World {
       // mundo real: el cielo de verdad ilumina, se refleja y se ve de fondo; la niebla solo para la distancia
       const RL = REAL_LIGHT[s.light], sky = this.skies[s.light];
       scene.environment = s.set === "room" ? this.skies.interior : sky; scene.environmentIntensity = RL.env;
+      const roomNight = s.set === "room" && night;   // 07/12: de noche el cuarto queda en penumbra con la lámpara prendida
+      if (roomNight) scene.environmentIntensity = 0.32;
+      ROOM_LIGHTS.forEach(([, , , k], i) => { if (this.warm[i]) this.warm[i].intensity = roomNight ? 26 * k : 0; });
       scene.background = sky; scene.backgroundIntensity = RL.bg; scene.backgroundBlurriness = 0;
       const yaw = Math.atan2(this.sunDir.x, this.sunDir.z);
       scene.backgroundRotation.set(0, yaw, 0); scene.environmentRotation.set(0, yaw, 0);

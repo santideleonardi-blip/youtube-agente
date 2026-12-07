@@ -6,8 +6,11 @@ import { Batch, lam, house, boxGeo, quad, V } from "./build";
 import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./paint";
 import type { SetName, PropSpec } from "./spec";
 import { REAL } from "./real";
-import { realTree, realPine, realGrass } from "./veg";
-import { cityBuilding, car, CAR_COLORS } from "./city";
+import { realTree, realPine, realGrass, realBush } from "./veg";
+import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
+const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
+/** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
+export const ROOM_LIGHTS: [number, number, number, number][] = [[4.4, 1.7, -4.6, 1], [0.5, 1.35, -5.45, 0.25]];
 
 export const ORIGIN: Record<SetName, [number, number]> = {
   street: [0, 0], square: [700, 0], road: [1400, 0], shrine: [2100, 0], field: [2800, 0], council: [700, 0],
@@ -307,6 +310,7 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
     b.add(new THREE.SphereGeometry(0.24, 10, 8).translate(ox - 0.55, 1.36, oz - 5.6), m.leaf[0]);
     b.add(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 12).translate(ox + 0.5, 0.93, oz - 5.6), lam("candleBase", () => ({ color: "#e0b040" })));
     b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 8).translate(ox + 0.5, 1.1, oz - 5.6), lam("candle", () => ({ color: "#fff6e0" })));
+    b.add(new THREE.SphereGeometry(0.03, 8, 6).scale(1, 2, 1).translate(ox + 0.5, 1.3, oz - 5.6), glow(lam("candleFlame", () => ({ color: "#ffd070", emissive: "#ffa030" }))));   // 07/12
     b.add(boxGeo(V(ox - 4.3, 0, oz - 5.9), V(ox - 2.4, 3.4, oz - 5.3), 1), m.wood);                 // biblioteca
     for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++)
       b.add(boxGeo(V(ox - 4.2 + j * 0.3, 0.3 + i * 1.05, oz - 5.75), V(ox - 3.98 + j * 0.3, 1.0 + i * 1.05 - (j % 3) * 0.08, oz - 5.28)), lam(`book${(i + j) % 4}`, () => ({ color: ["#c8323a", "#3a6ab0", "#e0b040", "#3a9a5a"][(i + j) % 4] })));
@@ -316,7 +320,8 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
       g.fillStyle = "#f0d060"; g.beginPath(); g.arc(190, 45, 22, 0, 7); g.fill();
     }) })));
     b.add(new THREE.CylinderGeometry(0.05, 0.08, 1.7, 8).translate(ox + 4.4, 0.85, oz - 4.6), lam("iron", () => ({ color: "#3a3644" })));
-    b.add(new THREE.ConeGeometry(0.4, 0.45, 12, 1, true).translate(ox + 4.4, 1.85, oz - 4.6), lam("lampShade", () => ({ color: "#f0e0b0", side: THREE.DoubleSide })));
+    b.add(new THREE.ConeGeometry(0.4, 0.45, 12, 1, true).translate(ox + 4.4, 1.85, oz - 4.6), glow(lam("lampShade", () => ({ color: "#f0e0b0", emissive: "#ffb050", side: THREE.DoubleSide }))));
+    b.add(new THREE.SphereGeometry(0.09, 10, 8).translate(ox + 4.4, 1.72, oz - 4.6), glow(lam("lampBulb", () => ({ color: "#fff0c0", emissive: "#ffc070" }))));
   }
   { // city: faroles, árboles en la vereda, autos estacionados
     const [ox, oz] = ORIGIN.city;
@@ -627,17 +632,41 @@ export const buildSets = (root: THREE.Object3D) => {
     mountain(b, m, ox - 70, oz - 280, 120, 200); mountain(b, m, ox + 90, oz - 320, 130, 230);
   }
   // ---------- room: an interior 12 x 10 m, window on the back wall, door, open to +z ----------
+  // 07/12 (mejora diaria): la ventana ahora es un hueco de verdad en la pared, con vidrio y un jardín afuera
+  // (árboles, arbustos, cerco, lomas); el techo tiene cara de abajo (antes se veía el cielo desde adentro).
   {
-    const [ox, oz] = ORIGIN.room;
+    const [ox, oz] = ORIGIN.room, rr = rng(77);
     ground(b, ox - 200, ox + 200, oz - 200, oz + 200, m.grass, 4, -0.02);
     ground(b, ox - 6, ox + 6, oz - 6, oz + 6, m.floor, 2, 0.01);
-    b.add(boxGeo(V(ox - 6, 0, oz - 6.3), V(ox + 6, 4.2, oz - 6)), m.wallpaper);
+    const WX = 1.6, WY0 = 1.2, WY1 = 3.2, Z0 = oz - 6.3, Z1 = oz - 6;
+    b.add(boxGeo(V(ox - 6, 0, Z0), V(ox - WX, 4.2, Z1)), m.wallpaper);                 // pared del fondo con hueco
+    b.add(boxGeo(V(ox + WX, 0, Z0), V(ox + 6, 4.2, Z1)), m.wallpaper);
+    b.add(boxGeo(V(ox - WX, 0, Z0), V(ox + WX, WY0, Z1)), m.wallpaper);
+    b.add(boxGeo(V(ox - WX, WY1, Z0), V(ox + WX, 4.2, Z1)), m.wallpaper);
     for (const sx of [-1, 1]) b.add(boxGeo(V(ox + sx * 6 - 0.15, 0, oz - 6), V(ox + sx * 6 + 0.15, 4.2, oz + 6)), m.wallpaper);
-    b.add(boxGeo(V(ox - 1.6, 1.2, oz - 5.98), V(ox + 1.6, 3.2, oz - 5.94)), m.glass);
-    for (const x of [-1.6, 0, 1.6]) b.add(boxGeo(V(ox + x - 0.06, 1.2, oz - 5.93), V(ox + x + 0.06, 3.2, oz - 5.9)), m.woodL);
-    b.add(boxGeo(V(ox - 1.6, 2.17, oz - 5.93), V(ox + 1.6, 2.23, oz - 5.9)), m.woodL);
+    // marco de la ventana: jambas, dintel y alféizar de madera en el espesor de la pared
+    const fr = m.woodL, t = 0.08;
+    for (const sx of [-1, 1]) b.add(boxGeo(V(ox + sx * WX - (sx > 0 ? t : 0), WY0, Z0 - 0.02), V(ox + sx * WX + (sx > 0 ? 0 : t), WY1, Z1 + 0.02), 0, true), fr);
+    b.add(boxGeo(V(ox - WX, WY1 - t, Z0 - 0.02), V(ox + WX, WY1, Z1 + 0.02), 0, true), fr);
+    b.add(boxGeo(V(ox - WX - 0.1, WY0 - 0.06, Z0 - 0.14), V(ox + WX + 0.1, WY0, Z1 + 0.06), 0, true), fr);
+    // vidrio (casi transparente, refleja un poco) y travesaños
+    b.add(quad(V(ox - WX, WY0, oz - 6.16), V(ox + WX, WY0, oz - 6.16), V(ox + WX, WY1, oz - 6.16), V(ox - WX, WY1, oz - 6.16)),
+      lam("windowGlass", () => ({ color: "#dfe8ee", transparent: true, opacity: 0.12 })));
+    for (const x of [0]) b.add(boxGeo(V(ox + x - 0.05, WY0, oz - 6.2), V(ox + x + 0.05, WY1, oz - 6.1), 0, true), fr);
+    b.add(boxGeo(V(ox - WX, 2.17, oz - 6.2), V(ox + WX, 2.23, oz - 6.1), 0, true), fr);
     b.add(boxGeo(V(ox + 5.84, 0, oz - 2), V(ox + 5.88, 2.6, oz - 0.6)), m.wood);
-    b.add(boxGeo(V(ox - 6, 4.2, oz - 6.3), V(ox + 6, 4.35, oz + 6)), lam("ceiling", () => ({ color: "#f0e6d0" })));
+    b.add(boxGeo(V(ox - 6, 4.2, oz - 6.3), V(ox + 6, 4.35, oz + 6), 0, true), lam("ceiling", () => ({ color: "#f0e6d0" })));
+    for (let k = 0; k < 5; k++) b.add(boxGeo(V(ox - 6, 3.98, oz - 5 + k * 2.4), V(ox + 6, 4.2, oz - 4.8 + k * 2.4), 0, true), m.wood);   // vigas
+    // afuera: jardín con cerco, arbustos, árboles y lomas (se ve por la ventana)
+    for (let x = -14; x <= 14; x += 0.5) b.add(boxGeo(V(ox + x - 0.06, 0, oz - 13.05), V(ox + x + 0.06, 1.1, oz - 12.95)), m.woodL);
+    for (const y of [0.35, 0.85]) b.add(boxGeo(V(ox - 14, y, oz - 13.12), V(ox + 14, y + 0.09, oz - 13.06)), m.woodL);
+    if (REAL.on) {
+      for (let k = 0; k < 9; k++) realBush(b, ox - 8 + k * 2 + (rr() - 0.5), 0, oz - 12 + (rr() - 0.5) * 0.8, 1.0 + rr() * 0.6, 900 + k);
+      for (let k = 0; k < 4; k++) realBush(b, ox - 3.5 + k * 2.3, 0, oz - 7.4 - rr() * 0.6, 0.7 + rr() * 0.3, 950 + k);
+    }
+    const yard: [number, number, number][] = [[-5, -17, 8], [2.5, -21, 10], [7, -16, 7.5], [-1.5, -30, 11], [-9, -26, 9], [9, -32, 12], [4, -40, 10], [-6, -42, 12]];
+    yard.forEach(([x, z, h], k) => tree(b, m, ox + x, oz + z, h, k + 2));
+    hill(b, m, ox - 30, oz - 110, 60, 16); hill(b, m, ox + 40, oz - 130, 70, 22);
   }
   // ---------- city: a modern street (runs along z), sidewalks, blocks of buildings ----------
   {
