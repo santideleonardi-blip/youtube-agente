@@ -138,8 +138,15 @@ def boing(r):
     return fades(np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / 0.2))
 
 
+def pop(r):
+    """07/12: "pop" corto y agudo para los signos (!, ?, gotas, enojo)."""
+    t = tt(0.16)
+    f = 520 + 900 * (1 - np.exp(-t / 0.03))
+    return fades(np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / 0.045))
+
+
 GAIN = {"thud": 1.0, "steps": 0.45, "burst": 0.8, "stars": 0.55, "puff": 0.6, "splash": 0.8, "cheer": 0.5,
-        "bell": 0.6, "knock": 0.9, "coins": 0.6, "crash": 0.9, "boing": 0.7}
+        "bell": 0.6, "knock": 0.9, "coins": 0.6, "crash": 0.9, "boing": 0.7, "pop": 0.45}
 
 
 def render(events, fps, N, r):
@@ -172,6 +179,8 @@ def render(events, fps, N, r):
             x = crash(r)
         elif k == "boing":
             x = boing(r)
+        elif k == "pop":
+            x = pop(r)
         else:
             continue
         x = x / max(np.abs(x).max(), 1e-9)

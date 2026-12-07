@@ -48,9 +48,11 @@ def _word_frame(tm, word):
     return None
 
 
-def _punch(ln, tm, props, pos, cast, y0, st):
+def _punch(ln, tm, props, settled, a, cast, y0, st):
     """¿A qué palabra de la línea va la cámara, y a dónde? Devuelve (pose, cuadro de la palabra, palabra) o None.
-    Lo pide el guion ("punch"); si no, automático: el objeto que se nombra, o la cara del que se asusta."""
+    Lo pide el guion ("punch"); si no, automático: el objeto que se nombra, o la cara del que se asusta.
+    07/12: solo si el objetivo está quieto y en cuadro en ese momento (settled(id, cuadro) da su lugar o None);
+    si no, no hay golpe (antes la cámara iba al lugar vacío donde iba a estar el personaje)."""
     if not tm.get("words"):
         return None
     p = ln.get("punch") or {}
@@ -65,7 +67,7 @@ def _punch(ln, tm, props, pos, cast, y0, st):
                 break
     if not word:              # el personaje se asusta / se sorprende: a su cara
         me = next((o for o in ln["on_screen"] if o["id"] == ln["focus"]), None)
-        if me and me["expr"] in SCARED and ln["shot"] != "close" and ln["focus"] in pos:
+        if me and me["expr"] in SCARED and ln["shot"] != "close":
             raw = [w["w"] for w in tm["words"]]
             bang = next((k for k, w in enumerate(raw) if w.endswith(("!", "?"))), None)
             if bang is None:
@@ -78,20 +80,221 @@ def _punch(ln, tm, props, pos, cast, y0, st):
     wf = _word_frame(tm, word)
     if wf is None:
         return None
-    tgt = tgt or (ln["focus"] if ln["focus"] in pos else "")
+    on_ids = [o["id"] for o in ln["on_screen"]]
+    tgt = tgt or (ln["focus"] if ln["focus"] in on_ids else "")
     pr = next((x for x in props if x["kind"] == tgt), None)
     if pr:
         pose = _prop_cam(pr, y0)
-    elif tgt in pos:
+    elif tgt in cast and tgt in on_ids:
+        here = settled(tgt, wf - a)
+        if not here:
+            return None
         look = cast[tgt]["look"]
         dy, far = (ANIMAL_HEAD[look] - HUMAN_HEAD, 1.9) if look in ANIMAL_HEAD else (0.0, 1.0)
-        pose = _camera("close", pos[tgt], y0, 1, st, 0.0, dy, far)
+        pose = _camera("close", (round(here[0], 2), round(here[1], 2)), y0, 1, st, 0.0, dy, far)
         if ln["shot"] == "close":     # ya estaba cerca: más cerca todavía
             pose["pos"] = [round(pose["look"][q] + (pose["pos"][q] - pose["look"][q]) * 0.7, 3) for q in range(3)]
             pose["fov"] = 30
     else:
         return None
     return pose, wf, word
+
+
+# 07/12: cada efecto en su lugar: el agua en el piso (y deja un charco), el polvo a los pies, las estrellas
+# girando sobre la cabeza, los signos (! ? gotas, enojo) al lado de la cara
+FX_PLACE = {"splash": "ground", "puff": "feet", "stars": "above", "burst": "head", "exclaim": "above",
+            "question": "above", "sweat": "side", "anger": "side"}
+
+
+def _fx(kind, focus, spec_of, cast, F, y0, at, end):
+    sp_ = spec_of.get(focus)
+    P = _where(sp_, at) if sp_ else None
+    if sp_ and not P:          # todavía no está o ya se fue: el efecto va con alguien que sí esté
+        for c_, s2 in spec_of.items():
+            P = _where(s2, at)
+            if P:
+                focus, sp_ = c_, s2
+                break
+    if not P:
+        P = F
+    look = cast[focus]["look"] if focus in cast else "townsman"
+    hf = ANIMAL_HEAD.get(look, HUMAN_HEAD)
+    y = y0 + (sp_.get("y0", 0) - y0 if sp_ and sp_.get("y0") else 0)
+    place = FX_PLACE.get(kind, "head")
+    x, z = P[0], P[1] + 0.3
+    out = []
+    if place == "ground":
+        out.append({"kind": "splash", "x": x, "y": y + 0.55, "z": z + 0.15, "at": at, "size": 0.85})
+        out.append({"kind": "puddle", "x": x, "y": y + 0.03, "z": P[1] + 0.1, "at": at + 3, "size": 1.0, "until": end + 1})
+    elif place == "feet":
+        out.append({"kind": "puff", "x": x, "y": y + 0.45, "z": z, "at": at, "size": 1.1})
+    elif place == "above":
+        sz = 0.8 if kind == "stars" else 0.55
+        out.append({"kind": kind, "x": x, "y": y + hf + (0.35 if kind == "stars" else 0.55), "z": z, "at": at, "size": sz,
+                    **({"dur": 30} if kind != "stars" else {"dur": 28})})
+    elif place == "side":
+        side = (sp_ or {}).get("facing") or 1
+        out.append({"kind": kind, "x": round(x - 0.38 * side, 3), "y": y + hf + 0.15, "z": z + 0.1, "at": at, "size": 0.4, "dur": 30})
+    else:
+        out.append({"kind": kind, "x": x, "y": y + hf + 0.2, "z": z - 0.25, "at": at, "size": 1.0})
+    return out
+
+
+def _no_empty_frames(keys, spec_of, cast, props, crowd, y0, st, fx=()):
+    """07/12: revisa cada movimiento de cámara: si al llegar no hay nadie ni nada en cuadro (zoom a la nada), lo
+    cambia por un plano medio del personaje más cercano que esté en ese momento (o de la multitud)."""
+    fixed = 0
+    for k in keys:
+        t = k["f"] + k.get("dur", 14)
+        pts, who = [], []
+        for cid, sp_ in spec_of.items():
+            for tq in (k["f"], t):      # al empezar el movimiento o al llegar (el que sale corriendo cuenta)
+                p_ = _where(sp_, tq)
+                if p_:
+                    break
+            if p_:
+                h = ANIMAL_HEAD.get(cast[cid]["look"], HUMAN_HEAD) if cid in cast else HUMAN_HEAD
+                yb = sp_.get("y0", y0)
+                pts += [(p_[0], yb + h * 0.5, p_[1]), (p_[0], yb + h, p_[1])]
+                who.append(p_)
+        for pr in props:
+            pts.append((pr["x"], y0 + 0.5, pr["z"]))
+        for e in fx:           # la salpicadura y el charco también son "algo" en cuadro
+            if e["at"] <= t <= e.get("until", e["at"] + e.get("dur", 14)):
+                pts.append((e["x"], e["y"], e["z"]))
+        for cr in crowd:
+            if "grow" in cr and cr["grow"][0] + 10 > t:
+                continue
+            for u in (0.15, 0.5, 0.85):
+                for w in (0.2, 0.8):
+                    pts.append((cr["x"][0] + (cr["x"][1] - cr["x"][0]) * u, cr.get("y0", y0) + 1.2, cr["z"][0] + (cr["z"][1] - cr["z"][0]) * w))
+        if k.pop("_follow", False) or not pts or _sees(k, pts):
+            continue
+        L = k["look"]
+        if who:
+            F = min(who, key=lambda p_: math.hypot(p_[0] - L[0], p_[1] - L[2]))
+            nk = _camera("medium", (round(F[0], 2), round(F[1], 2)), y0, 1, st)
+        elif crowd:
+            nk = _camera("crowd", (0.0, -5.0), y0, 1, st)
+        else:
+            continue
+        k.update({q: nk[q] for q in ("pos", "look", "fov", "cInf")})
+        fixed += 1
+    return fixed
+
+
+RUN = 40               # 07/12: cuadros que tarda en salir corriendo de cuadro (7 m: ~5 m/s, la cámara lo sigue)
+STEP = 45              # 07/12: "walk" sin "enter": da unos pasos hacia adelante (o vuelve), no camina en el lugar
+
+
+def _where(a, f):
+    """07/12: dónde está el personaje en el cuadro f de la toma (None si todavía no apareció o ya se fue)."""
+    if f < a.get("from", 0):
+        return None
+    for h0, h1 in a.get("hidden", []):
+        if h0 <= f < h1:
+            return None
+    P = a.get("path")
+    if not P:
+        return (a["x"], a["z"])
+    if f <= P[0][0]:
+        return (P[0][1], P[0][2])
+    for k in range(1, len(P)):
+        if f <= P[k][0]:
+            u = (f - P[k - 1][0]) / max(1, P[k][0] - P[k - 1][0])
+            return (P[k - 1][1] + (P[k][1] - P[k - 1][1]) * u, P[k - 1][2] + (P[k][2] - P[k - 1][2]) * u)
+    return (P[-1][1], P[-1][2])
+
+
+def _moving(a, f0, f1):
+    """¿Se está moviendo (entrando, corriendo, caminando) en algún momento entre f0 y f1?"""
+    P = a.get("path") or []
+    return any(P[k - 1][0] < f1 and P[k][0] > f0 and (P[k - 1][1], P[k - 1][2]) != (P[k][1], P[k][2]) for k in range(1, len(P)))
+
+
+def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
+    """Un personaje de la escena: acciones, caras y su recorrido (entra caminando, da pasos, sale corriendo).
+    07/12: el recorrido es una lista de puntos [cuadro, x, z] ("path"); "hidden" = tramos en que no está."""
+    x, z = xz
+    lim = LANE.get(st, 9.0) - 0.3
+    side = -1 if x < 0 else 1
+    a_spec = {"look": c["look"], "v": c["v"], "x": x, "z": z}
+    cs = c.get("costume") or {}
+    if cs.get("color") or cs.get("accessory") not in (None, "", "none"):
+        a_spec["costume"] = {k: v for k, v in cs.items() if v and v != "none"}
+    acts, exprs, path, hidden = [], [], [], []
+    act0 = expr0 = first = gone = None
+    cur = (x, z)
+    for i in sc["lines"]:
+        o = next((o for o in lines[i]["on_screen"] if o["id"] == cid), None)
+        if not o:
+            continue
+        f = max(0, rel(i) - 2)   # la reacción cae 0-3 cuadros antes de la palabra
+        act, expr = o["act"], o["expr"]
+        arrive = (first is None and o.get("enter")) or gone is not None
+        if gone is not None:
+            hidden.append([gone, f])
+            gone = None
+        if first is None:
+            first = f
+        if arrive:     # entra caminando desde el costado (o vuelve después de haber salido corriendo)
+            sx = round(max(-lim, min(lim, x + side * 4.0)), 2)
+            path += [[f, sx, z], [f + ENTER, x, z]]
+            cur = (x, z)
+            seq = [[f, "walk"], [f + ENTER, "stand" if act in ("walk", "run") else act]]
+        elif act == "run":   # sale corriendo de cuadro (en calles angostas, hacia el fondo)
+            ex, ez = (cur[0], round(cur[1] - 10, 2)) if st in LANE else (round(cur[0] + (side or 1) * 7.0, 2), cur[1])
+            path += [[f, cur[0], cur[1]], [f + RUN, ex, ez]]
+            seq = [[f, "run"]]
+            gone = f + RUN
+        elif act == "walk" and not (has_stage and c["look"] == "musician"):   # da unos pasos (no camina en el lugar)
+            nz = round(z + 1.1, 2) if cur[1] <= z else z
+            path += [[f, cur[0], cur[1]], [f + STEP, cur[0], nz]]
+            cur = (cur[0], nz)
+            seq = [[f, "walk"], [f + STEP, "stand"]]
+        else:
+            seq = [[f, act]]
+        if act0 is None:
+            act0, expr0 = seq[0][1], expr
+            acts += seq[1:]
+        else:
+            acts += seq
+            exprs.append([f, expr])
+    if gone is not None:
+        hidden.append([gone, 10 ** 7])
+    a_spec.update(act=act0, expr=expr0, actAt=sorted(acts, key=lambda e: e[0]), exprAt=exprs)
+    if path:
+        a_spec["path"] = path
+    if hidden:
+        a_spec["hidden"] = hidden
+    if first:
+        a_spec["from"] = first
+    if y0:
+        a_spec["y0"] = y0
+    if has_stage and c["look"] == "musician":
+        a_spec.update(y0=1.1, z=-8.6)
+    return a_spec
+
+
+def _sees(k, pts):
+    """07/12: ¿la cámara k tiene algo en cuadro (9:16)? pts = puntos (x, y, z) de personajes, objetos y gente."""
+    P, L = k["pos"], k["look"]
+    fw = [L[i] - P[i] for i in range(3)]
+    n = math.sqrt(sum(v * v for v in fw)) or 1
+    fw = [v / n for v in fw]
+    right = [-fw[2], 0.0, fw[0]]
+    rn = math.hypot(right[0], right[2]) or 1
+    right = [right[0] / rn, 0.0, right[2] / rn]
+    up = [right[1] * fw[2] - right[2] * fw[1], right[2] * fw[0] - right[0] * fw[2], right[0] * fw[1] - right[1] * fw[0]]
+    th = math.tan(math.radians(k.get("fov", 36) / 2))
+    for q in pts:
+        v = [q[i] - P[i] for i in range(3)]
+        d = sum(v[i] * fw[i] for i in range(3))
+        if d < 0.4 or d > 45:
+            continue
+        if abs(sum(v[i] * right[i] for i in range(3))) / d < th * 9 / 16 * 0.92 and abs(sum(v[i] * up[i] for i in range(3))) / d < th * 0.95:
+            return True
+    return False
 
 
 def subtitle_groups(words):
@@ -183,54 +386,16 @@ def build(script, timings, total_s):
         has_stage = any("stage" in lines[i]["props"] for i in sc["lines"]) and st in ("square", "field", "street")
         actors = []
         for cid in order:
-            c = cast[cid]
-            first = next(i for i in sc["lines"] if any(o["id"] == cid for o in lines[i]["on_screen"]))
-            acts, exprs = [], []
-            act0 = expr0 = None
-            for i in sc["lines"]:
-                o = next((o for o in lines[i]["on_screen"] if o["id"] == cid), None)
-                if not o:
-                    continue
-                f = max(0, rel(i) - 2)  # la reacción cae 0-3 cuadros antes de la palabra
-                if act0 is None:
-                    act0, expr0 = o["act"], o["expr"]
-                else:
-                    acts.append([f, o["act"]]); exprs.append([f, o["expr"]])
-            x, z = pos[cid]
-            a_spec = {"look": c["look"], "v": c["v"], "x": x, "z": z, "act": act0, "expr": expr0, "actAt": acts, "exprAt": exprs}
-            # mira hacia los otros personajes cuando comparte línea con alguien (diálogo), no a cámara
-            if n > 1 and x != 0 and any(len(lines[i]["on_screen"]) > 1 and any(o["id"] == cid for o in lines[i]["on_screen"]) for i in sc["lines"]):
-                a_spec["facing"] = 1 if x < 0 else -1
-            # entra caminando desde el costado en su primera línea
-            o_first = next(o for o in lines[first]["on_screen"] if o["id"] == cid)
-            if o_first.get("enter"):
-                f0 = max(0, rel(first) - 2)
-                side = -1 if x < 0 else 1
-                lim = LANE.get(st, 9.0) - 0.3
-                a_spec["to"] = [x, z]
-                a_spec["x"] = round(max(-lim, min(lim, x + side * 4.0)), 2)
-                a_spec["walk"] = [f0, f0 + ENTER]
-                after = a_spec["act"] if first == sc["lines"][0] else next((v for f, v in acts if f == f0), "stand")
-                if after == "walk":
-                    after = "stand"
-                if first == sc["lines"][0]:
-                    a_spec["act"] = "walk"
-                    a_spec["actAt"] = [[f0 + ENTER, after]] + acts
-                else:
-                    a_spec["actAt"] = [[f, v] for f, v in acts if f != f0] + [[f0, "walk"], [f0 + ENTER, after]]
-                    a_spec["actAt"].sort(key=lambda e: e[0])
-                a_spec["from"] = f0
-            if y0:
-                a_spec["y0"] = y0
-            if has_stage and c["look"] == "musician":
-                a_spec.update(y0=1.1, z=-8.6)
-            if first != sc["lines"][0]:
-                a_spec["from"] = max(0, rel(first) - 2)
-            actors.append(a_spec)
+            actors.append(_actor(cid, cast[cid], sc, lines, pos[cid], rel, st, y0, has_stage))
+        spec_of = dict(zip(order, actors))
+        for cid, a_spec in spec_of.items():   # mira hacia los otros cuando comparte línea con alguien (diálogo), no a cámara
+            if n > 1 and a_spec["x"] != 0 and any(len(lines[i]["on_screen"]) > 1 and any(o["id"] == cid for o in lines[i]["on_screen"]) for i in sc["lines"]):
+                a_spec["facing"] = 1 if a_spec["x"] < 0 else -1
         for a_spec in actors:   # caídas y pasos (sonidos de cosas que pasan de verdad en la imagen)
-            if a_spec.get("walk"):
-                sfx.append({"f": a + a_spec["walk"][0], "k": "steps", "d": a_spec["walk"][1] - a_spec["walk"][0],
-                            "animal": a_spec["look"] in ANIMAL_HEAD})
+            P = a_spec.get("path") or []
+            for k in range(1, len(P)):
+                if (P[k - 1][1], P[k - 1][2]) != (P[k][1], P[k][2]):
+                    sfx.append({"f": a + P[k - 1][0], "k": "steps", "d": P[k][0] - P[k - 1][0], "animal": a_spec["look"] in ANIMAL_HEAD})
             evs = ([[a_spec.get("from", 0), a_spec["act"]]] if a_spec["act"] == "fall" else []) + [e for e in a_spec["actAt"] if e[1] == "fall"]
             for f0, _ in evs:
                 sfx.append({"f": a + f0 + 4, "k": "thud"})
@@ -282,64 +447,127 @@ def build(script, timings, total_s):
                 w = _word_frame(timings[i], (lines[i].get("punch") or {}).get("word"))
                 sfx.append({"f": w if w is not None else starts[i] + 6, "k": lines[i]["sfx"]})
             ln = lines[i]
-            vis = [pos[o["id"]] for o in ln["on_screen"] if o["id"] in pos]
+            kf = 0 if j == 0 else rel(i)
+            nxt_f = (starts[i + 1] if i + 1 < len(starts) else total) - a
+            shot_k = ln["shot"]
+            # 07/12: la cámara mira solo a quien está DE VERDAD en cuadro en ese momento (no al lugar donde va a
+            # estar alguien que todavía no apareció, ni al punto vacío de una multitud que no existe)
+            ids = [o["id"] for o in ln["on_screen"] if o["id"] in spec_of]
+            t0, t1 = kf + 2, min(nxt_f, kf + ENTER + 4)
+            seen = {}
+            for c_ in ids:
+                ps = [p_ for p_ in (_where(spec_of[c_], t0), _where(spec_of[c_], t1)) if p_]
+                if ps:
+                    seen[c_] = ps
+            crowd_here = bool(cl) and (not crowd or "grow" not in crowd[0] or crowd[0]["grow"][0] <= t1)
+            focus = ln["focus"]
+            if focus == "crowd" and not crowd_here:
+                focus = next(iter(seen), "")
+            elif focus in spec_of and focus not in seen:
+                focus = next(iter(seen), "crowd" if crowd_here else "")
+            if focus == "crowd" and shot_k in ("close", "medium", "low"):
+                shot_k = "crowd"
+            if focus in seen and shot_k == "close" and _moving(spec_of[focus], kf, kf + 30):
+                shot_k = "medium"      # entra o sale caminando: un primer plano mostraría el lugar vacío
             span = 0.0
-            if ln["shot"] != "close" and len(vis) > 1:   # diálogo: encuadrar a todos los que están en la línea
-                xs = [p[0] for p in vis]
-                F = (round((min(xs) + max(xs)) / 2, 2), round(sum(p[1] for p in vis) / len(vis), 2))
+            if shot_k != "close" and len(seen) > 1 or (focus in seen and shot_k != "close" and _moving(spec_of[focus], kf, t1)):
+                pts = [p_ for v in seen.values() for p_ in v]   # encuadrar a todos (y el recorrido del que entra)
+                xs = [p_[0] for p_ in pts]
+                F = (round((min(xs) + max(xs)) / 2, 2), round(sum(p_[1] for p_ in pts) / len(pts), 2))
                 span = max(xs) - min(xs)
-            elif ln["focus"] in pos:
-                F = pos[ln["focus"]]
-            elif ln["focus"] == "crowd" and cl:
+            elif focus in seen:
+                F = tuple(round(v, 2) for v in seen[focus][-1])
+            elif focus == "crowd":
                 F = (0.0, -5.0)
-            elif order:
-                F = (0.0, 0.0)
             else:
                 F = (0.0, -4.0)
-            if has_stage and ln["focus"] in cast and cast[ln["focus"]]["look"] == "musician":
-                F = (pos[ln["focus"]][0], -8.6)
-            yF = 1.1 if (has_stage and ln["focus"] in cast and cast[ln["focus"]]["look"] == "musician") else y0
+                if shot_k not in ("wide", "aerial"):
+                    shot_k = "wide"
+            mus = has_stage and focus in cast and cast[focus]["look"] == "musician"
+            if mus:
+                F = (pos[focus][0], -8.6)
+            yF = 1.1 if mus else y0
             # ¿la línea muestra solo animales? → cámara a la altura de su cabeza
-            vis_ids = [o["id"] for o in ln["on_screen"] if o["id"] in pos]
-            subj = vis_ids if (ln["shot"] != "close" and len(vis_ids) > 1) else ([ln["focus"]] if ln["focus"] in pos else vis_ids[:1])
+            vis_ids = list(seen)
+            subj = vis_ids if (shot_k != "close" and len(vis_ids) > 1) else ([focus] if focus in seen else vis_ids[:1])
             heads = [ANIMAL_HEAD.get(cast[c]["look"], HUMAN_HEAD) for c in subj if c in cast]
             dy, far = 0.0, 1.0
             if heads and all(cast[c]["look"] in ANIMAL_HEAD for c in subj if c in cast):
                 dy = max(heads) - HUMAN_HEAD
-                far = 1.9 if ln["shot"] == "close" else 1.2
+                far = 1.9 if shot_k == "close" else 1.2
                 sitting = any(o["act"] == "sit" for o in ln["on_screen"] if o["id"] in subj)
                 if sitting:  # sentado, la cabeza queda más alta y más atrás
                     dy += 0.25
-                if ln["shot"] == "close" and len(subj) == 1 and not sitting:   # la cabeza va adelante del cuerpo
-                    d = next((a_.get("facing") for a_ in actors if a_["x"] == F[0]), 0)
+                if shot_k == "close" and len(subj) == 1 and not sitting:   # la cabeza va adelante del cuerpo
+                    d = spec_of[subj[0]].get("facing", 0) if subj[0] in spec_of else 0
                     F = (round(F[0] + (-0.2 if d == -1 else 0.2), 2), F[1])
-            k = _camera(ln["shot"], F, yF, 1 if (i % 2 == 0) else -1, st, span, dy, far)
-            k["f"] = 0 if j == 0 else rel(i)
+            k = _camera(shot_k, F, yF, 1 if (i % 2 == 0) else -1, st, span, dy, far)
+            k["f"] = kf
             if j > 0:
                 k["dur"] = 14
             keys.append(k)
-            # ---- cámara a la palabra ----
-            pp = _punch(ln, timings[i], props, pos, cast, yF, st)
+            # ---- cámara a la palabra (solo si el objetivo está quieto y en cuadro en ese momento) ----
+            def settled(cid, f_, _s=spec_of):
+                sp_ = _s.get(cid)
+                if not sp_ or _moving(sp_, f_ - 4, f_ + PUNCH_DUR + 6):
+                    return None
+                return _where(sp_, f_ + PUNCH_DUR)
+            pp = _punch(ln, timings[i], props, settled, a, cast, yF, st)
             if pp:
                 pose, wf, word = pp
                 f = wf - a - 1
-                nxt = (starts[i + 1] if i + 1 < len(starts) else total) - a
                 if f - k["f"] < MIN_BEFORE and j > 0:      # la palabra está al comienzo: la línea arranca ya ahí
                     k.update(pose)
                     punches.add((i, word))
-                elif f - k["f"] >= MIN_BEFORE and nxt - f >= MIN_AFTER:
+                elif f - k["f"] >= MIN_BEFORE and nxt_f - f >= MIN_AFTER:
                     keys.append({**pose, "f": f, "dur": PUNCH_DUR})
                     punches.add((i, word))
             if ln["fx"] != "none":
-                P = pos.get(ln["focus"], F)
-                hf = ANIMAL_HEAD.get(cast[ln["focus"]]["look"], 1.5) if ln["focus"] in cast else 1.5
-                fx.append({"kind": ln["fx"], "x": P[0], "y": yF + hf + 0.45, "z": P[1] + 0.3, "at": rel(i) + 6, "size": 1.0})
-                sfx.append({"f": a + rel(i) + 6, "k": ln["fx"]})
+                fx_at = rel(i) + 6
+                sp_f = spec_of.get(focus)
+                runs = ln["fx"] == "splash" and sp_f and any(h0 > kf and h0 <= nxt_f + RUN for h0, _ in sp_f.get("hidden", []))
+                if runs:   # "corrió y se tiró al agua": la salpicadura es donde se tira, y ahí desaparece
+                    fx_at = max(fx_at, rel(i) + RUN * 2 // 3)
+                    for h in sp_f["hidden"]:
+                        if kf < h[0] <= nxt_f + RUN:
+                            h[0] = fx_at + 2
+                fx += _fx(ln["fx"], focus, spec_of, cast, F, yF, fx_at, nxt_f)
+                sfx.append({"f": a + fx_at, "k": ln["fx"] if ln["fx"] in ("burst", "stars", "puff", "splash") else "pop"})
+            # 07/12: el que sale corriendo: la cámara lo acompaña (paneo) y, cuando ya no está, va a lo que queda
+            # (el charco donde se tiró, otro personaje o la multitud). Antes la cámara quedaba mirando el piso vacío.
+            for o in ln["on_screen"]:
+                sp_r = spec_of.get(o["id"])
+                h0 = next((h[0] for h in (sp_r or {}).get("hidden", []) if kf < h[0] <= nxt_f + 4), None)
+                if not sp_r or h0 is None or h0 - kf < 12:
+                    continue
+                end_p = _where(sp_r, h0 - 1)
+                ty = "medium" if shot_k in ("close", "low") else shot_k if shot_k in ("medium", "wide") else "medium"
+                for fq in range(kf + 2, h0, 8):      # paneo que lo sigue: un punto cada 8 cuadros, mirando adonde va a estar
+                    p_ = _where(sp_r, min(h0 - 1, fq + 8))
+                    if p_:
+                        fk = _camera(ty, (round(p_[0], 2), round(p_[1], 2)), yF, 1, st)
+                        keys.append({**fk, "f": fq, "dur": 10, "_follow": True})
+                if nxt_f - h0 >= 20 and not any(e["kind"] == "puddle" and e["at"] <= h0 + 4 for e in fx):
+                    rest = [(c_, _where(s2, h0 + 10)) for c_, s2 in spec_of.items() if c_ != o["id"]]
+                    rest = [(c_, p_) for c_, p_ in rest if p_]
+                    if rest:
+                        c_, p_ = min(rest, key=lambda r: abs(r[1][0] - end_p[0]))
+                        nk = _camera("medium", (round(p_[0], 2), round(p_[1], 2)), yF, 1, st)
+                    elif crowd:
+                        nk = _camera("crowd", (0.0, -5.0), yF, 1, st)
+                    else:
+                        nk = _camera("wide", (0.0, -4.0), yF, 1, st)
+                    keys.append({**nk, "f": h0 + 4, "dur": 14})
+                break
             if ln["crowd"]["size"] != "none" and ln["crowd"]["act"] in ("cheer", "dance"):
                 sfx.append({"f": starts[i], "k": "cheer", "d": max(30, (starts[i + 1] if i + 1 < len(starts) else total) - starts[i])})
             if ln["caption"]:
                 end = starts[i + 1] if i + 1 < len(starts) else total
                 captions.append({"a": max(starts[i] + 3, 27), "b": end, "text": ln["caption"]})  # después de la portada del comienzo
+        keys.sort(key=lambda k_: k_["f"])
+        fixed = _no_empty_frames(keys, spec_of, cast, props, crowd, y0, st, fx)
+        if fixed:
+            print(f"[director] escena {si + 1}: {fixed} encuadre(s) vacío(s) corregido(s)")
         shot = {"a": a, "b": b, "set": st, "light": sc["light"], "cam": keys, "actors": actors, "crowd": crowd, "props": props, "fx": fx}
         if any(a_["look"] == "musician" and (a_["act"] == "play" or any(x[1] == "play" for x in a_["actAt"])) for a_ in actors):
             shot["notes"] = True

@@ -28,7 +28,17 @@ SETS = {
     "castle": "castle courtyard: stone walls with battlements, towers, banners, a throne on a dais and a red carpet (kings, queens, nobles, knights, royal courts, palaces of any era before 1800)",
 }
 LOOKS = ["townsman", "townswoman", "noble", "musician", "priest", "soldier", "kid", "king", "queen", "worker",
-         "suit", "woman", "scientist", "doctor", "sailor", "pilot", "farmer", "cowboy", "sheriff"]
+         "suit", "woman", "scientist", "doctor", "sailor", "pilot", "farmer", "cowboy", "sheriff",
+         # 07/12: vestuario nuevo
+         "knight", "judge", "pirate", "explorer", "monk", "police", "chef", "pharaoh", "roman", "nurse", "artist", "detective"]
+LOOK_NOTES = ("knight = armour, steel helmet with plume, cape; judge = black robe and white curly wig; pirate = tricorn hat, "
+              "striped shirt, eyepatch or beard; explorer = pith helmet, khaki; monk = hooded robe; police = cap with badge, "
+              "uniform (1850s-today); chef = white toque and apron; pharaoh = Egyptian striped headdress; roman = Roman "
+              "soldier, helmet with red crest; nurse = white uniform; artist = beret; detective = bowler hat, coat, tie (1880s-1950s); "
+              "suit = office/politician with tie; scientist = lab coat and glasses")
+# 07/12: colores y accesorios que el motor sabe dibujar para el vestuario propio de cada personaje
+COSTUME_COLORS = ["red", "blue", "green", "yellow", "purple", "brown", "black", "white", "gray", "orange", "pink", "navy", "gold", "teal"]
+ACCESSORIES = ["none", "glasses", "beard", "moustache", "eyepatch", "cape", "tie", "apron", "hat"]
 # StickRider 02/12: animales que el motor dibuja como animales de verdad (animals.ts)
 ANIMALS = ["pig", "dog", "chicken", "sheep", "cow", "horse"]
 LOOKS = LOOKS + ANIMALS
@@ -50,7 +60,9 @@ def animal_of(*names):
                 if tok and re.fullmatch(rx, tok):
                     return sp
     return None
-ACTS = ["stand", "walk", "dance", "wave", "cheer", "sit", "fall", "play"]
+ACTS = ["stand", "walk", "dance", "wave", "cheer", "sit", "fall", "play",
+        "point", "think", "cower", "jump", "run"]   # 07/12: señalar/acusar, pensar, temblar de miedo, saltar, salir corriendo
+SCARED_EXPRS = {"shock", "nervous", "pained", "dazed"}
 EXPRS = ["neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed", "pained",
          "smile", "smile_closed", "yawn"]
 # 04/12: series fijas (videos de la misma familia comparten palabras: YouTube los recomienda juntos)
@@ -65,7 +77,7 @@ SERIES = {
 }
 SHOTS = ["wide", "medium", "close", "low", "crowd", "aerial"]
 PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock"]
-FX = ["none", "burst", "stars", "puff", "splash"]
+FX = ["none", "burst", "stars", "puff", "splash", "exclaim", "question", "sweat", "anger"]
 MOODS = ["jig", "playful", "mystery", "tense", "epic"]
 # 03/12: sonidos de cosas que pasan en la línea (además de los automáticos: caídas, pasos, efectos, multitud)
 SFX = ["none", "bell", "knock", "coins", "crash", "boing"]
@@ -295,13 +307,25 @@ LIGHT: day | golden (sunset, warm) | night (use for the "You see," explanation o
 SHOT: wide (establish, show the place) | medium (one or two characters, waist up) | close (a face, for reactions,
   dialogue and jokes) | low (hero/dramatic, from below) | crowd (many people) | aerial (from above, scale, numbers)
 LOOKS (character costumes): {", ".join(LOOKS)}
+  ({LOOK_NOTES})
+COSTUME (per cast member, so each character is recognisable at a glance and the same all video long):
+  "costume": {{"color": one of {", ".join(COSTUME_COLORS)}, "accessory": one of {", ".join(ACCESSORIES)}}}.
+  Give the protagonist a strong colour (red, yellow, orange...) and the rival a contrasting one (blue, black,
+  purple...); never two cast members with the same colour. Accessory only when it fits the person (a sailor's beard,
+  a scholar's glasses, a pirate's eyepatch, a king's cape, a 1900s gentleman's hat).
   ANIMALS ({", ".join(ANIMALS)}) are drawn as real animals, not people. If an animal is a character of the story
   (a pig on trial, a hero dog, a horse...), put it in the cast with its ANIMAL look, never a human look. Animal acts:
   stand, walk, sit, fall (collapsed), dance (jumping around), wave (wagging); expressions work on animals too.
-ACTS: {", ".join(ACTS)}   (play = playing a drum/instrument; fall = lying on the ground)
+ACTS: {", ".join(ACTS)}   (play = playing a drum/instrument; fall = lying on the ground; point = pointing at someone,
+  accusing, showing; think = hand on chin, wondering, planning; cower = trembling with fear; jump = jumping for joy
+  or in fright; run = runs OUT of the frame: fleeing, escaping, chasing; walk = takes a few steps)
 EXPRESSIONS: {", ".join(EXPRS)}
 PROPS (optional, max 2 per line): {", ".join(PROPS)}
 FX (optional cartoon effect on the focus character): {", ".join(FX)}
+  (burst = impact/shock behind the head; stars = dizzy over the head; puff = dust cloud at the feet (vanishing,
+  failure); splash = water splashing on the ground, leaves a puddle (rain, river, falling into water, getting wet);
+  exclaim = red "!" over the head (sudden discovery); question = "?" over the head (confusion, mystery);
+  sweat = sweat drops (nervous, in trouble); anger = red anger mark (furious))
 MUSIC MOOD (whole video): {", ".join(MOODS)}
 
 Rules for beats:
@@ -334,6 +358,14 @@ Rules for beats:
   footsteps, crowds and fx already have their own sound: use sfx only 1-3 times per video.
 - "enter": true on an on_screen member makes that character WALK INTO the frame on that line (use it when a new
   person arrives in the story: 1-3 times per video).
+- SAY = SHOW = DO (most important visual rule): at every moment the picture shows EXACTLY what the narrator is
+  saying. The person the line talks about is on_screen and is the "focus"; they DO the verb of the line (ran away /
+  fled -> run; accused / pointed / showed -> point; wondered / planned -> think; trembled / was terrified -> cower;
+  jumped / celebrated -> jump or cheer; fell / fainted / died -> fall; walked / arrived -> walk or enter) and their
+  face shows the feeling of the line. Every object the line names is in "props" (if it exists in PROPS); every
+  animal the line names is on_screen with its animal look; water/rain/river/getting wet -> fx "splash". Nobody is
+  on_screen who has nothing to do with that line, and nothing happens on screen that the line doesn't say.
+  When the story moves to a new place, the line that says so is the one that changes "set".
 - "crowd.looks": 1-3 LOOKS for the crowd that fit the era and place (e.g. modern city: suit, woman, worker; ancient
   or medieval: townsman, townswoman, farmer; ship: sailor; army: soldier; Old West: cowboy, townsman, townswoman).
   Never a medieval crowd in a modern story.
@@ -349,7 +381,7 @@ JSON format:
  "series": "the SERIES code this story belongs to ({"|".join(SERIES)}): {"; ".join(f"{k} = {v[0]}" for k, v in SERIES.items())}. Use "locuras" only if no other fits.",
  "question": "UNA pregunta de opinión en español, máx. 12 palabras, que el narrador le hace al espectador al final para que responda en los comentarios (elegir un bando, qué hubiera hecho, a quién culpa). Ej.: '¿Tú la hubieras declarado culpable?'. Nada de '¿Te gustó?'",
  "first_comment": "el primer comentario del canal debajo del video: otra pregunta corta y divertida para responder (máx. 120 caracteres, 0-1 emoji, sin links, sin pedir suscripción). Ej.: '¿Culpable o inocente? 👇'",
- "cast": [{{"id": "anna", "look": "townswoman", "v": 1}}],
+ "cast": [{{"id": "anna", "name": "Anna (the name as the narrator says it, or the role: 'el juez')", "look": "townswoman", "v": 1, "costume": {{"color": "red", "accessory": "none"}}}}],
  "lines": [
   {{"text": "línea hablada en español", "set": "street", "light": "day", "shot": "wide", "focus": "anna or crowd",
     "on_screen": [{{"id": "anna", "act": "dance", "expr": "dazed", "enter": false}}],
@@ -365,7 +397,7 @@ Sources you may cite: {json.dumps(sources[:6])}"""
         rev = llm.ask_json(REVIEW.format(style=STYLE, notes=notes, draft=json.dumps(out, ensure_ascii=False),
                                          sets="|".join(SETS), shots="|".join(SHOTS), looks="|".join(LOOKS), acts="|".join(ACTS),
                                          exprs="|".join(EXPRS), props="|".join(PROPS), fx="|".join(FX), moods="|".join(MOODS),
-                                         sfx="|".join(SFX), lessons=lessons()),
+                                         sfx="|".join(SFX), colors="|".join(COSTUME_COLORS), accs="|".join(ACCESSORIES), lessons=lessons()),
                            system=sysmsg, temperature=0.6)
         if isinstance(rev, dict) and "lines" not in rev:  # a veces lo devuelve envuelto: {"short": {...}}
             rev = next((v for v in rev.values() if isinstance(v, dict) and "lines" in v), rev)
@@ -408,13 +440,17 @@ Read the draft OUT LOUD in your head, line by line, as that viewer, and fix ever
    new characters "enter"; at most 4 sets and 3 light changes; 1-3 captions on key numbers; 3-5 "punch" (camera
    to the word: the face of the scared/surprised character or the object named, with the word copied exactly from
    the line, also after you rewrite it); sfx only on physical events (bell, knock, coins, crash, boing), 1-3 times.
+7a. SAY = SHOW = DO: for EVERY line check that the picture shows what is being said at that moment: the person
+   talked about is on_screen and the focus, doing the verb (run, point, think, cower, jump, fall, walk/enter...),
+   with the feeling on the face; named objects are props; named animals are on_screen; water -> splash; nobody
+   unrelated on screen. Each cast member keeps a distinct "costume" colour (and accessory if it fits).
 7b. BACKGROUND = ERA: every "set" must look like the era and the story (kings/queens/nobles/knights -> castle;
    cowboys/sheriffs/gold rush -> western; Egypt -> desert; 1900s-today -> city/room). Fix any set that doesn't fit.
 8. Title: makes people curious without lying, max 70 characters. Keep "series", and make "question" a real
    opinion question (pick a side / what would you do / who is to blame) and "first_comment" a short question too.
 Allowed values for the beats (keep using ONLY these codes): sets {sets}; light day|golden|night;
 shot {shots}; looks {looks}; acts {acts}; expressions {exprs}; props {props}; fx {fx}; mood {moods};
-sfx {sfx}.
+sfx {sfx}; costume colours {colors}; accessories {accs}.
 
 DRAFT:
 {draft}
@@ -422,7 +458,8 @@ DRAFT:
 {lessons}
 
 Return the FULL improved short as JSON in exactly the same format as the draft: the SAME top-level keys
-(story_key, era, cover, title, description, tags, mood, series, question, first_comment, cast, lines), not wrapped inside another object."""
+(story_key, era, cover, title, description, tags, mood, series, question, first_comment, cast, lines), not wrapped inside another object.
+Keep each cast member's "name" and "costume"."""
 
 
 _YEAR_START = re.compile(r"^\s*(en\s+(el\s+año\s+|el\s+)?(mil|dos\s+mil|\d{3,4}|el\s+siglo|los\s+años|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))[^,]*,)\s*", re.I)
@@ -476,7 +513,16 @@ def validate(s):
         if sp and look not in ANIMALS:
             print(f"[guionista] {cid} es un animal ({sp}), no una persona: lo dibujo como animal")
             look = sp
-        cast.append({"id": cid, "look": look, "v": int(c.get("v", len(cast))) % 10})
+        cs = c.get("costume") if isinstance(c.get("costume"), dict) else {}
+        col = _pick(cs.get("color"), COSTUME_COLORS, "")
+        if col and any(x.get("costume", {}).get("color") == col for x in cast):
+            col = ""          # dos personajes con el mismo color se confunden
+        try:
+            v = int(c.get("v", len(cast))) % 10
+        except (TypeError, ValueError):
+            v = len(cast)
+        cast.append({"id": cid, "look": look, "v": v, "name": " ".join(str(c.get("name") or "").split())[:40],
+                     "costume": {"color": col, "accessory": _pick(cs.get("accessory"), ACCESSORIES, "none")}})
     ids = {c["id"] for c in cast}
     era = _pick(s.get("era"), ERAS, "")
     royal = any(c["look"] in ROYALS for c in cast)
@@ -508,6 +554,7 @@ def validate(s):
         })
     if len(lines) < 6:
         raise ValueError(f"guion demasiado corto ({len(lines)} líneas)")
+    sync_beats(cast, lines)
     lines[0]["text"] = fix_hook(lines[0]["text"])
     words = sum(len(l["text"].split()) for l in lines)
     print(f"[guionista] {len(lines)} líneas, {words} palabras: {s.get('title')}")
@@ -521,6 +568,135 @@ def validate(s):
         "question": _question(s.get("question")),
         "first_comment": " ".join(str(s.get("first_comment") or "").split())[:200],
     }
+
+
+# ---- 07/12: lo que se dice = lo que se ve = lo que hacen ----
+# Red de seguridad después del guionista y del editor: lee cada línea y, si el texto nombra una acción, un
+# sentimiento, un objeto, un animal, agua o un personaje que no está en la imagen, lo agrega.
+_VERBS = [   # (verbo en la línea, acción del personaje en foco)
+    (r"(sali[oó]|salieron|se fue|se fueron)\s+corriendo|corri[oó]|corrieron|hu[ií]a|huy[oó]|huyeron|escap[oó]|escaparon|se escap|persigui", "run"),
+    (r"salt[oó]|saltaron|saltaba|brinc", "jump"),
+    (r"señal[oó]|señalaron|señalando|apunt[oó]|acus[oó]|acusaron|acusaba|mostr[oó] (el|la|los|las|su)", "point"),
+    (r"pens[oó]|pensaron|pensaba|se pregunt|dud[oó]|ide[oó]|plane[oó]|tram[oó]|calcul[oó]|no entend", "think"),
+    (r"tembl|aterroriz|se escondi|se escond[ií]a|muerto de miedo|muertos de miedo|p[aá]nico", "cower"),
+    (r"se cay[oó]|cay[oó] al|se desmay|desmay[oó]|tropez|qued[oó] tirad|muri[oó]|murieron|se derrumb", "fall"),
+    (r"bail[oó]|bailaron|bailaba|bailando", "dance"),
+    (r"celebr|festej|aplaud|ovacion|gan[oó]|ganaron", "cheer"),
+    (r"se sent[oó]|se sentaron|sentad[oa]", "sit"),
+    (r"salud[oó]|saludaron", "wave"),
+    (r"camin[oó]|caminaron|caminaba|march[oó]|marcharon|cruz[oó]|recorri[oó]", "walk"),
+]
+_FEELINGS = [   # (palabras, expresión, efecto)
+    (r"grit[oó]|asust|horroriz|sorprend|no pod[ií]a(n)? creer|incre[ií]ble|qued[oó] helad|en shock", "shock", "exclaim"),
+    (r"se ri[oó]|se rieron|re[ií]an|burl|carcajad|risa", "laugh", ""),
+    (r"llor|triste|lament|dolor|herid", "pained", ""),
+    (r"enoj|furi|furios|indign|rabia|se enfureci", "stern", "anger"),
+    (r"nervios|preocup|sudaba|desesper|apurad", "nervous", "sweat"),
+    (r"confundid|no sab[ií]a(n)? qu[eé]|misterio|nadie sab[ií]a|extrañ", "nervous", "question"),
+    (r"feliz|alegr|content|encantad|orgullos", "grin", ""),
+    (r"aliviad|alivio", "relief", ""),
+]
+_WATER = r"agua|charco|lluvia|llov|moj[oóa]|mojad|empap|inund|al r[ií]o|del r[ií]o|en el r[ií]o|al mar|una ola|chapuz|se hundi"
+_CROWD = r"multitud|miles de|cientos de|todo el pueblo|toda la ciudad|el p[uú]blico|la gente|ej[eé]rcito|los vecinos|una muchedumbre"
+_PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carruajes?|diligencias?|vag[oó]n|vagones",
+               "table": r"mesas?|escritorios?|banquete", "statue": r"estatuas?", "chest": r"cofres?|ba[uú]l(es)?|tesoros?",
+               "car": r"autos?|coches?|autom[oó]vil(es)?", "tent": r"carpas?", "rock": r"rocas?|piedras?",
+               "crate": r"cajas?|cajones?|caj[oó]n", "stage": r"escenarios?|tarimas?"}
+_MODERN = {"1900s", "today", "modern", "2000s"}
+
+
+def _has(rx, text):
+    return re.search(r"(?<![a-záéíóúñ])(" + rx + r")", text) is not None
+
+
+def sync_beats(cast, lines):
+    """Ajusta los beats para que la imagen muestre lo que dice cada línea (acciones, caras, objetos, animales,
+    agua, multitudes y personajes nombrados). Solo agrega o corrige; nunca saca lo que el guionista puso bien."""
+    by_id = {c["id"]: c for c in cast}
+    changes, fx_left = 0, 5 - sum(1 for l in lines if l["fx"] != "none")
+    for ln in lines:
+        t = ln["text"].lower()
+        ids_on = [o["id"] for o in ln["on_screen"]]
+        # 1) el personaje o animal que se nombra, en pantalla
+        for c in cast:
+            words = [w for w in {c["id"].replace("_", " "), c.get("name", "").lower()} if len(w) > 2]
+            names = any(_has(re.escape(w), t) for w in words) or (
+                c["look"] in ANIMALS and _has(_ANIMAL_WORDS[c["look"]], t)
+                and not any(by_id.get(i, {}).get("look") == c["look"] for i in ids_on)
+                and c is next(x for x in cast if x["look"] == c["look"]))   # el primero de esa especie, si no hay otro en pantalla
+            if names and c["id"] not in ids_on and len(ln["on_screen"]) < 4:
+                ln["on_screen"].append({"id": c["id"], "act": "stand", "expr": "neutral", "enter": False})
+                ids_on.append(c["id"])
+                changes += 1
+                if ln["focus"] not in ids_on or ln["focus"] == "crowd" and len(ids_on) == 1:
+                    ln["focus"] = c["id"]
+        for sp, rx in _ANIMAL_WORDS.items():   # un animal que se nombra y no está en el elenco: se suma
+            if _has(rx, t) and not any(c["look"] == sp for c in cast) and len(cast) < 6 and len(ln["on_screen"]) < 4:
+                cid = sp if sp not in by_id else f"{sp}2"
+                c = {"id": cid, "look": sp, "v": len(cast), "name": "", "costume": {"color": "", "accessory": "none"}}
+                cast.append(c)
+                by_id[cid] = c
+                ln["on_screen"].append({"id": cid, "act": "stand", "expr": "neutral", "enter": False})
+                changes += 1
+        me = next((o for o in ln["on_screen"] if o["id"] == ln["focus"]), ln["on_screen"][0] if ln["on_screen"] else None)
+        # 2) el verbo de la línea, hecho por el personaje en foco
+        if me:
+            for rx, act in _VERBS:
+                if _has(rx, t):
+                    if me["act"] != act and not any(_has(r2, t) for r2, a2 in _VERBS if a2 == me["act"]):
+                        me["act"] = act
+                        changes += 1
+                    break
+            # 3) la cara (y un signo) según el sentimiento de la línea: del que está en foco y de los demás nombrados
+            named = [o for o in ln["on_screen"] if o is me or any(
+                len(w) > 2 and _has(re.escape(w), t) for w in {o["id"].replace("_", " "), by_id.get(o["id"], {}).get("name", "").lower()})]
+            for rx, ex, fxk in _FEELINGS:
+                if _has(rx, t):
+                    for o in named:
+                        if o["expr"] in ("neutral", "smile", "smile_closed") or (ex == "shock" and o["expr"] not in SCARED_EXPRS):
+                            o["expr"] = ex
+                            changes += 1
+                    if fxk and ln["fx"] == "none" and fx_left > 0:
+                        ln["fx"] = fxk
+                        fx_left -= 1
+                        changes += 1
+                    break
+            if me["act"] == "cower" and me["expr"] in ("neutral", "smile", "grin", "laugh"):
+                me["expr"] = "nervous"
+        # la multitud hace lo que dice la línea cuando la línea habla de ella
+        if ln["crowd"]["size"] != "none" or _has(_CROWD, t):
+            for rx, act in _VERBS:
+                if _has(rx, t) and (ln["focus"] == "crowd" or not ln["on_screen"] or _has(_CROWD, t)):
+                    ca = {"jump": "cheer", "run": "walk", "point": "stand", "think": "stand", "cower": "stand"}.get(act, act)
+                    if ln["crowd"]["act"] != ca:
+                        ln["crowd"]["act"] = ca
+                        changes += 1
+                    if act == "cower":
+                        ln["crowd"]["expr"] = "nervous"
+                    break
+        # 4) agua → salpicadura y charco
+        if _has(_WATER, t) and ln["fx"] in ("none", "burst", "puff") and fx_left > 0:
+            fx_left -= ln["fx"] == "none"
+            ln["fx"] = "splash"
+            changes += 1
+        # 5) los objetos que se nombran, en el lugar
+        for kind, rx in _PROP_WORDS.items():
+            if kind == "car" and ln["set"] not in ("city", "room"):
+                continue
+            if kind == "stage" and ln["set"] not in ("square", "field", "street"):
+                continue
+            if _has(rx, t) and kind not in ln["props"] and len(ln["props"]) < 2:
+                ln["props"].append(kind)
+                changes += 1
+        # 6) "miles de personas", "el pueblo", "el ejército": que se vea la gente
+        if _has(_CROWD, t) and ln["crowd"]["size"] == "none" and ln["set"] not in ("room",):
+            ln["crowd"]["size"] = "huge" if _has(r"miles de|todo el pueblo|toda la ciudad|ej[eé]rcito", t) else "many"
+            if _has(r"ej[eé]rcito|soldados", t):
+                ln["crowd"]["looks"] = ["soldier"]
+            changes += 1
+    if changes:
+        print(f"[guionista] imagen sincronizada con el texto: {changes} ajuste(s)")
+    return changes
 
 
 def _question(q):

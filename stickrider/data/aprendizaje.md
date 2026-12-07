@@ -18,3 +18,6 @@ Agregar una línea nueva cada vez que Santi opine de un video (lo que le gustó 
 - 03/12: la calidad que quiere es la de los canales grandes del nicho: personajes dibujados (como los nuestros) dentro de un mundo 3D que parece real (pasto, piedra, madera, autos y cielo de verdad, luz suave). Desde el 03/12 el motor usa materiales y cielos reales (spec.look = "real").
 - 03/12: subtítulos grandes de una o dos palabras, blancos con borde negro, abajo del centro.
 - 04/12: el cierre fijo (like + seguir) se queda, pero ANTES va una pregunta de opinión al espectador para que comente ("¿Tú la hubieras declarado culpable?"). Que el video dure un poco más no importa.
+- 07/12: zooms que van "a la nada" (la cámara iba al lugar donde todavía no había nadie). Ahora la cámara solo va a quien está en cuadro en ese momento.
+- 07/12: que lo que dice el narrador, lo que se ve y lo que hacen los personajes sea lo mismo: si dice "corrió", corre; si dice "lo señaló", lo señala; si nombra un objeto o un animal, aparece; si hay agua, salpica y queda el charco en el piso.
+- 07/12: personajes con vestuario propio: cada uno con su color y, si va, un accesorio (anteojos, barba, parche, capa, corbata...), y trajes de época (caballero, juez, pirata, explorador, monje, policía, cocinero, faraón, romano, enfermera, pintor, detective).

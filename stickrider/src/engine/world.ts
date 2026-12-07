@@ -2,7 +2,7 @@
 // Lighting, cards, ink and lens are the look engine of the MIT "claude-animated-shorts" (Mr omi), reused as is.
 import * as THREE from "three";
 import { REAL, REAL_LIGHT, realSkies } from "./real";
-import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, Outfit, FrontOpts, SideOpts, Expr, INK } from "./toon";
+import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, fxPuddle, fxExclaim, fxQuestion, fxSweat, fxAnger, Outfit, FrontOpts, SideOpts, Expr, INK } from "./toon";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -84,23 +84,49 @@ class Fx {
 const COATS = ["#3f6fb5", "#8c3b4a", "#5d7a3a", "#b5653f", "#2f5f6a", "#7b5ac9", "#c28a2c", "#4a5a8c"];
 const DRESSES = ["#d9a441", "#c25a7a", "#5a8fc2", "#6aa05a", "#e07a4a"];
 const HAIRS = ["#5a3b2a", "#2a201a", "#8a5a2c", "#b08040", "#3a2a24"];
-export const outfitOf = (look: Look, v = 0, shoes?: string): Outfit => {
+/** 07/12: colores con nombre que puede elegir el guionista para el vestuario de cada personaje */
+export const COSTUME_COLORS: Record<string, string> = {
+  red: "#c8323a", blue: "#2f5fa5", green: "#3f7a3a", yellow: "#e8b830", purple: "#6a3a9a", brown: "#7a5232",
+  black: "#26242c", white: "#ecebe6", gray: "#7a7f88", orange: "#e0782c", pink: "#d86a9a", navy: "#24305a", gold: "#d9a92c", teal: "#2a7a7a",
+};
+export const outfitOf = (look: Look, v = 0, shoes?: string, costume?: { color?: string; accessory?: string }): Outfit => {
+  const o = baseOutfit(look, v, shoes), c = COSTUME_COLORS[costume?.color ?? ""], acc = costume?.accessory ?? "";
+  if (c) {   // el color principal va a la prenda que más se ve
+    if (o.dress && !["queen", "nurse"].includes(look)) o.dress = c;
+    else if (o.cape) o.cape = c;
+    else if (!["scientist", "doctor", "chef", "priest", "monk"].includes(look)) o.jacket = c;
+    else if (o.hat === "cap" || o.hat === "hood" || o.hat === "beret") o.cap = c;
+  }
+  if (acc === "glasses") o.glasses = true;
+  else if (acc === "beard") { o.beard = o.hair && o.hat === "hair" ? o.hair : HAIRS[(v + 1) % 5]; o.moustache = o.beard; }
+  else if (acc === "moustache") o.moustache = HAIRS[v % 5];
+  else if (acc === "eyepatch") o.eyepatch = true;
+  else if (acc === "cape") o.cape = o.cape ?? "#8a2a3a";
+  else if (acc === "tie") o.tie = o.tie ?? "#c8323a";
+  else if (acc === "apron") o.apron = "#f2efe6";
+  else if (acc === "hat" && (o.hat === "hair" || !o.hat)) { o.hat = Number(v) % 2 ? "bowler" : "tophat"; o.cap = "#2e2a36"; }
+  return o;
+};
+const baseOutfit = (look: Look, v = 0, shoes?: string): Outfit => {
   const skin = SKINS[v % 4];
   let o: Outfit;
   switch (look) {
     case "townswoman": o = { jacket: COATS[(v + 3) % 8], pants: "#3b3f52", boots: "#4a3426", skin, hat: v % 3 === 2 ? "hair" : "bonnet", hair: HAIRS[v % 5], dress: DRESSES[v % 5] }; break;
     case "noble": o = { jacket: ["#5b2c6f", "#2c3e6f", "#6f2c2c"][v % 3], pants: "#2a2a35", boots: INK, skin, hat: "tophat", sash: "#e8c45a", buttons: "#e8c45a", moustache: v % 2 ? "#4a3020" : undefined, build: "stout" }; break;
     case "musician": o = { jacket: ["#d0453a", "#2f8a6a", "#e0a030"][v % 3], pants: "#3b3f52", boots: "#4a3426", skin, hat: "cap", cap: ["#2f5fa5", "#c8323a", "#5a3b8a"][v % 3] }; break;
-    case "priest": o = { jacket: "#2b2b3a", pants: "#2b2b3a", boots: INK, skin, hat: "hair", hair: "#9a9aa0", dress: "#2b2b3a" }; break;
+    case "priest": o = { jacket: "#2b2b3a", pants: "#2b2b3a", boots: INK, skin, hat: "hair", hair: "#9a9aa0", dress: "#2b2b3a", collar: true }; break;
     case "soldier": o = soldier(v); break;
     case "kid": o = { ...KID, jacket: COATS[v % 8], skin }; break;
-    case "king": o = { jacket: "#8a2a3a", pants: "#2a2a35", boots: INK, skin, hat: "crown", sash: "#f2c23a", buttons: "#f2c23a", moustache: v % 2 ? undefined : "#6a4a2a", build: "stout" }; break;
-    case "queen": o = { jacket: "#5a2a7a", pants: "#2a2a35", boots: INK, skin, hat: "crown", dress: "#7a3a9a" }; break;
+    case "king": o = { jacket: "#8a2a3a", pants: "#2a2a35", boots: INK, skin, hat: "crown", sash: "#f2c23a", buttons: "#f2c23a", moustache: v % 2 ? undefined : "#6a4a2a", build: "stout",
+      cape: "#b8202e", beard: v % 3 === 2 ? "#6a4a2a" : undefined }; break;
+    case "queen": o = { jacket: "#5a2a7a", pants: "#2a2a35", boots: INK, skin, hat: "crown", dress: "#7a3a9a", cape: "#3a2a6a" }; break;
     case "worker": o = { jacket: ["#3f6fb5", "#b5653f", "#5d7a3a"][v % 3], pants: "#3b3f52", boots: "#4a3426", skin, hat: v % 2 ? "helmet" : "cap", cap: v % 2 ? "#e8b830" : "#5a4a3a", moustache: v % 3 === 1 ? "#4a3426" : undefined }; break;
-    case "suit": o = { jacket: ["#2c3448", "#3a3a3a", "#4a3a2c"][v % 3], pants: "#22252e", boots: INK, skin, hat: "hair", hair: HAIRS[v % 5], buttons: "#d9dde0", moustache: v % 4 === 2 ? "#3a2a24" : undefined }; break;
+    case "suit": o = { jacket: ["#2c3448", "#3a3a3a", "#4a3a2c"][v % 3], pants: "#22252e", boots: INK, skin, hat: "hair", hair: HAIRS[v % 5], buttons: "#d9dde0", moustache: v % 4 === 2 ? "#3a2a24" : undefined,
+      tie: ["#c8323a", "#2f5fa5", "#7a2a5a", "#3f7a3a"][v % 4], glasses: v % 5 === 3 }; break;
     case "woman": o = { jacket: COATS[(v + 5) % 8], pants: "#3b3f52", boots: "#4a3426", skin, hat: "hair", hair: HAIRS[(v + 2) % 5], dress: DRESSES[(v + 1) % 5] }; break;
-    case "scientist": case "doctor": o = { jacket: "#f2f2f2", pants: "#3b3f52", boots: INK, skin, hat: "hair", hair: v % 2 ? "#9a9aa0" : HAIRS[v % 5], buttons: "#b0b4bc", moustache: v % 3 === 0 ? "#6a6a6a" : undefined }; break;
-    case "sailor": o = { jacket: "#2a4a8a", pants: "#f2f2f2", boots: INK, skin, hat: "cap", cap: "#f2f2f2", belt: "#f2f2f2" }; break;
+    case "scientist": case "doctor": o = { jacket: "#f2f2f2", pants: "#3b3f52", boots: INK, skin, hat: "hair", hair: v % 2 ? "#9a9aa0" : HAIRS[v % 5], buttons: "#b0b4bc", moustache: v % 3 === 0 ? "#6a6a6a" : undefined,
+      glasses: look === "scientist" ? v % 3 !== 1 : v % 3 === 2, tie: look === "doctor" ? "#2f5fa5" : undefined }; break;
+    case "sailor": o = { jacket: "#2a4a8a", pants: "#f2f2f2", boots: INK, skin, hat: "cap", cap: "#f2f2f2", belt: "#f2f2f2", beard: v % 4 === 3 ? "#7a7a80" : undefined }; break;
     case "pilot": o = { jacket: "#7a5a3a", pants: "#4a4a3a", boots: INK, skin, hat: "helmet", cap: "#5a4030" }; break;
     case "farmer": o = { jacket: ["#c28a2c", "#6a8a3a", "#8a5a3a"][v % 3], pants: "#3a4a6a", boots: "#4a3426", skin, hat: "cap", cap: "#b08040", moustache: v % 2 ? "#5a3b2a" : undefined }; break;
     case "cowboy": o = { jacket: ["#c8503a", "#3f6fb5", "#d9c49a", "#5d7a3a", "#8c3b4a"][v % 5], pants: ["#3a4a6a", "#6a5a44"][v % 2], boots: "#5a3b22", skin,
@@ -108,6 +134,24 @@ export const outfitOf = (look: Look, v = 0, shoes?: string): Outfit => {
       bandana: v % 2 ? "#c8323a" : "#3a6ab0", moustache: v % 3 === 1 ? HAIRS[v % 5] : undefined }; break;
     case "sheriff": o = { jacket: ["#e8dcc0", "#a8c0d8", "#d9c49a"][v % 3], pants: "#3a3a44", boots: "#3a2a1c", skin, hat: "cowboy", cap: ["#2e2a26", "#6a4a2c"][v % 2],
       vest: "#2e2a26", badge: true, moustache: v % 2 ? undefined : "#4a3020", build: v % 3 === 1 ? "stout" : undefined }; break;
+    // ---- 07/12: vestuario nuevo ----
+    case "knight": o = { jacket: "#8a929c", pants: "#5a6068", boots: "#3a3e44", skin, hat: "knight", plume: ["#c8323a", "#2f5fa5", "#e8b830"][v % 3], armor: true,
+      cape: ["#8a2a3a", "#24305a", "#3f6a3a"][v % 3], moustache: v % 3 === 1 ? "#4a3020" : undefined }; break;
+    case "judge": o = { jacket: "#1e1c24", pants: "#1e1c24", boots: INK, skin, hat: "wig", hair: "#f2efe6", dress: "#1e1c24", collar: true, glasses: v % 2 === 1, build: "stout" }; break;
+    case "pirate": o = { jacket: ["#8a2a3a", "#24305a", "#2e2a26"][v % 3], pants: "#3a3430", boots: "#2a201a", skin, hat: "tricorn", stripes: v % 2 ? undefined : "#f2efe6",
+      belt: "#5a3b22", eyepatch: v % 3 === 0, beard: v % 3 === 1 ? "#2a201a" : undefined, moustache: v % 3 === 1 ? "#2a201a" : undefined, sword: true }; break;
+    case "explorer": o = { jacket: "#b8a070", pants: "#7a6a4a", boots: "#4a3426", skin, hat: "pith", cap: "#e2d3a8", belt: "#5a3b22", moustache: v % 2 ? undefined : HAIRS[v % 5] }; break;
+    case "monk": o = { jacket: ["#7a5636", "#4a4a52", "#9a8a68"][v % 3], pants: "#4a3a28", boots: "#4a3426", skin, hat: "hood", cap: ["#5a3e24", "#34343a", "#7a6a4a"][v % 3],
+      dress: ["#7a5636", "#4a4a52", "#9a8a68"][v % 3], belt: "#e8d8a8" }; break;
+    case "police": o = { jacket: "#24305a", pants: "#1e2438", boots: INK, skin, hat: "police", cap: "#24305a", buttons: "#e8c45a", badge: true, tie: "#16171b",
+      moustache: v % 2 ? "#3a2a24" : undefined }; break;
+    case "chef": o = { jacket: "#f2f2ee", pants: "#3a3a44", boots: INK, skin, hat: "toque", buttons: "#3a3a44", apron: "#f7f7f2", moustache: v % 2 ? "#4a3020" : undefined }; break;
+    case "pharaoh": o = { jacket: "#f2ead2", pants: "#f2ead2", boots: "#c8a24a", skin: SKINS[3 - (v % 2)], hat: "nemes", sash: "#2a4a9a", buttons: "#e8c45a", dress: v % 2 ? "#f2ead2" : undefined }; break;
+    case "roman": o = { jacket: "#a83a32", pants: "#6a4a2c", boots: "#5a3b22", skin, hat: "roman", armor: true, cape: v % 2 ? "#a83a32" : undefined, sword: true }; break;
+    case "nurse": o = { jacket: "#f2f2ee", pants: "#f2f2ee", boots: "#f2f2ee", skin, hat: "hair", hair: HAIRS[v % 5], dress: "#dfe9f2", buttons: "#c8323a", apron: "#ffffff" }; break;
+    case "artist": o = { jacket: ["#3a6ab0", "#7a3a5a", "#2e2a26"][v % 3], pants: "#3a3a44", boots: "#4a3426", skin, hat: "beret", cap: ["#2e2a26", "#c8323a"][v % 2],
+      moustache: v % 2 ? HAIRS[v % 5] : undefined, beard: v % 3 === 2 ? HAIRS[v % 5] : undefined }; break;
+    case "detective": o = { jacket: "#9a7a52", pants: "#3a3a44", boots: INK, skin, hat: "bowler", cap: "#3a3430", tie: "#7a2a2a", moustache: v % 2 ? "#3a2a24" : undefined }; break;
     default: o = { jacket: COATS[v % 8], pants: ["#3b3f52", "#5a4a3a", "#2f3a4a"][v % 3], boots: "#4a3426", skin, hat: v % 3 === 0 ? "cap" : "hair", cap: "#8a5a2c", hair: HAIRS[v % 5], moustache: v % 4 === 1 ? "#4a3426" : undefined };
   }
   return shoes ? { ...o, boots: shoes } : o;
@@ -294,37 +338,64 @@ export class World {
     };
     const person = (a: ActorSpec, idx: number, fx2: number) => {
       if (a.from !== undefined && fs < a.from) return;
-      const len = Math.max(1, s.b - s.a), w0 = a.walk ? a.walk[0] : (a.from ?? 0), w1 = a.walk ? a.walk[1] : len;
-      const u = a.to ? Math.min(1, Math.max(0, (fs - w0) / Math.max(1, w1 - w0))) : 0;
-      const lx = a.to ? a.x + (a.to[0] - a.x) * u : a.x, lz = a.to ? a.z + (a.to[1] - a.z) * u : a.z;
-      const x = lx + ox, z = lz + oz, sc2 = a.scale ?? 1, y0 = a.y0 ?? 0;
+      if (a.hidden && a.hidden.some(([h0, h1]) => fs >= h0 && fs < h1)) return;   // 07/12: salió de cuadro
+      let lx = a.x, lz = a.z, vx = 0, vz = 0;
+      if (a.path && a.path.length) {   // 07/12: recorrido por puntos (entrar, dar pasos, salir corriendo)
+        const P = a.path;
+        if (fs <= P[0][0]) { lx = P[0][1]; lz = P[0][2]; }
+        else if (fs >= P[P.length - 1][0]) { lx = P[P.length - 1][1]; lz = P[P.length - 1][2]; }
+        else for (let k = 1; k < P.length; k++) if (fs <= P[k][0]) {
+          const d = Math.max(1, P[k][0] - P[k - 1][0]), u = (fs - P[k - 1][0]) / d;
+          lx = P[k - 1][1] + (P[k][1] - P[k - 1][1]) * u; lz = P[k - 1][2] + (P[k][2] - P[k - 1][2]) * u;
+          vx = (P[k][1] - P[k - 1][1]) / d; vz = (P[k][2] - P[k - 1][2]) / d;
+          break;
+        }
+      } else {
+        const len = Math.max(1, s.b - s.a), w0 = a.walk ? a.walk[0] : (a.from ?? 0), w1 = a.walk ? a.walk[1] : len;
+        const u = a.to ? Math.min(1, Math.max(0, (fs - w0) / Math.max(1, w1 - w0))) : 0;
+        if (a.to) { lx = a.x + (a.to[0] - a.x) * u; lz = a.z + (a.to[1] - a.z) * u; if (u > 0 && u < 1) { vx = (a.to[0] - a.x) / Math.max(1, w1 - w0); vz = (a.to[1] - a.z) / Math.max(1, w1 - w0); } }
+      }
+      const act0 = actAt(a, fs), expr = exprAt(a, fs), seed = (idx % 7) + 1, ph = hh(idx, 3);
+      const tt = fx2 / this.spec.fps;
+      // 07/12: temblar de miedo (sacudida rápida), saltar (rebote)
+      if (act0 === "cower") lx += 0.025 * Math.sin(fs * 2.3 + idx);
+      const hop = act0 === "jump" ? 0.42 * Math.abs(Math.sin(Math.PI * (tt * 1.7 + ph))) : 0;
+      const x = lx + ox, z = lz + oz, sc2 = a.scale ?? 1, y0 = (a.y0 ?? 0) + hop;
       if (!this.frustum.intersectsSphere(this.sph.set(V(x, y0 + 1.1 * sc2, z), 3))) return;
       const d = cam.position.distanceTo(V(x, 1.2, z)) / sc2, [w, h, k] = tier(d);
-      const act = actAt(a, fs), expr = exprAt(a, fs), seed = (idx % 7) + 1, ph = hh(idx, 3);
-      const o = outfitOf(a.look, a.v ?? idx, a.shoes), okey = JSON.stringify(o);
+      const moving = Math.hypot(vx, vz) > 1e-4;
+      // si se mueve y no lo dice el guion, camina (o corre si va rápido); quieto, "walk"/"run" no tienen sentido
+      const act = moving ? (act0 === "run" || Math.hypot(vx, vz) * this.spec.fps > 4.5 ? "run" : "walk") : (act0 === "walk" || act0 === "run" ? "stand" : act0);
+      const o = outfitOf(a.look, a.v ?? idx, a.shoes, a.costume), okey = JSON.stringify(o);
       const blink = act === "dance" ? 0 : lidAt(f, idx);
-      const tt = fx2 / this.spec.fps;
       if (isAnimal(a.look)) {
         // animales: siempre de perfil; miran hacia donde caminan o hacia quien les habla
-        const walking = act === "walk" && !!a.to && (a.walk ? fs >= a.walk[0] && fs <= a.walk[1] : true);
-        const mirror = a.mirror ?? (walking && a.to ? a.to[0] < a.x : a.facing === -1);
-        const mode: AnimalMode = act === "walk" ? "walk" : act === "dance" || act === "cheer" ? "hop" : act === "sit" ? "sit" : act === "fall" ? "fall"
+        const mirror = a.mirror ?? (moving && Math.abs(vx) > 1e-4 ? vx < 0 : a.facing === -1);
+        const mode: AnimalMode = act === "walk" || act === "run" ? "walk" : act === "dance" || act === "cheer" || act === "jump" ? "hop" : act === "sit" ? "sit" : act === "fall" ? "fall"
           : act === "wave" || act === "play" ? "wag" : "stand";
-        const ao: AnimalOpts = { mode, phase: q((tt * (mode === "walk" ? 1.3 : mode === "hop" ? 1.1 : 0.6) + ph) % 1, 24), expr, blink: blink >= 1 ? 1 : 0, light: light2D(mirror), v: a.v ?? idx };
+        const ao: AnimalOpts = { mode, phase: q((tt * (act === "run" ? 2.4 : mode === "walk" ? 1.3 : mode === "hop" ? 1.1 : 0.6) + ph) % 1, 24), expr, blink: blink >= 1 ? 1 : 0, light: light2D(mirror), v: a.v ?? idx };
         const sp = a.look;
         places.push({ key: `A|${sp}|${JSON.stringify(ao)}`, draw: (p) => drawAnimal(p, sp, ao), x, y: y0, z, mirror, size: [Math.round(w * 1400 / 600), h, k], scale: sc2, wide: true });
-        contact(x, z, sc2, y0, ANIMAL_SIZE[sp].shadow);
+        contact(x, z, sc2, y0 - hop, ANIMAL_SIZE[sp].shadow);
         return;
       }
-      if (a.side) {
-        const mirror = !!a.mirror, so: SideOpts = { expr, mode: act === "walk" ? "march" : "stand", phase: q((tt * 1.0 + ph) % 1), stride: 0.8, light: light2D(mirror), seed, blink };
+      // 07/12: si cruza el cuadro de costado, se lo dibuja de perfil caminando o corriendo (antes "se deslizaba" de frente)
+      const across = moving && Math.abs(vx) > Math.abs(vz) * 0.8;
+      if (a.side || across) {
+        const mirror = across ? vx < 0 : !!a.mirror, run = act === "run";
+        const so: SideOpts = { expr, mode: act === "walk" || run ? "march" : "stand", phase: q((tt * (run ? 2.6 : across ? 1.5 : 1.0) + ph) % 1), stride: run ? 1.25 : 0.8, light: light2D(mirror), seed, blink };
         places.push({ key: `S|${okey}|${JSON.stringify(so)}`, draw: (p) => bodySide(p, o, so), x, y: y0, z, mirror, size: [w, h, k], scale: sc2 });
       } else {
         let fo: FrontOpts = { expr, mode: "stand", light: light2D(false), seed, facing: a.facing ?? 0, blink };
         if (act === "dance") {
           const dp = q((tt * 1.8 + ph) % 1, 24);
           fo = { ...fo, mode: "march", phase: dp, lift: 95, dance: q((tt * 1.8 + ph * 0.6) % 1, 24), tilt: q(10 * Math.sin(2 * Math.PI * (tt * 0.9 + ph)), 1) };
-        } else if (act === "walk") fo = { ...fo, mode: "stroll", phase: q((tt * 1.0 + ph) % 1, 24) };
+        } else if (act === "walk") fo = { ...fo, mode: "stroll", phase: q((tt * 1.3 + ph) % 1, 24) };
+        else if (act === "run") fo = { ...fo, mode: "march", phase: q((tt * 2.6 + ph) % 1, 24), lift: 90 };
+        else if (act === "jump") fo = { ...fo, mode: "march", phase: q((tt * 1.7 + ph) % 1, 24), lift: 30, arms: "up" };
+        else if (act === "point") fo = { ...fo, pose: "point", facing: (a.facing || 1) as -1 | 1 };
+        else if (act === "think") fo = { ...fo, pose: "think", headTilt: 6 };
+        else if (act === "cower") fo = { ...fo, pose: "cower", tilt: -4 };
         else if (act === "wave") fo = { ...fo, wave: q(0.5 + 0.5 * Math.sin(tt * 7 + ph * 6), 12) };
         else if (act === "cheer") fo = { ...fo, mode: "march", phase: q((tt * 1.4 + ph) % 1, 24), lift: 40, arms: "up" };
         else if (act === "play") fo = { ...fo, wave: q(0.5 + 0.5 * Math.sin(tt * 14 + ph * 6), 8) };
@@ -332,7 +403,7 @@ export class World {
         else if (act === "fall") fo = { ...fo, mode: "fall" };
         places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
       }
-      if (act !== "fall") contact(x, z, sc2, y0);
+      if (act !== "fall") contact(x, z, sc2, y0 - hop);
     };
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     (s.actors ?? []).forEach((a, i) => person(a, i, fs + i * 7));
@@ -357,12 +428,21 @@ export class World {
       fx.push({ key: "drum", cw: 260, ch: 240, draw: (p) => fxDrum(p), x: a.x + ox + 0.5, y: 0.55 + (a.y0 ?? 0), z: a.z + oz + 0.25, w: 0.75, h: 0.7 });
     }
     for (const e of s.fx ?? []) {
-      const u = (fs - e.at) / 14;
+      const sz = e.size ?? 1;
+      if (e.kind === "puddle") {   // 07/12: el charco queda en el piso (crece rápido y ondula)
+        if (fs < e.at || fs >= (e.until ?? s.b - s.a)) continue;
+        const g = Math.min(1, (fs - e.at) / 8), t2 = ((fs - e.at) % 40) / 40, kq = Math.round(g * 8) / 8, tq = Math.round(t2 * 10) / 10;
+        fx.push({ key: `fx|puddle|${kq}|${tq}`, cw: 512, ch: 320, draw: (pp) => fxPuddle(pp, tq, 0.35 + 0.65 * kq), x: e.x + ox, y: e.y, z: e.z + oz, w: 1.9 * sz, h: 1.2 * sz, flat: true });
+        continue;
+      }
+      const D = e.dur ?? 14, u = (fs - e.at) / D;
       if (u < 0 || u >= 1) continue;
-      const k = Math.round(u * 14) / 14, sz = e.size ?? 1, draw = (pp: Pen) => {
-        if (e.kind === "burst") fxBurst(pp, k); else if (e.kind === "stars") fxStars(pp, k); else if (e.kind === "puff") fxPuff(pp, k); else fxSplash(pp, k);
+      const k = Math.round(u * D) / D, draw = (pp: Pen) => {
+        if (e.kind === "burst") fxBurst(pp, k); else if (e.kind === "stars") fxStars(pp, k); else if (e.kind === "puff") fxPuff(pp, k);
+        else if (e.kind === "exclaim") fxExclaim(pp, k); else if (e.kind === "question") fxQuestion(pp, k); else if (e.kind === "sweat") fxSweat(pp, k);
+        else if (e.kind === "anger") fxAnger(pp, k); else fxSplash(pp, k);
       };
-      const [cw, ch] = ({ burst: [500, 500], splash: [800, 800], puff: [300, 300], stars: [420, 220] } as Record<string, [number, number]>)[e.kind];
+      const [cw, ch] = ({ burst: [500, 500], splash: [800, 800], puff: [300, 300], stars: [420, 220], exclaim: [220, 320], question: [240, 320], sweat: [200, 260], anger: [240, 240] } as Record<string, [number, number]>)[e.kind];
       fx.push({ key: `fx|${e.kind}|${k}`, cw, ch, draw, x: e.x + ox, y: e.y, z: e.z + oz, w: 1.6 * sz, h: (1.6 * sz * ch) / cw });
     }
     // red shoes close-up

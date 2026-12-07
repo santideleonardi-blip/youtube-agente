@@ -6,10 +6,12 @@ export type V3 = [number, number, number];
 export type Light = "day" | "golden" | "night";
 /** each set lives in its own corner of the world (sets.ts); x/z of actors are LOCAL to the set's origin */
 export type SetName = "street" | "square" | "road" | "shrine" | "field" | "council" | "sea" | "desert" | "snow" | "room" | "city" | "western" | "castle";
-export type Act = "stand" | "walk" | "dance" | "wave" | "cheer" | "sit" | "fall" | "play";
+export type Act = "stand" | "walk" | "dance" | "wave" | "cheer" | "sit" | "fall" | "play"
+  | "point" | "think" | "cower" | "jump" | "run";   // 07/12: señalar, pensar, temblar de miedo, saltar, salir corriendo
 export type Look = "townsman" | "townswoman" | "noble" | "musician" | "priest" | "soldier" | "kid"
   | "king" | "queen" | "worker" | "suit" | "woman" | "scientist" | "sailor" | "pilot" | "farmer" | "doctor"
   | "cowboy" | "sheriff"
+  | "knight" | "judge" | "pirate" | "explorer" | "monk" | "police" | "chef" | "pharaoh" | "roman" | "nurse" | "artist" | "detective"   // 07/12
   | "pig" | "dog" | "chicken" | "sheep" | "cow" | "horse";   // StickRider 02/12: animales (animals.ts)
 
 export type ActorSpec = {
@@ -26,6 +28,10 @@ export type ActorSpec = {
   side?: boolean;                       // side view (walking across the frame)
   mirror?: boolean;                     // side view facing screen-left
   shoes?: string;                       // override boot colour (e.g. red shoes)
+  /** 07/12: recorrido [cuadro, x, z] (entra caminando, da pasos, sale corriendo) y tramos [desde, hasta) en que no está */
+  path?: [number, number, number][]; hidden?: [number, number][];
+  /** 07/12: vestuario propio del personaje: color principal y un accesorio (lo elige el guionista) */
+  costume?: { color?: string; accessory?: string };
   scale?: number;
 };
 export type CrowdSpec = {
@@ -35,7 +41,10 @@ export type CrowdSpec = {
 };
 export type PropName = "stage" | "drum" | "wagon" | "table" | "statue" | "shoes" | "barrel" | "crate" | "chest" | "car" | "tent" | "rock";
 export type PropSpec = { kind: PropName; x: number; z: number; yaw?: number; s?: number };
-export type FxSpec = { kind: "burst" | "stars" | "puff" | "splash"; x: number; y: number; z: number; at: number; size?: number };
+export type FxSpec = { kind: "burst" | "stars" | "puff" | "splash" | "puddle" | "exclaim" | "question" | "sweat" | "anger";
+  x: number; y: number; z: number; at: number; size?: number;
+  dur?: number;      // 07/12: cuadros que dura (por defecto 14)
+  until?: number };  // 07/12: el charco queda en el piso hasta este cuadro
 export type CamKey = { f: number; pos: V3; look: V3; fov?: number; dur?: number; cInf?: number };
 export type ShotSpec = {
   a: number; b: number; set: SetName; light: Light;
