@@ -13,8 +13,8 @@
    "views": 1222,
    "likes": 31,
    "comments": 2,
-   "avg_view_pct": 36.2,
-   "avg_view_s": 17.0
+   "avg_view_pct": 35.9,
+   "avg_view_s": 16.0
   },
   {
    "date": "2026-11-25",
@@ -26,9 +26,9 @@
    "youtube_id": "trH_paJJxzc",
    "publish_at": "2026-11-26T00:00:00Z",
    "views": 1189,
-   "likes": 25,
+   "likes": 24,
    "comments": 0,
-   "avg_view_pct": 50.0,
+   "avg_view_pct": 49.8,
    "avg_view_s": 23.0
   },
   {
@@ -40,7 +40,7 @@
    "seconds": 59.9,
    "youtube_id": "9ZXTcLATS3o",
    "publish_at": "2026-11-27T00:00:00Z",
-   "views": 1268,
+   "views": 1269,
    "likes": 60,
    "comments": 2,
    "avg_view_pct": 40.7,
@@ -55,10 +55,10 @@
    "seconds": 48.2,
    "youtube_id": "HsvYronXtEQ",
    "publish_at": "2026-11-28T00:00:00Z",
-   "views": 1301,
+   "views": 1302,
    "likes": 36,
    "comments": 0,
-   "avg_view_pct": 48.2,
+   "avg_view_pct": 47.7,
    "avg_view_s": 23.0
   },
   {
@@ -70,11 +70,11 @@
    "seconds": 52.6,
    "youtube_id": "-sJwTz-EJM0",
    "publish_at": "2026-11-29T00:00:00Z",
-   "views": 1213,
+   "views": 1214,
    "likes": 33,
    "comments": 1,
-   "avg_view_pct": 55.2,
-   "avg_view_s": 29.0
+   "avg_view_pct": 54.6,
+   "avg_view_s": 28.0
   },
   {
    "date": "2026-11-29",
@@ -85,7 +85,7 @@
    "seconds": 54.3,
    "youtube_id": "ue2msztww4o",
    "publish_at": "2026-11-30T00:00:00Z",
-   "views": 1194,
+   "views": 1196,
    "likes": 59,
    "comments": 2,
    "avg_view_pct": 56.5,
@@ -100,11 +100,11 @@
    "seconds": 43.5,
    "youtube_id": "GFICE94us_I",
    "publish_at": "2026-12-01T00:00:00Z",
-   "views": 1038,
+   "views": 1040,
    "likes": 36,
    "comments": 0,
-   "avg_view_pct": 55.8,
-   "avg_view_s": 24.0
+   "avg_view_pct": 53.7,
+   "avg_view_s": 23.0
   },
   {
    "date": "2026-12-01",
@@ -117,11 +117,11 @@
    "youtube_id": "IAsYrcDs9ow",
    "publish_at": "2026-12-02T00:46:42Z",
    "published_manually": true,
-   "views": 1025,
+   "views": 1027,
    "likes": 25,
    "comments": 2,
-   "avg_view_pct": 46.2,
-   "avg_view_s": 18.0
+   "avg_view_pct": 48.6,
+   "avg_view_s": 19.0
   },
   {
    "date": "2026-12-02",
@@ -134,11 +134,11 @@
    "youtube_id": "pYk-1z9Gv-o",
    "publish_at": "2026-12-03T00:00:00Z",
    "replaces": "hLSts-PBRbU",
-   "views": 1063,
+   "views": 1064,
    "likes": 23,
    "comments": 2,
-   "avg_view_pct": 53.8,
-   "avg_view_s": 24.0
+   "avg_view_pct": 40.5,
+   "avg_view_s": 18.0
   },
   {
    "date": "2026-12-03",
@@ -151,9 +151,11 @@
    "youtube_id": "AHiubvreG_E",
    "publish_at": "2026-12-04T00:00:00Z",
    "facebook_id": "1720767146256537",
-   "views": 1196,
+   "views": 1200,
    "likes": 67,
-   "comments": 0
+   "comments": 0,
+   "avg_view_pct": 99.6,
+   "avg_view_s": 45.0
   },
   {
    "date": "2026-12-04",
@@ -166,7 +168,7 @@
    "youtube_id": "vWirBdGjQ9U",
    "publish_at": "2026-12-05T00:00:00Z",
    "facebook_id": "2245328376402532",
-   "views": 1067,
+   "views": 1072,
    "likes": 29,
    "comments": 0
   },
@@ -183,9 +185,9 @@
    "first_comment": "¿Premio al descaro o alta traición? Los leo abajo 👇",
    "youtube_id": "O04mswT3N98",
    "publish_at": "2026-12-06T00:00:00Z",
-   "views": 975,
-   "likes": 26,
-   "comments": 0,
+   "views": 1183,
+   "likes": 41,
+   "comments": 1,
    "comment_id": "UgzEta8pfxsvtB9hc214AaABAg"
   },
   {
@@ -200,11 +202,30 @@
    "question": "¿Habrías atacado sin importar la profecía de las gallinas?",
    "first_comment": "¿Respetabas la señal o tirabas todo al mar como este almirante? 👇",
    "youtube_id": "OpZBdaBU4zQ",
-   "publish_at": "2026-12-07T00:00:00Z"
+   "publish_at": "2026-12-07T00:00:00Z",
+   "views": 972,
+   "likes": 23,
+   "comments": 0,
+   "comment_id": "Ugw0cTKICxd7w9zZe7R4AaABAg"
+  },
+  {
+   "date": "2026-12-07",
+   "story_key": "desastre-latrina-erfurt-1184",
+   "title": "La peor muerte absurda de la Edad Media",
+   "hook": "Una asamblea de reyes y nobles terminó con la muerte más absurda de la historia.",
+   "mood": "mystery",
+   "seconds": 48.0,
+   "era": "medieval",
+   "series": "desastres",
+   "question": "¿Tú habrías asistido a esa reunión?",
+   "first_comment": "Una reunión que terminó literalmente por el caño. 👇",
+   "youtube_id": "uHYBk_-i0rA",
+   "publish_at": "2026-12-08T00:00:00Z"
   }
  ],
  "playlists": {
   "enganos": "PLOZwBimxhd4Y",
-  "guerras": "PLF9FH5a2SmmE"
+  "guerras": "PLF9FH5a2SmmE",
+  "desastres": "PLFswS7Zx6h7k"
  }
 }
