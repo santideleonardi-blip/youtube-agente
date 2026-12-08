@@ -155,7 +155,7 @@
       "uploaded_at": "2026-11-16T21:07:19.035931+00:00",
       "publish_at": "2026-11-17T20:00:00+00:00",
       "publish_hour_et": 15,
-      "views": 1249,
+      "views": 1250,
       "likes": 27,
       "retention_end": 0.165,
       "drops": [
@@ -1265,9 +1265,9 @@
       "comment_id": "UgzQW259qUYuTOj_pYt4AaABAg",
       "views": 47,
       "likes": 2,
-      "avg_view_pct": 53.5,
+      "avg_view_pct": 53.9,
       "subs_gained": 0,
-      "minutes_watched": 6,
+      "minutes_watched": 7,
       "retention_end": 0.214,
       "drops": [
         {
@@ -1550,9 +1550,9 @@
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
       "views": 257,
       "likes": 5,
-      "avg_view_pct": 36.0,
+      "avg_view_pct": 36.5,
       "subs_gained": 0,
-      "minutes_watched": 30,
+      "minutes_watched": 32,
       "retention_end": 0.135,
       "drops": [
         {
@@ -1773,7 +1773,7 @@
       "publish_at": "2026-12-04T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive eating just ONE ghost pepper? Yes or no? 🔥",
-      "views": 211,
+      "views": 213,
       "likes": 4,
       "comment_id": "Ugy05xSZUabTtOrn82V4AaABAg",
       "retention_end": 0.163,
@@ -1795,9 +1795,9 @@
         }
       ],
       "analyzed": true,
-      "avg_view_pct": 49.6,
+      "avg_view_pct": 49.4,
       "subs_gained": 1,
-      "minutes_watched": 35
+      "minutes_watched": 43
     },
     {
       "job_id": "20261204_110131",
@@ -1841,7 +1841,7 @@
       "publish_at": "2026-12-04T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "What plastic item would you miss the absolute most if it vanished today? 👇",
-      "views": 17,
+      "views": 19,
       "likes": 1,
       "comment_id": "Ugx8vHK3Xcs3i2msG2p4AaABAg",
       "avg_view_pct": 39.0,
@@ -1891,9 +1891,9 @@
       "publish_hour_et": 19,
       "first_comment": "Did you always think you'd sink into lava like in the movies? Be honest! 👇",
       "comment_id": "Ugyi7a77fNfQ922GW-94AaABAg",
-      "views": 46,
+      "views": 48,
       "likes": 2,
-      "avg_view_pct": 33.2,
+      "avg_view_pct": 32.9,
       "subs_gained": 1,
       "minutes_watched": 11,
       "retention_end": 0.029,
@@ -1960,7 +1960,10 @@
       "first_comment": "Would you rather survive a lightning strike or a shark attack? Pick one! ⚡",
       "views": 1,
       "likes": 0,
-      "comment_id": "UgyKyhHzd6AplA7osxR4AaABAg"
+      "comment_id": "UgyKyhHzd6AplA7osxR4AaABAg",
+      "avg_view_pct": 0.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261205_215149",
@@ -2106,7 +2109,10 @@
       "first_comment": "Could you survive 30 days in sub-zero cold for $1,000,000, or are you tapping out on Day 1? 🥶",
       "views": 1,
       "likes": 0,
-      "comment_id": "UgxZcw8iz9gJFsdL_4Z4AaABAg"
+      "comment_id": "UgxZcw8iz9gJFsdL_4Z4AaABAg",
+      "avg_view_pct": 0.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261206_191510",
@@ -2150,7 +2156,7 @@
       "publish_at": "2026-12-07T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Could you stay calm and survive the 30-minute race for antivenom? 👇",
-      "views": 19,
+      "views": 31,
       "likes": 0,
       "comment_id": "UgyfVtjLX1Fi7D6UTGR4AaABAg"
     },
@@ -2193,8 +2199,8 @@
       "publish_hour_et": 17,
       "first_comment": "Would you eat only carrots for 30 days if it turned you orange? 🥕",
       "comment_id": "UgwCxF-ztXO-BVcWmHt4AaABAg",
-      "views": 2,
-      "likes": 1
+      "views": 21,
+      "likes": 0
     },
     {
       "job_id": "20261208_002909",
@@ -2237,21 +2243,56 @@
       "uploaded_at": "2026-12-08T00:46:43.098430+00:00",
       "publish_at": "2026-12-08T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "How many seconds do you think you could stay conscious in open space? Take a guess below! 👇"
+      "first_comment": "How many seconds do you think you could stay conscious in open space? Take a guess below! 👇",
+      "comment_id": "UgwlhGCPZk7EEiRTpJZ4AaABAg",
+      "views": 1,
+      "likes": 0
+    },
+    {
+      "job_id": "20261208_222048",
+      "youtube_id": "yJPaiAobeDQ",
+      "title": "What Would Happen If You Wore 100 Lbs For 30 Days? #shorts",
+      "topic": "What would happen if you wore 100 pounds of weights for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 46.25,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "Strap heavy iron armor across your chest, and your very first step drives your knees into grinding agony."
+        },
+        {
+          "start": 6.71,
+          "narration": "Day one feels heroic, until your burning arches scream and your calves turn to rigid stone."
+        },
+        {
+          "start": 12.51,
+          "narration": "By day seven, sleep brings zero relief—the crushing load bruises your ribs with every shallow breath."
+        },
+        {
+          "start": 19.04,
+          "narration": "Wait, it gets worse inside: your spine compresses an entire inch, pinching nerves like burning needles."
+        },
+        {
+          "start": 25.75,
+          "narration": "By day twenty, microscopic stress fractures riddle your shins, forcing your skeleton to frantically calcify and thicken."
+        },
+        {
+          "start": 33.37,
+          "narration": "On day thirty, you finally unbuckle the deadweight—and your hyper-charged calves violently launch you through the air."
+        },
+        {
+          "start": 40.27,
+          "narration": "You feel weightless as a feather, right until you willingly strap heavy iron armor across your chest."
+        }
+      ],
+      "uploaded_at": "2026-12-08T22:27:00.370919+00:00",
+      "publish_at": "2026-12-09T18:00:00+00:00",
+      "publish_hour_et": 13,
+      "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-22T18:31:50.684286+00:00",
-      "notes": [
-        "Hook viewers within the first 2 seconds with an immediate visual impact and high-stakes question; skip any intro setup.",
-        "Use pattern interrupts (sound effects, visual zooms, angle cuts) every 3-5 seconds to maintain momentum.",
-        "Create open loops early in the script (e.g., 'but the final side effect is even worse...') to push watch time past the 50% mark.",
-        "Avoid passive survival scenarios; frame every hypothetical as an active, kinetic physical transformation.",
-        "Deliver the core answer directly in the middle of the video rather than holding back basic facts."
-      ],
-      "reason": "Shorts are currently driving 100% of audience growth and view volume (avg 273 views vs. 2 for long-form). For a small 9-subscriber channel, prioritizing Shorts builds the core subscriber base before scaling long-form production."
-    },
     {
       "date": "2026-11-22T20:40:54.786751+00:00",
       "notes": [
@@ -2442,12 +2483,22 @@
         "Prioritize active first-person phrasing ('You transform' or 'You survive') over passive hypothetical descriptions to maximize initial viewer investment."
       ],
       "reason": "Although the target distribution aims for roughly 20% long-form content, the data clearly warrants deviation: long-form videos currently average only 1 view with zero discoverability, while Shorts average 139 views and provide the only subscriber conversions needed to build initial channel authority."
+    },
+    {
+      "date": "2026-12-08T22:21:42.242998+00:00",
+      "notes": [
+        "Hook within the first 1.5 seconds by showing the immediate consequence rather than setting up the premise (e.g., show a mouth snapping a fly instantly instead of asking 'Have you ever wondered...?').",
+        "Focus on visceral, first-person bodily sensations—mentioning pain, taste, and bizarre physical adaptations directly correlates with our highest view counts and retention.",
+        "Use micro open-loops every 10-15 seconds (e.g., 'By day 3, your tongue does something worse...') to push retention over the 50% mark on Shorts.",
+        "Avoid abstract macro-science scenarios ('Gravity Doubled', 'Spacesuit') as they struggle to pull algorithm traction compared to personal biological challenges."
+      ],
+      "reason": "With 28 Shorts and 5 long-form videos published (long-form currently sits at ~15% of total catalog, with recent long videos achieving negligible views), maintaining discovery and subscriber growth through high-performing Shorts takes priority right now."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 27,
-      "avg_views": 139
+      "count": 28,
+      "avg_views": 136
     },
     "long": {
       "count": 5,
@@ -2459,19 +2510,18 @@
     15
   ],
   "topic_insights": [
-    "Visceral, personal physical mutations and extreme culinary challenges ('Chameleon Tongue' with 257 views, 'Ate Only Ghost Peppers' with 211 views) vastly outperform abstract environmental hazards ('Fell Into A Volcano' with 46 views) and macro physics ('Gravity Doubled' with 9 views).",
-    "The 'Challenge' series remains the clear top driver of views, averaging 81 views per video, vastly outpacing 'Adventure' (26 views), 'Curiosity' (10 views), and 'Classic' (8 views).",
-    "Shorts remain the channel's sole discovery engine (139 average views vs. 1 average view on long-form), generating all subscriber conversions while the channel remains at early stages."
+    "Visceral, personal physical transformations and extreme dietary challenges ('Chameleon Tongue' at 257 views, 'Ate Only Ghost Peppers' at 213 views) vastly outperform planetary/macro physics ('Gravity Doubled' at 9 views, 'Plastic Vanished' at 19 views).",
+    "The 'Challenge' series is the strongest performer across the board, averaging 71 views per video, significantly outpacing 'Adventure' (27 views), 'Curiosity' (10 views), and 'Classic' (7 views).",
+    "Shorts continue to be the essential engine for reach and subscriber acquisition (136 avg views vs. 1 avg view on long-form), as long-form content is not yet receiving organic discovery from the algorithm."
   ],
   "strategy": {
     "daily_target": 2,
     "long_share": 0.2,
     "focus_notes": [
-      "Lanzar de forma urgente el primer video largo (4-6 minutos) compilando las mejores adaptaciones biomecánicas ('What Would Happen If Humans Had The 5 Deadliest Animal Superpowers?') con Max como hilo conductor en un laboratorio hipotético, para salir del 0.0 en horas de reproducción.",
-      "Concentrar los Shorts en superpoderes animales concretos y biología extrema (ej. 'What Would Happen If You Had Rhino Beetle Strength?', 'What Would Happen If You Had Cheetah Lungs?'), que son el único nicho validado por la audiencia con más de 1.000 vistas y conversión real de suscriptores.",
-      "Diversificar la narrativa interna para eludir la penalización de 'contenido repetitivo': aunque el título deba empezar con 'What would happen if...?', está prohibido que el guion empiece con esa misma frase; arrancar 'in media res' con un sonido de impacto o Max sufriendo la consecuencia en el segundo 1.",
-      "Descartar por completo conceptos abstractos de física planetaria o juegos (Friction, Earth Stopped, GTA 6), que tuvieron entre 0 y 2 reproducciones, manteniendo el foco 100% en cuerpo humano versus naturaleza.",
-      "Consolidar la personalidad y gags recurrentes de Max en cada entrega (reacciones exageradas, carteles de advertencia médica, dolor cómico) para darle identidad autoral al canal y proteger la monetización frente a filtros de contenido automatizado."
+      "Priorizar de inmediato la producción del cupo del 20% en videos largos (4-6 minutos): estamos en 0.0 horas de reproducción y la meta exige 8.000. Agrupar los éxitos probados en un formato comparativo tipo 'What Would Happen If You Had 5 Insane Animal Superpowers?' con Max como conejillo de indias en su laboratorio.",
+      "Explotar exclusivamente la línea temática ganadora: biomecánica animal aplicada al cuerpo humano con fuerza cinética extrema (ej. 'What Would Happen If You Had Electric Eel Voltage?', 'What Would Happen If You Had Rhino Beetle Strength?'). Descartar por completo conceptos astronómicos o de física teórica como 'Friction' o 'Earth Stopped' que generaron 0 vistas.",
+      "Variar agresivamente la estructura de los primeros 3 segundos para eludir la detección de 'contenido repetitivo': queda prohibido arrancar la locución diciendo 'What would happen if...'. Alternar entre remates inmediatos (efecto de sonido + Max estrellándose contra la pared), datos de impacto directo o advertencias médicas simuladas.",
+      "Optimizar el midpoint (segundo 15 a 20) en Shorts para levantar el APV del 36% actual al 50%+: meter un giro o escalada cómica ('Wait, it gets much worse for Max...') para retener a la audiencia antes del remate final."
     ],
     "cadence_changed_at": "2026-12-03T13:18:25.982248+00:00",
     "cadence_reason": "se mantiene en 2/día (la próxima revisión es a los 7 días del último cambio)",
@@ -2479,23 +2529,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.0,
-      "shorts_views_90d": 3690,
-      "total_views": 3745,
-      "video_count": 32,
+      "shorts_views_90d": 3739,
+      "total_views": 3797,
+      "video_count": 33,
       "long_minutes_28d": 1.0,
-      "shorts_views_28d": 3690
+      "shorts_views_28d": 3739
     },
     "pace": {
-      "views_day": 142.4,
-      "subs_day": 0.58,
+      "views_day": 138.9,
+      "subs_day": 0.56,
       "long_hours_day": 0.0,
-      "shorts_views_day": 132,
+      "shorts_views_day": 134,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.001
     },
-    "last_run": "2026-12-08T00:29:09.201089+00:00",
-    "experiment": "Probar en 4 Shorts consecutivos de 'superpoderes animales' dos tipos de gancho inicial: 2 empezando 'in media res' con Max sufriendo la consecuencia directa (ej. 'Tu brazo acaba de romper la barrera del sonido...') versus 2 con gancho de dato insólito de apertura ('Este bicho puede evaporar el agua de un golpe, pero si lo tuvieras vos...'). Ganará el formato que supere el 45% de Average Percentage Viewed y genere mayor ratio de retención en los primeros 3 segundos.",
-    "summary_es": "El canal viene rindiendo muy bien cuando exploramos animales con superpoderes aplicados al cuerpo humano, que es de donde salieron casi todos los suscriptores, pero estamos estancados con cero horas en videos largos. Esta semana vamos a publicar el primer compilado largo protagonizado por Max para empezar a mover el reloj de la monetización. Además, vamos a renovar los primeros segundos de los Shorts para que los videos no parezcan hechos en serie y enganchen más rápido."
+    "last_run": "2026-12-08T22:20:48.855543+00:00",
+    "experiment": "A/B test de retención en Shorts: publicar 3 videos con apertura 'in media res' (mostrando el desastre visual y a Max sufriendo en el segundo 1) versus 3 videos con apertura de pregunta directa provocadora ('Could your bones survive a 50 mph strike?'). Mediremos cuál logra superar el 45% de APV promedio y mayor tasa de retención en los primeros 3 segundos.",
+    "summary_es": "Los videos de superpoderes animales (chimpancé, camarón mantis) son los únicos que realmente funcionan y traen suscriptores, mientras que los temas abstractos de física quedaron en cero. Seguimos en cero horas de video largo, así que esta semana metemos el primer video largo para empezar a sumar tiempo de reproducción y pulimos los ganchos de los Shorts para mejorar la retención y evitar filtros de contenido repetitivo."
   },
   "growth_history": [
     {
@@ -2704,6 +2754,15 @@
       "views_day": 142.4,
       "daily_target": 2,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-08",
+      "subs": 11,
+      "watch_hours_365d": 0.0,
+      "shorts_views_90d": 3739,
+      "views_day": 138.9,
+      "daily_target": 2,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -2719,25 +2778,25 @@
   ],
   "cf_usage": {
     "date": "2026-12-08",
-    "images": 7,
+    "images": 14,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
       "count": 5,
-      "avg_views": 26
+      "avg_views": 27
     },
     "challenge": {
-      "count": 7,
-      "avg_views": 81
+      "count": 8,
+      "avg_views": 71
     },
     "curiosity": {
       "count": 6,
       "avg_views": 10
     },
     "classic": {
-      "count": 5,
-      "avg_views": 8
+      "count": 6,
+      "avg_views": 7
     }
   },
   "failures": [
