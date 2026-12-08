@@ -1,0 +1,73 @@
+name: StickRider — dejar el video listo para Facebook (a mano)
+
+# 08/12: Santi sube el reel a Facebook a mano. Cuando termina la corrida diaria, este workflow toma el video,
+# la portada y el texto para Facebook y los deja en la rama "fb-video" (siempre un solo commit, se pisa cada día).
+# La tarea programada "StickRider: video para Facebook" lo baja de ahí y se lo manda a Santi con los pasos.
+on:
+  workflow_run:
+    workflows: ["StickRider — producir y subir un Short"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Corrida de GitHub que hizo el video"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  fb:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule')
+    runs-on: ubuntu-latest
+    env:
+      RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: stickrider-${{ env.RUN_ID }}
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ github.token }}
+          path: art
+      - name: Armar video, portada y texto
+        env:
+          YT_CLIENT_ID: ${{ secrets.SR_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.SR_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.SR_YT_REFRESH_TOKEN }}
+        run: |
+          mkdir -p fb
+          V=$(ls art/*.c.mp4 2>/dev/null | head -1); [ -n "$V" ] || V=$(ls art/*.mp4 | grep -v '\.c\.mp4' | head -1)
+          cp "$V" fb/video.mp4
+          # GitHub no acepta archivos de más de 100 MB: si se pasa, se comprime un poco
+          if [ $(stat -c%s fb/video.mp4) -gt 95000000 ]; then
+            ffmpeg -loglevel error -y -i "$V" -c:v libx264 -preset veryfast -crf 21 -c:a copy -movflags +faststart fb/video.mp4
+          fi
+          J=$(ls art/*.jpg 2>/dev/null | head -1); [ -z "$J" ] || cp "$J" fb/portada.jpg
+          python - <<'EOF'
+          import glob, json, sys
+          sys.path.insert(0, "stickrider/py")
+          import facebook
+          s = json.load(open(glob.glob("art/*/script.json")[0]))
+          st = json.load(open("stickrider/data/state.json"))
+          rec = next((v for v in reversed(st["videos"]) if v.get("story_key") == s.get("story_key")), {})
+          open("fb/texto.txt", "w").write(facebook.description(s, facebook.yt_channel_url()))
+          json.dump({"run_id": "${{ env.RUN_ID }}", "title": s["title"], "date": rec.get("date"),
+                     "youtube_id": rec.get("youtube_id"), "publish_at": rec.get("publish_at"),
+                     "question": s.get("question") or rec.get("question")},
+                    open("fb/info.json", "w"), ensure_ascii=False, indent=1)
+          EOF
+          cat fb/info.json; ls -la fb
+      - name: Dejarlo en la rama fb-video
+        run: |
+          cd fb
+          git init -q -b fb-video
+          git config user.name "stickrider-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -qm "Video para Facebook (corrida $RUN_ID)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" fb-video
