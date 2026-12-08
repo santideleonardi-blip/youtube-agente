@@ -8,7 +8,7 @@ import { TONE, CHAR, untone } from "./shade";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 import { NOINK } from "./ink";
 import { cloudHD, ctex } from "./paint";
-import { buildSets, ORIGIN, propObject, ROOM_LIGHTS } from "./sets";
+import { buildSets, ORIGIN, propObject, ROOM_LIGHTS, LAMPS } from "./sets";
 import { NIGHT_GLOW } from "./city";
 import { Spec, ShotSpec, ActorSpec, Look, Act, camAt, V3 } from "./spec";
 import { drawAnimal, isAnimal, ANIMAL_SIZE, AnimalOpts, AnimalMode } from "./animals";
@@ -177,6 +177,7 @@ export class World {
   root = new THREE.Group();
   private pool = new Pool(); private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight; private warm: THREE.PointLight[] = [];
+  private lampLights: THREE.PointLight[] = []; private halos?: THREE.Points;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial; private fog = new THREE.Fog("#bccbec", 25, 420);
   private clouds: THREE.Mesh[] = []; private cloudMaps: Record<"day" | "golden" | "night", THREE.Texture[]>;
   private props = new THREE.Group(); private propKey = "";
@@ -214,6 +215,16 @@ export class World {
     if (REAL.on) this.skies = realSkies();
     buildSets(R);
     R.add(this.props);
+    if (REAL.on) {   // 08/12: faroles y antorchas de noche — 4 luces cálidas que se ponen en los más cercanos a la toma + halos
+      for (let i = 0; i < 4; i++) { const pl = new THREE.PointLight("#ffb060", 0, 11, 2); this.lampLights.push(pl); R.add(pl); }
+      const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!;
+      const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, "rgba(255,236,190,1)"); gr.addColorStop(0.12, "rgba(255,200,120,0.75)"); gr.addColorStop(0.4, "rgba(255,160,70,0.22)"); gr.addColorStop(1, "rgba(255,140,50,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const hg = new THREE.BufferGeometry(); hg.setAttribute("position", new THREE.BufferAttribute(new Float32Array(LAMPS.flatMap(([x, y, z]) => [x, y, z])), 3));
+      this.halos = new THREE.Points(hg, new THREE.PointsMaterial({ map: tx, size: 3.0, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+      this.halos.layers.set(NOINK); this.halos.frustumCulled = false; this.halos.renderOrder = 2; this.halos.visible = false; R.add(this.halos);
+    }
     const dot = (soft: number) => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d")!;
       const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(soft, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
@@ -310,6 +321,19 @@ export class World {
       this.sky.visible = false; this.stars.visible = false; this.moon.visible = false;
       for (const m of this.clouds) m.visible = false;
       this.sun.intensity = RL.sun; this.hemi.intensity = RL.hemi;
+      { // 08/12: de noche los faroles y antorchas cercanos iluminan de verdad (piso, paredes, personajes) y tienen halo
+        const near = night && s.set !== "room" ? LAMPS.map((L, i) => ({ L, i, d: Math.hypot(L[0] - focus.x, L[2] - focus.z) })).filter((o) => o.d < 40).sort((p, q) => p.d - q.d) : [];
+        this.lampLights.forEach((pl, k) => {
+          const o = near[k];
+          if (!o) { pl.intensity = 0; return; }
+          const [x, y, z, kind] = o.L;
+          pl.position.set(x, y - (kind ? 0 : 0.25), z);
+          pl.color.set(kind ? "#ff9a40" : "#ffb868");
+          pl.intensity = kind ? 16 * (0.85 + 0.1 * Math.sin(t * 11 + o.i) + 0.05 * Math.sin(t * 23 + o.i * 3)) : 22;
+        });
+        if (near.length) { scene.environmentIntensity *= 0.55; this.hemi.intensity *= 0.5; }   // la noche con faroles: más oscura, así se ven los charcos de luz
+        if (this.halos) this.halos.visible = night && s.set !== "room";
+      }
       this.fog.near = Math.max(60, L.fogNear * 2.5); this.fog.far = Math.max(700, L.fogFar * 2.5);
       this.sun.shadow.radius = 4; this.sun.shadow.blurSamples = 16;
     }

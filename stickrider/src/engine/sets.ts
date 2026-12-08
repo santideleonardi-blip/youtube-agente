@@ -207,15 +207,28 @@ const hill = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, rx: numbe
 const stripes = (key: string, a: string, c: string) => lam(key, () => ({ map: ctex(key + "T", 256, 256, (g) => {
   for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? c : a; g.fillRect(i * 32, 0, 32, 256); }
 }), side: THREE.DoubleSide }));
+/** 08/12 (mejora diaria): faroles y antorchas con luz de verdad de noche. Cada farol/antorcha guarda dónde está su
+ *  luz [x, y, z, tipo 0 = farol, 1 = antorcha]; world.ts prende de noche las luces cálidas de los más cercanos a la
+ *  toma (iluminan el piso, las paredes y a los personajes) y les dibuja un halo. */
+export const LAMPS: [number, number, number, number][] = [];
 const lampPost = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, modern = false) => {
   const iron = lam("iron", () => ({ color: "#3a3644" }));
+  const glass = glow(lam("lampGlassW", () => ({ color: "#f3e6c4", emissive: new THREE.Color("#ffb45a") })));
   b.add(new THREE.CylinderGeometry(0.07, 0.1, modern ? 5.2 : 3.4, 8).translate(x, (modern ? 5.2 : 3.4) / 2, z), iron);
   if (modern) {
     b.add(boxGeo(V(x - 0.05, 5.1, z - 0.05), V(x + 0.05, 5.2, z + 0.9)), iron);
-    b.add(boxGeo(V(x - 0.22, 4.95, z + 0.6), V(x + 0.22, 5.1, z + 1.05)), lam("lampGlass", () => ({ color: "#fff1b0", emissive: new THREE.Color("#6a5a20") })));
+    b.add(boxGeo(V(x - 0.24, 5.02, z + 0.58), V(x + 0.24, 5.16, z + 1.07)), iron);
+    b.add(boxGeo(V(x - 0.21, 4.95, z + 0.61), V(x + 0.21, 5.02, z + 1.04)), glass);
+    LAMPS.push([x, 4.75, z + 0.82, 0]);
   } else {
-    b.add(new THREE.CylinderGeometry(0.22, 0.14, 0.45, 6).translate(x, 3.62, z), lam("lampGlass", () => ({ color: "#fff1b0", emissive: new THREE.Color("#6a5a20") })));
+    b.add(new THREE.CylinderGeometry(0.16, 0.2, 0.35, 8).translate(x, 0.17, z), iron);   // base
+    b.add(new THREE.CylinderGeometry(0.2, 0.13, 0.45, 6).translate(x, 3.62, z), glass);
+    b.add(new THREE.CylinderGeometry(0.15, 0.1, 0.08, 6).translate(x, 3.37, z), iron);   // aro de abajo
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + Math.PI / 6;   // varillas del farol
+      b.add(boxGeo(V(-0.012, -0.24, -0.012), V(0.012, 0.24, 0.012)).rotateZ(-0.15).rotateY(-a).translate(x + Math.cos(a) * 0.175, 3.62, z + Math.sin(a) * 0.175), iron); }
     b.add(new THREE.ConeGeometry(0.3, 0.3, 6).translate(x, 4.0, z), iron);
+    b.add(new THREE.SphereGeometry(0.05, 8, 6).translate(x, 4.2, z), iron);   // remate
+    LAMPS.push([x, 3.62, z, 0]);
   }
 };
 const stall = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, yaw: number, k: number) => {
@@ -463,6 +476,7 @@ const banner = (b: Batch, x: number, y: number, z: number, yaw: number, k: numbe
 const torch = (b: Batch, x: number, y: number, z: number) => {
   b.add(new THREE.CylinderGeometry(0.06, 0.04, 0.7, 6).translate(x, y, z), lam("woodDark", () => ({ color: "#8a5a3c" })));
   b.add(new THREE.ConeGeometry(0.16, 0.45, 8).translate(x, y + 0.55, z), lam("flame", () => ({ color: "#ffb43a", emissive: new THREE.Color("#c05a10") })));
+  LAMPS.push([x, y + 0.6, z, 1]);
 };
 /** wall from (x0,z0) to (x1,z1), axis-aligned, thickness t, height h, with merlons on top */
 const castleWall = (b: Batch, mat: THREE.Material, x0: number, z0: number, x1: number, z1: number, t: number, h: number) => {
