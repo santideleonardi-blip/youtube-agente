@@ -1,7 +1,7 @@
 // StickRider generic world: sky, sun, every set (sets.ts), props and the cast, posed per frame from the spec.
 // Lighting, cards, ink and lens are the look engine of the MIT "claude-animated-shorts" (Mr omi), reused as is.
 import * as THREE from "three";
-import { REAL, REAL_LIGHT, realSkies } from "./real";
+import { REAL, REAL_LIGHT, realSkies, SKY_HORIZON, MTN_FILL } from "./real";
 import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, fxPuddle, fxExclaim, fxQuestion, fxSweat, fxAnger, Outfit, FrontOpts, SideOpts, Expr, INK } from "./toon";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
@@ -335,6 +335,11 @@ export class World {
         if (this.halos) this.halos.visible = night && s.set !== "room";
       }
       this.fog.near = Math.max(60, L.fogNear * 2.5); this.fog.far = Math.max(700, L.fogFar * 2.5);
+      // 09/12: la niebla de distancia toma el color del horizonte del cielo de verdad (de día y al atardecer), así
+      // las montañas y lo lejano se funden con el cielo que tienen detrás (perspectiva aérea)
+      const hz = SKY_HORIZON[s.light];
+      if (hz && !night && s.set !== "room") { this.fog.color.copy(hz).multiplyScalar(RL.bg); }
+      MTN_FILL.value = night ? 0.02 : s.light === "golden" ? 0.3 : 0.25;
       this.sun.shadow.radius = 4; this.sun.shadow.blurSamples = 16;
     }
     for (const m of this.clouds) {

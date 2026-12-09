@@ -9,7 +9,7 @@ import { staticFile, delayRender, continueRender } from "remotion";
 export const REAL = { on: false };
 
 /** painted-material key (build.ts lam keys) -> real material role, texture repeat multiplier, colour tint */
-type Role = { r: string; k?: number; tint?: string; rough?: number; tri?: number; c?: number; macro?: boolean };
+type Role = { r: string; k?: number; tint?: string; rough?: number; tri?: number; c?: number; macro?: boolean; rock?: boolean; snowy?: boolean };
 const ROLE: [RegExp, Role][] = [
   // 05/12: colinas reales (sets.realHill): pasto a dos escalas + manchas grandes de color (verde oscuro, oliva, seco)
   [/^hillReal$/, { r: "grass", tri: 5, tint: "#5f8a3c", c: 1.3, macro: true }],
@@ -26,6 +26,8 @@ const ROLE: [RegExp, Role][] = [
   [/^snowGround$|^snow$/, { r: "snow", k: 1.2 }],
   [/^asphalt$/, { r: "asphalt", k: 1 }],
   [/^rock$/, { r: "rock", tri: 6, tint: "#a89a88", c: 2.2 }],
+  [/^mountainReal$/, { r: "rock", tri: 6, tint: "#ffffff", c: 1.6, rock: true }],   // 09/12: montañas de lejos (macroRock)
+  [/^mountainSnowReal$/, { r: "rock", tri: 6, tint: "#ffffff", c: 1.6, rock: true, snowy: true }],   // en el set nieve: nevadas
   [/pyramid|sandstone/i, { r: "castle", tri: 3, tint: "#e8c890" }],
   [/^waterFlat$|^water/, { r: "water", k: 1 }],
   [/^woodDark$/, { r: "wood", k: 1, tint: "#a07050" }],
@@ -77,7 +79,8 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
   } else if (role && role.tri) {
     const t = pbr(role.r);
     m.map = null; m.color.set(role.tint ?? "#ffffff");
-    if (role.macro) macroGrass(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1);
+    if (role.rock) macroRock(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1, !!role.snowy);
+    else if (role.macro) macroGrass(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1);
     else triplanar(m, t.diff, 1 / role.tri, role.tint ? MEAN[role.r] ?? 0.3 : 0, role.c ?? 1);
     m.roughness = 0.95;
   } else if (role) {
@@ -185,6 +188,100 @@ function macroGrass(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: nu
   m.customProgramCacheKey = () => `hillgrass_${scale}_${mean}_${contrast}`;
 }
 
+/** 09/12: montaña vista de lejos. Antes era la foto de roca a una sola escala con un tinte marrón: a 300 m la foto
+ *  se promediaba y quedaba una pared lisa de un color. Ahora: la roca a dos escalas (6 m y 50 m), tonos de roca que
+ *  cambian por zonas (gris, gris cálido, oscuro), estratos, chorreaduras verticales en las paredes empinadas,
+ *  canaletas más oscuras y, abajo y donde la ladera es suave, bosque y pasto (manchas de árboles oscuros) que se
+ *  van raleando con la altura, como una montaña de verdad. */
+/** luz de relleno del cielo sobre las montañas (las caras a contraluz quedaban negras); world.ts la pone por toma */
+export const MTN_FILL = { value: 0.25 };
+function macroRock(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: number, mean: number, contrast: number, snowy = false) {
+  const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTri = { value: tex }; sh.uniforms.uTriS = { value: scale }; sh.uniforms.uFill = MTN_FILL;
+    sh.vertexShader = "varying vec3 vTriP; varying vec3 vTriN; varying vec2 vSnow;\n" + sh.vertexShader.replace("#include <project_vertex>",
+      "#include <project_vertex>\n vTriP = (modelMatrix * vec4(transformed, 1.0)).xyz; vTriN = normalize(mat3(modelMatrix) * objectNormal); vSnow = uv;");
+    sh.fragmentShader = `uniform sampler2D uTri; uniform float uTriS; uniform float uFill; varying vec3 vTriP; varying vec3 vTriN; varying vec2 vSnow;
+      float mrH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float mrN(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(mrH(i), mrH(i + vec2(1.0, 0.0)), u.x), mix(mrH(i + vec2(0.0, 1.0)), mrH(i + vec2(1.0, 1.0)), u.x), u.y); }
+      vec3 mrTri(vec3 bw, float s) { return texture2D(uTri, vTriP.zy * s).rgb * bw.x + texture2D(uTri, vTriP.xz * s).rgb * bw.y + texture2D(uTri, vTriP.xy * s).rgb * bw.z; }
+      float mrF(vec2 p) { return 1.0 - abs(2.0 * (mrN(p) * 0.65 + mrN(p * 2.7 + 9.1) * 0.35) - 1.0); }   // relieve crestado
+      ` + sh.fragmentShader.replace(
+      "#include <map_fragment>",
+      `vec3 hn = normalize(vTriN); vec3 bw = pow(abs(hn), vec3(4.0)); bw /= (bw.x + bw.y + bw.z);
+       float l1 = dot(mrTri(bw, uTriS), vec3(0.299, 0.587, 0.114)), l2 = dot(mrTri(bw, uTriS * 0.12), vec3(0.299, 0.587, 0.114));
+       float tl = 0.45 * l1 + 0.55 * l2;
+       vec2 q = vTriP.xz; float y = vTriP.y;
+       float n1 = mrN(q * 0.015) * 0.6 + mrN(q * 0.045 + 7.3) * 0.3 + mrN(q * 0.13 + 3.1) * 0.1;
+       float n2 = mrN(q * 0.06 + 19.7) * 0.6 + mrN(q * 0.2 + 5.5) * 0.4;
+       // roca: tonos por zonas + estratos (bandas por altura, onduladas)
+       vec3 rc = mix(${lin("#8c8781")}, ${lin("#c2bcb2")}, smoothstep(0.3, 0.65, n1));
+       rc = mix(rc, ${lin("#b09a7e")}, smoothstep(0.55, 0.8, n2) * 0.55);
+       float strata = sin(y * 0.55 + n1 * 9.0) * 0.5 + 0.5;
+       rc *= mix(0.84, 1.08, smoothstep(0.25, 0.75, strata));
+       // chorreaduras verticales en las paredes empinadas y canaletas oscuras
+       float steep = 1.0 - smoothstep(0.45, 0.8, hn.y);
+       float streak = mrN(vec2((q.x - q.y) * 0.22, y * 0.012)) * 0.65 + mrN(vec2((q.x + q.y) * 0.6, y * 0.03)) * 0.35;
+       rc *= mix(1.0, mix(0.6, 1.12, streak), steep);
+       float gully = mrF(q * 0.03 + 11.0);
+       rc *= mix(1.0, 0.7, smoothstep(0.8, 1.0, gully) * (0.4 + 0.6 * steep));
+       // bosque y pasto abajo, donde la ladera no es un paredón; ralea con la altura
+       float vegH = 1.0 - smoothstep(25.0, 85.0, y + (n1 - 0.5) * 60.0);
+       float veg = smoothstep(0.42, 0.68, hn.y + (n2 - 0.5) * 0.4) * vegH;
+       float trees = mrN(q * 0.55) * 0.6 + mrN(q * 1.7 + 2.0) * 0.4;
+       vec3 vc = mix(${lin("#2c4022")}, ${lin("#4f6d36")}, smoothstep(0.35, 0.7, trees));
+       vc = mix(vc, ${lin("#7f8f48")}, smoothstep(0.62, 0.85, n1) * 0.5);    // claros de pasto
+       vec3 col = mix(rc * clamp(1.0 + (tl / ${mean.toFixed(4)} - 1.0) * ${contrast.toFixed(2)}, 0.45, 1.6), vc * mix(0.8, 1.15, l2 / ${mean.toFixed(4)} * 0.5), smoothstep(0.35, 0.75, veg));
+       // nieve de la cima: arriba de la línea de nieve de la montaña (vSnow.x, con ruido), más abajo donde la ladera
+       // es suave; en los paredones y las canaletas asoma la roca
+       float cap = smoothstep(-6.0, 6.0, y - vSnow.x + (hn.y - 0.5) * vSnow.y * 0.25 + (n2 - 0.5) * vSnow.y * 0.12);
+       cap *= smoothstep(0.08, 0.3, hn.y + (mrN(q * 0.25) - 0.5) * 0.25 - smoothstep(0.75, 1.0, gully) * 0.2);
+       col = mix(col, ${lin("#d6dce6")} * mix(0.92, 1.03, l1 / ${mean.toFixed(4)} * 0.5), cap);
+       ${snowy ? `// montaña nevada: nieve en todo lo que no es paredón, con roca asomando en las aristas
+       float sn = smoothstep(0.12, 0.4, hn.y + (n2 - 0.5) * 0.45 + (mrN(q * 0.25) - 0.5) * 0.2 - smoothstep(0.75, 1.0, gully) * 0.25);
+       col = mix(rc * clamp(1.0 + (tl / ${mean.toFixed(4)} - 1.0) * ${contrast.toFixed(2)}, 0.45, 1.6) * 0.85, ${lin("#d6dce6")} * mix(0.92, 1.03, l1 / ${mean.toFixed(4)} * 0.5), sn);` : ""}
+       diffuseColor.rgb = col;`).replace(
+      "#include <normal_fragment_maps>",
+      `#include <normal_fragment_maps>
+       { // relieve fino de la montaña: la normal se inclina con un ruido crestado (luz y sombra en aristas y canaletas)
+         vec2 q = vTriP.xz; float e = 1.5;
+         float hA = mrF(q * 0.045) * 9.0 + mrF(q * 0.13 + 4.0) * 3.0, hB = mrF((q + vec2(e, 0.0)) * 0.045) * 9.0 + mrF((q + vec2(e, 0.0)) * 0.13 + 4.0) * 3.0;
+         float hC = mrF((q + vec2(0.0, e)) * 0.045) * 9.0 + mrF((q + vec2(0.0, e)) * 0.13 + 4.0) * 3.0;
+         vec3 gw = vec3(-(hB - hA) / e, 0.0, -(hC - hA) / e) * 0.55;
+         float hv = mrN(vec2((q.x - q.y) * 0.22, vTriP.y * 0.012));   // paredes: chorreaduras como surcos
+         gw += vec3(cos(hv * 6.283), 0.0, sin(hv * 6.283)) * 0.18 * (1.0 - smoothstep(0.45, 0.8, normalize(vTriN).y));
+         normal = normalize(normal + (viewMatrix * vec4(gw, 0.0)).xyz);
+       }`).replace(
+      "#include <emissivemap_fragment>",
+      `#include <emissivemap_fragment>
+       totalEmissiveRadiance += diffuseColor.rgb * uFill * (0.75 + 0.25 * normalize(vTriN).y);   // relleno del cielo`).replace(
+      "#include <fog_fragment>",
+      `#ifdef USE_FOG
+         // menos niebla que el resto: las montañas están más cerca de lo que parecen y si no quedaban como una pared gris
+         gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(fogNear, fogFar, vFogDepth) * 0.6);
+       #endif`);
+  };
+  m.customProgramCacheKey = () => `mtnrock_${scale}_${mean}_${contrast}_${snowy ? 1 : 0}`;
+}
+
+/** 09/12: color del horizonte de cada cielo HDRI (promedio de 1° a 7° sobre el horizonte, lineal). La niebla de
+ *  distancia usa este color, así lo lejano se funde con el cielo que se ve detrás (antes, al atardecer, la niebla
+ *  era naranja y el cielo blanco: las montañas quedaban marrones y planas). */
+export const SKY_HORIZON: Record<string, THREE.Color> = {};
+const horizonOf = (t: THREE.DataTexture) => {
+  const img = t.image as { data: ArrayLike<number>; width: number; height: number };
+  const { width: W, height: H, data } = img;
+  if (!data || !W || !H) return null;
+  const half = data instanceof Uint16Array, ch = Math.round(data.length / (W * H));
+  const val = (k: number) => (half ? THREE.DataUtils.fromHalfFloat(data[k]) : data[k]);
+  let r = 0, g = 0, b = 0, n = 0;
+  // fila 0 = arriba (cenit) en los HDR equirectangulares
+  for (let row = Math.floor(H * (0.5 - 7 / 180)); row <= Math.floor(H * (0.5 - 1 / 180)); row++)
+    for (let x = 0; x < W; x += 4) { const k = (row * W + x) * ch; r += val(k); g += val(k + 1); b += val(k + 2); n++; }
+  return n ? new THREE.Color().setRGB(r / n, g / n, b / n, THREE.LinearSRGBColorSpace) : null;
+};
+
 // ---- real sky (HDRI): light + reflections + background ----
 let skies: Record<string, THREE.Texture> | null = null;
 export const realSkies = () => {
@@ -192,7 +289,10 @@ export const realSkies = () => {
   const hl = new HDRLoader();
   const one = (name: string) => {
     const h = delayRender("sky " + name, { timeoutInMilliseconds: 170000 });
-    const t = hl.load(staticFile(`pbr/sky_${name}.hdr`), () => continueRender(h), undefined, () => continueRender(h));
+    const t = hl.load(staticFile(`pbr/sky_${name}.hdr`), (tx) => {
+      try { const c = horizonOf(tx as THREE.DataTexture); if (c) SKY_HORIZON[name] = c; } catch { /* sin color: queda la niebla de siempre */ }
+      continueRender(h);
+    }, undefined, () => continueRender(h));
     t.mapping = THREE.EquirectangularReflectionMapping;
     return t;
   };
