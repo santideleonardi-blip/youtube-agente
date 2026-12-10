@@ -97,6 +97,8 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.SR_ELEVENLABS_API_KEY }}
           SR_TTS: ${{ vars.SR_TTS || 'eleven' }}
           SR_ELEVEN_VOICE: ${{ vars.SR_ELEVEN_VOICE || 'jbWMqMKDKL7X0v1DXTHH' }}
+          # Franco a 1.05 habla ~2,5 palabras/s (Alex 3,1): a 1.15 el Short queda ~10 % más largo que con Alex.
+          SR_ELEVEN_SPEED: ${{ vars.SR_ELEVEN_SPEED || '1.15' }}
           SR_SCRIPT: ${{ github.event_name == 'workflow_dispatch' && inputs.script || '' }}
           SR_REPLACE: ${{ github.event_name == 'workflow_dispatch' && inputs.replace_id || '' }}
           SR_STAGE: prepare
