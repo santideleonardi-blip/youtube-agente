@@ -1548,7 +1548,7 @@
       "publish_hour_et": 15,
       "first_comment": "Would you risk breaking your neck for a flying burger? Yes or no? 👇",
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
-      "views": 257,
+      "views": 259,
       "likes": 5,
       "avg_view_pct": 36.5,
       "subs_gained": 0,
@@ -1795,7 +1795,7 @@
         }
       ],
       "analyzed": true,
-      "avg_view_pct": 49.4,
+      "avg_view_pct": 49.0,
       "subs_gained": 1,
       "minutes_watched": 43
     },
@@ -1844,9 +1844,28 @@
       "views": 19,
       "likes": 1,
       "comment_id": "Ugx8vHK3Xcs3i2msG2p4AaABAg",
-      "avg_view_pct": 39.0,
+      "avg_view_pct": 35.3,
       "subs_gained": 0,
-      "minutes_watched": 3
+      "minutes_watched": 3,
+      "retention_end": 0.1,
+      "drops": [
+        {
+          "second": 1.4,
+          "drop_pct": 20.0,
+          "narration": "If all plastic instantly vanished right now, your phone would crumble into loose metal and glass in your hands!"
+        },
+        {
+          "second": 7.2,
+          "drop_pct": 10.0,
+          "narration": "Your clothes would disintegrate as synthetic fibers vanish, leaving you practically naked in public!"
+        },
+        {
+          "second": 18.7,
+          "drop_pct": 10.0,
+          "narration": "Surrounding cars instantly crash as their tires, wire insulation, and fluid seals disappear mid-drive!"
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261204_194219",
@@ -2158,7 +2177,29 @@
       "first_comment": "Could you stay calm and survive the 30-minute race for antivenom? 👇",
       "views": 32,
       "likes": 0,
-      "comment_id": "UgyfVtjLX1Fi7D6UTGR4AaABAg"
+      "comment_id": "UgyfVtjLX1Fi7D6UTGR4AaABAg",
+      "avg_view_pct": 27.3,
+      "subs_gained": 0,
+      "minutes_watched": 3,
+      "retention_end": 0.071,
+      "drops": [
+        {
+          "second": 8.8,
+          "drop_pct": 21.4,
+          "narration": "Deadly neurotoxins instantly wage war on your body, racing to shut down every major organ."
+        },
+        {
+          "second": 6.5,
+          "drop_pct": 14.3,
+          "narration": "If you had the venom of a king cobra inside you, a single heartbeat turns your bloodstream into liquid fire!"
+        },
+        {
+          "second": 8.4,
+          "drop_pct": 14.3,
+          "narration": "Deadly neurotoxins instantly wage war on your body, racing to shut down every major organ."
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261206_214718",
@@ -2199,8 +2240,30 @@
       "publish_hour_et": 17,
       "first_comment": "Would you eat only carrots for 30 days if it turned you orange? 🥕",
       "comment_id": "UgwCxF-ztXO-BVcWmHt4AaABAg",
-      "views": 23,
-      "likes": 0
+      "views": 34,
+      "likes": 1,
+      "avg_view_pct": 23.5,
+      "subs_gained": 0,
+      "minutes_watched": 2,
+      "retention_end": 0.083,
+      "drops": [
+        {
+          "second": 8.3,
+          "drop_pct": 8.3,
+          "narration": "By day seven, over twenty thousand milligrams of beta-carotene flood your blood, staining your palms, soles, and nose first."
+        },
+        {
+          "second": 6.9,
+          "drop_pct": 8.3,
+          "narration": "If you ate only carrots for thirty days, your skin would actually turn as bright orange as a neon basketball!"
+        },
+        {
+          "second": 11.5,
+          "drop_pct": 8.3,
+          "narration": "By day seven, over twenty thousand milligrams of beta-carotene flood your blood, staining your palms, soles, and nose first."
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261208_002909",
@@ -2245,7 +2308,7 @@
       "publish_hour_et": 13,
       "first_comment": "How many seconds do you think you could stay conscious in open space? Take a guess below! 👇",
       "comment_id": "UgwlhGCPZk7EEiRTpJZ4AaABAg",
-      "views": 3,
+      "views": 8,
       "likes": 0
     },
     {
@@ -2290,8 +2353,9 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 0,
-      "likes": 0
+      "views": 8,
+      "likes": 0,
+      "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg"
     },
     {
       "job_id": "20261209_003908",
@@ -2434,20 +2498,56 @@
       "uploaded_at": "2026-12-09T01:01:56.456013+00:00",
       "publish_at": "2026-12-09T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "If you had to choose: get stretched like spaghetti or freeze in time forever? 👇"
+      "first_comment": "If you had to choose: get stretched like spaghetti or freeze in time forever? 👇",
+      "comment_id": "UgwmPfrHd6YdbDUL__V4AaABAg",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261210_012752",
+      "youtube_id": "An-EYTgCl_8",
+      "title": "What Would Happen If You Drank Only Lemon Juice? #shorts",
+      "topic": "What would happen if you drank only lemon juice for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 47.11,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you drank only pure lemon juice, your first gulp would dissolve your tooth enamel like wet chalk."
+        },
+        {
+          "start": 6.13,
+          "narration": "By day three, exposed nerve endings scream as relentless citric acid strips your smile down to sensitive stubs."
+        },
+        {
+          "start": 13.63,
+          "narration": "Then your throat catches fire. The acid blisters your esophagus, turning every single swallow into razor blades."
+        },
+        {
+          "start": 21.03,
+          "narration": "By day fourteen, your stomach lining surrenders. Painful bleeding ulcers erupt as acid digests you from within."
+        },
+        {
+          "start": 28.53,
+          "narration": "By day twenty-one, starvation kicks in. Severe potassium depletion triggers violent muscle spasms and agonizing kidney stones."
+        },
+        {
+          "start": 37.47,
+          "narration": "By day thirty, septic shock and massive internal bleeding put you straight into the emergency room."
+        },
+        {
+          "start": 43.4,
+          "narration": "So think twice before you swallow only pure lemon juice!"
+        }
+      ],
+      "uploaded_at": "2026-12-10T01:39:02.053479+00:00",
+      "publish_at": "2026-12-10T18:00:00+00:00",
+      "publish_hour_et": 13,
+      "first_comment": "Could you survive even 24 hours drinking pure lemon juice without quitting? 🍋"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-23T22:41:38.049909+00:00",
-      "notes": [
-        "Cut redundant verbal intros: Do not re-read the video title in the first 5 seconds. On the Blue Whale short, viewers dropped 36.4% in the first 6 seconds due to repeating the hook question.",
-        "Hook immediately within 0-2 seconds with a visual action or visceral sound effect instead of setup narrative.",
-        "Introduce a pattern interrupt or open loop around second 4-5 to arrest retention decay (18.2% drop occurred at second 5.8).",
-        "Double down on human body animal transformation concepts, which show the strongest replay value (e.g., Dung Beetle Strength achieved 104.6% retention)."
-      ],
-      "reason": "Shorts are driving 100% of subscriber gains and algorithmic reach (e.g., 'Chimp Muscles' at 1,130 views), whereas long-form videos currently average only 2 views and 3% retention. Prioritizing Shorts establishes the subscriber seed audience needed to validate long-form content later."
-    },
     {
       "date": "2026-11-24T21:08:35.535586+00:00",
       "notes": [
@@ -2638,15 +2738,25 @@
         "Introduce pattern interrupts (visual shifts, sound design punchlines, on-screen text pop-ups) every 3-4 seconds to reset viewer attention."
       ],
       "reason": "Adhering to the growth strategist's target ratio of 20% long-form (1 long video for every 4 shorts). Exactly 4 shorts have been published since the last long-form video ('Sub-Zero'), making it time to deploy the next long-form episode to steadily build the channel's core library."
+    },
+    {
+      "date": "2026-12-10T01:29:51.625123+00:00",
+      "notes": [
+        "Cut the premise repetition at second 0; launch straight into the immediate, visceral sensory consequence (e.g., dropping 20% at 1.4s on the plastic prompt indicates viewers bounce if the hook repeats the title).",
+        "Smooth out the 6-9 second transition: across all analyzed videos, retention plunges between seconds 6 and 9 when narration shifts from the initial shock into scientific exposition. Keep the pace moving with visual action instead of expository pauses.",
+        "Eliminate abstract jargon and technical measurements in the first 15 seconds (e.g., replace 'twenty thousand milligrams of beta-carotene' or generic phrases like 'wage war on your body' with tangible, visible bodily reactions).",
+        "Double down on direct bodily harm and sensory shocks (burning, dissolving, melting) rather than macro environmental shifts, as biological jeopardy maintains significantly stronger viewer retention."
+      ],
+      "reason": "With 6 long videos out of 35 total uploads (17.1%), the channel is near its 20% target mix. However, long-form content is currently registering near-zero discovery (averaging 1 view and 0 subscribers), making it critical to prioritize high-traction Shorts in the Challenge category to build baseline subscribers and trigger algorithmic recommendations."
     }
   ],
   "format_stats": {
     "short": {
       "count": 29,
-      "avg_views": 131
+      "avg_views": 132
     },
     "long": {
-      "count": 5,
+      "count": 6,
       "avg_views": 1
     }
   },
@@ -2655,19 +2765,19 @@
     15
   ],
   "topic_insights": [
-    "Visceral, personal physical transformations and extreme dietary challenges ('Ate Only Ghost Peppers' at 213 views, 'Energy Drinks For 30 Days' at 40 views) vastly outperform planetary or macro-physics hypotheticals ('Gravity Doubled' at 9 views, 'Plastic Vanished' at 19 views).",
-    "The 'Challenge' series remains the dominant driver of viewer interest with an average of 71 views, drastically outperforming 'Adventure' (27 avg views), 'Curiosity' (10 avg views), and 'Classic' (7 avg views).",
-    "Substance consumption and immediate biological peril (spicy foods, venom, extreme heat) hook viewers far more effectively than passive endurance challenges (sleep deprivation or carrying weight).",
-    "Shorts remain the sole engine for channel reach and subscriber conversion (131 avg views vs. 1 avg view on long-form), establishing that long-form content currently relies entirely on building a catalog rather than active algorithmic discovery."
+    "Visceral, personal physical transformations and extreme dietary challenges ('Ate Only Ghost Peppers' at 213 views, 'Carrots' at 34 views) vastly outperform macro-physics or environmental hypotheticals ('Plastic Vanished' at 19 views, 'Gravity Doubled' at 9 views).",
+    "The 'Challenge' series continues to dominate engagement with an average of 67 views, outperforming 'Adventure' (28 avg views), 'Curiosity' (10 avg views), and 'Classic' (7 avg views).",
+    "Active bodily threats (ingesting extreme substances, venom, falling into volcanoes) generate far higher initial viewership and subscriber conversion than passive endurance scenarios (sleep deprivation, carrying weight).",
+    "Shorts remain the essential growth engine for discovery and subscribers (132 avg views vs. 1 avg view on long-form), meaning long-form should remain strictly bounded by schedule quotas until an active subscriber base is established."
   ],
   "strategy": {
     "daily_target": 2,
     "long_share": 0.2,
     "focus_notes": [
-      "Priorizar de inmediato la producción del cupo del 20% en videos largos (4-6 minutos): estamos en 0.0 horas de reproducción y la meta exige 8.000. Agrupar los éxitos probados en un formato comparativo tipo 'What Would Happen If You Had 5 Insane Animal Superpowers?' con Max como conejillo de indias en su laboratorio.",
-      "Explotar exclusivamente la línea temática ganadora: biomecánica animal aplicada al cuerpo humano con fuerza cinética extrema (ej. 'What Would Happen If You Had Electric Eel Voltage?', 'What Would Happen If You Had Rhino Beetle Strength?'). Descartar por completo conceptos astronómicos o de física teórica como 'Friction' o 'Earth Stopped' que generaron 0 vistas.",
-      "Variar agresivamente la estructura de los primeros 3 segundos para eludir la detección de 'contenido repetitivo': queda prohibido arrancar la locución diciendo 'What would happen if...'. Alternar entre remates inmediatos (efecto de sonido + Max estrellándose contra la pared), datos de impacto directo o advertencias médicas simuladas.",
-      "Optimizar el midpoint (segundo 15 a 20) en Shorts para levantar el APV del 36% actual al 50%+: meter un giro o escalada cómica ('Wait, it gets much worse for Max...') para retener a la audiencia antes del remate final."
+      "Lanzar de forma urgente el primer video largo (5 a 7 minutos) para desbloquear las horas de reproducción (actualmente en 0.0): estructurarlo como una narrativa continua donde Max prueba '5 Insane Animal Superpowers', apalancando los aciertos probados de Mantis Shrimp y Chimp Muscles.",
+      "Duplicar la apuesta en biomecánica animal extrema aplicada al cuerpo humano (Pistol Shrimp Sonic Blast, Dung Beetle Proportional Strength, Cheetah Acceleration), eliminando por completo temas de física abstracta o catástrofes planetarias (Friction, Earth Stopped) que tuvieron cero tracción.",
+      "Romper el patrón de contenido repetitivo en los primeros 3 segundos: prohibir que la voz en off arranque leyendo el título ('What would happen if...'). Iniciar 'in media res' con el impacto biomecánico directo (ej. el sonido del hueso quebrándose o Max saliendo disparado por el retroceso del golpe) seguido de una explicación médica real.",
+      "Aprovechar la alta retención de los temas de resistencia corporal (Ghost Peppers y Underwater superaron el 49% de APV) combinando la escala temporal de '30 días' con transformaciones corporales extremas para elevar el promedio de vistas de retención."
     ],
     "cadence_changed_at": "2026-12-03T13:18:25.982248+00:00",
     "cadence_reason": "se mantiene en 2/día (la próxima revisión es a los 7 días del último cambio)",
@@ -2675,23 +2785,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.0,
-      "shorts_views_90d": 3739,
-      "total_views": 3797,
-      "video_count": 33,
+      "shorts_views_90d": 3790,
+      "total_views": 3820,
+      "video_count": 35,
       "long_minutes_28d": 1.0,
-      "shorts_views_28d": 3739
+      "shorts_views_28d": 3790
     },
     "pace": {
-      "views_day": 138.9,
-      "subs_day": 0.56,
+      "views_day": 146.3,
+      "subs_day": 0.58,
       "long_hours_day": 0.0,
-      "shorts_views_day": 134,
+      "shorts_views_day": 135,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.001
     },
-    "last_run": "2026-12-08T22:20:48.855543+00:00",
-    "experiment": "A/B test de retención en Shorts: publicar 3 videos con apertura 'in media res' (mostrando el desastre visual y a Max sufriendo en el segundo 1) versus 3 videos con apertura de pregunta directa provocadora ('Could your bones survive a 50 mph strike?'). Mediremos cuál logra superar el 45% de APV promedio y mayor tasa de retención en los primeros 3 segundos.",
-    "summary_es": "Los videos de superpoderes animales (chimpancé, camarón mantis) son los únicos que realmente funcionan y traen suscriptores, mientras que los temas abstractos de física quedaron en cero. Seguimos en cero horas de video largo, así que esta semana metemos el primer video largo para empezar a sumar tiempo de reproducción y pulimos los ganchos de los Shorts para mejorar la retención y evitar filtros de contenido repetitivo."
+    "last_run": "2026-12-10T01:27:52.010009+00:00",
+    "experiment": "A/B Hook Test en Shorts: Publicar 3 videos de biomecánica animal con inicio de 'impacto/desastre inmediato' (Max sufriendo el efecto físico en el segundo 0 + SFX) frente a 3 con 'pregunta intrigante directa'. Mediremos el éxito si el grupo de impacto inmediato reduce la tasa de 'swiped away' por debajo del 25% y supera el 50% de retención promedio.",
+    "summary_es": "El canal está traccionando casi exclusivamente gracias a los videos de superpoderes animales en humanos, pero seguimos con cero horas en videos largos y las preguntas abstractas de física fracasaron. Vamos a publicar de inmediato el primer video largo con Max en el laboratorio y cambiaremos el inicio de los Shorts para abrir directo con la acción y disparar la retención."
   },
   "growth_history": [
     {
@@ -2909,6 +3019,15 @@
       "views_day": 138.9,
       "daily_target": 2,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-10",
+      "subs": 11,
+      "watch_hours_365d": 0.0,
+      "shorts_views_90d": 3790,
+      "views_day": 146.3,
+      "daily_target": 2,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -2923,18 +3042,18 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-09",
-    "images": 16,
+    "date": "2026-12-10",
+    "images": 7,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 5,
-      "avg_views": 27
+      "count": 6,
+      "avg_views": 28
     },
     "challenge": {
-      "count": 8,
-      "avg_views": 71
+      "count": 9,
+      "avg_views": 67
     },
     "curiosity": {
       "count": 6,
