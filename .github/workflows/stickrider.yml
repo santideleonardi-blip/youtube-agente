@@ -92,6 +92,11 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.SR_YT_REFRESH_TOKEN }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '0' }}
           KOKORO_DIR: models
+          # 10/12: voz de ElevenLabs. Se activa con las variables SR_TTS=eleven y SR_ELEVEN_VOICE=<id>; si falta algo
+          # o la API falla, sigue con Kokoro.
+          ELEVENLABS_API_KEY: ${{ secrets.SR_ELEVENLABS_API_KEY }}
+          SR_TTS: ${{ vars.SR_TTS }}
+          SR_ELEVEN_VOICE: ${{ vars.SR_ELEVEN_VOICE }}
           SR_SCRIPT: ${{ github.event_name == 'workflow_dispatch' && inputs.script || '' }}
           SR_REPLACE: ${{ github.event_name == 'workflow_dispatch' && inputs.replace_id || '' }}
           SR_STAGE: prepare

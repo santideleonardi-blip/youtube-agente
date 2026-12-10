@@ -124,17 +124,46 @@ def _word_times(k, text, timings):
     return out
 
 
+def engine():
+    """'eleven' si está pedida y hay clave; si no, 'kokoro'."""
+    if (os.getenv("SR_TTS") or "").lower() == "eleven" and os.getenv("ELEVENLABS_API_KEY") and os.getenv("SR_ELEVEN_VOICE"):
+        return "eleven"
+    return "kokoro"
+
+
 def speak(lines, out_wav):
-    """Genera la voz por párrafos. Devuelve [{start, end}] en segundos para cada línea."""
-    from kokoro_onnx import Kokoro
-    k = Kokoro(timed_model(os.path.join(MODELS, "kokoro-v1.0.onnx")), os.path.join(MODELS, "voices-v1.0.bin"))
-    voice = _voice(k, VOICE)
+    """Genera la voz por párrafos. Devuelve [{start, end}] en segundos para cada línea.
+    10/12: con SR_TTS=eleven usa ElevenLabs (py/tts_eleven.py); si falla, vuelve entera a Kokoro."""
+    if engine() == "eleven":
+        try:
+            return _speak(lines, out_wav, "eleven")
+        except Exception as e:  # noqa: BLE001
+            print(f"[voz] ElevenLabs falló, sigo con Kokoro: {str(e)[:200]}")
+    return _speak(lines, out_wav, "kokoro")
+
+
+def _speak(lines, out_wav, eng):
+    k = voice = None
+    if eng == "kokoro":
+        from kokoro_onnx import Kokoro
+        k = Kokoro(timed_model(os.path.join(MODELS, "kokoro-v1.0.onnx")), os.path.join(MODELS, "voices-v1.0.bin"))
+        voice = _voice(k, VOICE)
+    else:
+        import tts_eleven
     parts, meta, t, sr = [], [None] * len(lines), 0.0, 24000
     exact = 0
-    for g in _chunks(lines):
+    chunks = _chunks(lines)
+    paras = [" ".join(lines[i].strip() for i in g) for g in chunks]
+    for ci, g in enumerate(chunks):
         texts = [lines[i].strip() for i in g]
-        text = " ".join(texts)
-        if getattr(k, "has_timings", False):
+        text = paras[ci]
+        raw = None
+        if eng == "eleven":
+            a, raw = tts_eleven.tts(text, os.getenv("SR_ELEVEN_VOICE"),
+                                    previous_text=" ".join(paras[:ci])[-600:],
+                                    next_text=paras[ci + 1] if ci + 1 < len(paras) else "")
+            sr, tm = tts_eleven.SR, []
+        elif getattr(k, "has_timings", False):
             a, sr, tm = k.create_timed(text, voice=voice, speed=SPEED, lang=LANG)
         else:
             (a, sr), tm = k.create(text, voice=voice, speed=SPEED, lang=LANG), []
@@ -144,7 +173,7 @@ def speak(lines, out_wav):
             off = max(0, nz[0] - 200)
             a = a[off: nz[-1] + 400]
         dur = len(a) / sr
-        wt = _word_times(k, text, tm) if tm else None
+        wt = raw if eng == "eleven" else (_word_times(k, text, tm) if tm else None)
         if wt:
             wt = [(w, max(0.0, s0 - off / sr), min(dur, e0 - off / sr)) for w, s0, e0 in wt]
             exact += 1
@@ -170,5 +199,6 @@ def speak(lines, out_wav):
     sf.write(out_wav, np.concatenate(parts), sr)
     words = sum(len(x.split()) for x in lines)
     print(f"[voz] {t:.1f}s, {words} palabras, {words / t:.2f} palabras/s, {len(_chunks(lines))} párrafos"
-          f" ({exact} con tiempo exacto por palabra), acento {LANG}")
+          f" ({exact} con tiempo exacto por palabra), "
+          + (f"ElevenLabs {os.getenv('SR_ELEVEN_VOICE')}" if eng == "eleven" else f"Kokoro {VOICE}, acento {LANG}"))
     return meta, t
