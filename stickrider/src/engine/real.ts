@@ -9,7 +9,7 @@ import { staticFile, delayRender, continueRender } from "remotion";
 export const REAL = { on: false };
 
 /** painted-material key (build.ts lam keys) -> real material role, texture repeat multiplier, colour tint */
-type Role = { r: string; k?: number; tint?: string; rough?: number; tri?: number; c?: number; macro?: boolean; rock?: boolean; snowy?: boolean };
+type Role = { r: string; k?: number; tint?: string; rough?: number; tri?: number; c?: number; macro?: boolean; rock?: boolean; snowy?: boolean; desert?: boolean };
 const ROLE: [RegExp, Role][] = [
   // 05/12: colinas reales (sets.realHill): pasto a dos escalas + manchas grandes de color (verde oscuro, oliva, seco)
   [/^hillReal$/, { r: "grass", tri: 5, tint: "#5f8a3c", c: 1.3, macro: true }],
@@ -28,6 +28,7 @@ const ROLE: [RegExp, Role][] = [
   [/^rock$/, { r: "rock", tri: 6, tint: "#a89a88", c: 2.2 }],
   [/^mountainReal$/, { r: "rock", tri: 6, tint: "#ffffff", c: 1.6, rock: true }],   // 09/12: montañas de lejos (macroRock)
   [/^mountainSnowReal$/, { r: "rock", tri: 6, tint: "#ffffff", c: 1.6, rock: true, snowy: true }],   // en el set nieve: nevadas
+  [/^mesaReal$/, { r: "rock", tri: 5, tint: "#ffffff", c: 1.5, rock: true, desert: true }],   // 10/12: mesetas de arenisca roja (western)
   [/pyramid|sandstone/i, { r: "castle", tri: 3, tint: "#e8c890" }],
   [/^waterFlat$|^water/, { r: "water", k: 1 }],
   [/^woodDark$/, { r: "wood", k: 1, tint: "#a07050" }],
@@ -79,7 +80,7 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
   } else if (role && role.tri) {
     const t = pbr(role.r);
     m.map = null; m.color.set(role.tint ?? "#ffffff");
-    if (role.rock) macroRock(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1, !!role.snowy);
+    if (role.rock) macroRock(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1, !!role.snowy, !!role.desert);
     else if (role.macro) macroGrass(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1);
     else triplanar(m, t.diff, 1 / role.tri, role.tint ? MEAN[role.r] ?? 0.3 : 0, role.c ?? 1);
     m.roughness = 0.95;
@@ -195,7 +196,7 @@ function macroGrass(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: nu
  *  van raleando con la altura, como una montaña de verdad. */
 /** luz de relleno del cielo sobre las montañas (las caras a contraluz quedaban negras); world.ts la pone por toma */
 export const MTN_FILL = { value: 0.25 };
-function macroRock(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: number, mean: number, contrast: number, snowy = false) {
+function macroRock(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: number, mean: number, contrast: number, snowy = false, desert = false) {
   const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTri = { value: tex }; sh.uniforms.uTriS = { value: scale }; sh.uniforms.uFill = MTN_FILL;
@@ -241,6 +242,22 @@ function macroRock(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: num
        ${snowy ? `// montaña nevada: nieve en todo lo que no es paredón, con roca asomando en las aristas
        float sn = smoothstep(0.12, 0.4, hn.y + (n2 - 0.5) * 0.45 + (mrN(q * 0.25) - 0.5) * 0.2 - smoothstep(0.75, 1.0, gully) * 0.25);
        col = mix(rc * clamp(1.0 + (tl / ${mean.toFixed(4)} - 1.0) * ${contrast.toFixed(2)}, 0.45, 1.6) * 0.85, ${lin("#d6dce6")} * mix(0.92, 1.03, l1 / ${mean.toFixed(4)} * 0.5), sn);` : ""}
+       ${desert ? `// 10/12: meseta del desierto (western): arenisca roja en capas horizontales bien marcadas (vetas crema y
+       // franjas oscuras), barniz oscuro que chorrea por los paredones, talud de escombros más claro abajo y matas secas
+       float dy = y + (n1 - 0.5) * 3.0;
+       vec3 ds = mix(${lin("#9a4526")}, ${lin("#c06a3c")}, smoothstep(0.3, 0.7, n1));
+       ds = mix(ds, ${lin("#7e3a22")}, smoothstep(0.6, 0.85, n2) * 0.5);
+       float band = sin(dy * 0.9) * 0.5 + 0.5, band2 = sin(dy * 0.23 + 1.7) * 0.5 + 0.5;
+       ds = mix(ds, ${lin("#d9a77a")}, smoothstep(0.82, 0.97, band2) * 0.7);          // vetas crema
+       ds *= mix(0.82, 1.08, smoothstep(0.2, 0.8, band)) * mix(0.9, 1.05, band2);
+       float varnish = smoothstep(0.45, 0.8, streak) * steep;
+       ds = mix(ds, ds * vec3(0.45, 0.4, 0.42), varnish * 0.55);                         // barniz del desierto
+       ds *= mix(1.0, 0.72, smoothstep(0.8, 1.0, gully) * (0.4 + 0.6 * steep));
+       float talus = (1.0 - steep) * (1.0 - smoothstep(vSnow.y * 0.45, vSnow.y * 0.6, y));
+       ds = mix(ds, mix(${lin("#c4825a")}, ${lin("#d9a272")}, n2), talus * 0.75);          // escombros y arena al pie
+       float scrub = smoothstep(0.62, 0.75, mrN(q * 0.9) * 0.6 + mrN(q * 3.1 + 4.0) * 0.4) * (1.0 - steep);
+       ds = mix(ds, ${lin("#6b6a3e")}, scrub * 0.55);                                    // matas secas
+       col = ds * clamp(1.0 + (tl / ${mean.toFixed(4)} - 1.0) * ${contrast.toFixed(2)}, 0.5, 1.5);` : ""}
        diffuseColor.rgb = col;`).replace(
       "#include <normal_fragment_maps>",
       `#include <normal_fragment_maps>
@@ -262,7 +279,7 @@ function macroRock(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: num
          gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(fogNear, fogFar, vFogDepth) * 0.6);
        #endif`);
   };
-  m.customProgramCacheKey = () => `mtnrock_${scale}_${mean}_${contrast}_${snowy ? 1 : 0}`;
+  m.customProgramCacheKey = () => `mtnrock_${scale}_${mean}_${contrast}_${snowy ? 1 : 0}_${desert ? 1 : 0}`;
 }
 
 /** 09/12: color del horizonte de cada cielo HDRI (promedio de 1° a 7° sobre el horizonte, lineal). La niebla de

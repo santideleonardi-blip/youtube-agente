@@ -38,6 +38,7 @@ const M = () => ({
   rock: lam("rock", () => ({ color: "#9d97a8" })),
   mtn: lam("mountainReal", () => ({ color: "#9d97a8" })),
   mtnSnow: lam("mountainSnowReal", () => ({ color: "#9d97a8" })),
+  mesa: lam("mesaReal", () => ({ color: "#b8542e" })),
   snow: lam("snow", () => ({ color: "#f4f4fa" })),
   roof: lam("roofRed", () => ({ map: roofHD("#b5543f"), side: THREE.DoubleSide })),
   sand: lam("sandHD", () => ({ map: ctex("sandHD", 512, 512, (g, r) => {
@@ -407,6 +408,50 @@ const cactus = (b: Batch, x: number, z: number, h: number, k: number) => {
     b.add(new THREE.CapsuleGeometry(0.2, h * len, 4, 8).translate(ax, ay + h * len / 2, z), c);
   }
 };
+/** 10/12: meseta de verdad (look real): cima plana con borde irregular, paredón casi vertical con contrafuertes y
+ *  entrantes, y un talud de escombros cóncavo que baja hasta el piso. Material macroRock en modo desierto (real.ts). */
+const realMesa = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: number, h: number) => {
+  const NS = 96, sd = (x * 0.29 + z * 0.13) % 89;
+  // perfil (u = 0 centro, 1 pie): [radio relativo, alto relativo]
+  const prof: [number, number][] = [[0, 1], [0.25, 1], [0.45, 1], [0.54, 0.995], [0.57, 0.98], [0.585, 0.94], [0.595, 0.85], [0.605, 0.72],
+    [0.615, 0.6], [0.625, 0.5], [0.64, 0.42], [0.67, 0.34], [0.72, 0.26], [0.78, 0.18], [0.85, 0.11], [0.92, 0.05], [1, 0]];
+  const NR = prof.length - 1, P: THREE.Vector3[][] = [];
+  for (let j = 0; j <= NS; j++) {
+    const a = (j / NS) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+    // contorno: lóbulos grandes + contrafuertes y entrantes chicos del paredón
+    const lobe = 0.72 + 0.55 * fbm(ca * 1.3 + sd, sa * 1.3 + sd, 4);
+    const notch = 0.1 * (fbm(ca * 6 + sd * 2, sa * 6, 3) - 0.5) + 0.05 * Math.abs(Math.sin(a * 11 + sd));
+    const col: THREE.Vector3[] = [];
+    for (let i = 0; i <= NR; i++) {
+      const [ru, hu] = prof[i], cliff = ru >= 0.54 && ru <= 0.7 ? 1 : 0;
+      const rr = r * ru * (lobe + notch * (cliff ? 1.6 : ru > 0.7 ? 0.8 : 0.4)) * (ru > 0.7 ? 1 + 0.12 * (fbm(ca * 3 + 5, sa * 3 + sd, 3) - 0.5) : 1);
+      const gx = ca * rr, gz = sa * rr;
+      let yy = h * hu;
+      if (hu >= 0.99) yy += h * 0.025 * (fbm(gx / r * 3 + sd, gz / r * 3, 3) - 0.5);          // cima casi plana
+      else if (hu < 0.5) yy += h * 0.06 * hu * (fbm(gx / r * 5 + 3, gz / r * 5 + sd, 4) - 0.5) * 2;   // talud desparejo
+      col.push(V(x + gx, yy - 0.6, z + gz));
+    }
+    P.push(col);
+  }
+  const grid = new THREE.BufferGeometry(), gp: number[] = [], gi: number[] = [], id = (j: number, i: number) => j * (NR + 1) + i;
+  for (let j = 0; j <= NS; j++) for (let i = 0; i <= NR; i++) gp.push(P[j][i].x, P[j][i].y, P[j][i].z);
+  for (let j = 0; j < NS; j++) for (let i = 0; i < NR; i++) gi.push(id(j, i), id(j + 1, i), id(j + 1, i + 1), id(j, i), id(j + 1, i + 1), id(j, i + 1));
+  grid.setAttribute("position", new THREE.Float32BufferAttribute(gp, 3)); grid.setIndex(gi); grid.computeVertexNormals();
+  const GN = grid.getAttribute("normal") as THREE.BufferAttribute;
+  for (let i = 0; i <= NR; i++) {
+    const a = id(0, i), c = id(NS, i), n = V(GN.getX(a) + GN.getX(c), GN.getY(a) + GN.getY(c), GN.getZ(a) + GN.getZ(c)).normalize();
+    GN.setXYZ(a, n.x, n.y, n.z); GN.setXYZ(c, n.x, n.y, n.z);
+  }
+  const p: number[] = [], n: number[] = [], uv: number[] = [];
+  for (let j = 0; j < NS; j++) for (let i = 0; i < NR; i++)
+    for (const [jj, ii] of [[j, i], [j + 1, i], [j + 1, i + 1], [j, i], [j + 1, i + 1], [j, i + 1]]) {
+      const v = P[jj][ii], k = id(jj, ii);
+      p.push(v.x, v.y, v.z); n.push(GN.getX(k), GN.getY(k), GN.getZ(k)); uv.push(1e5, h);   // uv: sin nieve; y = alto (talud)
+    }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(n, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  b.add(g, m.mesa);
+};
 const mesa = (b: Batch, x: number, z: number, r: number, h: number, k: number) =>
   b.add(new THREE.CylinderGeometry(r * 0.82, r, h, 9).translate(x, h / 2 - 0.5, z), lam(`mesa${k % 2}`, () => ({ color: ["#b8542e", "#a3462a"][k % 2] })));
 const waterTower = (b: Batch, m: ReturnType<typeof M>, x: number, z: number) => {
@@ -446,7 +491,9 @@ const buildWestern = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   for (const [x, zz] of [[-6.4, -3], [6.4, -16], [-6.4, -33]]) barrels(b, m, ox + x, oz + zz);
   waterTower(b, m, ox + 22, oz - 70);
   for (let k = 0; k < 14; k++) { const x = (r() < 0.5 ? -1 : 1) * (22 + r() * 40); cactus(b, ox + x, oz + 20 - r() * 140, 2.6 + r() * 2.2, k); }
-  for (const [x, zz, rr, hh, k] of [[-55, -150, 20, 15, 0], [42, -165, 24, 19, 1], [95, -140, 14, 11, 0], [-5, -200, 28, 21, 1]]) mesa(b, ox + x, oz + zz, rr, hh, k);
+  if (REAL.on)   // 10/12: mesetas de arenisca de verdad, más lejos y más anchas (antes: cilindros rojos lisos)
+    for (const [x, zz, rr, hh] of [[-70, -190, 34, 26], [55, -215, 40, 34], [135, -175, 24, 18], [-5, -300, 60, 40], [-150, -260, 40, 30]]) realMesa(b, m, ox + x, oz + zz, rr, hh);
+  else for (const [x, zz, rr, hh, k] of [[-55, -150, 20, 15, 0], [42, -165, 24, 19, 1], [95, -140, 14, 11, 0], [-5, -200, 28, 21, 1]]) mesa(b, ox + x, oz + zz, rr, hh, k);
 };
 
 
