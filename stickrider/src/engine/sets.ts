@@ -7,6 +7,7 @@ import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./
 import type { SetName, PropSpec } from "./spec";
 import { REAL } from "./real";
 import { realTree, realPine, realGrass, realBush } from "./veg";
+import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
@@ -461,6 +462,7 @@ const waterTower = (b: Batch, m: ReturnType<typeof M>, x: number, z: number) => 
   for (const y of [6.6, 8.6]) b.add(new THREE.CylinderGeometry(2.04, 2.04, 0.12, 16).translate(x, y, z), lam("iron", () => ({ color: "#3a3644" })));
 };
 const horse = (b: Batch, x: number, z: number, yaw: number, k: number) => {
+  if (REAL.on) { const g = new Batch(); realHorse(g, k); placeIn(b, g, x, z, yaw); return; }   // 11/12: caballo de verdad (horse.ts)
   const g = new Batch(), col = lam(`horse${k % 3}`, () => ({ color: ["#8a5a34", "#4a3426", "#b07a4a"][k % 3] })), dark = lam("horseHair", () => ({ color: "#2a1e18" }));
   g.add(new THREE.CapsuleGeometry(0.42, 1.1, 4, 12).rotateZ(Math.PI / 2).translate(0, 1.35, 0), col);
   for (const [lx, lz] of [[-0.6, -0.2], [-0.6, 0.2], [0.6, -0.2], [0.6, 0.2]]) g.add(new THREE.CylinderGeometry(0.09, 0.07, 1.1, 8).translate(lx, 0.55, lz), col);
