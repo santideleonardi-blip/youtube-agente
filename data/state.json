@@ -176,7 +176,7 @@
         }
       ],
       "analyzed": true,
-      "avg_view_pct": 36.5,
+      "avg_view_pct": 36.4,
       "subs_gained": 5,
       "minutes_watched": 186
     },
@@ -1550,7 +1550,7 @@
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
       "views": 259,
       "likes": 5,
-      "avg_view_pct": 36.5,
+      "avg_view_pct": 36.7,
       "subs_gained": 0,
       "minutes_watched": 32,
       "retention_end": 0.135,
@@ -1795,9 +1795,9 @@
         }
       ],
       "analyzed": true,
-      "avg_view_pct": 49.0,
+      "avg_view_pct": 48.9,
       "subs_gained": 1,
-      "minutes_watched": 43
+      "minutes_watched": 44
     },
     {
       "job_id": "20261204_110131",
@@ -2178,9 +2178,9 @@
       "views": 32,
       "likes": 0,
       "comment_id": "UgyfVtjLX1Fi7D6UTGR4AaABAg",
-      "avg_view_pct": 27.3,
+      "avg_view_pct": 29.1,
       "subs_gained": 0,
-      "minutes_watched": 3,
+      "minutes_watched": 4,
       "retention_end": 0.071,
       "drops": [
         {
@@ -2242,9 +2242,9 @@
       "comment_id": "UgwCxF-ztXO-BVcWmHt4AaABAg",
       "views": 34,
       "likes": 1,
-      "avg_view_pct": 23.5,
+      "avg_view_pct": 29.3,
       "subs_gained": 0,
-      "minutes_watched": 2,
+      "minutes_watched": 4,
       "retention_end": 0.083,
       "drops": [
         {
@@ -2309,7 +2309,10 @@
       "first_comment": "How many seconds do you think you could stay conscious in open space? Take a guess below! 👇",
       "comment_id": "UgwlhGCPZk7EEiRTpJZ4AaABAg",
       "views": 8,
-      "likes": 0
+      "likes": 0,
+      "avg_view_pct": 35.9,
+      "subs_gained": 0,
+      "minutes_watched": 1
     },
     {
       "job_id": "20261208_222048",
@@ -2544,7 +2547,8 @@
       "uploaded_at": "2026-12-10T01:39:02.053479+00:00",
       "publish_at": "2026-12-10T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "Could you survive even 24 hours drinking pure lemon juice without quitting? 🍋"
+      "first_comment": "Could you survive even 24 hours drinking pure lemon juice without quitting? 🍋",
+      "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg"
     }
   ],
   "feedback": [
@@ -2774,34 +2778,34 @@
     "daily_target": 2,
     "long_share": 0.2,
     "focus_notes": [
-      "Lanzar de forma urgente el primer video largo (5 a 7 minutos) para desbloquear las horas de reproducción (actualmente en 0.0): estructurarlo como una narrativa continua donde Max prueba '5 Insane Animal Superpowers', apalancando los aciertos probados de Mantis Shrimp y Chimp Muscles.",
-      "Duplicar la apuesta en biomecánica animal extrema aplicada al cuerpo humano (Pistol Shrimp Sonic Blast, Dung Beetle Proportional Strength, Cheetah Acceleration), eliminando por completo temas de física abstracta o catástrofes planetarias (Friction, Earth Stopped) que tuvieron cero tracción.",
-      "Romper el patrón de contenido repetitivo en los primeros 3 segundos: prohibir que la voz en off arranque leyendo el título ('What would happen if...'). Iniciar 'in media res' con el impacto biomecánico directo (ej. el sonido del hueso quebrándose o Max saliendo disparado por el retroceso del golpe) seguido de una explicación médica real.",
-      "Aprovechar la alta retención de los temas de resistencia corporal (Ghost Peppers y Underwater superaron el 49% de APV) combinando la escala temporal de '30 días' con transformaciones corporales extremas para elevar el promedio de vistas de retención."
+      "Lanzar de forma urgente los primeros videos largos (5-8 min) para salir de 0.0 horas de reproducción: estructurar el primero como 'What Would Happen If Humans Had 5 Extreme Animal Powers?', combinando y expandiendo los éxitos probados de Mantis Shrimp, Chimp Muscles y Flea Jump con Max como protagonista activo.",
+      "Consolidar el pilar de 'Biomecánica Animal en Humanos' y descartar definitivamente la física abstracta o catástrofes planetarias (como fricción o frenado de la Tierra, que quedaron estancados en 0-1 vistas). Priorizar conceptos con alto impacto visual y sensorial como el chasquido del camarón pistola, la inmunidad del tejón de la miel o la visión del halcón peregrino.",
+      "Variar la estructura de guion y ganchos para evitar el flag de contenido repetitivo: alternar inicios in-media-res (ej. arrancar directamente con una radiografía de huesos rotos o Max sufriendo un retroceso sónico) en lugar de leer el título 'What would happen if...'. Intercalar explicaciones biomecánicas reales con remates de humor característicos de Max.",
+      "Explotar la alta retención de los desafíos biológicos extremos (Ghost Peppers 48.9%, Underwater 53.9%) creando una miniserie rotativa: 'Max's 30-Day Human Limit', detallando el colapso celular y fisiológico en hitos concretos (Día 1, 7, 15, 30) para sostener el watch time."
     ],
     "cadence_changed_at": "2026-12-03T13:18:25.982248+00:00",
-    "cadence_reason": "se mantiene en 2/día (la próxima revisión es a los 7 días del último cambio)",
+    "cadence_reason": "se mantiene en 2/día (mediana de vistas 26 vs 40)",
     "long_share_reason": "canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.0,
-      "shorts_views_90d": 3790,
-      "total_views": 3820,
-      "video_count": 35,
+      "shorts_views_90d": 3813,
+      "total_views": 3861,
+      "video_count": 36,
       "long_minutes_28d": 1.0,
-      "shorts_views_28d": 3790
+      "shorts_views_28d": 3813
     },
     "pace": {
-      "views_day": 146.3,
+      "views_day": 147.2,
       "subs_day": 0.58,
       "long_hours_day": 0.0,
-      "shorts_views_day": 135,
+      "shorts_views_day": 136,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.001
     },
-    "last_run": "2026-12-10T01:27:52.010009+00:00",
-    "experiment": "A/B Hook Test en Shorts: Publicar 3 videos de biomecánica animal con inicio de 'impacto/desastre inmediato' (Max sufriendo el efecto físico en el segundo 0 + SFX) frente a 3 con 'pregunta intrigante directa'. Mediremos el éxito si el grupo de impacto inmediato reduce la tasa de 'swiped away' por debajo del 25% y supera el 50% de retención promedio.",
-    "summary_es": "El canal está traccionando casi exclusivamente gracias a los videos de superpoderes animales en humanos, pero seguimos con cero horas en videos largos y las preguntas abstractas de física fracasaron. Vamos a publicar de inmediato el primer video largo con Max en el laboratorio y cambiaremos el inicio de los Shorts para abrir directo con la acción y disparar la retención."
+    "last_run": "2026-12-11T04:21:33.139293+00:00",
+    "experiment": "Testear dos tipos de ganchos en los primeros 3 segundos de los Shorts de biomecánica: Formato A (Pregunta canónica en pantalla y voz: 'What would happen if you had electric eel shock?') vs. Formato B (Impacto directo y advertencia médica: 'Your heart stops in 0.2 seconds if you touch this...'). Mediremos el porcentaje 'Viewed vs Swiped Away' y APV; se considerará ganador si el Formato B reduce el swipe-away en al menos 15%.",
+    "summary_es": "Venimos sumando tracción y suscriptores con los videos de habilidades animales aplicadas al cuerpo humano, pero seguimos en cero con las horas de videos largos. Esta semana vamos a estrenar el primer compilado largo con Max para empezar a mover el reloj de monetización y vamos a cambiar la forma de abrir los Shorts para que el contenido no parezca automatizado ni repetitivo."
   },
   "growth_history": [
     {
@@ -3026,6 +3030,15 @@
       "watch_hours_365d": 0.0,
       "shorts_views_90d": 3790,
       "views_day": 146.3,
+      "daily_target": 2,
+      "long_share": 0.2
+    },
+    {
+      "date": "2026-12-11",
+      "subs": 11,
+      "watch_hours_365d": 0.0,
+      "shorts_views_90d": 3813,
+      "views_day": 147.2,
       "daily_target": 2,
       "long_share": 0.2
     }
