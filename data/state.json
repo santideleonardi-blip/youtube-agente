@@ -1438,7 +1438,7 @@
       "publish_at": "2026-11-28T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Where would you end up sliding if all friction vanished right now? 👇",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comment_id": "UgwuxZ0iymWgI_l4mdN4AaABAg",
       "avg_view_pct": 0.0,
@@ -1773,7 +1773,7 @@
       "publish_at": "2026-12-04T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive eating just ONE ghost pepper? Yes or no? 🔥",
-      "views": 213,
+      "views": 216,
       "likes": 4,
       "comment_id": "Ugy05xSZUabTtOrn82V4AaABAg",
       "retention_end": 0.163,
@@ -2240,8 +2240,8 @@
       "publish_hour_et": 17,
       "first_comment": "Would you eat only carrots for 30 days if it turned you orange? 🥕",
       "comment_id": "UgwCxF-ztXO-BVcWmHt4AaABAg",
-      "views": 34,
-      "likes": 1,
+      "views": 36,
+      "likes": 2,
       "avg_view_pct": 29.3,
       "subs_gained": 0,
       "minutes_watched": 4,
@@ -2308,7 +2308,7 @@
       "publish_hour_et": 13,
       "first_comment": "How many seconds do you think you could stay conscious in open space? Take a guess below! 👇",
       "comment_id": "UgwlhGCPZk7EEiRTpJZ4AaABAg",
-      "views": 8,
+      "views": 13,
       "likes": 0,
       "avg_view_pct": 35.9,
       "subs_gained": 0,
@@ -2356,7 +2356,7 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 8,
+      "views": 18,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg"
     },
@@ -2503,7 +2503,7 @@
       "publish_hour_et": 15,
       "first_comment": "If you had to choose: get stretched like spaghetti or freeze in time forever? 👇",
       "comment_id": "UgwmPfrHd6YdbDUL__V4AaABAg",
-      "views": 0,
+      "views": 4,
       "likes": 0
     },
     {
@@ -2548,20 +2548,55 @@
       "publish_at": "2026-12-10T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive even 24 hours drinking pure lemon juice without quitting? 🍋",
-      "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg"
+      "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg",
+      "views": 3,
+      "likes": 0
+    },
+    {
+      "job_id": "20261211_113305",
+      "youtube_id": "MZcRlwn9Xcs",
+      "title": "What Would Happen If You Couldn't Feel Pain? #shorts",
+      "topic": "What would happen if you couldn't feel any physical pain?",
+      "format": "short",
+      "series": "curiosity",
+      "duration": 45.92,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you couldn't feel pain, eating a slice of piping hot pizza would melt your stomach lining without a single warning!"
+        },
+        {
+          "start": 7.0,
+          "narration": "At first, you’d feel totally invincible, casually walking over sharp Legos and crushing wild stunt challenges."
+        },
+        {
+          "start": 14.11,
+          "narration": "But by sunset, horror strikes: you look in the mirror and discover you’ve accidentally chewed through your own tongue!"
+        },
+        {
+          "start": 20.61,
+          "narration": "Without pain signaling you to rest, every step grinds your joints into bone-on-bone dust."
+        },
+        {
+          "start": 26.44,
+          "narration": "Worse yet, a basic virus will quietly overheat your body, causing fatal heatstroke while you feel completely fine."
+        },
+        {
+          "start": 33.94,
+          "narration": "Silent internal bleeding or a ruptured appendix could end everything before you even notice you're sick."
+        },
+        {
+          "start": 40.34,
+          "narration": "Pain isn't a curse—it’s your body’s living alarm system, protecting you every time..."
+        }
+      ],
+      "uploaded_at": "2026-12-11T11:37:41.562830+00:00",
+      "publish_at": "2026-12-11T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you turn off physical pain for 24 hours if you had the choice? Yes or no? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-24T21:08:35.535586+00:00",
-      "notes": [
-        "Deliver the primary hook within the first 2 seconds using an immediate visual impact or extreme question, bypassing setup or intro fluff.",
-        "Focus script structure around visceral physical mechanics (e.g., impact forces, bone density, muscle tearing) to maintain visual momentum.",
-        "Incorporate pattern interrupts every 3 to 5 seconds (rapid zooms, dynamic sound effects, unexpected visual transitions) to prevent drop-off.",
-        "Maintain open curiosity loops early in the video to incentivize completion rate past the 50% mark."
-      ],
-      "reason": "With 9 subscribers and long-form videos currently receiving near-zero algorithmic distribution (2 views average), short-form content is essential to acquire the initial subscriber base. Following the 80/20 target mix, producing another short leverages proven growth levers."
-    },
     {
       "date": "2026-11-25T20:30:27.889147+00:00",
       "notes": [
@@ -2752,27 +2787,37 @@
         "Double down on direct bodily harm and sensory shocks (burning, dissolving, melting) rather than macro environmental shifts, as biological jeopardy maintains significantly stronger viewer retention."
       ],
       "reason": "With 6 long videos out of 35 total uploads (17.1%), the channel is near its 20% target mix. However, long-form content is currently registering near-zero discovery (averaging 1 view and 0 subscribers), making it critical to prioritize high-traction Shorts in the Challenge category to build baseline subscribers and trigger algorithmic recommendations."
+    },
+    {
+      "date": "2026-12-11T11:33:05.404478+00:00",
+      "notes": [
+        "Deliver the core premise and hook within the first 2 seconds (e.g., show immediate visceral consequence visually and audibly right away).",
+        "Open immediate curiosity loops in the script (e.g., 'At day 5, your body does X, but by day 20, something far worse happens...') to prevent drop-offs.",
+        "Eliminate slow background introductions or channel intros entirely; dive directly into the action or hypothetical scenario.",
+        "Implement pattern interrupts every 3 to 5 seconds (sound effects, visual switches, text overlays) to maintain high retention on short-form content."
+      ],
+      "reason": "Shorts are heavily driving view traffic and subscriber growth (128 average views vs 2 average views for long-form). With the channel still at a small subscriber count, prioritizing Shorts maximizes discovery while keeping long-form around the 20% mix boundary."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 29,
-      "avg_views": 132
+      "count": 30,
+      "avg_views": 128
     },
     "long": {
       "count": 6,
-      "avg_views": 1
+      "avg_views": 2
     }
   },
   "publish_slots_et": [
-    13,
-    15
+    15,
+    17
   ],
   "topic_insights": [
-    "Visceral, personal physical transformations and extreme dietary challenges ('Ate Only Ghost Peppers' at 213 views, 'Carrots' at 34 views) vastly outperform macro-physics or environmental hypotheticals ('Plastic Vanished' at 19 views, 'Gravity Doubled' at 9 views).",
-    "The 'Challenge' series continues to dominate engagement with an average of 67 views, outperforming 'Adventure' (28 avg views), 'Curiosity' (10 avg views), and 'Classic' (7 avg views).",
-    "Active bodily threats (ingesting extreme substances, venom, falling into volcanoes) generate far higher initial viewership and subscriber conversion than passive endurance scenarios (sleep deprivation, carrying weight).",
-    "Shorts remain the essential growth engine for discovery and subscribers (132 avg views vs. 1 avg view on long-form), meaning long-form should remain strictly bounded by schedule quotas until an active subscriber base is established."
+    "Personal body transformation and extreme dietary/ingestion challenges ('Ghost Peppers' with 216 views and 48.9% retention) vastly outperform macro-physics hypotheticals like 'Gravity Doubled' (9 views) or 'Plastic Vanished' (19 views).",
+    "The 'Challenge' series remains the top performer overall with an average of 68 views, significantly outpacing 'Adventure' (28 avg views), 'Curiosity' (10 avg views), and 'Classic' (8 avg views).",
+    "Direct physical threats and tangible bodily reactions generate instant click-throughs and subscriber conversion, whereas abstract environmental scenarios suffer from low viewer interest.",
+    "Shorts continue to drive 98%+ of total channel traffic (128 avg views vs. 2 avg views on long-form), confirming that audience acquisition remains almost exclusively short-form."
   ],
   "strategy": {
     "daily_target": 2,
@@ -3055,7 +3100,7 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "images": 7,
     "exhausted": false
   },
@@ -3066,15 +3111,15 @@
     },
     "challenge": {
       "count": 9,
-      "avg_views": 67
+      "avg_views": 68
     },
     "curiosity": {
       "count": 6,
       "avg_views": 10
     },
     "classic": {
-      "count": 6,
-      "avg_views": 7
+      "count": 7,
+      "avg_views": 8
     }
   },
   "failures": [
@@ -3086,5 +3131,6 @@
     "classic": "PLFrw1F30jgfo",
     "curiosity": "PLTvtBZK6cdQA"
   },
-  "slot_explored_at": 30
+  "slot_explored_at": 36,
+  "slot_exploring": 17
 }
