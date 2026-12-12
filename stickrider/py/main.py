@@ -67,6 +67,27 @@ def add_outro(script):
         "props": [], "fx": "none", "caption": ""})
 
 
+def cta_times(spec, secs=2.2):
+    """Cuándo mostrar el botón de suscribirse: uno cerca de la mitad del video (sin pisar los títulos grandes de
+    arriba) y otro cuando arranca la frase final ("Dale like y síguenos")."""
+    fps, total = spec["fps"], spec["total"] / spec["fps"]
+    caps = [(c["a"] / fps, c["b"] / fps) for c in spec.get("captions", [])]
+    free = lambda t: all(t + secs < a or t > b for a, b in caps)  # noqa: E731
+    times = []
+    for k in range(0, 41):   # del 45 % al 65 % del video, cada medio segundo, el primero libre
+        t = total * 0.45 + k * 0.5
+        if t > total * 0.65:
+            break
+        if free(t):
+            times.append(round(t, 2))
+            break
+    for g in spec.get("subs", []):
+        if g["a"] / fps > total * 0.6 and any(w.lower().strip(".,!") in ("like", "síguenos") for w in g["t"]):
+            times.append(round(g["a"] / fps, 2))
+            break
+    return times
+
+
 def _gh_out(**kw):
     """Valores para los siguientes jobs del workflow (render en paralelo)."""
     path = os.getenv("GITHUB_OUTPUT")
@@ -191,6 +212,11 @@ def main():
         print("[portada] puesta también al comienzo del video")
     except Exception as e:  # noqa: BLE001
         print(f"[portada] no pude hacerla: {str(e)[:200]}")
+    try:   # botón "Suscríbete" sin frenar la historia (pedido de Santi 12/12): a mitad + en la frase final
+        from common import cta
+        cta.burn_inplace(video, cta_times(spec), "SUSCRÍBETE")
+    except Exception as e:  # noqa: BLE001
+        print(f"[cta] {str(e)[:200]}")
     # ---- subir ----
     rec = {"date": dt.date.today().isoformat(), "story_key": script["story_key"], "title": script["title"],
            "hook": script["lines"][0]["text"], "mood": script["mood"], "seconds": round(total_s, 1),

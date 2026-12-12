@@ -58,6 +58,30 @@ def _as_script(res):
     return res if isinstance(res, dict) else {}
 
 
+MID_CTA = "If you're enjoying this, hit subscribe, because the craziest part is still coming."
+
+
+def _ensure_mid_cta(script):
+    """Largos (pedido de Santi 12/12): un pedido corto de suscripción a mitad del video, sin frenar la historia.
+    Si el guion no lo trae entre el 35 % y el 65 %, se agrega al final de la escena del medio."""
+    scenes = script["scenes"]
+    total = sum(len(s["narration"].split()) for s in scenes) or 1
+    acc = 0
+    for s in scenes:
+        if 0.35 <= acc / total <= 0.65 and "subscrib" in s["narration"].lower():
+            return
+        acc += len(s["narration"].split())
+    acc, mid = 0, len(scenes) // 2
+    for i, s in enumerate(scenes):
+        acc += len(s["narration"].split())
+        if acc / total >= 0.5:
+            mid = i
+            break
+    sc = scenes[mid]
+    sc["narration"] = sc["narration"].rstrip() + " " + MID_CTA
+    print(f"[guionista] agregué el pedido de suscripción a mitad del video (escena {mid + 1})")
+
+
 def run(topic, fmt, notes, past_feedback):
     spec = config.FORMATS[fmt]
     serie = config.SERIES.get(topic.get("series") or "classic", config.SERIES["classic"])
@@ -89,7 +113,7 @@ Rules:
   consequence you can picture ("faster than a bullet", not "50 mph").
 - Keep open loops ("but that's not even the worst part..."), escalate stakes, pay off at the end.
 - Simple spoken English, short sentences, accurate science/history, light humour.
-- {"End with a line that loops back to the start so viewers rewatch." if fmt == "short" else "Every ~60 seconds add a pattern interrupt or new mini-question. End with a teaser for another What If and one short line asking viewers to subscribe so they don't miss it."}
+- {"End with a line that loops back to the start so viewers rewatch." if fmt == "short" else "Every ~60 seconds add a pattern interrupt or new mini-question. Around the MIDDLE of the video, right after a strong reveal (never inside a tense moment), add ONE quick line (max 14 words) asking viewers to subscribe, then go straight on, e.g. \"If you're enjoying this, hit subscribe, because the craziest part is still coming.\" End with a teaser for another What If and one short line asking viewers to subscribe so they don't miss it."}
 - {_voice_rule()}
 - Each scene needs an image prompt describing ONE clear visual (Max, objects, setting) that matches the
   narration. Max appears in EVERY image, doing or reacting to what the narration says. Do not include any
@@ -126,6 +150,8 @@ Return JSON:
             break
         if _words(longer) > words:
             script = longer
+    if fmt == "long":
+        _ensure_mid_cta(script)
     print(f"[guionista] {len(script['scenes'])} escenas, {_words(script)} palabras")
     if fmt == "long" and _words(script) < wmin * 0.7:
         raise ScriptTooShort(f"guion largo de solo {_words(script)} palabras (mínimo {wmin})")

@@ -537,6 +537,14 @@ def run(script, fmt, job_id):
             print(f"[max] no pude agregar a Max narrando, sigo sin él: {e}")
     if not done:
         _run(["ffmpeg", "-y", "-i", joined, "-vf", f"ass={ass}", *enc])
+    # botón "Subscribe" encima, sin frenar la historia (pedido de Santi 12/12): en los largos cuando Max pide
+    # suscribirse (mitad y final); en los Shorts uno a mitad del video (el final sigue en loop)
+    try:
+        from common import cta
+        times = cta.word_times(all_words, "subscrib") if fmt == "long" else [t * 0.5]
+        cta.burn_inplace(final, times, "SUBSCRIBE", y_frac=None if fmt == "short" else 0.06)
+    except Exception as e:  # noqa: BLE001
+        print(f"[cta] {str(e)[:200]}")
     total = _duration(final)
     print(f"[animador] video listo: {final} ({total:.1f}s)")
     return {"video": final, "cover": os.path.join(wd, "cover.png"), "duration": total, "scenes": scene_meta}
