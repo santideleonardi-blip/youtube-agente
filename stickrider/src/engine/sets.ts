@@ -250,6 +250,48 @@ const barrels = (b: Batch, m: ReturnType<typeof M>, x: number, z: number) => {
   b.add(new THREE.CylinderGeometry(0.38, 0.38, 0.9, 12).translate(x + 0.8, 0.45, z + 0.1), m.woodL);
   b.add(boxGeo(V(x + 0.15, 0, z - 0.95), V(x + 0.95, 0.8, z - 0.15), 1), m.planks);
 };
+/** 12/12: biblioteca del cuarto (look real): mueble abierto con fondo, costados, zócalo, cornisa y 3 estantes; en cada
+ *  estante libros de alto, ancho y profundidad distintos, en colores de cuero y tela apagados, con bandas doradas en el
+ *  lomo, alguno inclinado al final de la fila y pilas acostadas. Mismo lugar y tamaño que la caja de antes. */
+const BOOK_COLS = ["#6a1e22", "#22304a", "#2e4a2e", "#5a3a22", "#8a6a3a", "#1e1c22", "#7a4a2a", "#4a2a3a", "#a88a5a", "#3a4a5a"];
+const bookcase = (b: Batch, m: ReturnType<typeof M>, ox: number, oz: number) => {
+  const r = rng(4242), x0 = ox - 4.3, x1 = ox - 2.4, zb = oz - 5.9, zf = oz - 5.3, H = 3.4, t = 0.05;
+  const wood = m.wood, dark = lam("bookcaseBack", () => ({ color: "#4a3020" }));
+  b.add(boxGeo(V(x0, 0, zb), V(x1, H, zb + 0.03)), dark);                                     // fondo
+  for (const [a, c] of [[x0, x0 + t], [x1 - t, x1]]) b.add(boxGeo(V(a, 0, zb), V(c, H, zf)), wood);   // costados
+  b.add(boxGeo(V(x0 - 0.04, H, zb), V(x1 + 0.04, H + 0.08, zf + 0.05)), wood);                     // cornisa
+  b.add(boxGeo(V(x0, 0, zb), V(x1, 0.14, zf + 0.02)), wood);                                       // zócalo
+  const levels = [0.14, 1.17, 2.22];
+  for (const y of [...levels.slice(1), 3.27]) b.add(boxGeo(V(x0 + t, y - 0.04, zb), V(x1 - t, y, zf)), wood);   // estantes
+  const band = lam("bookBand", () => ({ color: "#c8a24a" }));
+  levels.forEach((y, li) => {
+    const top = (li < 2 ? levels[li + 1] : 3.27) - 0.04, room = top - y;
+    let x = x0 + t + 0.01;
+    const end = x1 - t - 0.01, stackAt = li === 1 ? x0 + 0.95 : -1e9;
+    while (x < end - 0.03) {
+      if (Math.abs(x - stackAt) < 0.02) {   // pila de libros acostados
+        let yy = y;
+        for (let k = 0; k < 4; k++) {
+          const w = 0.24 + r() * 0.08, h = 0.04 + r() * 0.03, d = 0.22 + r() * 0.06;
+          b.add(boxGeo(V(x, yy, zb + 0.05), V(x + w, yy + h, zb + 0.05 + d)), lam(`bookC${k % BOOK_COLS.length}`, () => ({ color: BOOK_COLS[k % BOOK_COLS.length] })));
+          yy += h;
+        }
+        x += 0.34; continue;
+      }
+      const w = 0.03 + r() * 0.045, h = room * (0.62 + r() * 0.3), d = 0.2 + r() * 0.14, ci = Math.floor(r() * BOOK_COLS.length);
+      if (x + w > end) break;
+      const mat = lam(`bookC${ci}`, () => ({ color: BOOK_COLS[ci] }));
+      // el último de la fila, inclinado: la punta de arriba apoyada en el costado del mueble
+      const la = end - x - w < 0.3 * h ? Math.asin(Math.max(0, Math.min(0.42, (end - x - w) / h))) : 0, lean = la > 0.08;
+      const g = boxGeo(V(0, 0, 0), V(w, h, d));
+      if (lean) g.rotateZ(-la);
+      b.add(g.translate(x, y, zb + 0.04), mat);
+      if (!lean && r() < 0.55) for (const fy of [0.12, 0.82]) b.add(boxGeo(V(x + 0.003, y + h * fy, zb + 0.04 + d), V(x + w - 0.003, y + h * fy + 0.012, zb + 0.045 + d)), band);   // bandas del lomo
+      x += w + (r() < 0.12 ? 0.04 + r() * 0.08 : 0.002);
+      if (lean) break;
+    }
+  });
+};
 const fence = (b: Batch, m: ReturnType<typeof M>, x: number, z0: number, z1: number) => {
   for (let z = z0; z > z1; z -= 2.2) b.add(boxGeo(V(x - 0.07, 0, z - 0.07), V(x + 0.07, 1.1, z + 0.07)), m.wood);
   for (const y of [0.45, 0.9]) b.add(boxGeo(V(x - 0.04, y, z1), V(x + 0.04, y + 0.1, z0)), m.woodL);
@@ -333,9 +375,12 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
     b.add(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 12).translate(ox + 0.5, 0.93, oz - 5.6), lam("candleBase", () => ({ color: "#e0b040" })));
     b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 8).translate(ox + 0.5, 1.1, oz - 5.6), lam("candle", () => ({ color: "#fff6e0" })));
     b.add(new THREE.SphereGeometry(0.03, 8, 6).scale(1, 2, 1).translate(ox + 0.5, 1.3, oz - 5.6), glow(lam("candleFlame", () => ({ color: "#ffd070", emissive: "#ffa030" }))));   // 07/12
-    b.add(boxGeo(V(ox - 4.3, 0, oz - 5.9), V(ox - 2.4, 3.4, oz - 5.3), 1), m.wood);                 // biblioteca
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++)
-      b.add(boxGeo(V(ox - 4.2 + j * 0.3, 0.3 + i * 1.05, oz - 5.75), V(ox - 3.98 + j * 0.3, 1.0 + i * 1.05 - (j % 3) * 0.08, oz - 5.28)), lam(`book${(i + j) % 4}`, () => ({ color: ["#c8323a", "#3a6ab0", "#e0b040", "#3a9a5a"][(i + j) % 4] })));
+    if (REAL.on) bookcase(b, m, ox, oz);   // 12/12: biblioteca de verdad (estantes abiertos, libros de todos los tamaños)
+    else {
+      b.add(boxGeo(V(ox - 4.3, 0, oz - 5.9), V(ox - 2.4, 3.4, oz - 5.3), 1), m.wood);                 // biblioteca
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++)
+        b.add(boxGeo(V(ox - 4.2 + j * 0.3, 0.3 + i * 1.05, oz - 5.75), V(ox - 3.98 + j * 0.3, 1.0 + i * 1.05 - (j % 3) * 0.08, oz - 5.28)), lam(`book${(i + j) % 4}`, () => ({ color: ["#c8323a", "#3a6ab0", "#e0b040", "#3a9a5a"][(i + j) % 4] })));
+    }
     b.add(boxGeo(V(ox + 2.45, 1.6, oz - 5.98), V(ox + 4.05, 3.0, oz - 5.86)), m.woodL);             // cuadro
     b.add(boxGeo(V(ox + 2.6, 1.75, oz - 5.86), V(ox + 3.9, 2.85, oz - 5.82)), lam("painting", () => ({ map: ctex("paintingT", 256, 160, (g) => {
       g.fillStyle = "#8fc0e0"; g.fillRect(0, 0, 256, 160); g.fillStyle = "#5a9a4a"; g.fillRect(0, 100, 256, 60);
