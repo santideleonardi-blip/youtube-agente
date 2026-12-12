@@ -7,7 +7,7 @@
 // Mismo marco local que el caballo viejo: cabeza hacia +x, piso en y = 0, ~1,55 m a la cruz.
 import * as THREE from "three";
 import { MarchingCubes } from "three/examples/jsm/objects/MarchingCubes.js";
-import { Batch, V } from "./build";
+import { Batch } from "./build";
 
 type P3 = [number, number, number];
 type Sdf = (x: number, y: number, z: number) => number;
@@ -54,48 +54,75 @@ const leg = (front: boolean, s: number): [Sdf, number][] => {
     [cone([-0.645, 0.16, z], 0.044, [-0.61, 0.07, z], 0.05), 0.03],
   ];
 };
+const smax = (a: number, b: number, k: number) => -smin(-a, -b, k);
 const BODY = union([
-  [ell([0, 1.2, 0], [0.64, 0.34, 0.3]), 0],                    // panza / tronco
-  [ell([0.5, 1.2, 0], [0.3, 0.36, 0.26]), 0.26],               // pecho
-  [ell([0.42, 1.34, 0], [0.24, 0.28, 0.27]), 0.12],            // paleta
-  [ell([-0.55, 1.27, 0], [0.37, 0.36, 0.3]), 0.34],            // anca
-  [ell([-0.52, 1.44, 0], [0.32, 0.15, 0.22]), 0.2],           // grupa
-  [ell([0.36, 1.48, 0], [0.24, 0.13, 0.13]), 0.12],            // cruz
-  [cone([0.52, 1.38, 0], 0.25, [0.92, 1.9, 0], 0.13, 0.72), 0.14],   // cuello (aplastado de costado)
-  [cone([0.96, 1.96, 0], 0.135, [1.3, 1.52, 0], 0.085), 0.08],       // cabeza
-  [ell([0.99, 1.86, 0], [0.13, 0.14, 0.105]), 0.07],                 // quijada
-  [ell([1.29, 1.5, 0], [0.095, 0.095, 0.088]), 0.05],                // hocico
-  ...leg(true, 1), ...leg(true, -1), ...leg(false, 1), ...leg(false, -1),
+  [ell([0, 1.2, 0], [0.64, 0.34, 0.31]), 0],                   // panza / tronco
+  [ell([0.5, 1.2, 0], [0.3, 0.36, 0.27]), 0.26],               // pecho
+  [ell([0.42, 1.34, 0], [0.24, 0.28, 0.27]), 0.16],            // paleta
+  [ell([-0.52, 1.27, 0], [0.38, 0.35, 0.3]), 0.4],             // anca
+  [ell([-0.5, 1.44, 0], [0.34, 0.15, 0.23]), 0.24],            // grupa
+  [ell([0.36, 1.48, 0], [0.24, 0.13, 0.13]), 0.14],            // cruz
+  [cone([0.52, 1.38, 0], 0.25, [0.92, 1.9, 0], 0.13, 0.72), 0.16],   // cuello (aplastado de costado)
+  [cone([0.96, 1.96, 0], 0.135, [1.3, 1.52, 0], 0.085, 0.85), 0.08], // cabeza
+  [ell([0.99, 1.86, 0], [0.13, 0.14, 0.105]), 0.08],                 // quijada
+  [ell([1.29, 1.5, 0], [0.095, 0.095, 0.085]), 0.06],                // hocico
+  [ell([0.97, 1.955, 0.1], [0.05, 0.022, 0.03]), 0.03],              // arcos de los ojos
+  [ell([0.97, 1.955, -0.1], [0.05, 0.022, 0.03]), 0.03],
+  ...leg(true, 1), ...leg(true, -1),
+  ...leg(false, 1).map(([f, k], i) => [f, i === 0 ? 0.22 : k] as [Sdf, number]),
+  ...leg(false, -1).map(([f, k], i) => [f, i === 0 ? 0.22 : k] as [Sdf, number]),
 ]);
+// crin: una cresta que sigue el borde de arriba del cuello (cuerpo engordado 5 cm, cortado a una lámina fina)
+const NA: P3 = [0.52, 1.38, 0], ND = [0.4, 0.52], NL = Math.hypot(ND[0], ND[1]);
+const mane: Sdf = (x, y, z) => {
+  const t = ((x - NA[0]) * ND[0] + (y - NA[1]) * ND[1]) / (NL * NL);        // 0 base del cuello .. 1 nuca
+  const h = (-(x - NA[0]) * ND[1] + (y - NA[1]) * ND[0]) / NL;              // altura sobre el eje del cuello
+  const lim = Math.max(-0.25 - t, t - 1.08, 0.09 - h + 0.06 * t, Math.abs(z - 0.02) - 0.032);
+  if (lim > 0.06) return lim;
+  return smax(BODY(x, y, z) - 0.045, lim, 0.02);
+};
 const HAIR = union([
-  [cone([0.42, 1.58, 0.02], 0.07, [0.86, 2.04, 0.02], 0.055, 0.5), 0],   // crin
-  [ell([1.0, 2.06, 0.0], [0.06, 0.05, 0.035]), 0.03],               // copete
-  [cone([-0.9, 1.42, 0], 0.045, [-1.0, 1.14, 0], 0.07, 0.85), 0],  // cola: fina arriba, abierta abajo
-  [cone([-0.99, 1.15, 0], 0.075, [-1.0, 0.6, 0.02], 0.06, 0.55), 0.06],
-  [cone([-0.99, 1.0, 0], 0.06, [-0.95, 0.66, 0.06], 0.035, 0.6), 0.04],
+  [mane, 0],
+  [ell([1.0, 2.05, 0.0], [0.06, 0.05, 0.03]), 0.03],                       // copete
+  [cone([-0.88, 1.44, 0], 0.04, [-0.98, 1.2, 0], 0.06, 0.8), 0],            // cola: nace en el anca
+  [cone([-0.98, 1.2, 0], 0.06, [-1.02, 0.62, 0.0], 0.07, 0.5), 0.05],       // y cae abierta en 3 mechones
+  [cone([-0.97, 1.15, 0.01], 0.05, [-0.96, 0.66, 0.05], 0.035, 0.6), 0.04],
+  [cone([-0.97, 1.15, -0.01], 0.05, [-1.06, 0.7, -0.04], 0.035, 0.6), 0.04],
 ]);
+// manta y montura: el MISMO cuerpo engordado unos cm y recortado a su zona -> quedan pegadas al lomo
+const zone = (x0: number, x1: number, y0: number, x: number, y: number) => Math.max(x0 - x, x - x1, y0 - y);
+const BLANKET: Sdf = (x, y, z) => {
+  const r = zone(-0.3, 0.32, 1.13, x, y);
+  return r > 0.05 ? r : smax(BODY(x, y, z) - 0.018, r, 0.02);
+};
+const SADDLE: Sdf = (x, y, z) => {
+  const r = zone(-0.2, 0.24, 1.3 + 0.08 * Math.abs(x - 0.02), x, y);
+  const seat = r > 0.08 ? r : smax(BODY(x, y, z) - 0.05, r, 0.03);
+  return smin(smin(seat, ell([0.22, 1.66, 0], [0.06, 0.07, 0.1])(x, y, z), 0.05), ell([-0.18, 1.66, 0], [0.05, 0.06, 0.15])(x, y, z), 0.06);
+};
 
-const LO: P3 = [-1.18, -0.06, -1.32], SIZE = 2.64;   // cubo del marching cubes (x, y, z mínimos; lado)
-const mesh = (f: Sdf, res: number, zMax: number) => {
-  const mc = new MarchingCubes(res, new THREE.MeshBasicMaterial(), false, false, 120000);
-  const s = mc.size, st = SIZE / s;   // índice i -> coordenada LO + i * st
+// grilla no cúbica: más fina de costado (el caballo es angosto) -> 2-3 veces más detalle con las mismas celdas
+const LO: P3 = [-1.18, -0.04, -0.42], EXT: P3 = [2.64, 2.3, 0.84];
+const mesh = (f: Sdf, res: number) => {
+  const mc = new MarchingCubes(res, new THREE.MeshBasicMaterial(), false, false, 400000);
+  const s = mc.size, st = EXT.map((e) => e / s) as P3;   // índice i -> coordenada LO + i * st
   for (let zi = 0; zi < s; zi++) {
-    const z = LO[2] + zi * st;
+    const z = LO[2] + zi * st[2];
     for (let yi = 0; yi < s; yi++) {
-      const y = LO[1] + yi * st;
+      const y = LO[1] + yi * st[1];
       for (let xi = 0; xi < s; xi++) {
-        const x = LO[0] + xi * st;
-        const d = Math.abs(z) > zMax ? 1 : f(x, y, z);
-        mc.field[xi + yi * s + zi * s * s] = mc.isolation - d * 1400;
+        const x = LO[0] + xi * st[0];
+        mc.field[xi + yi * s + zi * s * s] = mc.isolation - f(x, y, z) * 1400;
       }
     }
   }
   mc.update();
   // MarchingCubes deja las coordenadas en [-1, 1]: fx = (i - s/2) / (s/2)  ->  mundo = LO + (fx + 1) * s/2 * st
-  const n = mc.count, p = new Float32Array(n * 3), nn = new Float32Array(n * 3), half = (s / 2) * st;
+  const n = mc.count, p = new Float32Array(n * 3), nn = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
-    for (let c = 0; c < 3; c++) p[i * 3 + c] = LO[c] + (mc.positionArray[i * 3 + c] + 1) * half;
-    const nx = mc.normalArray[i * 3], ny = mc.normalArray[i * 3 + 1], nz = mc.normalArray[i * 3 + 2], l = Math.hypot(nx, ny, nz) || 1;
+    for (let c = 0; c < 3; c++) p[i * 3 + c] = LO[c] + (mc.positionArray[i * 3 + c] + 1) * (s / 2) * st[c];
+    // la normal sale en unidades de índice: pasarla a metros (dividir por el paso de cada eje)
+    const nx = mc.normalArray[i * 3] / st[0], ny = mc.normalArray[i * 3 + 1] / st[1], nz = mc.normalArray[i * 3 + 2] / st[2], l = Math.hypot(nx, ny, nz) || 1;
     nn[i * 3] = nx / l; nn[i * 3 + 1] = ny / l; nn[i * 3 + 2] = nz / l;
   }
   mc.geometry.dispose();
@@ -104,23 +131,31 @@ const mesh = (f: Sdf, res: number, zMax: number) => {
   g.setAttribute("normal", new THREE.BufferAttribute(nn, 3));
   return g;
 };
-// Marching cubes pone el lado de afuera al revés respecto de three: lo damos vuelta
+// orienta cada triángulo según la normal del campo (apunta afuera): MarchingCubes no garantiza el sentido de giro
 const flip = (g: THREE.BufferGeometry) => {
   const p = g.getAttribute("position") as THREE.BufferAttribute, n = g.getAttribute("normal") as THREE.BufferAttribute;
-  for (let i = 0; i < p.count; i += 3) for (const a of [p, n]) {
-    const x = a.getX(i + 1), y = a.getY(i + 1), z = a.getZ(i + 1);
-    a.setXYZ(i + 1, a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2)); a.setXYZ(i + 2, x, y, z);
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3();
+  for (let i = 0; i < p.count; i += 3) {
+    A.fromBufferAttribute(p, i); B.fromBufferAttribute(p, i + 1).sub(A); C.fromBufferAttribute(p, i + 2).sub(A);
+    N.crossVectors(B, C);
+    const avg = n.getX(i) + n.getX(i + 1) + n.getX(i + 2), avy = n.getY(i) + n.getY(i + 1) + n.getY(i + 2), avz = n.getZ(i) + n.getZ(i + 1) + n.getZ(i + 2);
+    if (N.x * avg + N.y * avy + N.z * avz >= 0) continue;
+    for (const a of [p, n]) {
+      const x = a.getX(i + 1), y = a.getY(i + 1), z = a.getZ(i + 1);
+      a.setXYZ(i + 1, a.getX(i + 2), a.getY(i + 2), a.getZ(i + 2)); a.setXYZ(i + 2, x, y, z);
+    }
   }
   return g;
 };
-let GEO: { body: THREE.BufferGeometry; hair: THREE.BufferGeometry } | null = null;
-const geos = () => GEO ?? (GEO = { body: flip(mesh(BODY, 104, 0.36)), hair: flip(mesh(HAIR, 104, 0.2)) });
+type Geos = { body: THREE.BufferGeometry; hair: THREE.BufferGeometry; blanket: THREE.BufferGeometry; saddle: THREE.BufferGeometry };
+let GEO: Geos | null = null;
+const geos = () => GEO ?? (GEO = { body: flip(mesh(BODY, 120)), hair: flip(mesh(HAIR, 96)), blanket: flip(mesh(BLANKET, 80)), saddle: flip(mesh(SADDLE, 80)) });
 
 // ---- materiales ----
 const COATS: [string, string, number][] = [   // pelaje, patas (abajo), alto de las "medias"
-  ["#6e3c1e", "#1e1612", 0.5],   // bayo: patas negras
+  ["#5c2e16", "#1e1612", 0.5],   // bayo: patas negras
   ["#3e2618", "#1a120e", 0.34],  // zaino oscuro
-  ["#a0612f", "#efe6da", 0.24],  // alazán con medias blancas
+  ["#8e4f24", "#efe6da", 0.24],  // alazán con medias blancas
 ];
 const mats = new Map<string, THREE.Material>();
 const coatMat = (k: number) => {
@@ -153,56 +188,28 @@ const std = (key: string, color: string, rough: number, side: THREE.Side = THREE
   return m;
 };
 
-/** manta / montura: cáscara sobre el lomo (corte elíptico), de x0 a x1, ángulo ±a desde arriba */
-const shell = (x0: number, x1: number, cy: number, ry: number, rz: number, a: number) => {
-  const NX = 6, NA = 14, p: number[] = [], idx: number[] = [];
-  for (let i = 0; i <= NX; i++) for (let j = 0; j <= NA; j++) {
-    const x = x0 + (x1 - x0) * i / NX, t = -a + 2 * a * j / NA;
-    p.push(x, cy + ry * Math.cos(t), rz * Math.sin(t));
-  }
-  for (let i = 0; i < NX; i++) for (let j = 0; j < NA; j++) {
-    const q = i * (NA + 1) + j;
-    idx.push(q, q + 1, q + NA + 1, q + 1, q + NA + 2, q + NA + 1);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setIndex(idx); g.computeVertexNormals();
-  return g;
-};
-
 const BLANKETS = ["#8a2a22", "#2a4a7a", "#5a6a3a"];
 /** caballo realista en el marco local de g (cabeza a +x) */
 export const realHorse = (g: Batch, k: number) => {
-  const { body, hair } = geos();
+  const { body, hair, blanket, saddle } = geos();
   g.add(body, coatMat(k % 3));
   g.add(hair, std("horseHairR", k % 3 === 2 ? "#5a3418" : "#16100c", 0.75));
-  const hoof = std("hoofR", "#2a2420", 0.6), dark = std("horseEyeR", "#0a0806", 0.15);
+  const hoof = std("hoofR", "#2a2420", 0.6), dark = std("horseEyeR", "#0a0806", 0.35), nose = std("horseNoseR", "#140d0a", 0.8);
   for (const [x, z] of [[0.625, 0.15], [0.625, -0.15], [-0.605, 0.15], [-0.605, -0.15]])
     g.add(new THREE.CylinderGeometry(0.052, 0.068, 0.085, 12).translate(x, 0.0425, z), hoof);
   for (const s of [1, -1]) {
-    g.add(new THREE.SphereGeometry(0.024, 10, 8).scale(1.3, 0.85, 0.5).translate(0.97, 1.9, s * 0.122), dark);                         // ojo
-    g.add(new THREE.ConeGeometry(0.045, 0.16, 8).rotateZ(0.25).rotateX(-s * 0.25).translate(0.9, 2.13, s * 0.06), coatMat(k % 3));  // oreja
-    g.add(new THREE.SphereGeometry(0.018, 8, 6).translate(1.37, 1.5, s * 0.05), dark);                             // ollar
+    g.add(new THREE.SphereGeometry(0.024, 10, 8).scale(1.3, 0.85, 0.6).translate(0.97, 1.91, s * 0.121), dark);                         // ojo
+    g.add(new THREE.ConeGeometry(0.048, 0.14, 12).scale(0.55, 1, 1).rotateZ(-0.15).rotateX(-s * 0.3).translate(0.93, 2.12, s * 0.065), coatMat(k % 3));  // oreja
+    g.add(new THREE.SphereGeometry(0.02, 10, 8).scale(0.5, 1.3, 0.8).rotateZ(0.5).translate(1.372, 1.51, s * 0.045), nose);                             // ollar
   }
-  // manta y montura
-  g.add(shell(-0.32, 0.34, 1.2, 0.365, 0.325, 1.25), std("blanketR" + (k % 3), BLANKETS[k % 3], 0.95, THREE.DoubleSide));
-  g.add(shell(-0.22, 0.26, 1.21, 0.39, 0.34, 0.95), std("saddleR", "#4a2616", 0.45, THREE.DoubleSide));
-  const leather = std("saddleR", "#4a2616", 0.45, THREE.DoubleSide);
-  g.add(new THREE.SphereGeometry(0.07, 12, 8).scale(0.9, 0.9, 1.5).translate(0.24, 1.6, 0), leather);  // fuste
-  g.add(new THREE.CylinderGeometry(0.022, 0.028, 0.1, 8).translate(0.26, 1.68, 0), leather);             // cuerno
-  g.add(new THREE.CylinderGeometry(0.03, 0.03, 0.02, 10).translate(0.26, 1.735, 0), leather);
-  g.add(new THREE.SphereGeometry(0.08, 12, 8).scale(0.5, 0.9, 1.9).translate(-0.2, 1.6, 0), leather);  // borrén
-  for (const s of [1, -1]) {   // estribos
-    g.add(new THREE.BoxGeometry(0.03, 0.42, 0.012).translate(0.02, 1.22, s * 0.36), leather);
-    g.add(new THREE.TorusGeometry(0.06, 0.012, 6, 12).translate(0.02, 0.98, s * 0.37), std("ironR", "#3a3634", 0.5));
+  // manta, montura y estribos
+  const leather = std("saddleR", "#4a2616", 0.5);
+  g.add(blanket, std("blanketR" + (k % 3), BLANKETS[k % 3], 0.95));
+  g.add(saddle, leather);
+  g.add(new THREE.CylinderGeometry(0.02, 0.026, 0.08, 10).translate(0.24, 1.75, 0), leather);   // cuerno
+  g.add(new THREE.CylinderGeometry(0.032, 0.032, 0.02, 12).translate(0.24, 1.795, 0), leather);
+  for (const s of [1, -1]) {
+    g.add(new THREE.BoxGeometry(0.07, 0.34, 0.01).translate(0.02, 1.13, s * 0.338), leather);      // ación
+    g.add(new THREE.TorusGeometry(0.055, 0.012, 6, 14).translate(0.02, 0.92, s * 0.34), std("ironR", "#3a3634", 0.5));
   }
-  // cabezada (bozal alrededor del hocico, carrillera y frontalera) y riendas hasta el cuerno de la montura
-  const dir = V(0.34, -0.44, 0).normalize(), ring = (c: THREE.Vector3, r: number) =>
-    g.add(new THREE.TorusGeometry(r, 0.011, 6, 20), leather, new THREE.Matrix4().compose(c, new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), dir), V(1, 1.15, 1)));
-  ring(V(1.21, 1.6, 0), 0.108);
-  const rein = (a: THREE.Vector3, b: THREE.Vector3) => {
-    const d = b.clone().sub(a), L = d.length();
-    g.add(new THREE.CylinderGeometry(0.008, 0.008, L, 5).translate(0, L / 2, 0), leather,
-      new THREE.Matrix4().compose(a, new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), d.normalize()), V(1, 1, 1)));
-  };
-  for (const s of [1, -1]) { rein(V(1.2, 1.56, s * 0.1), V(0.8, 1.5, s * 0.19)); rein(V(0.8, 1.5, s * 0.19), V(0.27, 1.68, s * 0.02)); }
 };
