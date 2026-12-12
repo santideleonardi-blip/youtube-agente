@@ -459,6 +459,8 @@ export class World {
         else if (act === "play") fo = { ...fo, wave: q(0.5 + 0.5 * Math.sin(tt * 14 + ph * 6), 8) };
         else if (act === "sit") fo = { ...fo, mode: "sit" };
         else if (act === "fall") fo = { ...fo, mode: "fall" };
+        else if (act === "stand" && idx < 100) fo = { ...fo, tilt: q(1.6 * Math.sin(2 * Math.PI * (tt * 0.33 + ph)), 1),   // 12/12: quieto pero vivo:
+          headTilt: q(3.5 * Math.sin(2 * Math.PI * (tt * 0.21 + ph * 1.7)), 1) };                              // se balancea y mueve la cabeza
         places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
       }
       if (act !== "fall") contact(x, z, sc2, y0 - hop);
