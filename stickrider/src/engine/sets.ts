@@ -9,6 +9,7 @@ import { REAL } from "./real";
 import { realTree, realPine, realGrass, realBush, realScrub } from "./veg";
 import { realSaguaro, realBarrel, desertRock } from "./desert";
 import { realBale } from "./farm";
+import { realBarrel as woodBarrel, realCrate } from "./barrel";
 import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
@@ -240,6 +241,11 @@ const stall = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, yaw: num
   grp.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) b.add(mm.geometry.clone().applyMatrix4(mm.matrixWorld), mm.material as THREE.Material); });
 };
 const barrels = (b: Batch, m: ReturnType<typeof M>, x: number, z: number) => {
+  if (REAL.on) {   // 12/12: barriles con duelas y zunchos, cajón de tablas (barrel.ts)
+    woodBarrel(b, x, z, 0.92, 0.37, x * 1.3 + z); woodBarrel(b, x + 0.8, z + 0.1, 0.92, 0.37, x + z * 2.1 + 1);
+    realCrate(b, x + 0.15, z - 0.95, 0.8, 0.8, x + z);
+    return;
+  }
   b.add(new THREE.CylinderGeometry(0.38, 0.38, 0.9, 12).translate(x, 0.45, z), m.woodL);
   b.add(new THREE.CylinderGeometry(0.38, 0.38, 0.9, 12).translate(x + 0.8, 0.45, z + 0.1), m.woodL);
   b.add(boxGeo(V(x + 0.15, 0, z - 0.95), V(x + 0.95, 0.8, z - 0.15), 1), m.planks);
