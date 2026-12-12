@@ -134,18 +134,18 @@ export const realBarrel = (b: Batch, x: number, z: number, h: number, seed: numb
 };
 
 /** piedra de arenisca: icosaedro deformado y aplastado, medio enterrado */
-export const desertRock = (b: Batch, x: number, z: number, s: number, seed: number) => {
+export const desertRock = (b: Batch, x: number, z: number, s: number, seed: number, sand = false) => {
   const r = rng(Math.abs(Math.floor(seed * 4271)) % 200000 + 3);
   const g = mergeVertices(new THREE.IcosahedronGeometry(1, 3).deleteAttribute("normal").deleteAttribute("uv"));   // normales suaves
   const p = g.attributes.position as THREE.BufferAttribute, f1 = r() * 10, f2 = r() * 10;
   for (let i = 0; i < p.count; i++) {
     const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
     const k = 1 + 0.18 * Math.sin(vx * 2.7 + f1) * Math.cos(vz * 2.3 + f2) + 0.08 * Math.sin(vy * 5.1 + f2) - (vy > 0.55 ? (vy - 0.55) * 0.6 : 0);
-    p.setXYZ(i, vx * k * (1.1 + r() * 0.04), vy * k * 0.62, vz * k);
+    p.setXYZ(i, vx * k * (1.1 + r() * 0.04), vy * k * (sand ? 0.85 : 0.62), vz * k);
   }
   g.computeVertexNormals();
   g.rotateY(r() * 6.28).scale(s, s, s).translate(x, s * 0.12, z);
-  b.add(g, lam("desertRock", () => ({ color: "#b07a58" })));
+  b.add(g, sand ? lam("desertRockSand", () => ({ color: "#cdb48e" })) : lam("desertRock", () => ({ color: "#b07a58" })));
 };
 
 const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);

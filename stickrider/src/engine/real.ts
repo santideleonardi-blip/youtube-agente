@@ -30,7 +30,8 @@ const ROLE: [RegExp, Role][] = [
   [/^mountainSnowReal$/, { r: "rock", tri: 6, tint: "#ffffff", c: 1.6, rock: true, snowy: true }],   // en el set nieve: nevadas
   [/^mesaReal$/, { r: "rock", tri: 5, tint: "#ffffff", c: 1.5, rock: true, desert: true }],   // 10/12: mesetas de arenisca roja (western)
   [/^desertFloor$/, { r: "dirt", tri: 3, tint: "#ffffff", c: 1.3, macro: true, desert: true }],   // 12/12: piso del western
-  [/^desertRock$/, { r: "rock", tri: 2.5, tint: "#a87a5c", c: 0.7 }],                              // 12/12: piedras sueltas
+  [/^desertRock$/, { r: "rock", tri: 2.5, tint: "#a87a5c", c: 0.7 }],
+  [/^desertRockSand$/, { r: "rock", tri: 2.5, tint: "#cdb48e", c: 0.8 }],                          // 12/12: piedras del set desierto (Egipto)                              // 12/12: piedras sueltas
   [/pyramid|sandstone/i, { r: "castle", tri: 3, tint: "#e8c890" }],
   [/^waterFlat$|^water/, { r: "water", k: 1 }],
   [/^woodDark$/, { r: "wood", k: 1, tint: "#a07050" }],
