@@ -8,6 +8,7 @@ import type { SetName, PropSpec } from "./spec";
 import { REAL } from "./real";
 import { realTree, realPine, realGrass, realBush, realScrub } from "./veg";
 import { realSaguaro, realBarrel, desertRock } from "./desert";
+import { realBale } from "./farm";
 import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
@@ -247,8 +248,14 @@ const fence = (b: Batch, m: ReturnType<typeof M>, x: number, z0: number, z1: num
   for (let z = z0; z > z1; z -= 2.2) b.add(boxGeo(V(x - 0.07, 0, z - 0.07), V(x + 0.07, 1.1, z + 0.07)), m.wood);
   for (const y of [0.45, 0.9]) b.add(boxGeo(V(x - 0.04, y, z1), V(x + 0.04, y + 0.1, z0)), m.woodL);
 };
-const haystack = (b: Batch, x: number, z: number, r: number) =>
+const haystack = (b: Batch, x: number, z: number, r: number) => {
+  if (REAL.on) {   // 12/12: fardos redondos de verdad (farm.ts); de a uno, de a dos o tres apilados en fila
+    const yaw = (x * 1.7 + z * 0.9) % 3.14, n = r > 1.9 ? 3 : r > 1.6 ? 2 : 1;
+    for (let k = 0; k < n; k++) realBale(b, x + Math.sin(yaw) * k * 1.62, z + Math.cos(yaw) * k * 1.62, yaw + (k % 2) * 0.08, x + z + k);
+    return;
+  }
   b.add(new THREE.SphereGeometry(r, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.1, 1).translate(x, 0, z), lam("hay", () => ({ color: "#e0bb5a" })));
+};
 const palm = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number) => {
   b.add(new THREE.CylinderGeometry(0.16, 0.26, h, 8).translate(x, h / 2, z), lam("palmTrunk", () => ({ color: "#a07850" })));
   for (let i = 0; i < 6; i++) b.add(new THREE.ConeGeometry(0.35, 2.6, 4).rotateZ(Math.PI / 2 - 0.5).translate(1.2, 0, 0).rotateY((i / 6) * Math.PI * 2).translate(x, h, z), m.leaf[i % 3]);
