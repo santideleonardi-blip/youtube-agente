@@ -163,6 +163,21 @@ const baseOutfit = (look: Look, v = 0, shoes?: string): Outfit => {
   }
   return shoes ? { ...o, boots: shoes } : o;
 };
+/** 12/12: la multitud no hace toda lo mismo: cada persona varía un poco la acción y la cara de la línea */
+const crowdAct = (act: Act | undefined, r: number): Act | undefined => {
+  if (act === "cheer") return r < 0.14 ? "jump" : r < 0.24 ? "wave" : r < 0.3 ? "stand" : act;
+  if (act === "stand" || act === undefined) return r < 0.08 ? "think" : r < 0.13 ? "wave" : act;
+  if (act === "cower") return r < 0.25 ? "stand" : act;
+  return act;
+};
+const crowdExpr = (e: Expr, r: number): Expr => {
+  const fam: Partial<Record<Expr, Expr[]>> = {
+    neutral: ["neutral", "neutral", "smile", "stern", "smile_closed"], shock: ["shock", "shock", "nervous", "shock", "pained"],
+    laugh: ["laugh", "grin", "laugh", "relief_open", "smile_closed"], grin: ["grin", "laugh", "smile", "grin"], stern: ["stern", "stern", "neutral", "pained"],
+    nervous: ["nervous", "shock", "nervous", "pained"], smile: ["smile", "smile_closed", "grin", "neutral"],
+  };
+  const l = fam[e]; return l ? l[Math.floor(r * l.length) % l.length] : e;
+};
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
@@ -456,7 +471,7 @@ export class World {
         const at = cr.grow ? cr.grow[0] + ((cr.grow[1] - cr.grow[0]) * k) / cr.n : 0;
         if (fs < at) continue;
         const a: ActorSpec = { look: looks[k % looks.length], v: k + ci * 3, scale: 0.9 + 0.18 * hh(seed + k, 3), /* 12/12: alturas distintas */ x: cr.x[0] + (cr.x[1] - cr.x[0]) * hh(seed + k, 1), z: cr.z[0] + (cr.z[1] - cr.z[0]) * hh(seed + k, 2),
-          act: cr.act, y0: cr.y0, expr: cr.expr ?? (cr.act === "dance" ? (["dazed", "pained", "laugh", "shock", "nervous"] as Expr[])[k % 5] : "neutral") };
+          act: crowdAct(cr.act, hh(seed + k, 4)), y0: cr.y0, expr: crowdExpr(cr.expr ?? (cr.act === "dance" ? (["dazed", "pained", "laugh", "shock", "nervous"] as Expr[])[k % 5] : "neutral"), hh(seed + k, 5)) };
         person(a, 100 + ci * 300 + k, fs + k * 3);
       }
     });
