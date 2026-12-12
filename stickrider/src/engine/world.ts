@@ -111,7 +111,7 @@ const baseOutfit = (look: Look, v = 0, shoes?: string): Outfit => {
   const skin = SKINS[v % 4];
   let o: Outfit;
   switch (look) {
-    case "townswoman": o = { jacket: COATS[(v + 3) % 8], pants: "#3b3f52", boots: "#4a3426", skin, hat: v % 3 === 2 ? "hair" : "bonnet", hair: HAIRS[v % 5], dress: DRESSES[v % 5] }; break;
+    case "townswoman": o = { jacket: COATS[(v + 3) % 8], pants: "#3b3f52", boots: "#4a3426", skin, hat: v % 3 === 0 ? "bonnet" : "hair", hair: HAIRS[v % 5], dress: DRESSES[v % 5] }; break;
     case "noble": o = { jacket: ["#5b2c6f", "#2c3e6f", "#6f2c2c"][v % 3], pants: "#2a2a35", boots: INK, skin, hat: "tophat", sash: "#e8c45a", buttons: "#e8c45a", moustache: v % 2 ? "#4a3020" : undefined, build: "stout" }; break;
     case "musician": o = { jacket: ["#d0453a", "#2f8a6a", "#e0a030"][v % 3], pants: "#3b3f52", boots: "#4a3426", skin, hat: "cap", cap: ["#2f5fa5", "#c8323a", "#5a3b8a"][v % 3] }; break;
     case "priest": o = { jacket: "#2b2b3a", pants: "#2b2b3a", boots: INK, skin, hat: "hair", hair: "#9a9aa0", dress: "#2b2b3a", collar: true }; break;
@@ -152,7 +152,14 @@ const baseOutfit = (look: Look, v = 0, shoes?: string): Outfit => {
     case "artist": o = { jacket: ["#3a6ab0", "#7a3a5a", "#2e2a26"][v % 3], pants: "#3a3a44", boots: "#4a3426", skin, hat: "beret", cap: ["#2e2a26", "#c8323a"][v % 2],
       moustache: v % 2 ? HAIRS[v % 5] : undefined, beard: v % 3 === 2 ? HAIRS[v % 5] : undefined }; break;
     case "detective": o = { jacket: "#9a7a52", pants: "#3a3a44", boots: INK, skin, hat: "bowler", cap: "#3a3430", tie: "#7a2a2a", moustache: v % 2 ? "#3a2a24" : undefined }; break;
-    default: o = { jacket: COATS[v % 8], pants: ["#3b3f52", "#5a4a3a", "#2f3a4a"][v % 3], boots: "#4a3426", skin, hat: v % 3 === 0 ? "cap" : "hair", cap: "#8a5a2c", hair: HAIRS[v % 5], moustache: v % 4 === 1 ? "#4a3426" : undefined };
+    default: o = { jacket: COATS[v % 8], pants: ["#3b3f52", "#5a4a3a", "#2f3a4a"][v % 3], boots: "#4a3426", skin, hat: v % 3 === 0 ? "cap" : "hair", cap: ["#8a5a2c", "#3a4a5a", "#5a3a2a"][v % 3], hair: HAIRS[v % 5],
+      moustache: v % 4 === 1 ? "#4a3426" : undefined, beard: v % 9 === 4 ? HAIRS[(v + 1) % 5] : undefined, build: v % 5 === 2 ? "stout" : undefined };
+  }
+  if (o.hat === "hair" && !o.hairStyle) {   // 12/12: peinados distintos (antes todos el mismo casquito)
+    const fem = !!o.dress || look === "woman" || look === "townswoman" || look === "nurse";
+    const st = fem ? (["long", "bun", "long", "curly", "short"] as const)[v % 5]
+      : (["short", "spiky", "short", "bald", "curly", "short", "spiky"] as const)[v % 7];
+    o.hairStyle = look === "priest" ? (v % 2 ? "bald" : "short") : st;
   }
   return shoes ? { ...o, boots: shoes } : o;
 };
@@ -448,7 +455,7 @@ export class World {
       for (let k = 0; k < cr.n; k++) {
         const at = cr.grow ? cr.grow[0] + ((cr.grow[1] - cr.grow[0]) * k) / cr.n : 0;
         if (fs < at) continue;
-        const a: ActorSpec = { look: looks[k % looks.length], v: k + ci * 3, x: cr.x[0] + (cr.x[1] - cr.x[0]) * hh(seed + k, 1), z: cr.z[0] + (cr.z[1] - cr.z[0]) * hh(seed + k, 2),
+        const a: ActorSpec = { look: looks[k % looks.length], v: k + ci * 3, scale: 0.9 + 0.18 * hh(seed + k, 3), /* 12/12: alturas distintas */ x: cr.x[0] + (cr.x[1] - cr.x[0]) * hh(seed + k, 1), z: cr.z[0] + (cr.z[1] - cr.z[0]) * hh(seed + k, 2),
           act: cr.act, y0: cr.y0, expr: cr.expr ?? (cr.act === "dance" ? (["dazed", "pained", "laugh", "shock", "nervous"] as Expr[])[k % 5] : "neutral") };
         person(a, 100 + ci * 300 + k, fs + k * 3);
       }

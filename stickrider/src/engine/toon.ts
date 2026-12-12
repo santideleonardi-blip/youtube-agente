@@ -23,6 +23,8 @@ export type Outfit = {
   /** StickRider 07/12: vestuario — corbata, delantal, capa, armadura, cuello de cura, rayas, pluma del casco y extras de cara */
   tie?: string; apron?: string; cape?: string; armor?: boolean; collar?: boolean; stripes?: string; plume?: string;
   beard?: string; glasses?: boolean; eyepatch?: boolean;
+  /** StickRider 12/12: peinado cuando hat = "hair" (por defecto "short", el de siempre) */
+  hairStyle?: "short" | "long" | "bun" | "spiky" | "bald" | "curly";
 };
 type P2 = [number, number];
 
@@ -387,6 +389,26 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
     p.poly(pts, null, ow * 0.85);
     return;
   }
+  if (o.hat === "hair" && o.hairStyle === "long") {   // 12/12: pelo largo: cae por los costados hasta los hombros
+    const col = o.hair ?? "#5a3b2a", A = H.a, B = H.b, sx = side ? -8 * u : 0;
+    const top: P2[] = [];
+    for (let i = 0; i <= 16; i++) { const t = Math.PI + (i / 16) * Math.PI; top.push([cx + sx + Math.cos(t) * A * 1.1, hc - 0.05 * B + Math.sin(t) * B * 1.08]); }
+    const pts: P2[] = side
+      ? [[cx + sx + 0.2 * A, hc + 0.5 * B], [cx + sx - 0.35 * A, hc + 1.35 * B], [cx + sx - 1.05 * A, hc + 1.3 * B], [cx + sx - 1.16 * A, hc + 0.4 * B], ...top.slice(0, 9)]
+      : [[cx + 0.3 * A, hc + 0.55 * B], [cx + 0.62 * A, hc + 1.32 * B], [cx + 1.08 * A, hc + 1.36 * B], [cx + 1.16 * A, hc + 0.5 * B], ...top.reverse(),
+        [cx - 1.16 * A, hc + 0.5 * B], [cx - 1.08 * A, hc + 1.36 * B], [cx - 0.62 * A, hc + 1.32 * B], [cx - 0.3 * A, hc + 0.55 * B]];
+    p.shadedFill(pts, col, mul(col, SH_FELT), light, A * 1.2, 0.35);
+    p.poly(pts, null, ow * 0.85);
+    return;
+  }
+  if (o.hat === "hair" && o.hairStyle === "curly") {   // 12/12: rulos alrededor de la cabeza
+    const col = o.hair ?? "#5a3b2a";
+    for (let k = 0; k < 11; k++) {
+      const a = Math.PI * (0.92 + (k / 10) * 1.16), x = cx + Math.cos(a) * H.a * 1.06 - (side ? 6 * u : 0), y = hc - 0.05 * H.b + Math.sin(a) * H.b * 1.05;
+      p.ell(x, y, 13 * u, 12 * u, col, ow * 0.7);
+    }
+    return;
+  }
   if (o.hat !== "bonnet") return;
   const bb = blobPts(cx - (side ? 12 : 0) * (H.a / 50), hc - 0.07 * 2 * H.b, { ...H, a: H.a * 1.17, b: H.b * 1.13, asym: 0, egg: 0.04, seed: H.seed + 3 });
   p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
@@ -422,6 +444,13 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
       const [tx, ty] = R([[cx, yb - ht - 6 * u]])[0];
       p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u); // green tuft
     }
+  } else if (o.hat === "hair" && o.hairStyle === "bald") {   // 12/12: pelado con pelo a los costados
+    const col = o.hair ?? "#5a3b2a";
+    for (const sx of side ? [-1] : [-1, 1]) {
+      const [x, y] = R([[cx + sx * H.a * 0.93 - (side ? 4 * u : 0), hc - 0.22 * H.b]])[0];
+      p.ell(x, y, 6 * u, 13 * u, col, ow * 0.7, 0, 360, (a * 180) / Math.PI + sx * 18);
+    }
+    p.arc(cx - 0.18 * W, crown + 0.16 * HH, 0.1 * W, 0.04 * HH, 200, 330, 1.2 * u);   // brillo de la pelada
   } else if (o.hat === "cap" || o.hat === "hair" || o.hat === "hood" || o.hat === "wig") {
     const wig = o.hat === "wig", hairy = o.hat === "hair" || wig;
     const cut = crown + (o.hat === "hair" ? 0.42 : wig ? 0.36 : o.hat === "hood" ? 0.26 : 0.3) * HH;
@@ -442,6 +471,16 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     if (o.hat === "hair") {
       const s = side ? -1 : facing || 1;
       p.stroke([[cx + s * 10 * u, cut - 30 * u], [cx + s * 2 * u, cut - 12 * u]], 1.2 * u);
+      if (o.hairStyle === "spiky") for (let k = -2; k <= 2; k++) {   // 12/12: mechones parados arriba
+        const bx = cx + k * 0.16 * W, by = crown + 0.03 * HH + Math.abs(k) * 0.03 * HH, tip = 0.085 * HH * (1 - Math.abs(k) * 0.2);
+        const tri = R([[bx - 0.075 * W, by + 6 * u], [bx + (k + 0.6) * 3 * u, by - tip], [bx + 0.075 * W, by + 6 * u]]);
+        p.poly(tri, col, ow * 0.8);
+      }
+      if (o.hairStyle === "bun") {   // 12/12: rodete arriba
+        const [bx, by] = R([[cx + (side ? -0.2 * W : 0), crown - 0.06 * HH]])[0];
+        p.ell(bx, by, 0.17 * W, 0.11 * HH, col, ow * 0.85);
+        p.arc(bx, by, 0.09 * W, 0.05 * HH, 200, 340, 1.2 * u);
+      }
     }
     if (o.hat === "cap") {
       const deg = (a * 180) / Math.PI;
