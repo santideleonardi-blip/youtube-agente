@@ -155,7 +155,7 @@
       "uploaded_at": "2026-11-16T21:07:19.035931+00:00",
       "publish_at": "2026-11-17T20:00:00+00:00",
       "publish_hour_et": 15,
-      "views": 1250,
+      "views": 1251,
       "likes": 27,
       "retention_end": 0.165,
       "drops": [
@@ -2356,7 +2356,7 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 18,
+      "views": 22,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
       "avg_view_pct": 28.3,
@@ -2555,7 +2555,7 @@
       "publish_hour_et": 13,
       "first_comment": "Could you survive even 24 hours drinking pure lemon juice without quitting? 🍋",
       "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg",
-      "views": 3,
+      "views": 7,
       "likes": 0
     },
     {
@@ -2600,20 +2600,55 @@
       "publish_at": "2026-12-11T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Would you turn off physical pain for 24 hours if you had the choice? Yes or no? 👇",
-      "comment_id": "UgxAuvAggbOVd0FHNBt4AaABAg"
+      "comment_id": "UgxAuvAggbOVd0FHNBt4AaABAg",
+      "views": 8,
+      "likes": 1
+    },
+    {
+      "job_id": "20261212_115123",
+      "youtube_id": "U9F4Oz5ASpA",
+      "title": "What Would Happen If You Ate Only Ramen For 30 Days? #shorts",
+      "topic": "What would happen if you ate only instant ramen for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 43.51,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you eat only instant ramen, a single sip of broth instantly floods your veins with pure salt."
+        },
+        {
+          "start": 6.5,
+          "narration": "By day three, your face balloons with trapped water as your kidneys scream in total panic."
+        },
+        {
+          "start": 12.17,
+          "narration": "By day ten, zero fiber leaves your gut completely paralyzed, while your blood pressure dangerously spikes."
+        },
+        {
+          "start": 19.0,
+          "narration": "Day twenty: your body runs completely out of vitamin C, and your old scars literally reopen."
+        },
+        {
+          "start": 25.27,
+          "narration": "By day twenty-five, massive sodium overload triggers relentless heart palpitations and exhaustion."
+        },
+        {
+          "start": 31.7,
+          "narration": "On day thirty, severe scurvy and arterial distress leave your entire body on the brink of collapse."
+        },
+        {
+          "start": 37.85,
+          "narration": "You survive, but one tiny bite could throw your veins right back into a toxic salt flood."
+        }
+      ],
+      "uploaded_at": "2026-12-12T11:55:49.019185+00:00",
+      "publish_at": "2026-12-12T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Could you survive 30 straight days eating only instant ramen? Yes or no? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-25T20:30:27.889147+00:00",
-      "notes": [
-        "Hook within the first 1-2 seconds directly with the visceral premise (e.g., 'If an electric eel touched you right now...') and eliminate any logo intros or contextual build-ups.",
-        "Implement micro-open loops every 5-7 seconds ('You survived the strike, but what happens next will liquefy your cells...') to prevent the severe mid-video drop-offs seen in videos like the Blue Whale scenario.",
-        "Anchor hypotheticals in sensory, bodily consequences (crushed bones, voltage surging through blood vessels) rather than theoretical or abstract science.",
-        "Introduce pattern interrupts (fast zooms, sound SFX, cutaways) every 3-4 seconds to maintain attention across both formats."
-      ],
-      "reason": "Following the growth strategist's target ratio of ~20% long-form (1 out of every 5 videos), a long video is due after a streak of 9 consecutive Shorts. To maximize its chances of algorithmic pickup, it should adapt the channel's highest-retaining theme: animal superpowers or biological survival."
-    },
     {
       "date": "2026-11-26T20:11:11.506637+00:00",
       "notes": [
@@ -2804,12 +2839,22 @@
         "Implement pattern interrupts every 3 to 5 seconds (sound effects, visual switches, text overlays) to maintain high retention on short-form content."
       ],
       "reason": "Shorts are heavily driving view traffic and subscriber growth (128 average views vs 2 average views for long-form). With the channel still at a small subscriber count, prioritizing Shorts maximizes discovery while keeping long-form around the 20% mix boundary."
+    },
+    {
+      "date": "2026-12-12T11:51:23.847619+00:00",
+      "notes": [
+        "Hook within the first 1.5 seconds with an extreme visual or visceral statement (e.g., show immediate bodily consequences rather than setup).",
+        "Avoid conceptual exposition or slow buildup; jump straight into second-by-second physiological degradation.",
+        "Maintain an open loop across the video by teasing the final, most catastrophic stage right at the start.",
+        "Incorporate visual or auditory pattern interrupts every 3 to 4 seconds to reset audience drop-off risk."
+      ],
+      "reason": "Following the 1-in-5 (20%) long-form strategy for early channel growth, only 2 shorts have been released since the previous long-form video ('Fell Into A Black Hole'). Shorts remain vital to building the initial subscriber base."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 30,
-      "avg_views": 128
+      "count": 31,
+      "avg_views": 125
     },
     "long": {
       "count": 6,
@@ -2817,14 +2862,13 @@
     }
   },
   "publish_slots_et": [
-    15,
-    17
+    15
   ],
   "topic_insights": [
-    "Personal body transformation and extreme dietary/ingestion challenges ('Ghost Peppers' with 216 views and 48.9% retention) vastly outperform macro-physics hypotheticals like 'Gravity Doubled' (9 views) or 'Plastic Vanished' (19 views).",
-    "The 'Challenge' series remains the top performer overall with an average of 68 views, significantly outpacing 'Adventure' (28 avg views), 'Curiosity' (10 avg views), and 'Classic' (8 avg views).",
-    "Direct physical threats and tangible bodily reactions generate instant click-throughs and subscriber conversion, whereas abstract environmental scenarios suffer from low viewer interest.",
-    "Shorts continue to drive 98%+ of total channel traffic (128 avg views vs. 2 avg views on long-form), confirming that audience acquisition remains almost exclusively short-form."
+    "Extreme bodily ingestion and physical challenge scenarios (e.g., 'Ghost Peppers' with 216 views and 48.7% retention) vastly outperform macro-physics and abstract hypotheticals like 'Plastic Vanished' (19 views) or 'Spacesuit' (13 views).",
+    "The 'Challenge' series maintains the highest average engagement (63 avg views), significantly outperforming 'Adventure' (24 avg views), 'Curiosity' (10 avg views), and 'Classic' (8 avg views).",
+    "Direct personal bodily stakes (extreme heat, venom, acute physical damage) generate subscriber conversions, whereas environmental or cosmic topics fail to retain early mobile viewers.",
+    "Shorts continue to serve as the sole discovery engine for this small channel (125 average views vs. 2 average views for long-form)."
   ],
   "strategy": {
     "daily_target": 1,
@@ -3116,18 +3160,18 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "images": 7,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 6,
-      "avg_views": 28
+      "count": 7,
+      "avg_views": 24
     },
     "challenge": {
-      "count": 9,
-      "avg_views": 68
+      "count": 10,
+      "avg_views": 63
     },
     "curiosity": {
       "count": 6,
@@ -3147,6 +3191,5 @@
     "classic": "PLFrw1F30jgfo",
     "curiosity": "PLTvtBZK6cdQA"
   },
-  "slot_explored_at": 36,
-  "slot_exploring": 17
+  "slot_explored_at": 36
 }
