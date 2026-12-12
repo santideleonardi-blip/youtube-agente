@@ -6,7 +6,8 @@ import { Batch, lam, house, boxGeo, quad, V } from "./build";
 import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./paint";
 import type { SetName, PropSpec } from "./spec";
 import { REAL } from "./real";
-import { realTree, realPine, realGrass, realBush } from "./veg";
+import { realTree, realPine, realGrass, realBush, realScrub } from "./veg";
+import { realSaguaro, realBarrel, desertRock } from "./desert";
 import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
@@ -399,7 +400,8 @@ const westBuilding = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, y
   }
   placeIn(b, g, x, z, yaw);
 };
-const cactus = (b: Batch, x: number, z: number, h: number, k: number) => {
+const cactus = (b: Batch, x: number, z: number, h: number, k: number, far = false) => {
+  if (REAL.on) { realSaguaro(b, x, z, h, k + x * 0.37 + z * 0.11, far); return; }   // 12/12: saguaro de verdad (desert.ts)
   const c = lam("cactus", () => ({ color: "#4f8a4a" }));
   b.add(new THREE.CapsuleGeometry(0.28, h - 0.56, 4, 10).translate(x, h / 2, z), c);
   for (const [s, y0, len] of [[-1, 0.35, 0.3], [1, 0.55, 0.22]] as const) {
@@ -476,9 +478,9 @@ const hitchRail = (b: Batch, m: ReturnType<typeof M>, x: number, z: number) => {
   for (const dz of [-1.2, 1.2]) b.add(boxGeo(V(x - 0.07, 0, z + dz - 0.07), V(x + 0.07, 1.1, z + dz + 0.07)), m.wood);
   b.add(boxGeo(V(x - 0.05, 1.0, z - 1.3), V(x + 0.05, 1.1, z + 1.3)), m.woodL);
 };
-const buildWestern = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
+const buildWestern = (b: Batch, m: ReturnType<typeof M>, r: () => number, gb: Batch) => {
   const [ox, oz] = ORIGIN.western;
-  ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.sand, 5);
+  ground(b, ox - 400, ox + 400, oz - 400, oz + 400, REAL.on ? lam("desertFloor", () => ({ color: "#b88c62" })) : m.sand, 5);
   ground(b, ox - 7, ox + 7, oz - 120, oz + 40, m.dirt, 4, 0.01);
   const L = ["SALOON", "SHERIFF", "BANK", "HOTEL", "GENERAL STORE", "BARBER", "POST OFFICE", "SALOON", "STABLES"];
   let z = oz + 26, i = 0;
@@ -492,7 +494,23 @@ const buildWestern = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   horse(b, ox - 5.4, oz + 4.6, -Math.PI / 2, 0); horse(b, ox + 5.4, oz - 8.4, Math.PI / 2, 1); horse(b, ox - 5.4, oz - 21.4, -Math.PI / 2, 2);
   for (const [x, zz] of [[-6.4, -3], [6.4, -16], [-6.4, -33]]) barrels(b, m, ox + x, oz + zz);
   waterTower(b, m, ox + 22, oz - 70);
-  for (let k = 0; k < 14; k++) { const x = (r() < 0.5 ? -1 : 1) * (22 + r() * 40); cactus(b, ox + x, oz + 20 - r() * 140, 2.6 + r() * 2.2, k); }
+  for (let k = 0; k < 14; k++) { const x = (r() < 0.5 ? -1 : 1) * (22 + r() * 40); cactus(b, ox + x, oz + 20 - r() * 140, 2.6 + r() * 2.2, k, Math.abs(x) > 36); }
+  if (REAL.on) {   // 12/12: el desierto al final de la calle (antes una franja de arena clara y vacía) — desert.ts
+    const d = rng(1212);
+    for (const [x, zz, h] of [[-9, -124, 5.2], [11, -128, 4.4], [-21, -138, 6.2], [6, -142, 3.4], [24, -150, 5.6], [-13, -156, 4.0],
+      [-34, -148, 5.0], [36, -134, 4.8], [-4, -168, 5.8], [16, -176, 4.2], [-28, -184, 6.4], [44, -170, 5.4], [-48, -130, 4.6]])
+      realSaguaro(b, ox + x, oz + zz, h, x * 3.1 + zz, Math.abs(zz) > 160);
+    for (let k = 0; k < 9; k++) {   // cactus barril chicos a los costados y al final de la calle
+      const s = k % 2 ? 1 : -1, z0 = k < 5 ? -114 - d() * 18 : 18 - d() * 120;
+      realBarrel(b, ox + s * (k < 5 ? 3 + d() * 12 : 7.4 + d() * 0.6), oz + z0, 0.4 + d() * 0.4, k * 13 + 5);
+    }
+    for (let k = 0; k < 22; k++) {   // piedras de arenisca sueltas
+      const s = k % 2 ? 1 : -1, far = k < 14;
+      desertRock(b, ox + s * (far ? 2.5 + d() * 40 : 7.1 + d() * 0.7), oz + (far ? -116 - d() * 60 : 20 - d() * 125), far ? 0.3 + d() * 0.9 : 0.18 + d() * 0.25, k * 7 + 1);
+    }
+    realScrub(gb, ox - 60, ox + 60, oz - 180, oz - 112, 520, 1213, (x) => Math.abs(x - ox) < 1.9);           // matas secas
+    realScrub(gb, ox - 6.9, ox + 6.9, oz - 112, oz + 30, 90, 1214, (x) => Math.abs(x - ox) < 5.2);          // al borde de la calle
+  }
   if (REAL.on)   // 10/12: mesetas de arenisca de verdad, más lejos y más anchas (antes: cilindros rojos lisos)
     for (const [x, zz, rr, hh] of [[-70, -190, 34, 26], [55, -215, 40, 34], [135, -175, 24, 18], [-5, -300, 60, 40], [-150, -260, 40, 30]]) realMesa(b, m, ox + x, oz + zz, rr, hh);
   else for (const [x, zz, rr, hh, k] of [[-55, -150, 20, 15, 0], [42, -165, 24, 19, 1], [95, -140, 14, 11, 0], [-5, -200, 28, 21, 1]]) mesa(b, ox + x, oz + zz, rr, hh, k);
@@ -738,7 +756,7 @@ export const buildSets = (root: THREE.Object3D) => {
     }
   }
   dress(b, m, r);
-  buildWestern(b, m, r);
+  buildWestern(b, m, r, gb);
   buildCastle(b, m, r);
   b.build(root);
   { const gg = new THREE.Group(); gb.build(gg, false); gg.traverse((o) => { o.receiveShadow = false; }); root.add(gg); }

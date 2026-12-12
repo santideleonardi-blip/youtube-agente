@@ -29,6 +29,8 @@ const ROLE: [RegExp, Role][] = [
   [/^mountainReal$/, { r: "rock", tri: 6, tint: "#ffffff", c: 1.6, rock: true }],   // 09/12: montañas de lejos (macroRock)
   [/^mountainSnowReal$/, { r: "rock", tri: 6, tint: "#ffffff", c: 1.6, rock: true, snowy: true }],   // en el set nieve: nevadas
   [/^mesaReal$/, { r: "rock", tri: 5, tint: "#ffffff", c: 1.5, rock: true, desert: true }],   // 10/12: mesetas de arenisca roja (western)
+  [/^desertFloor$/, { r: "dirt", tri: 3, tint: "#ffffff", c: 1.3, macro: true, desert: true }],   // 12/12: piso del western
+  [/^desertRock$/, { r: "rock", tri: 2.5, tint: "#a87a5c", c: 0.7 }],                              // 12/12: piedras sueltas
   [/pyramid|sandstone/i, { r: "castle", tri: 3, tint: "#e8c890" }],
   [/^waterFlat$|^water/, { r: "water", k: 1 }],
   [/^woodDark$/, { r: "wood", k: 1, tint: "#a07050" }],
@@ -81,7 +83,7 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     const t = pbr(role.r);
     m.map = null; m.color.set(role.tint ?? "#ffffff");
     if (role.rock) macroRock(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1, !!role.snowy, !!role.desert);
-    else if (role.macro) macroGrass(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1);
+    else if (role.macro) macroGrass(m, t.diff, 1 / role.tri, MEAN[role.r] ?? 0.3, role.c ?? 1, !!role.desert);
     else triplanar(m, t.diff, 1 / role.tri, role.tint ? MEAN[role.r] ?? 0.3 : 0, role.c ?? 1);
     m.roughness = 0.95;
   } else if (role) {
@@ -161,7 +163,7 @@ function triplanar(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: num
 /** 05/12: pasto de colina visto de lejos. La foto proyectada a dos escalas (así no se ve la grilla repetida que
  *  parecía "surcos") y manchas grandes de color sacadas de ruido del mundo: verde oscuro, verde, oliva y pasto
  *  seco, como un campo de verdad. Las laderas empinadas van un poco más oscuras. */
-function macroGrass(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: number, mean: number, contrast: number) {
+function macroGrass(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: number, mean: number, contrast: number, desert = false) {
   const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTri = { value: tex }; sh.uniforms.uTriS = { value: scale };
@@ -180,13 +182,17 @@ function macroGrass(m: THREE.MeshStandardMaterial, tex: THREE.Texture, scale: nu
        vec2 q = vTriP.xz;
        float n1 = hgN(q * 0.018) * 0.6 + hgN(q * 0.05 + 7.3) * 0.3 + hgN(q * 0.16 + 3.1) * 0.1;
        float n2 = hgN(q * 0.03 + 19.7) * 0.7 + hgN(q * 0.11 + 5.5) * 0.3;
-       vec3 col = mix(${lin("#3b5e29")}, ${lin("#5a843a")}, smoothstep(0.3, 0.52, n1));
+       ${desert ? `// 12/12: piso del desierto (western): ocre con zonas rojizas, arena clara suelta y manchas de ripio oscuro
+       vec3 col = mix(${lin("#93704f")}, ${lin("#ad8a64")}, smoothstep(0.3, 0.6, n1));
+       col = mix(col, ${lin("#9a6044")}, smoothstep(0.58, 0.78, n2) * 0.5);
+       col = mix(col, ${lin("#c9a27a")}, smoothstep(0.66, 0.85, n1) * 0.6);
+       col = mix(col, ${lin("#6e5e4c")}, smoothstep(0.7, 0.9, hgN(q * 0.4 + 2.2) * 0.6 + hgN(q * 1.3) * 0.4) * 0.45);` : `vec3 col = mix(${lin("#3b5e29")}, ${lin("#5a843a")}, smoothstep(0.3, 0.52, n1));
        col = mix(col, ${lin("#7c8b44")}, smoothstep(0.52, 0.7, n1) * 0.85);
-       col = mix(col, ${lin("#a0965e")}, smoothstep(0.6, 0.78, n2) * 0.6);
+       col = mix(col, ${lin("#a0965e")}, smoothstep(0.6, 0.78, n2) * 0.6);`}
        col *= mix(0.78, 1.0, smoothstep(0.55, 0.95, hn.y));            // laderas empinadas, más oscuras
        diffuseColor.rgb = col * clamp(1.0 + (tl / ${mean.toFixed(4)} - 1.0) * ${contrast.toFixed(2)}, 0.4, 1.6);`);
   };
-  m.customProgramCacheKey = () => `hillgrass_${scale}_${mean}_${contrast}`;
+  m.customProgramCacheKey = () => `hillgrass_${scale}_${mean}_${contrast}_${desert ? 1 : 0}`;
 }
 
 /** 09/12: montaña vista de lejos. Antes era la foto de roca a una sola escala con un tinte marrón: a 300 m la foto

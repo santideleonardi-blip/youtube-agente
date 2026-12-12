@@ -291,3 +291,36 @@ export const realGrass = (b: Batch, cx: number, cz: number, r0: number, r1: numb
     tuftAt(b, pick < 0.55 ? mA : pick < 0.88 ? mB : mC, px, 0, pz, w * (d > r0 ? 1.25 : 1), yaw);
   }
 };
+
+// ---------------- matas secas del desierto (StickRider 12/12, mejora diaria) ----------------
+// Las mismas matas dibujadas hoja por hoja del pasto 3D, teñidas de paja seca (b) y de verde-gris tipo jarilla (a).
+const scrubMat = (v: "a" | "b") => {
+  const key = "scrub" + v;
+  let m = mats.get(key);
+  if (!m) {
+    const map = tex(`grasstuft_${v}.png`, true);
+    map.generateMipmaps = false; map.minFilter = THREE.LinearFilter;
+    const s = new THREE.MeshStandardMaterial({ map, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1, metalness: 0 });
+    s.envMapIntensity = 1.0;
+    // la foto es verde: se pasa a gris (luminancia) y se tiñe de paja (b) o de verde-gris apagado (a)
+    const tint = v === "b" ? "vec3(0.9, 0.66, 0.38) * 1.9" : "vec3(0.5, 0.52, 0.36) * 1.8";
+    s.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", `#include <map_fragment>
+        diffuseColor.rgb = vec3(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114))) * ${tint};`).replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\n normal *= faceDirection;\n#endif");
+    };
+    s.customProgramCacheKey = () => "scrub" + v;
+    m = s; mats.set(key, m);
+  }
+  return m;
+};
+/** n matas secas sueltas en la zona [x0,x1]×[z0,z1]; skip(x, z) = true donde no van */
+export const realScrub = (b: Batch, x0: number, x1: number, z0: number, z1: number, n: number, seed: number, skip: (x: number, z: number) => boolean = () => false) => {
+  const r = rng(seed), mA = scrubMat("a"), mB = scrubMat("b");
+  for (let i = 0; i < n; i++) {
+    const x = x0 + r() * (x1 - x0), z = z0 + r() * (z1 - z0), w = 0.35 + r() * 0.6, yaw = r() * 3.14, pick = r();
+    if (skip(x, z)) continue;
+    const m = pick < 0.6 ? mB : mA;
+    tuftAt(b, m, x, 0, z, w, yaw);
+    if (r() < 0.5) tuftAt(b, m, x + (r() - 0.5) * w * 0.6, 0, z + (r() - 0.5) * w * 0.6, w * 0.75, yaw + 1);   // mata más tupida
+  }
+};
