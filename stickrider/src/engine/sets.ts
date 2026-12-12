@@ -292,6 +292,36 @@ const bookcase = (b: Batch, m: ReturnType<typeof M>, ox: number, oz: number) => 
     }
   });
 };
+/** 12/12: alfombra persa dibujada (borde con guarda, campo rojo con medallón central y motivos) */
+const persianRug = () => ctex("persianRugT", 1024, 608, (g, r) => {
+  const W = 1024, H = 608;
+  g.fillStyle = "#1e2a44"; g.fillRect(0, 0, W, H);                                   // borde azul oscuro
+  g.fillStyle = "#d8c49a"; g.fillRect(18, 18, W - 36, H - 36);
+  g.fillStyle = "#1e2a44"; g.fillRect(30, 30, W - 60, H - 60);
+  for (let x = 40; x < W - 40; x += 26) for (const y of [40, H - 64]) {           // guarda de rombos
+    g.fillStyle = (x / 26) % 2 < 1 ? "#b8862e" : "#8a2a26"; g.beginPath(); g.moveTo(x + 12, y); g.lineTo(x + 24, y + 12); g.lineTo(x + 12, y + 24); g.lineTo(x, y + 12); g.fill();
+  }
+  for (let y = 66; y < H - 66; y += 26) for (const x of [40, W - 64]) {
+    g.fillStyle = (y / 26) % 2 < 1 ? "#b8862e" : "#8a2a26"; g.beginPath(); g.moveTo(x + 12, y); g.lineTo(x + 24, y + 12); g.lineTo(x + 12, y + 24); g.lineTo(x, y + 12); g.fill();
+  }
+  g.fillStyle = "#d8c49a"; g.fillRect(72, 72, W - 144, H - 144);
+  g.fillStyle = "#8a1e22"; g.fillRect(80, 80, W - 160, H - 160);                    // campo rojo
+  for (let i = 0; i < 70; i++) {                                                    // motivos chicos
+    const x = 100 + r() * (W - 200), y = 100 + r() * (H - 200);
+    g.fillStyle = ["#1e2a44", "#d8c49a", "#b8862e", "#5a1418"][i % 4];
+    g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 7, y); g.lineTo(x, y + 9); g.lineTo(x - 7, y); g.fill();
+  }
+  const cx = W / 2, cy = H / 2;                                                     // medallón
+  for (const [rx, ry, c] of [[230, 150, "#d8c49a"], [214, 136, "#1e2a44"], [170, 104, "#b8862e"], [150, 88, "#8a1e22"], [70, 44, "#1e2a44"], [36, 22, "#d8c49a"]] as const) {
+    g.fillStyle = c; g.beginPath(); g.moveTo(cx - rx, cy); g.lineTo(cx, cy - ry); g.lineTo(cx + rx, cy); g.lineTo(cx, cy + ry); g.closePath(); g.fill();
+  }
+  for (const [qx, qy] of [[80, 80], [W - 80, 80], [80, H - 80], [W - 80, H - 80]]) {   // esquinas
+    g.fillStyle = "#1e2a44"; g.beginPath(); g.moveTo(qx, qy); g.lineTo(qx + (qx < cx ? 120 : -120), qy); g.lineTo(qx, qy + (qy < cy ? 80 : -80)); g.fill();
+  }
+  g.globalAlpha = 0.08;                                                             // desgaste y pelo
+  for (let i = 0; i < 4000; i++) { g.fillStyle = r() < 0.5 ? "#000" : "#fff"; g.fillRect(r() * W, r() * H, 2, 2); }
+  g.globalAlpha = 1;
+});
 const fence = (b: Batch, m: ReturnType<typeof M>, x: number, z0: number, z1: number) => {
   for (let z = z0; z > z1; z -= 2.2) b.add(boxGeo(V(x - 0.07, 0, z - 0.07), V(x + 0.07, 1.1, z + 0.07)), m.wood);
   for (const y of [0.45, 0.9]) b.add(boxGeo(V(x - 0.04, y, z1), V(x + 0.04, y + 0.1, z0)), m.woodL);
@@ -359,7 +389,8 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   }
   { // room: alfombra, estante con libros, cuadro, lámpara, sillas
     const [ox, oz] = ORIGIN.room;
-    b.add(boxGeo(V(ox - 2.2, 0.01, oz - 3.2), V(ox + 2.2, 0.03, oz - 0.6)), lam("rug", () => ({ map: stripes("rugT", "#8a3a3a", "#a85a3a").map ?? undefined, color: "#ffffff" })));
+    if (REAL.on) b.add(boxGeo(V(ox - 2.2, 0.01, oz - 3.2), V(ox + 2.2, 0.025, oz - 0.6)), lam("rugPersian", () => ({ map: persianRug(), color: "#ffffff" })));   // 12/12: alfombra persa
+    else b.add(boxGeo(V(ox - 2.2, 0.01, oz - 3.2), V(ox + 2.2, 0.03, oz - 0.6)), lam("rug", () => ({ map: stripes("rugT", "#8a3a3a", "#a85a3a").map ?? undefined, color: "#ffffff" })));
     // la cámara medium ve ~3,5 m de la pared del fondo: los muebles van cerca de la ventana para que se vean
     b.add(boxGeo(V(ox - 6, 0, oz - 5.99), V(ox + 6, 1.05, oz - 5.9)), m.wood);                       // zócalo de madera
     b.add(boxGeo(V(ox - 6, 1.05, oz - 5.99), V(ox + 6, 1.13, oz - 5.86)), m.woodL);                 // moldura
@@ -371,7 +402,8 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
     b.add(boxGeo(V(ox - 1.0, 0, oz - 5.86), V(ox + 1.0, 0.85, oz - 5.35), 1), m.woodL);           // aparador bajo la ventana
     b.add(boxGeo(V(ox - 0.95, 0.85, oz - 5.86), V(ox + 0.95, 0.9, oz - 5.3)), m.wood);
     b.add(new THREE.CylinderGeometry(0.12, 0.09, 0.32, 10).translate(ox - 0.55, 1.06, oz - 5.6), lam("vase", () => ({ color: "#3a6ab0" })));
-    b.add(new THREE.SphereGeometry(0.24, 10, 8).translate(ox - 0.55, 1.36, oz - 5.6), m.leaf[0]);
+    if (REAL.on) realBush(b, ox - 0.55, 1.12, oz - 5.6, 0.5, 31);   // 12/12: planta de hojas de verdad en la maceta
+    else b.add(new THREE.SphereGeometry(0.24, 10, 8).translate(ox - 0.55, 1.36, oz - 5.6), m.leaf[0]);
     b.add(new THREE.CylinderGeometry(0.13, 0.13, 0.05, 12).translate(ox + 0.5, 0.93, oz - 5.6), lam("candleBase", () => ({ color: "#e0b040" })));
     b.add(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 8).translate(ox + 0.5, 1.1, oz - 5.6), lam("candle", () => ({ color: "#fff6e0" })));
     b.add(new THREE.SphereGeometry(0.03, 8, 6).scale(1, 2, 1).translate(ox + 0.5, 1.3, oz - 5.6), glow(lam("candleFlame", () => ({ color: "#ffd070", emissive: "#ffa030" }))));   // 07/12
