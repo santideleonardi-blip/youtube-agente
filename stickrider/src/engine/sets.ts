@@ -12,6 +12,7 @@ import { realBale } from "./farm";
 import { realBarrel as woodBarrel, realCrate } from "./barrel";
 import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
+import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner } from "./castle";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
 export const ROOM_LIGHTS: [number, number, number, number][] = [[4.4, 1.7, -4.6, 1], [0.5, 1.35, -5.45, 0.25]];
@@ -609,6 +610,7 @@ const buildWestern = (b: Batch, m: ReturnType<typeof M>, r: () => number, gb: Ba
 
 // ---------- castle (StickRider 01/12): patio de un castillo, para historias de reyes, reinas y nobles ----------
 const banner = (b: Batch, x: number, y: number, z: number, yaw: number, k: number) => {
+  if (REAL.on) { clothBanner(b, x, y, z, yaw, k); return; }   // 13/12: tela con pliegues y cola en V
   const cols = [["#b8282e", "#f2c23a"], ["#2a4aa8", "#f2c23a"], ["#2a7a4a", "#f4eedf"]][k % 3];
   const mat = lam(`bannerM${k % 3}`, () => ({ map: ctex(`bannerT${k % 3}`, 128, 320, (g) => {
     g.fillStyle = cols[0]; g.fillRect(0, 0, 128, 320);
@@ -664,18 +666,28 @@ const buildCastle = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   b.add(boxGeo(V(kx - 9, 0, kz - 7), V(kx + 9, 20, kz + 7), 3), wall);
   for (let u = -8.5; u < 8.5; u += 2) b.add(boxGeo(V(kx + u, 20, kz + 6), V(kx + u + 1, 21.2, kz + 7)), wall);
   castleTower(b, wall, roofBlue, kx - 9, kz + 6, 2.6, 24); castleTower(b, wall, roofBlue, kx + 9, kz + 6, 2.6, 24);
+  if (REAL.on) {   // 13/12: portón con arco de piedra y puerta de tablas con herrajes; ventanas góticas emplomadas
+    castleGate(b, kx, oz - 30.8);
+    for (const x of [-5.5, 5.5]) for (const y of [10.6, 14.8]) castleWindow(b, kx + x, y, kz + 7);
+  } else {
   b.add(boxGeo(V(kx - 2.4, 0, oz - 30.7), V(kx + 2.4, 5.2, oz - 30.6)), dark);                                     // portón
   b.add(new THREE.CylinderGeometry(2.4, 2.4, 0.1, 20, 1, false, -Math.PI / 2, Math.PI).rotateX(Math.PI / 2).translate(kx, 5.2, oz - 30.65), dark);
   b.add(boxGeo(V(kx - 2.6, 0, oz - 30.55), V(kx + 2.6, 0.25, oz - 30.5)), m.wood);
   for (const x of [-5.5, 5.5]) for (const y of [11, 15]) b.add(boxGeo(V(kx + x - 0.6, y, kz + 7.01), V(kx + x + 0.6, y + 2, kz + 7.05)), dark);
+  }
   // trono sobre una tarima, alfombra roja hasta el centro del patio
   const gold = lam("gold", () => ({ color: "#f2c23a" }));
   for (let k = 0; k < 3; k++) b.add(boxGeo(V(ox - 3.2 + k * 0.5, 0, oz - 27 + k * 0.4), V(ox + 3.2 - k * 0.5, 0.3 + k * 0.3, oz - 23.6 - k * 0.4)), wall);
+  if (REAL.on) {   // 13/12: trono tallado y alfombra de terciopelo que sube la escalinata
+    castleThrone(b, ox, 0.9, oz - 25.4, lam("throneVelvet", () => ({ color: "#8e1c26" })));
+    royalCarpet(b, ox, oz + 8, [[oz - 23.6, 0.3], [oz - 24.0, 0.6], [oz - 24.4, 0.9]], oz - 24.75);
+  } else {
   b.add(boxGeo(V(ox - 0.8, 0.9, oz - 26.2), V(ox + 0.8, 1.5, oz - 24.8)), m.red);
   b.add(boxGeo(V(ox - 0.8, 1.5, oz - 26.4), V(ox + 0.8, 4.0, oz - 26.1)), m.red);
   for (const s of [-1, 1]) b.add(boxGeo(V(ox + s * 0.9 - 0.12, 0.9, oz - 26.4), V(ox + s * 0.9 + 0.12, 2.3, oz - 24.8)), gold);
   b.add(new THREE.SphereGeometry(0.32, 12, 10).translate(ox, 4.15, oz - 26.25), gold);
   b.add(quad(V(ox - 1.1, 0.02, oz + 8), V(ox + 1.1, 0.02, oz + 8), V(ox + 1.1, 0.02, oz - 23.6), V(ox - 1.1, 0.02, oz - 23.6), 1, 6), lam("carpet", () => ({ color: "#a8202a" })));
+  }
   // estandartes y antorchas en las murallas
   for (const [x, k] of [[-16, 0], [-4, 1], [4, 1], [16, 0]] as const) banner(b, ox + x, 8.6, oz - 30.5, 0, k);
   for (let z = -24; z < 30; z += 10) for (const s of [-1, 1]) {

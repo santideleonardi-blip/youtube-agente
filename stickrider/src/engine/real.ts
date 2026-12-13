@@ -73,7 +73,7 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
   const role = ROLE.find(([rx]) => rx.test(key))?.[1];
   const m = new THREE.MeshStandardMaterial({
     color: p.color ?? "#ffffff", map: p.map ?? null, side: p.side, transparent: p.transparent, opacity: p.opacity,
-    alphaTest: p.alphaTest, emissive: p.emissive ?? "#000000", roughness: 0.88, metalness: 0,
+    alphaTest: p.alphaTest, emissive: p.emissive ?? "#000000", emissiveMap: p.emissiveMap ?? null, roughness: 0.88, metalness: 0,
   });
   if (role && role.r === "water") {
     // agua: color profundo, brillo del cielo y olitas (mapa de normales)
@@ -98,6 +98,8 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     if (role.tint) { m.color.set(role.tint); lumDetail(m, null, MEAN[role.r] ?? 0.3, role.c ?? 0.9); }
   } else if (/^carPaint/.test(key)) {
     m.roughness = 0.22; m.metalness = 0.35;         // 06/12: pintura de auto brillante (refleja el cielo)
+  } else if (/^goldMetal$/.test(key)) {
+    m.roughness = 0.32; m.metalness = 1;            // 13/12: oro del castillo (trono, remates)
   } else if (/^chrome$/.test(key)) {
     m.roughness = 0.12; m.metalness = 1;
   } else if (/^tyre$|^carGrille$/.test(key)) {
