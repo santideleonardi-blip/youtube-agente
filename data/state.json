@@ -1441,7 +1441,7 @@
       "views": 1,
       "likes": 0,
       "comment_id": "UgwuxZ0iymWgI_l4mdN4AaABAg",
-      "avg_view_pct": 0.0,
+      "avg_view_pct": 2.9,
       "subs_gained": 0,
       "minutes_watched": 0
     },
@@ -2242,7 +2242,7 @@
       "comment_id": "UgwCxF-ztXO-BVcWmHt4AaABAg",
       "views": 36,
       "likes": 2,
-      "avg_view_pct": 29.1,
+      "avg_view_pct": 32.5,
       "subs_gained": 0,
       "minutes_watched": 5,
       "retention_end": 0.083,
@@ -2556,7 +2556,10 @@
       "first_comment": "Could you survive even 24 hours drinking pure lemon juice without quitting? 🍋",
       "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg",
       "views": 7,
-      "likes": 0
+      "likes": 0,
+      "avg_view_pct": 98.1,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261211_113305",
@@ -2645,7 +2648,8 @@
       "uploaded_at": "2026-12-12T11:55:49.019185+00:00",
       "publish_at": "2026-12-12T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Could you survive 30 straight days eating only instant ramen? Yes or no? 👇"
+      "first_comment": "Could you survive 30 straight days eating only instant ramen? Yes or no? 👇",
+      "comment_id": "Ugzrnqr7U_LIK-aZdKx4AaABAg"
     }
   ],
   "feedback": [
@@ -2874,34 +2878,34 @@
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Prioridad crítica en video largo (20% del mix): Producir y publicar inmediatamente un video horizontal de 6-8 minutos titulado 'What Would Happen If You Had 5 Extreme Animal Powers?', combinando y profundizando los éxitos de Mantis Shrimp, Chimp Muscles y Flea Jump para empezar a acumular las 8.000 horas de monetización que hoy están en 0.1.",
-      "Eliminar temáticas de física abstracta o catástrofes planetarias (como fricción o freno de la Tierra, que quedaron estancadas en 1 vista) y duplicar la apuesta en 'Biomecánica Animal aplicada al cuerpo humano' y 'Límites Biológicos' (como Ghost Peppers con 48.7% de retención).",
-      "Variar agresivamente la estructura inicial para evitar el flag de contenido repetitivo: prohibir arrancar diciendo el título 'What would happen if...'. Iniciar in-media-res con Max sufriendo las consecuencias físicas (ej. retroceso sónico, huesos rotos en rayos X) o con advertencias médicas directas.",
-      "Profundizar el valor científico y la personalidad de Max: incluir datos técnicos reales en pantalla (temperatura de cavitación, fuerzas G, colapso celular) con comentarios y reacciones humorísticas de Max para garantizar que el contenido sea clasificado como educativo, original y humano frente a las revisiones de monetización."
+      "Duplicar la apuesta en la serie de 'Biomecánica Animal aplicada al cuerpo humano': Los datos son contundentes, ya que Mantis Shrimp (1.251 views, +5 subs), Chimp Muscles (1.134 views, +5 subs) y Flea Jump representan más del 85% de la tracción histórica. Priorizar conceptos biológicos viscerales como 'What Would Happen If You Had Electric Eel Voltage?' o 'What Would Happen If You Had Peregrine Falcon Eyesight?'.",
+      "Publicar de inmediato el primer video largo (8-10 min) para salir de 0.1 horas: La ruta de monetización por horas está paralizada. Aprovechar el éxito probado y lanzar una compilación profunda y narrativa: 'What Would Happen If You Had 5 Extreme Animal Powers?', profundizando en anatomía real, consecuencias médicas y el colapso biológico del cuerpo humano.",
+      "Prohibir aperturas repetitivas y 'lectura de título': Para proteger la monetización contra el flag de 'contenido repetitivo/automatizado', eliminar el inicio que repite la pregunta 'What would happen if...'. Arrancar in-media-res con un efecto sonoro impactante, una radiografía médica o Max gritando por una consecuencia física directa antes de introducir el dato científico.",
+      "Pausar física abstracta y catástrofes planetarias: Videos como 'Earth Stopped For 5 Seconds' o 'Friction Disappeared' murieron en 1 vista. Descartar la física teórica y enfocar el 100% de los guiones en biología del cuerpo, ingestión extrema y modificaciones fisiológicas tangibles."
     ],
     "cadence_changed_at": "2026-12-12T04:07:43.426780+00:00",
-    "cadence_reason": "baja a 1/día: las vistas por video cayeron fuerte (13 vs 40); conviene menos volumen y más calidad",
+    "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
     "long_share_reason": "canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 3843,
-      "total_views": 3865,
-      "video_count": 37,
+      "shorts_views_90d": 3853,
+      "total_views": 3882,
+      "video_count": 38,
       "long_minutes_28d": 4.0,
-      "shorts_views_28d": 3843
+      "shorts_views_28d": 3850
     },
     "pace": {
-      "views_day": 148.5,
+      "views_day": 148.7,
       "subs_day": 0.58,
       "long_hours_day": 0.0,
-      "shorts_views_day": 137,
+      "shorts_views_day": 138,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.001
     },
-    "last_run": "2026-12-12T04:07:43.426780+00:00",
-    "experiment": "A/B Hook Test en Shorts: Publicar 3 videos de poderes animales arrancando 'In-Media-Res' (primeros 2 segundos con sonido de impacto + Max sufriendo el retroceso y texto de shock en pantalla) versus el inicio tradicional de pregunta. Se considerará un éxito si la retención promedio supera el 50% (frente al 36-37% actual) y el porcentaje de 'Viewed vs Swiped Away' supera el 75%.",
-    "summary_es": "El canal viene sumando buenas vistas y suscriptores cuando hablamos de superpoderes animales en humanos, pero las horas de videos largos están prácticamente en cero. Esta semana vamos a meter el primer video largo recopilando los poderes más vistos con Max como protagonista para empezar a sumar horas reales de reproducción. Además, en los Shorts vamos a cambiar el gancho de los primeros tres segundos para que no parezcan repetitivos y enganchen a la gente de entrada."
+    "last_run": "2026-12-13T02:49:14.997335+00:00",
+    "experiment": "Test de Gancho In-Media-Res vs. Pregunta Intrigante: En los próximos 4 Shorts sobre superpoderes corporales, 2 arrancarán con el impacto físico directo en pantalla y la reacción de Max ('Your arm just accelerated past Mach 1—and your elbow completely shattered!'), y 2 arrancarán con pregunta de desafío ('Is it actually possible for human muscles to hit like a sledgehammer?'). Se medirá mediante 'Viewed vs. Swiped Away' y Average Percentage Viewed (meta: superar 45% APV y 65% de viewed).",
+    "summary_es": "El canal está encontrando su público firme gracias a los videos donde le damos habilidades de animales al cuerpo humano, mientras que los temas de física espacial quedaron clavados en una vista. En los próximos días vamos a meterle con todo a esa fórmula ganadora y estrenar el primer video largo de 8 minutos para empezar a sumar horas de reproducción en serio. Además, vamos a cambiar el arranque de los videos dándole más personalidad a Max para que YouTube no nos marque como contenido genérico o repetitivo."
   },
   "growth_history": [
     {
@@ -3144,6 +3148,15 @@
       "watch_hours_365d": 0.1,
       "shorts_views_90d": 3843,
       "views_day": 148.5,
+      "daily_target": 1,
+      "long_share": 0.2
+    },
+    {
+      "date": "2026-12-13",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 3853,
+      "views_day": 148.7,
       "daily_target": 1,
       "long_share": 0.2
     }
