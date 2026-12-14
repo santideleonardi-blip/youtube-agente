@@ -12,6 +12,7 @@ import { realBale } from "./farm";
 import { realBarrel as woodBarrel, realCrate } from "./barrel";
 import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
+import { realShip } from "./ship";
 import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner } from "./castle";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
@@ -382,11 +383,17 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   }
   { // sea: barriles y cajones en cubierta, un barco lejano
     const [ox, oz] = ORIGIN.sea;
-    barrels(b, m, ox - 3.1, oz + 5.5);
-    b.add(boxGeo(V(ox + 2.4, 1.2, oz + 6.5), V(ox + 3.4, 2.1, oz + 7.5), 1), m.planks);
-    b.add(boxGeo(V(ox + 60, -2, oz - 160), V(ox + 76, 2, oz - 154)), m.hull);
-    b.add(boxGeo(V(ox + 67.8, 2, oz - 157.2), V(ox + 68.2, 14, oz - 156.8)), m.wood);
-    b.add(boxGeo(V(ox + 64, 5, oz - 157.1), V(ox + 72, 12, oz - 157)), m.sail);
+    if (REAL.on) {   // 14/12: barriles y cajón sobre la cubierta (antes quedaban metidos adentro del casco) y el barco de lejos de verdad
+      const up = new THREE.Matrix4().makeTranslation(0, 1.2, 0);
+      barrels({ add: (g: THREE.BufferGeometry, mt: THREE.Material, mm?: THREE.Matrix4) => b.add(g, mt, mm ? up.clone().multiply(mm) : up) } as unknown as Batch, m, ox - 3.0, oz + 5.0);
+      realShip(b, new THREE.Matrix4().compose(V(ox + 68, 0, oz - 157), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), -1.25), V(1, 1, 1)), true);
+    } else {
+      barrels(b, m, ox - 3.1, oz + 5.5);
+      b.add(boxGeo(V(ox + 2.4, 1.2, oz + 6.5), V(ox + 3.4, 2.1, oz + 7.5), 1), m.planks);
+      b.add(boxGeo(V(ox + 60, -2, oz - 160), V(ox + 76, 2, oz - 154)), m.hull);
+      b.add(boxGeo(V(ox + 67.8, 2, oz - 157.2), V(ox + 68.2, 14, oz - 156.8)), m.wood);
+      b.add(boxGeo(V(ox + 64, 5, oz - 157.1), V(ox + 72, 12, oz - 157)), m.sail);
+    }
   }
   { // room: alfombra, estante con libros, cuadro, lámpara, sillas
     const [ox, oz] = ORIGIN.room;
@@ -784,12 +791,17 @@ export const buildSets = (root: THREE.Object3D) => {
     const [ox, oz] = ORIGIN.sea;
     ground(b, ox - 500, ox + 500, oz - 500, oz + 500, m.water, 6, -1.2);
     // deck (x -4..4, z -9..9) with rails, mast and sail
-    b.add(boxGeo(V(ox - 4, -3, oz - 9), V(ox + 4, 1.2, oz + 9), 2), m.hull);
-    b.add(new THREE.ConeGeometry(4, 6, 4, 1).rotateX(-Math.PI / 2).rotateZ(Math.PI / 4).scale(1, 0.55, 1).translate(ox, -0.3, oz - 12), m.hull);
-    for (const sx of [-1, 1]) b.add(boxGeo(V(ox + sx * 4 - 0.12, 1.2, oz - 9), V(ox + sx * 4 + 0.12, 2.1, oz + 9)), m.woodL);
-    b.add(new THREE.CylinderGeometry(0.22, 0.28, 16, 10).translate(ox, 9.2, oz - 3), m.wood);
-    b.add(boxGeo(V(ox - 3.5, 5, oz - 3.25), V(ox + 3.5, 13, oz - 3.15)), m.sail);
-    b.add(boxGeo(V(ox - 3.8, 13, oz - 3.35), V(ox + 3.8, 13.25, oz - 3.05)), m.wood);
+    if (REAL.on) {   // 14/12: barco de verdad (ship.ts): casco con proa curva, borda, cubierta de tablas, velas de lona hinchadas, jarcia
+      b.add(boxGeo(V(ox - 3.9, -3, oz - 9), V(ox + 3.9, 1.2, oz + 9), 2), m.hull);   // relleno del casco (debajo de la cubierta)
+      realShip(b, new THREE.Matrix4().makeTranslation(ox, 0, oz));
+    } else {
+      b.add(boxGeo(V(ox - 4, -3, oz - 9), V(ox + 4, 1.2, oz + 9), 2), m.hull);
+      b.add(new THREE.ConeGeometry(4, 6, 4, 1).rotateX(-Math.PI / 2).rotateZ(Math.PI / 4).scale(1, 0.55, 1).translate(ox, -0.3, oz - 12), m.hull);
+      for (const sx of [-1, 1]) b.add(boxGeo(V(ox + sx * 4 - 0.12, 1.2, oz - 9), V(ox + sx * 4 + 0.12, 2.1, oz + 9)), m.woodL);
+      b.add(new THREE.CylinderGeometry(0.22, 0.28, 16, 10).translate(ox, 9.2, oz - 3), m.wood);
+      b.add(boxGeo(V(ox - 3.5, 5, oz - 3.25), V(ox + 3.5, 13, oz - 3.15)), m.sail);
+      b.add(boxGeo(V(ox - 3.8, 13, oz - 3.35), V(ox + 3.8, 13.25, oz - 3.05)), m.wood);
+    }
     mountain(b, m, ox - 200, oz - 420, 120, 90); mountain(b, m, ox + 150, oz - 450, 100, 70);
   }
   // ---------- desert: dunes, pyramids, a few rocks ----------

@@ -19,6 +19,7 @@ const ROLE: [RegExp, Role][] = [
   [/^dirt$/, { r: "dirt", k: 1.2 }],
   [/^planksHD$|^hull$/, { r: "planks", k: 1 }],
   [/^floorPlanks$/, { r: "floor", k: 2.2 }],
+  [/^deckPlanks$/, { r: "floor", k: 1, tint: "#a48a6c", c: 1.1 }],   // 14/12: cubierta del barco (ship.ts), tablas grises gastadas
   [/^stoneHDw$|^castleStone$|^stone/, { r: "castle", k: 1 }],
   [/^roof/, { r: "roof", k: 1 }],
   [/^sandHD$/, { r: "sand", k: 1.4, tint: "#e6c890", c: 1.5 }],
@@ -104,6 +105,8 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     m.roughness = 0.12; m.metalness = 1;
   } else if (/^tyre$|^carGrille$/.test(key)) {
     m.roughness = 0.85;
+  } else if (/^rope|^sailCloth$/.test(key)) {
+    m.roughness = 0.95;                             // 14/12: cabos y lona de las velas (ship.ts): mate, con su dibujo
   } else if (/glass/i.test(key)) {
     m.roughness = 0.08; m.metalness = 0.4;          // vidrio: refleja el cielo
   } else if (/lamp|emiss|fire|candle/i.test(key)) {
