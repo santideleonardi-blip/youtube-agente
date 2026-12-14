@@ -25,7 +25,7 @@
    "seconds": 45.9,
    "youtube_id": "trH_paJJxzc",
    "publish_at": "2026-11-26T00:00:00Z",
-   "views": 1189,
+   "views": 1190,
    "likes": 24,
    "comments": 0,
    "avg_view_pct": 49.8,
@@ -120,7 +120,7 @@
    "views": 1029,
    "likes": 25,
    "comments": 2,
-   "avg_view_pct": 47.7,
+   "avg_view_pct": 46.8,
    "avg_view_s": 19.0
   },
   {
@@ -137,8 +137,8 @@
    "views": 1072,
    "likes": 23,
    "comments": 2,
-   "avg_view_pct": 39.4,
-   "avg_view_s": 18.0
+   "avg_view_pct": 36.7,
+   "avg_view_s": 16.0
   },
   {
    "date": "2026-12-03",
@@ -168,7 +168,7 @@
    "youtube_id": "vWirBdGjQ9U",
    "publish_at": "2026-12-05T00:00:00Z",
    "facebook_id": "2245328376402532",
-   "views": 1075,
+   "views": 1077,
    "likes": 29,
    "comments": 0,
    "avg_view_pct": 39.8,
@@ -247,7 +247,7 @@
    "first_comment": "¿Caerías en una estafa así de brillante? 👇",
    "youtube_id": "ZqmKa3RzASw",
    "publish_at": "2026-12-09T00:00:00Z",
-   "views": 1014,
+   "views": 1015,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
@@ -267,12 +267,12 @@
    "first_comment": "¿Habrías perdonado a la abuelita por semejante corte? 👇",
    "youtube_id": "St9dLVYabVI",
    "publish_at": "2026-12-10T00:00:00Z",
-   "views": 1556,
+   "views": 1575,
    "likes": 26,
    "comments": 1,
    "comment_id": "UgwjBQg26MnY1k_RJXN4AaABAg",
-   "avg_view_pct": 49.1,
-   "avg_view_s": 21.0
+   "avg_view_pct": 46.1,
+   "avg_view_s": 19.0
   },
   {
    "date": "2026-12-10",
@@ -287,10 +287,12 @@
    "first_comment": "¿Robarías comida si ves soldados cuidándola? Cuéntame abajo 👇",
    "youtube_id": "wl6Ew6Gr_So",
    "publish_at": "2026-12-11T00:00:00Z",
-   "views": 1021,
+   "views": 1023,
    "likes": 27,
    "comments": 1,
-   "comment_id": "UgzoAbVp06NkyonBelF4AaABAg"
+   "comment_id": "UgzoAbVp06NkyonBelF4AaABAg",
+   "avg_view_pct": 53.8,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-12-11",
@@ -305,8 +307,8 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1119,
-   "likes": 17,
+   "views": 1121,
+   "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg"
   },
@@ -323,9 +325,9 @@
    "first_comment": "¿Tú te hubieras hecho el valiente frente a piratas armados? 👇",
    "youtube_id": "j9oX-usDA_E",
    "publish_at": "2026-12-13T00:00:00Z",
-   "views": 100,
-   "likes": 2,
-   "comments": 0,
+   "views": 956,
+   "likes": 26,
+   "comments": 1,
    "comment_id": "UgxVl-UHDSo2gqNYfx54AaABAg"
   },
   {
@@ -340,7 +342,25 @@
    "question": "¿Habrías defendido al cadáver si el papa te obligaba?",
    "first_comment": "¿Qué habrías dicho tú si te tocaba ser el abogado del cadáver? 💀🏛️",
    "youtube_id": "f4bFQk7y8XU",
-   "publish_at": "2026-12-14T00:00:00Z"
+   "publish_at": "2026-12-14T00:00:00Z",
+   "views": 273,
+   "likes": 6,
+   "comments": 0,
+   "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg"
+  },
+  {
+   "date": "2026-12-14",
+   "story_key": "patinador-bradbury-oro-olimpico-2002",
+   "title": "El atleta que ganó el oro olímpico yendo de último",
+   "hook": "Un patinador ganó el oro olímpico simplemente yendo de último.",
+   "mood": "playful",
+   "seconds": 42.5,
+   "era": "today",
+   "series": "locuras",
+   "question": "¿Crees que fue suerte pura o una brillante estrategia?",
+   "first_comment": "¿Estrategia maestra o el mayor golpe de suerte de la historia? Los leo 👇",
+   "youtube_id": "-Mf3q2rS3dU",
+   "publish_at": "2026-12-15T00:00:00Z"
   }
  ],
  "playlists": {
