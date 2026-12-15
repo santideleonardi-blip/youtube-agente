@@ -1,7 +1,7 @@
 // StickRider generic world: sky, sun, every set (sets.ts), props and the cast, posed per frame from the spec.
 // Lighting, cards, ink and lens are the look engine of the MIT "claude-animated-shorts" (Mr omi), reused as is.
 import * as THREE from "three";
-import { REAL, REAL_LIGHT, realSkies, SKY_HORIZON, MTN_FILL } from "./real";
+import { REAL, REAL_LIGHT, realSkies, SKY_HORIZON, MTN_FILL, WATER_T } from "./real";
 import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, fxPuddle, fxExclaim, fxQuestion, fxSweat, fxAnger, Outfit, FrontOpts, SideOpts, Expr, INK } from "./toon";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
@@ -268,6 +268,7 @@ export class World {
   /** pose the world for shot s at frame f (absolute). Returns the camera look point (for the lens focus). */
   update(s: ShotSpec, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const fs = f - s.a, t = f / this.spec.fps, L = LIGHTS[s.light], K = LOOK[s.light];
+    WATER_T.value = t;   // 15/12: las olas del mar se mueven con el video
     const [ox, oz] = ORIGIN[s.set], W = (p: V3) => V(p[0] + ox, p[1], p[2] + oz);
     // ---- camera ----
     const c = camAt(s, fs);
@@ -307,7 +308,7 @@ export class World {
       this.moon.scale.setScalar(70); this.moon.lookAt(cam.position);
     }
     {
-      const kind = s.set === "snow" ? "snow" : (s.set === "desert" || s.set === "western") ? "sand" : (s.light === "golden" && s.set !== "room" && s.set !== "city") ? "dust" : night && s.set !== "room" && s.set !== "city" ? "firefly" : "";
+      const kind = s.set === "snow" ? "snow" : (s.set === "desert" || s.set === "western") ? "sand" : (s.light === "golden" && s.set !== "room" && s.set !== "city") ? "dust" : night && s.set !== "room" && s.set !== "city" && s.set !== "sea" ? "firefly" : "";
       this.parts.visible = !!kind;
       if (kind) {
         const arr = (this.parts.geometry.getAttribute("position") as THREE.BufferAttribute).array as Float32Array;

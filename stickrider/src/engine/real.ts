@@ -34,6 +34,7 @@ const ROLE: [RegExp, Role][] = [
   [/^desertRock$/, { r: "rock", tri: 2.5, tint: "#a87a5c", c: 0.7 }],
   [/^desertRockSand$/, { r: "rock", tri: 2.5, tint: "#cdb48e", c: 0.8 }],                          // 12/12: piedras del set desierto (Egipto)                              // 12/12: piedras sueltas
   [/pyramid|sandstone/i, { r: "castle", tri: 3, tint: "#e8c890" }],
+  [/^seaReal$/, { r: "sea" }],   // 15/12: mar abierto (set sea): olas, espuma contra el casco, color profundo
   [/^waterFlat$|^water/, { r: "water", k: 1 }],
   [/^woodDark$/, { r: "wood", k: 1, tint: "#a07050" }],
   [/^woodLight$/, { r: "wood", k: 1, tint: "#e0b890" }],
@@ -76,7 +77,9 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     color: p.color ?? "#ffffff", map: p.map ?? null, side: p.side, transparent: p.transparent, opacity: p.opacity,
     alphaTest: p.alphaTest, emissive: p.emissive ?? "#000000", emissiveMap: p.emissiveMap ?? null, roughness: 0.88, metalness: 0,
   });
-  if (role && role.r === "water") {
+  if (role && role.r === "sea") {
+    seaWater(m);
+  } else if (role && role.r === "water") {
     // agua: color profundo, brillo del cielo y olitas (mapa de normales)
     const n = load("water_nor.jpg", false); n.repeat.set(6, 6);
     m.map = null; m.color.set("#1f6f96"); m.roughness = 0.12; m.metalness = 0.05;
@@ -128,6 +131,80 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
   }
   return m;
 };
+
+/** 15/12: reloj del agua (segundos del video; world.ts lo pone en cada cuadro) y dónde está el barco del set sea */
+export const WATER_T = { value: 0 };
+export const SEA_SHIP = { value: new THREE.Vector2(0, 1400) };
+/** 15/12: mar de verdad. Antes era la foto de olitas repetida sobre un celeste claro casi espejo: desde la cubierta
+ *  se veía una lámina lisa y lavada. Ahora: 6 trenes de olas que se mueven con la velocidad del mar de verdad
+ *  (w = raiz(g k)), de 14 m a 1 m, que se apagan de lejos (sin titileo), + la foto de olitas a dos escalas que
+ *  corren; color azul profundo con verde-agua en las caras de las olas y en las crestas; espuma blanca en algunas
+ *  crestas, y espuma rota contra el casco del barco (ola de proa y estela). Todo en el shader: no cuesta geometría. */
+function seaWater(m: THREE.MeshStandardMaterial) {
+  const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
+  const nor = load("water_nor.jpg", false);
+  m.map = null; m.color.set("#ffffff"); m.roughness = 0.2; m.metalness = 0; m.envMapIntensity = 0.85;
+  const W: [number, number, number][] = [[26, -0.1, 0.03], [14, 0.2, 0.034], [8.5, -0.35, 0.036], [5.2, 0.7, 0.04], [3.1, -0.9, 0.042], [1.8, 0.35, 0.045], [1.05, -0.15, 0.05]];   // largo (m), dirección (rad, 0 = hacia -z), pendiente
+  const waves = W.map(([L, a, st], i) => {
+    const k = (2 * Math.PI) / L, w = Math.sqrt(9.8 * k), dx = Math.sin(a), dz = -Math.cos(a);
+    return `{ vec2 d = vec2(${dx.toFixed(4)}, ${dz.toFixed(4)}); float ph = dot(d, q) * ${k.toFixed(4)} - uWT * ${w.toFixed(4)} + ${(i * 1.7).toFixed(2)};
+      float fade = 1.0 - smoothstep(${(L * 0.08).toFixed(3)}, ${(L * 0.3).toFixed(3)}, fw);
+      float amp = ${st.toFixed(3)} * fade; hh += amp * sin(ph) / ${k.toFixed(4)}; gr += amp * cos(ph) * d; }`;
+  }).join("\n");
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uWT = WATER_T; sh.uniforms.uShip = SEA_SHIP; sh.uniforms.uNor = { value: nor };
+    sh.vertexShader = "varying vec3 vSeaP;\n" + sh.vertexShader.replace("#include <project_vertex>",
+      "#include <project_vertex>\n vSeaP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = `uniform float uWT; uniform vec2 uShip; uniform sampler2D uNor; varying vec3 vSeaP;
+      float swH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float swN(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(swH(i), swH(i + vec2(1.0, 0.0)), u.x), mix(swH(i + vec2(0.0, 1.0)), swH(i + vec2(1.0, 1.0)), u.x), u.y); }
+      // distancia (m) al casco en la línea de flotación (y = -1.2): popa recta en z = +9, costados a 3,63 m (el casco se
+      // angosta hacia abajo), proa en punta hasta z = -14.5
+      float swHull(vec2 p) { p.x = abs(p.x);
+        if (p.y >= -9.0) { vec2 d = vec2(p.x - 3.63, p.y - 9.0); return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
+        float e = length(vec2(p.x / 3.63, (p.y + 9.0) / 5.5)); return (e - 1.0) * mix(3.63, 5.5, clamp((-p.y - 9.0) / 5.5, 0.0, 1.0)); }
+      ` + sh.fragmentShader
+      .replace("#include <map_fragment>", `
+       vec2 q = vSeaP.xz; float fw = length(fwidth(q));
+       float hh = 0.0; vec2 gr = vec2(0.0);
+       ${waves}
+       // olitas finas: la foto de normales a dos escalas, corriendo en direcciones distintas
+       vec3 n1 = texture2D(uNor, q / 6.0 + vec2(uWT * 0.021, -uWT * 0.034)).xyz * 2.0 - 1.0;
+       vec3 n2 = texture2D(uNor, q / 2.3 + vec2(-uWT * 0.043, -uWT * 0.017)).xyz * 2.0 - 1.0;
+       float fine = 1.0 - smoothstep(0.08, 0.6, fw);
+       vec2 gfine = (n1.xy * 0.18 + n2.xy * 0.12) * fine;
+       vec3 seaN = normalize(vec3(-gr.x - gfine.x, 1.0, -gr.y + gfine.y));
+       // color: azul profundo; verde-agua en las caras que suben y en las crestas (la luz atraviesa la ola)
+       float crest = smoothstep(0.02, 0.16, hh);
+       vec3 col = mix(${lin("#0b2f45")}, ${lin("#12485a")}, smoothstep(-0.1, 0.12, hh));
+       col = mix(col, ${lin("#1f6f72")}, crest * 0.55);
+       // espuma: algunas crestas rompen (manchas que van y vienen) + espuma contra el casco y estela detrás
+       float fn = swN(q * 0.55 + vec2(0.0, uWT * 0.3)) * 0.6 + swN(q * 1.9 - vec2(uWT * 0.2, 0.0)) * 0.4;
+       float foam = smoothstep(0.7, 0.8, fn) * smoothstep(0.12, 0.24, hh) * 0.6 * (1.0 - smoothstep(1.0, 3.0, fw));
+       vec2 sp = q - uShip; float dh = swHull(sp);
+       float lace = swN(q * 2.4 + vec2(uWT * 0.4, uWT * 0.9)) * 0.55 + swN(q * 6.0 - vec2(0.0, uWT * 1.3)) * 0.45;
+       float bow = 1.0 + 1.2 * smoothstep(-6.0, -14.0, sp.y);                       // la proa empuja más agua
+       float ew = 0.55 * bow, near = 1.0 - clamp(dh / ew, 0.0, 1.0);
+       float edge = smoothstep(0.0, 0.12, dh + 0.12) * (smoothstep(0.85, 1.0, near) + smoothstep(0.5, 0.7, lace * 0.8 + near * 0.45) * near);
+       float wakeW = 3.6 + max(sp.y - 9.0, 0.0) * 0.32;
+       float wake = step(9.0, sp.y) * (1.0 - smoothstep(wakeW * 0.6, wakeW, abs(sp.x))) * (1.0 - smoothstep(12.0, 70.0, sp.y - 9.0)) * smoothstep(0.45, 0.75, lace);
+       foam = max(foam, max(edge, wake * 0.85));
+       vec3 dark = mix(col, col * 0.85, (1.0 - smoothstep(0.0, 3.0, dh)) * 0.6);   // sombra del casco en el agua
+       diffuseColor.rgb = mix(dark, ${lin("#e9eef0")}, clamp(foam, 0.0, 1.0));`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+       roughnessFactor = mix(mix(0.07, 0.22, smoothstep(0.5, 6.0, fw)), 0.85, clamp(foam, 0.0, 1.0));`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+       normal = normalize((viewMatrix * vec4(normalize(mix(seaN, vec3(0.0, 1.0, 0.0), clamp(foam, 0.0, 1.0) * 0.6)), 0.0)).xyz);`)
+      .replace("#include <aomap_fragment>", `#include <aomap_fragment>
+       // el cielo que refleja el mar sale azulado y más oscuro (el cielo HDRI del horizonte es casi blanco y el mar quedaba gris plata)
+       reflectedLight.indirectSpecular *= mix(vec3(0.42, 0.6, 0.78), vec3(1.0), clamp(foam, 0.0, 1.0));`)
+      .replace("#include <fog_fragment>", `#ifdef USE_FOG
+         gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, smoothstep(fogNear, fogFar, vFogDepth) * 0.55);   // el mar no se lava de cerca
+       #endif`);
+  };
+  m.customProgramCacheKey = () => "sea_v4";
+}
 
 /** luminancia media (lineal) de cada foto: para usarla como "relieve de color" centrado en 1 sobre otro color */
 const MEAN: Record<string, number> = { plaster: 0.384, brick: 0.11, wood: 0.017, castle: 0.235, cobble: 0.241, sand: 0.251, grass: 0.05, snow: 0.387, dirt: 0.092, rock: 0.2 };

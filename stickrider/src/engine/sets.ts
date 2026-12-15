@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { Batch, lam, house, boxGeo, quad, V } from "./build";
 import { cobbleHD, grassHD, planksHD, stoneHD, roofHD, rep, ctex, rng } from "./paint";
 import type { SetName, PropSpec } from "./spec";
-import { REAL } from "./real";
+import { REAL, SEA_SHIP } from "./real";
 import { realTree, realPine, realGrass, realBush, realScrub } from "./veg";
 import { realSaguaro, realBarrel, desertRock } from "./desert";
 import { realBale } from "./farm";
@@ -789,7 +789,9 @@ export const buildSets = (root: THREE.Object3D) => {
   // ---------- sea: open water, a wooden ship deck at the origin (deck top y = 1.2), coast far away ----------
   {
     const [ox, oz] = ORIGIN.sea;
-    ground(b, ox - 500, ox + 500, oz - 500, oz + 500, m.water, 6, -1.2);
+    // 15/12: con el look real, mar de verdad (real.ts seaWater: olas que se mueven, espuma contra el casco)
+    if (REAL.on) SEA_SHIP.value.set(ox, oz);
+    ground(b, ox - 500, ox + 500, oz - 500, oz + 500, REAL.on ? lam("seaReal", () => ({ color: "#1f6f96" })) : m.water, 6, -1.2);
     // deck (x -4..4, z -9..9) with rails, mast and sail
     if (REAL.on) {   // 14/12: barco de verdad (ship.ts): casco con proa curva, borda, cubierta de tablas, velas de lona hinchadas, jarcia
       b.add(boxGeo(V(ox - 3.9, -3, oz - 9), V(ox + 3.9, 1.2, oz + 9), 2), m.hull);   // relleno del casco (debajo de la cubierta)
