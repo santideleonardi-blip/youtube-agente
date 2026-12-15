@@ -39,13 +39,13 @@ export type CrowdSpec = {
   grow?: [number, number];              // members appear one by one between these shot frames
   looks?: Look[]; seed?: number; y0?: number;
 };
-export type PropName = "stage" | "drum" | "wagon" | "table" | "statue" | "shoes" | "barrel" | "crate" | "chest" | "car" | "tent" | "rock";
-export type PropSpec = { kind: PropName; x: number; z: number; yaw?: number; s?: number };
+export type PropName = "stage" | "drum" | "wagon" | "table" | "statue" | "shoes" | "barrel" | "crate" | "chest" | "car" | "tent" | "rock" | "cannon" | "coins";
+export type PropSpec = { kind: PropName; x: number; z: number; y?: number; yaw?: number; s?: number };
 export type FxSpec = { kind: "burst" | "stars" | "puff" | "splash" | "puddle" | "exclaim" | "question" | "sweat" | "anger";
   x: number; y: number; z: number; at: number; size?: number;
   dur?: number;      // 07/12: cuadros que dura (por defecto 14)
   until?: number };  // 07/12: el charco queda en el piso hasta este cuadro
-export type CamKey = { f: number; pos: V3; look: V3; fov?: number; dur?: number; cInf?: number };
+export type CamKey = { f: number; pos: V3; look: V3; fov?: number; dur?: number; cInf?: number; roll?: number };   // roll: grados (15/12: el barco se escora)
 export type ShotSpec = {
   a: number; b: number; set: SetName; light: Light;
   cam: CamKey[];                        // f relative to the shot start; one key = automatic slow push-in
@@ -71,17 +71,20 @@ const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] +
 const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 3;
 export const camAt = (s: ShotSpec, f: number) => {
   const ks = s.cam;
-  let pos: V3 = ks[0].pos, look: V3 = ks[0].look, fov = ks[0].fov ?? 36, since = f - ks[0].f, cInf = ks[0].cInf ?? s.dof?.cInf ?? 0;
+  let pos: V3 = ks[0].pos, look: V3 = ks[0].look, fov = ks[0].fov ?? 36, since = f - ks[0].f, cInf = ks[0].cInf ?? s.dof?.cInf ?? 0, roll = ks[0].roll ?? 0;
   for (let i = 1; i < ks.length && f >= ks[i].f; i++) {
     const k = ks[i], u = easeOut((f - k.f) / (k.dur ?? 14));
     pos = lerp3(pos, k.pos, u); look = lerp3(look, k.look, u); fov = fov + ((k.fov ?? fov) - fov) * u;
     cInf = cInf + ((k.cInf ?? cInf) - cInf) * u;
+    roll = roll + ((k.roll ?? 0) - roll) * u;
     since = f - k.f;
   }
   const creep = Math.min(0.25, 0.015 * (since / 30));
   pos = lerp3(pos, look, creep);
   const w = 0.025 * Math.sin(f / 23 + s.a);
-  return { pos: [pos[0] + w, pos[1] + 0.6 * w, pos[2]] as V3, look, fov, cInf };
+  // 15/12: con escora el barco además se mece (la cámara va pegada a la cubierta: el mundo se inclina y vuelve)
+  const sway = roll ? roll * 0.18 * Math.sin(f / 11 + s.a) : 0;
+  return { pos: [pos[0] + w, pos[1] + 0.6 * w, pos[2]] as V3, look, fov, cInf, roll: roll + sway };
 };
 
 export const shotAt = (spec: Spec, f: number) => spec.shots.find((s) => f >= s.a && f < s.b) ?? spec.shots[spec.shots.length - 1];

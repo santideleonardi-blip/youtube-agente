@@ -273,6 +273,7 @@ export class World {
     // ---- camera ----
     const c = camAt(s, fs);
     cam.position.copy(W(c.pos)); cam.up.set(0, 1, 0); cam.lookAt(W(c.look));
+    if (c.roll) cam.rotateZ((c.roll * Math.PI) / 180);   // 15/12: escora del barco
     cam.fov = c.fov; cam.near = 0.2; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
     const focus = W(c.look), dist = cam.position.distanceTo(focus);
@@ -378,7 +379,7 @@ export class World {
       for (const p of s.props ?? []) {
         const tpl = propObject(p);
         if (!tpl) continue;
-        const o = tpl.clone(); o.position.copy(W([p.x, 0, p.z])); o.rotation.y = p.yaw ?? 0; o.scale.setScalar(p.s ?? 1);
+        const o = tpl.clone(); o.position.copy(W([p.x, p.y ?? 0, p.z]));   // 15/12: y = cubierta del barco o.rotation.y = p.yaw ?? 0; o.scale.setScalar(p.s ?? 1);
         o.traverse((m) => { const mm = m as THREE.Mesh; if (mm.isMesh) { mm.castShadow = true; mm.receiveShadow = true; } });
         this.props.add(o);
       }

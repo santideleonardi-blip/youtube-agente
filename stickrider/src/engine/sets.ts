@@ -14,6 +14,7 @@ import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
 import { realShip } from "./ship";
 import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner } from "./castle";
+import { treasureChest, cannon, moneyBags, realTable } from "./props";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
 export const ROOM_LIGHTS: [number, number, number, number][] = [[4.4, 1.7, -4.6, 1], [0.5, 1.35, -5.45, 0.25]];
@@ -888,7 +889,19 @@ export const propObject = (p: PropSpec): THREE.Object3D | null => {
   let o = propCache.get(key);
   if (!o) {
     const b = new Batch(), m = M(), g = new THREE.Group();
-    if (p.kind === "stage") {
+    // 15/12: con el look real, los objetos que nombra el relato son de verdad (props.ts, barrel.ts, desert.ts)
+    const real = REAL.on && ["chest", "barrel", "crate", "rock", "table", "cannon", "coins"].includes(p.kind);
+    if (real) {
+      if (p.kind === "chest") treasureChest(b);
+      else if (p.kind === "barrel") { woodBarrel(b, 0, 0, 0.92, 0.36, 3); woodBarrel(b, 0.62, -0.35, 0.92, 0.36, 5); }
+      else if (p.kind === "crate") { realCrate(b, -0.45, -0.45, 0.9, 0.9, 2); realCrate(b, 0.55, -0.3, 0.7, 0.7, 7); }
+      else if (p.kind === "rock") desertRock(b, 0, 0, 0.9, 13);
+      else if (p.kind === "table") realTable(b);
+      else if (p.kind === "cannon") cannon(b);
+      else if (p.kind === "coins") moneyBags(b);
+    } else if (p.kind === "cannon" || p.kind === "coins") {
+      return null;
+    } else if (p.kind === "stage") {
       b.add(boxGeo(V(-5, 0, -2.5), V(5, 1.1, 2.5), 2), m.planks);
       for (let k = 0; k < 3; k++) b.add(boxGeo(V(-1.2, 0, 2.5 + k * 0.4), V(1.2, 0.85 - k * 0.3, 2.9 + k * 0.4)), m.woodL);
       for (const x of [-4.8, 4.8]) b.add(boxGeo(V(x - 0.12, 1.1, -2.4), V(x + 0.12, 4.2, -2.16)), m.wood);
@@ -921,7 +934,7 @@ export const propObject = (p: PropSpec): THREE.Object3D | null => {
       b.add(new THREE.ConeGeometry(2.2, 2.8, 4).rotateY(Math.PI / 4).translate(0, 1.4, 0), lam("tentCloth", () => ({ color: "#d8c8a0" })));
     } else if (p.kind === "rock") {
       b.add(new THREE.DodecahedronGeometry(1).scale(1.2, 0.8, 1).translate(0, 0.5, 0), m.rock);
-    } else return null;
+    } else if (!real) return null;
     b.build(g);
     o = g; propCache.set(key, o);
   }

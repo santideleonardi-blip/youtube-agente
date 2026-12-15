@@ -1,0 +1,235 @@
+{
+ "story_key": "test-vasa",
+ "title": "El buque de guerra invencible que se hundió a los diez minutos",
+ "description": "",
+ "tags": [],
+ "mood": "jig",
+ "cast": [
+  {
+   "id": "rey",
+   "look": "king",
+   "v": 0,
+   "name": "Gustavo Adolfo"
+  },
+  {
+   "id": "capitan",
+   "look": "sailor",
+   "v": 1,
+   "name": "Hansson"
+  },
+  {
+   "id": "constructor",
+   "look": "worker",
+   "v": 2,
+   "name": ""
+  }
+ ],
+ "lines": [
+  {
+   "text": "Un barco de guerra invencible se hundió apenas diez minutos después de zarpar.",
+   "set": "sea",
+   "light": "day",
+   "shot": "wide",
+   "focus": "capitan",
+   "on_screen": [
+    {
+     "id": "capitan",
+     "act": "stand",
+     "expr": "shock",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "splash",
+   "caption": "1628"
+  },
+  {
+   "text": "En mil seiscientos veintiocho, el rey Gustavo Adolfo de Suecia quería el barco más poderoso del mundo.",
+   "set": "castle",
+   "light": "day",
+   "shot": "medium",
+   "focus": "rey",
+   "on_screen": [
+    {
+     "id": "rey",
+     "act": "point",
+     "expr": "stern",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Pidió dos pisos de cañones, algo increíble para la época.",
+   "set": "castle",
+   "light": "day",
+   "shot": "close",
+   "focus": "rey",
+   "on_screen": [
+    {
+     "id": "rey",
+     "act": "stand",
+     "expr": "grin",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "burst",
+   "caption": ""
+  },
+  {
+   "text": "El constructor estaba preocupado: el barco era demasiado alto y angosto.",
+   "set": "castle",
+   "light": "day",
+   "shot": "medium",
+   "focus": "constructor",
+   "on_screen": [
+    {
+     "id": "constructor",
+     "act": "think",
+     "expr": "nervous",
+     "enter": false
+    },
+    {
+     "id": "rey",
+     "act": "stand",
+     "expr": "stern",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Pero nadie se animó a contradecir al rey.",
+   "set": "castle",
+   "light": "day",
+   "shot": "medium",
+   "focus": "constructor",
+   "on_screen": [
+    {
+     "id": "constructor",
+     "act": "cower",
+     "expr": "nervous",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "El diez de agosto, miles de personas fueron al puerto a verlo zarpar.",
+   "set": "sea",
+   "light": "day",
+   "shot": "crowd",
+   "focus": "crowd",
+   "on_screen": [],
+   "crowd": {
+    "size": "many",
+    "act": "cheer",
+    "expr": "grin"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "El capitán Hansson gritó: ¡suelten las velas!",
+   "set": "sea",
+   "light": "day",
+   "shot": "medium",
+   "focus": "capitan",
+   "on_screen": [
+    {
+     "id": "capitan",
+     "act": "point",
+     "expr": "stern",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "exclaim",
+   "caption": ""
+  },
+  {
+   "text": "Una ráfaga de viento lo inclinó y el agua entró por las troneras de los cañones.",
+   "set": "sea",
+   "light": "day",
+   "shot": "medium",
+   "focus": "capitan",
+   "on_screen": [
+    {
+     "id": "capitan",
+     "act": "cower",
+     "expr": "shock",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "splash",
+   "caption": ""
+  },
+  {
+   "text": "En minutos, el orgullo de Suecia estaba en el fondo del mar.",
+   "set": "sea",
+   "light": "day",
+   "shot": "wide",
+   "focus": "capitan",
+   "on_screen": [
+    {
+     "id": "capitan",
+     "act": "fall",
+     "expr": "pained",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  }
+ ]
+}

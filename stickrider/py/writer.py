@@ -76,7 +76,7 @@ SERIES = {
     "desastres": ("Desastres absurdos", "#DesastresAbsurdos"),
 }
 SHOTS = ["wide", "medium", "close", "low", "crowd", "aerial"]
-PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock"]
+PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock", "cannon", "coins"]
 FX = ["none", "burst", "stars", "puff", "splash", "exclaim", "question", "sweat", "anger"]
 MOODS = ["jig", "playful", "mystery", "tense", "epic"]
 # 03/12: sonidos de cosas que pasan en la línea (además de los automáticos: caídas, pasos, efectos, multitud)
@@ -321,7 +321,10 @@ ACTS: {", ".join(ACTS)}   (play = playing a drum/instrument; fall = lying on the
   or in fright; run = runs OUT of the frame: fleeing, escaping, chasing; walk = takes a few steps)
 EXPRESSIONS: {", ".join(EXPRS)}
 PROPS (optional, max 2 per line): {", ".join(PROPS)}
-FX (optional cartoon effect on the focus character): {", ".join(FX)}
+  (chest = open treasure chest full of gold; coins = money bags and gold coins (money, fortune, bribes, wages);
+  cannon = old bronze cannon on a wooden carriage (wars, ships, forts); use them whenever the line talks about them)
+FX (optional cartoon effect on the focus character, ONLY the character who feels it, and that character must be
+  on_screen in that line; never on a narration line where nobody reacts): {", ".join(FX)}
   (burst = impact/shock behind the head; stars = dizzy over the head; puff = dust cloud at the feet (vanishing,
   failure); splash = water splashing on the ground, leaves a puddle (rain, river, falling into water, getting wet);
   exclaim = red "!" over the head (sudden discovery); question = "?" over the head (confusion, mystery);
@@ -586,22 +589,34 @@ _VERBS = [   # (verbo en la línea, acción del personaje en foco)
     (r"salud[oó]|saludaron", "wave"),
     (r"camin[oó]|caminaron|caminaba|march[oó]|marcharon|cruz[oó]|recorri[oó]", "walk"),
 ]
+# 15/12: el signo (!, ?, gotas, enojo) solo sale cuando una PERSONA siente eso en la línea (verbo de alguien), no por
+# palabras sueltas del narrador ("una historia increíble", "un misterio", "algo extraño") que antes llenaban de signos.
 _FEELINGS = [   # (palabras, expresión, efecto)
-    (r"grit[oó]|asust|horroriz|sorprend|no pod[ií]a(n)? creer|incre[ií]ble|qued[oó] helad|en shock", "shock", "exclaim"),
+    (r"grit[oó]|gritaron|se asust|se horroriz|no pod[ií]a(n)? creer|qued[oó] helad|quedaron helad|en shock", "shock", "exclaim"),
+    (r"asust|horroriz|sorprend|incre[ií]ble", "shock", ""),
     (r"se ri[oó]|se rieron|re[ií]an|burl|carcajad|risa", "laugh", ""),
     (r"llor|triste|lament|dolor|herid", "pained", ""),
-    (r"enoj|furi|furios|indign|rabia|se enfureci", "stern", "anger"),
-    (r"nervios|preocup|sudaba|desesper|apurad", "nervous", "sweat"),
-    (r"confundid|no sab[ií]a(n)? qu[eé]|misterio|nadie sab[ií]a|extrañ", "nervous", "question"),
+    (r"se enoj|se enfureci|estall[oó] de (furia|rabia)|furios[oa] grit", "stern", "anger"),
+    (r"enoj|furi|indign|rabia", "stern", ""),
+    (r"sudaba|sudaron|se desesper", "nervous", "sweat"),
+    (r"nervios|preocup|desesper|apurad", "nervous", ""),
+    (r"confundid|no sab[ií]a(n)? qu[eé] hacer|no entend[ií]a(n)?", "nervous", "question"),
+    (r"no sab[ií]a(n)? qu[eé]|misterio|nadie sab[ií]a|extrañ", "nervous", ""),
     (r"feliz|alegr|content|encantad|orgullos", "grin", ""),
     (r"aliviad|alivio", "relief", ""),
 ]
-_WATER = r"agua|charco|lluvia|llov|moj[oóa]|mojad|empap|inund|al r[ií]o|del r[ií]o|en el r[ií]o|al mar|una ola|chapuz|se hundi"
+# 15/12: la salpicadura es para alguien que se moja o cae al agua DELANTE de la cámara; "el barco se hundió", "la
+# lluvia" o "el mar" sueltos ya no ponen un charco a los pies del personaje.
+_WATER = (r"cay[oó] al (agua|r[ií]o|mar|lago|pozo)|cayeron al (agua|r[ií]o|mar|lago)|se tir[oó] al|se tiraron al|"
+          r"salt[oó] al (agua|r[ií]o|mar|lago)|se zambull|chapuz|empapad|lo empap|la empap|un balde de agua|lo moj|la moj")
 _CROWD = r"multitud|miles de|cientos de|todo el pueblo|toda la ciudad|el p[uú]blico|la gente|ej[eé]rcito|los vecinos|una muchedumbre"
 _PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carruajes?|diligencias?|vag[oó]n|vagones",
                "table": r"mesas?|escritorios?|banquete", "statue": r"estatuas?", "chest": r"cofres?|ba[uú]l(es)?|tesoros?",
                "car": r"autos?|coches?|autom[oó]vil(es)?", "tent": r"carpas?", "rock": r"rocas?|piedras?",
-               "crate": r"cajas?|cajones?|caj[oó]n", "stage": r"escenarios?|tarimas?"}
+               "crate": r"cajas?|cajones?|caj[oó]n", "stage": r"escenarios?|tarimas?",
+               # 15/12: cañones y dinero (aparecen en muchas historias: guerras, barcos, estafas, herencias)
+               "cannon": r"cañ[oó]n|cañones|artiller[ií]a",
+               "coins": r"monedas?|dinero|fortuna|riquezas?|florines|d[oó]lares|pesos de oro|lingotes?|su oro|el oro"}
 _MODERN = {"1900s", "today", "modern", "2000s"}
 
 
@@ -675,6 +690,12 @@ def sync_beats(cast, lines):
                         ln["crowd"]["expr"] = "nervous"
                     break
         # 4) agua → salpicadura y charco
+        if ln["fx"] == "splash" and not _has(_WATER, t):   # 15/12: splash del guionista sin nadie que se moje
+            acts = {o["act"] for o in ln["on_screen"]}
+            wave = ln["set"] == "sea" and _has(r"agua entr|ola|olas", t)   # en el barco, el agua que entra por la borda
+            if not wave and not (_has(r"agua|mar|r[ií]o|lago|ola|lluvia", t) and acts & {"fall", "run", "jump"}):
+                ln["fx"] = "none"
+                changes += 1
         if _has(_WATER, t) and ln["fx"] in ("none", "burst", "puff") and fx_left > 0:
             fx_left -= ln["fx"] == "none"
             ln["fx"] = "splash"

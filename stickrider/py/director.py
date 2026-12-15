@@ -20,10 +20,15 @@ HUMAN_HEAD = 1.5
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
 # 03/12 — cámara a la palabra ("punch"): cuando el narrador dice la palabra, la cámara va rápido a la cara o al objeto
 SCARED = {"shock", "nervous", "pained", "dazed"}
-PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carros?|carruajes?|vagon(es)?|vagón",
-              "table": r"mesas?|escritorios?", "statue": r"estatuas?", "chest": r"cofres?|baul(es)?|baúl|tesoros?",
-              "car": r"autos?|coches?|carros?|automóvil(es)?", "tent": r"carpas?|tiendas?", "rock": r"rocas?|piedras?",
-              "crate": r"cajas?|cajones?|cajón", "stage": r"escenarios?|tarimas?"}
+PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carros?|carruajes?|vagon(es)?",
+              "table": r"mesas?|escritorios?", "statue": r"estatuas?", "chest": r"cofres?|baul(es)?|tesoros?",
+              "car": r"autos?|coches?|carros?|automovil(es)?", "tent": r"carpas?|tiendas?", "rock": r"rocas?|piedras?",
+              "crate": r"cajas?|cajones?|cajon", "stage": r"escenarios?|tarimas?",
+              "cannon": r"canon|canones|artilleria", "coins": r"monedas?|dinero|fortuna|riquezas?|florines|oro|lingotes?"}
+FX_WORDS = {"splash": r"agua|ola|olas|mojo|mojado|empapado|lluvia|cayo|chapuzon|salto",
+            "exclaim": r"grito|gritaron|asusto|helado|creer|descubrio|vio", "anger": r"enojo|furioso|furiosa|rabia|enfurecio",
+            "sweat": r"nervioso|nerviosa|sudaba|desesperado|preocupado", "question": r"confundido|confundida|entendia|sabia",
+            "stars": r"golpe|golpeo|cayo|choco|mareado", "puff": r"desaparecio|esfumo|huyo|escapo|nada"}
 PUNCH_DUR = 9          # cuadros que tarda la cámara en llegar (rápido: es un golpe)
 MIN_BEFORE, MIN_AFTER = 10, 16   # no pegar el golpe al movimiento de comienzo de línea ni al de la siguiente
 
@@ -38,6 +43,8 @@ def _prop_cam(p, y0):
     x, z = p["x"], p["z"]
     if p.get("kind") == "car":   # 06/12: el auto es largo (4,7 m): verlo entero, de tres cuartos de frente, desde el centro de la calle
         return {"pos": [round(x + (-3.0 if x > 0 else 3.0), 3), round(y0 + 1.9, 3), round(z + 8.6, 3)], "look": [x, round(y0 + 0.75, 3), round(z + 0.2, 3)], "fov": 34, "cInf": 10}
+    if p.get("kind") in ("cannon", "table"):   # 15/12: objetos largos (2,2-2,3 m): de tres cuartos, enteros
+        return {"pos": [round(x + (-1.9 if x > 0 else 1.9), 3), round(y0 + 1.45, 3), round(z + 3.3, 3)], "look": [x, round(y0 + 0.6, 3), z], "fov": 36, "cInf": 10}
     return {"pos": [round(x + 0.35, 3), round(y0 + 1.25, 3), round(z + 2.5, 3)], "look": [x, round(y0 + 0.55, 3), z], "fov": 34, "cInf": 14}
 
 
@@ -106,24 +113,28 @@ FX_PLACE = {"splash": "ground", "puff": "feet", "stars": "above", "burst": "head
             "question": "above", "sweat": "side", "anger": "side"}
 
 
-def _fx(kind, focus, spec_of, cast, F, y0, at, end):
+def _fx(kind, focus, spec_of, cast, F, y0, at, end, st=""):
     sp_ = spec_of.get(focus)
     P = _where(sp_, at) if sp_ else None
-    if sp_ and not P:          # todavía no está o ya se fue: el efecto va con alguien que sí esté
-        for c_, s2 in spec_of.items():
-            P = _where(s2, at)
-            if P:
-                focus, sp_ = c_, s2
-                break
     if not P:
-        P = F
+        # 15/12: antes el efecto se le pegaba a cualquiera que estuviera en cuadro (o flotaba en el aire). Ahora solo
+        # va con quien lo vive; si no está, va con el único personaje en cuadro, y si hay varios o ninguno, no va.
+        here = [(c_, _where(s2, at)) for c_, s2 in spec_of.items() if _where(s2, at)]
+        if len(here) != 1:
+            return []
+        focus, P = here[0]
+        sp_ = spec_of[focus]
     look = cast[focus]["look"] if focus in cast else "townsman"
     hf = ANIMAL_HEAD.get(look, HUMAN_HEAD)
     y = y0 + (sp_.get("y0", 0) - y0 if sp_ and sp_.get("y0") else 0)
     place = FX_PLACE.get(kind, "head")
     x, z = P[0], P[1] + 0.3
     out = []
-    if place == "ground":
+    if place == "ground" and st == "sea":
+        # 15/12: en el barco no hay charco en la cubierta: la ola entra por la borda del lado más cercano
+        bx = x + (0.3 if x >= 0 else -0.3)   # a sus pies (en 9:16 el plano medio muestra ±0,7 m), del lado de la borda
+        out.append({"kind": "splash", "x": round(bx, 2), "y": y + 0.75, "z": z + 0.1, "at": at, "size": 0.6})
+    elif place == "ground":
         out.append({"kind": "splash", "x": x, "y": y + 0.55, "z": z + 0.15, "at": at, "size": 0.85})
         out.append({"kind": "puddle", "x": x, "y": y + 0.03, "z": P[1] + 0.1, "at": at + 3, "size": 1.0, "until": end + 1})
     elif place == "feet":
@@ -190,10 +201,36 @@ ESTABLISH = {
     "sea": {"keys": [((15.0, 6.5, -44.0), (0.0, 5.2, -3.0), 40, 0, 1),
                      ((11.0, 15.5, 1.5), (0.0, 3.0, -4.0), 44, 34, 34)],
             "land": 58, "land_dur": 34, "need": 100},
+    # 15/12: el resto de los lugares abiertos: vista alta del lugar entero (calle, plaza, pueblo, campo) que baja a
+    # la acción; el castillo, de frente con las torres; el desierto, mirando las pirámides. El cuarto no lleva.
+    "castle": {"keys": [((2.0, 3.5, 16.0), (0.0, 9.0, -20.0), 44, 0, 1)], "land": 36, "land_dur": 40, "need": 90},
+    "desert": {"keys": [((3.0, 7.0, 18.0), (0.0, 18.0, -200.0), 44, 0, 1)], "land": 36, "land_dur": 40, "need": 90},
+    **{st_: {"keys": [((3.0, 16.0, 18.0), (0.0, 3.0, -22.0), 44, 0, 1)], "land": 36, "land_dur": 40, "need": 90}
+       for st_ in ("street", "square", "city", "western", "road", "field", "shrine", "snow")},
 }
+
+HEEL = 13              # 15/12: grados de escora cuando el barco se inclina o se hunde
+HEEL_WORDS = r"se hundi|hundi[oó]|se hundía|inclin|escor|vuelc|volc[oó]|zozobr|naufrag|tormenta|tempestad|se dio vuelta|se ladea"
 
 RUN = 40               # 07/12: cuadros que tarda en salir corriendo de cuadro (7 m: ~5 m/s, la cámara lo sigue)
 STEP = 45              # 07/12: "walk" sin "enter": da unos pasos hacia adelante (o vuelve), no camina en el lugar
+
+
+def _cam_at(keys, f):
+    """15/12: dónde está la cámara en el cuadro f (lo mismo que camAt de spec.ts, sin el acercamiento lento)."""
+    def ease(u):
+        u = max(0.0, min(1.0, u))
+        return 1 - (1 - u) ** 3
+    k0 = keys[0]
+    pos, look, fov = list(k0["pos"]), list(k0["look"]), k0.get("fov", 36)
+    for k in keys[1:]:
+        if f < k["f"]:
+            break
+        u = ease((f - k["f"]) / (k.get("dur") or 14))
+        pos = [pos[i] + (k["pos"][i] - pos[i]) * u for i in range(3)]
+        look = [look[i] + (k["look"][i] - look[i]) * u for i in range(3)]
+        fov = fov + (k.get("fov", fov) - fov) * u
+    return {"pos": pos, "look": look, "fov": fov}
 
 
 def _where(a, f):
@@ -378,6 +415,7 @@ def build(script, timings, total_s):
         else:
             scenes.append({"set": ln["set"], "light": ln["light"], "lines": [i]})
     shots, captions, punches, sfx = [], [], set(), []
+    shown = set()   # 15/12: lugares que ya tuvieron su plano de presentación
     for si, sc in enumerate(scenes):
         a = 0 if si == 0 else starts[sc["lines"][0]]
         b = total if si == len(scenes) - 1 else starts[scenes[si + 1]["lines"][0]]
@@ -416,7 +454,7 @@ def build(script, timings, total_s):
             if st in LANE:
                 size = min(size, 40 if st != "room" else 12)
                 hx = LANE[st]
-                xr, zr = [-hx, hx], ([-7, 7] if st == "sea" else [-18, -2.2] if st != "room" else [-5, -1.6])
+                xr, zr = [-hx, hx], ([-7, -1.6] if st == "sea" else [-18, -2.2] if st != "room" else [-5, -1.6])
             else:
                 # densidad pareja: el área crece con la cantidad de gente
                 hw = {8: 5, 40: 8.5, 150: 15}.get(size, 10)
@@ -447,7 +485,7 @@ def build(script, timings, total_s):
                 k = len(props)
                 side = 1 if k % 2 == 0 else -1
                 px = side * min((n * 1.45) / 2 + 1.6, LANE.get(st, 9) - 0.8)
-                props.append({"kind": p, "x": round(px, 2), "z": -1.8, **({"s": 1} if True else {})})
+                props.append({"kind": p, "x": round(px, 2), "z": -1.8, "s": 1, **({"y": y0} if y0 else {})})   # 15/12: en el barco, sobre la cubierta
         # ---- cámara y efectos por línea ----
         keys, fx = [], []
         for j, i in enumerate(sc["lines"]):
@@ -516,8 +554,11 @@ def build(script, timings, total_s):
                 k["dur"] = 14
             # 15/12: plano de presentación. La primera vez que la historia llega a un lugar que se nombra (el barco),
             # la cámara arranca desde afuera mostrándolo entero y después baja a donde está la acción.
-            est = ESTABLISH.get(st) if j == 0 and (si == 0 or scenes[si - 1]["set"] != st) else None
+            est = ESTABLISH.get(st) if j == 0 and st not in shown else None   # solo la 1.ª vez que se muestra
+            if si == 0 and st not in ("sea", "castle", "desert"):
+                est = None   # el gancho arranca en el personaje; solo el barco, el castillo y las pirámides se muestran ahí
             if est and nxt_f - kf >= est["need"]:
+                shown.add(st)
                 for e in est["keys"]:
                     keys.append({"pos": e[0], "look": e[1], "fov": e[2], "cInf": 0, "f": kf + e[3], "dur": e[4], "_est": True})
                 k["f"], k["dur"] = kf + est["land"], est["land_dur"]
@@ -540,6 +581,13 @@ def build(script, timings, total_s):
                     punches.add((i, word))
             if ln["fx"] != "none":
                 fx_at = rel(i) + 6
+                # 15/12: el efecto sale con la palabra que lo provoca ("el agua entró", "gritó", "furioso"), no al
+                # comienzo de la línea
+                rxw = FX_WORDS.get(ln["fx"])
+                if rxw:
+                    hit = next((w_ for w_ in timings[i].get("words", []) if re.fullmatch(rxw, _norm(w_["w"]))), None)
+                    if hit:
+                        fx_at = max(fx_at, round(hit["a"] * FPS) - a)
                 sp_f = spec_of.get(focus)
                 runs = ln["fx"] == "splash" and sp_f and any(h0 > kf and h0 <= nxt_f + RUN for h0, _ in sp_f.get("hidden", []))
                 if runs:   # "corrió y se tiró al agua": la salpicadura es donde se tira, y ahí desaparece
@@ -547,8 +595,10 @@ def build(script, timings, total_s):
                     for h in sp_f["hidden"]:
                         if kf < h[0] <= nxt_f + RUN:
                             h[0] = fx_at + 2
-                fx += _fx(ln["fx"], focus, spec_of, cast, F, yF, fx_at, nxt_f)
-                sfx.append({"f": a + fx_at, "k": ln["fx"] if ln["fx"] in ("burst", "stars", "puff", "splash") else "pop"})
+                got = _fx(ln["fx"], focus, spec_of, cast, F, yF, fx_at, nxt_f, st)
+                for e_ in got:
+                    e_["_sfx"] = ln["fx"] if ln["fx"] in ("burst", "stars", "puff", "splash") else "pop"
+                fx += got
             # 07/12: el que sale corriendo: la cámara lo acompaña (paneo) y, cuando ya no está, va a lo que queda
             # (el charco donde se tiró, otro personaje o la multitud). Antes la cámara quedaba mirando el piso vacío.
             for o in ln["on_screen"]:
@@ -581,9 +631,43 @@ def build(script, timings, total_s):
                 end = starts[i + 1] if i + 1 < len(starts) else total
                 captions.append({"a": max(starts[i] + 3, 27), "b": end, "text": ln["caption"]})  # después de la portada del comienzo
         keys.sort(key=lambda k_: k_["f"])
+        # 15/12: "se hundió", "se inclinó", "la tormenta": en el barco, la cámara se escora con la cubierta mientras
+        # dura la línea (y vuelve a nivel en la siguiente). Antes la peor parte de la historia se veía igual que el resto.
+        if st == "sea":
+            for j, i in enumerate(sc["lines"]):
+                if not re.search(HEEL_WORDS, lines[i]["text"].lower()):
+                    continue
+                f0_ = 0 if j == 0 else rel(i)
+                f1_ = (starts[i + 1] if i + 1 < len(starts) else total) - a
+                r_ = HEEL if i % 2 == 0 else -HEEL
+                ins = [k_ for k_ in keys if f0_ <= k_["f"] < f1_ and not k_.get("_est")]   # desde afuera no se escora la cámara
+                est_here = any(k_.get("_est") and f0_ <= k_["f"] < f1_ for k_ in keys)
+                if not est_here and (not ins or ins[0]["f"] > f0_ + 2):
+                    ins.insert(0, {**_cam_at(keys, f0_), "f": f0_, "dur": 20})
+                    keys.append(ins[0])
+                for k_ in ins:
+                    k_["roll"] = r_
+                if f1_ < (b - a) and not any(k_["f"] == f1_ for k_ in keys):   # la línea siguiente ya trae su toma (a nivel)
+                    keys.append({**_cam_at(keys, f1_), "f": f1_, "dur": 24, "roll": 0})
+            keys.sort(key=lambda k_: k_["f"])
         fixed = _no_empty_frames(keys, spec_of, cast, props, crowd, y0, st, fx)
         if fixed:
             print(f"[director] escena {si + 1}: {fixed} encuadre(s) vacío(s) corregido(s)")
+        # 15/12: un efecto solo queda si la cámara lo ve mientras pasa (si no, era un ruido sin imagen o un signo
+        # pegado fuera de cuadro). El sonido del efecto va solo si el efecto quedó.
+        kept = []
+        for e_ in fx:
+            t0_, t1_ = e_["at"], e_.get("until", e_["at"] + e_.get("dur", 14))
+            pt = (e_["x"], e_["y"], e_["z"])
+            vis = sum(1 for tq in range(t0_, t1_ + 1, 3) if _sees(_cam_at(keys, tq), [pt]))
+            snd = e_.pop("_sfx", None)
+            if vis * 3 >= min(12, t1_ - t0_):
+                kept.append(e_)
+                if snd and e_["kind"] != "puddle":
+                    sfx.append({"f": a + e_["at"], "k": snd})
+        if len(kept) < len(fx):
+            print(f"[director] escena {si + 1}: {len(fx) - len(kept)} efecto(s) fuera de cuadro, sacado(s)")
+        fx = [e_ for e_ in kept if e_["kind"] != "puddle" or any(o["kind"] == "splash" and abs(o["at"] + 3 - e_["at"]) <= 1 for o in kept)]
         shot = {"a": a, "b": b, "set": st, "light": sc["light"], "cam": keys, "actors": actors, "crowd": crowd, "props": props, "fx": fx}
         if any(a_["look"] == "musician" and (a_["act"] == "play" or any(x[1] == "play" for x in a_["actAt"])) for a_ in actors):
             shot["notes"] = True
