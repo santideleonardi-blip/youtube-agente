@@ -1795,9 +1795,9 @@
         }
       ],
       "analyzed": true,
-      "avg_view_pct": 48.7,
+      "avg_view_pct": 49.2,
       "subs_gained": 1,
-      "minutes_watched": 44
+      "minutes_watched": 45
     },
     {
       "job_id": "20261204_110131",
@@ -2359,9 +2359,9 @@
       "views": 31,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
-      "avg_view_pct": 28.3,
+      "avg_view_pct": 24.6,
       "subs_gained": 0,
-      "minutes_watched": 1
+      "minutes_watched": 2
     },
     {
       "job_id": "20261209_003908",
@@ -2557,9 +2557,9 @@
       "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg",
       "views": 9,
       "likes": 0,
-      "avg_view_pct": 106.0,
+      "avg_view_pct": 59.9,
       "subs_gained": 0,
-      "minutes_watched": 1
+      "minutes_watched": 2
     },
     {
       "job_id": "20261211_113305",
@@ -2606,9 +2606,9 @@
       "comment_id": "UgxAuvAggbOVd0FHNBt4AaABAg",
       "views": 22,
       "likes": 1,
-      "avg_view_pct": 26.2,
+      "avg_view_pct": 23.8,
       "subs_gained": 0,
-      "minutes_watched": 0
+      "minutes_watched": 1
     },
     {
       "job_id": "20261212_115123",
@@ -2654,7 +2654,10 @@
       "first_comment": "Could you survive 30 straight days eating only instant ramen? Yes or no? 👇",
       "comment_id": "Ugzrnqr7U_LIK-aZdKx4AaABAg",
       "views": 8,
-      "likes": 0
+      "likes": 0,
+      "avg_view_pct": 40.3,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261214_022727",
@@ -2697,7 +2700,8 @@
       "uploaded_at": "2026-12-14T02:35:36.756755+00:00",
       "publish_at": "2026-12-14T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Would you stand for 30 days straight for $1,000,000? Yes or no? 👇"
+      "first_comment": "Would you stand for 30 days straight for $1,000,000? Yes or no? 👇",
+      "comment_id": "UgyvJUnIxMstDM3bSX94AaABAg"
     }
   ],
   "feedback": [
@@ -2925,10 +2929,10 @@
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Explotar a fondo la franquicia 'Superpoderes Animales en Humanos': Los datos prueban que Mantis Shrimp (1.251 views, +5 subs) y Chimp Muscles (1.134 views, +5 subs) son el motor del canal. Desarrollar de inmediato temas con impacto visceral como 'What Would Happen If You Had Pistol Shrimp Claws?', 'What Would Happen If You Had Electric Eel Shock?' o 'What Would Happen If You Had Rhino Beetle Strength?'.",
-      "Lanzar el primer video largo (8-10 minutos) para destrabar las horas de visualización: Con 0.1 horas acumuladas y un plan de 20% videos largos, es urgente publicar una entrega completa como 'What Would Happen If You Had 5 Extreme Animal Superpowers?'. Estructurarlo con experimentos simulados de Max, gráficos médicos explicativos y consecuencias anatómicas reales para evitar banderas de contenido repetitivo.",
-      "Prohibir el gancho de lectura de título y romper el patrón robótico: Para blindar la monetización contra 'inauthentic content' y elevar la retención del actual ~36% al +50%, los Shorts deben arrancar en el segundo 0 con el colapso físico o un efecto sonoro seco (ej. fractura ósea, shock eléctrico, Max cayendo al suelo) antes de explicar la ciencia.",
-      "Eliminar definitivamente la física teórica y catástrofes abstractas: Videos como 'Earth Stopped' o 'Friction Disappeared' murieron en 1 vista. Enfocarse exclusivamente en dilemas biológicos, corporales y de ingestión extrema con los que la audiencia empaliza al instante."
+      "Explotar al máximo el nicho de 'superpoderes de animales en el cuerpo humano' tras el éxito rotundo de mantis shrimp y chimp muscles. Producir urgentemente variaciones como 'What Would Happen If You Had Pistol Shrimp Claws?' y 'What Would Happen If You Had Electric Eel Shock?'.",
+      "Modificar la estructura de los ganchos en los Shorts para prohibir leer el título: arrancar el segundo 0 con el impacto visual directo o un sonido seco (ej. hueso rompiéndose o explosión) para elevar la retención por encima del 50%.",
+      "Atacar el cuello de botella de las horas de reproducción lanzando el primer video largo (8-10 minutos) con un formato compilatorio y dinámico: 'What Would Happen If You Combined 5 Extreme Animal Superpowers?'.",
+      "Vetar por completo conceptos abstractos de física global (como 'Earth stopped' o 'Friction disappeared') ya que demostraron un fracaso rotundo con 1 sola vista, enfocándose solo en la biología visceral y los retos corporales extremos."
     ],
     "cadence_changed_at": "2026-12-12T04:07:43.426780+00:00",
     "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
@@ -2936,23 +2940,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 3869,
-      "total_views": 3909,
-      "video_count": 38,
+      "shorts_views_90d": 3894,
+      "total_views": 3921,
+      "video_count": 39,
       "long_minutes_28d": 4.0,
-      "shorts_views_28d": 3866
+      "shorts_views_28d": 3438
     },
     "pace": {
-      "views_day": 149.3,
-      "subs_day": 0.58,
+      "views_day": 132.7,
+      "subs_day": 0.5,
       "long_hours_day": 0.0,
-      "shorts_views_day": 138,
+      "shorts_views_day": 123,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.001
     },
-    "last_run": "2026-12-14T02:27:27.717069+00:00",
-    "experiment": "Probar dos tipos de aperturas en los próximos 4 Shorts de biomecánica animal: dos videos iniciarán con una radiografía/consecuencia médica explícita en el segundo 0 ('Your bones would instantly shatter'), y los otros dos con una demostración de fuerza desmedida de Max. Ganará la estructura que logre un Average Percentage Viewed superior al 45% y más de 500 visualizaciones en 48 horas.",
-    "summary_es": "El canal viene sumando casi todos sus suscriptores gracias a los Shorts de poderes animales aplicados al cuerpo humano, mientras que la física abstracta no tuvo nada de tracción. Esta semana vamos a profundizar fuerte en esa temática biológica con ganchos mucho más viscerales y a publicar el primer video largo para empezar a sumar horas de reproducción reales."
+    "last_run": "2026-12-15T08:34:05.764708+00:00",
+    "experiment": "Probar un gancho de inmersión inmediata en el segundo 0 (sin leer el título, directo al caos anatómico con efecto de sonido fuerte) en los próximos 7 Shorts consecutivos, y medir si la retención promedio supera el 45% (actualmente ronda el 36%).",
+    "summary_es": "Venimos con buen ritmo en los Shorts gracias a los temas de animales, pero las horas de reproducción en videos largos siguen en cero y necesitamos evitar que YouTube nos marque como contenido repetitivo. Esta semana vamos a duplicar los superpoderes biológicos con ganchos directos al caos y lanzaremos nuestro primer video largo estructurado para destrabar la monetización."
   },
   "growth_history": [
     {
@@ -3213,6 +3217,15 @@
       "watch_hours_365d": 0.1,
       "shorts_views_90d": 3869,
       "views_day": 149.3,
+      "daily_target": 1,
+      "long_share": 0.2
+    },
+    {
+      "date": "2026-12-15",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 3894,
+      "views_day": 132.7,
       "daily_target": 1,
       "long_share": 0.2
     }
