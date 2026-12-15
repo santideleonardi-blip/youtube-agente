@@ -103,7 +103,7 @@
    "views": 1046,
    "likes": 36,
    "comments": 0,
-   "avg_view_pct": 53.7,
+   "avg_view_pct": 52.8,
    "avg_view_s": 23.0
   },
   {
@@ -171,7 +171,7 @@
    "views": 1077,
    "likes": 29,
    "comments": 0,
-   "avg_view_pct": 39.8,
+   "avg_view_pct": 39.5,
    "avg_view_s": 17.0
   },
   {
@@ -247,12 +247,12 @@
    "first_comment": "¿Caerías en una estafa así de brillante? 👇",
    "youtube_id": "ZqmKa3RzASw",
    "publish_at": "2026-12-09T00:00:00Z",
-   "views": 1015,
+   "views": 1017,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
-   "avg_view_pct": 32.5,
-   "avg_view_s": 16.0
+   "avg_view_pct": 29.1,
+   "avg_view_s": 14.0
   },
   {
    "date": "2026-12-09",
@@ -271,7 +271,7 @@
    "likes": 26,
    "comments": 1,
    "comment_id": "UgwjBQg26MnY1k_RJXN4AaABAg",
-   "avg_view_pct": 46.1,
+   "avg_view_pct": 46.3,
    "avg_view_s": 19.0
   },
   {
@@ -287,12 +287,12 @@
    "first_comment": "¿Robarías comida si ves soldados cuidándola? Cuéntame abajo 👇",
    "youtube_id": "wl6Ew6Gr_So",
    "publish_at": "2026-12-11T00:00:00Z",
-   "views": 1023,
+   "views": 1024,
    "likes": 27,
    "comments": 1,
    "comment_id": "UgzoAbVp06NkyonBelF4AaABAg",
-   "avg_view_pct": 53.8,
-   "avg_view_s": 24.0
+   "avg_view_pct": 56.8,
+   "avg_view_s": 26.0
   },
   {
    "date": "2026-12-11",
@@ -307,10 +307,12 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1121,
+   "views": 1127,
    "likes": 18,
    "comments": 1,
-   "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg"
+   "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
+   "avg_view_pct": 47.9,
+   "avg_view_s": 25.0
   },
   {
    "date": "2026-12-12",
@@ -325,8 +327,8 @@
    "first_comment": "¿Tú te hubieras hecho el valiente frente a piratas armados? 👇",
    "youtube_id": "j9oX-usDA_E",
    "publish_at": "2026-12-13T00:00:00Z",
-   "views": 956,
-   "likes": 26,
+   "views": 1107,
+   "likes": 25,
    "comments": 1,
    "comment_id": "UgxVl-UHDSo2gqNYfx54AaABAg"
   },
@@ -343,9 +345,9 @@
    "first_comment": "¿Qué habrías dicho tú si te tocaba ser el abogado del cadáver? 💀🏛️",
    "youtube_id": "f4bFQk7y8XU",
    "publish_at": "2026-12-14T00:00:00Z",
-   "views": 273,
-   "likes": 6,
-   "comments": 0,
+   "views": 899,
+   "likes": 39,
+   "comments": 1,
    "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg"
   },
   {
@@ -360,7 +362,25 @@
    "question": "¿Crees que fue suerte pura o una brillante estrategia?",
    "first_comment": "¿Estrategia maestra o el mayor golpe de suerte de la historia? Los leo 👇",
    "youtube_id": "-Mf3q2rS3dU",
-   "publish_at": "2026-12-15T00:00:00Z"
+   "publish_at": "2026-12-15T00:00:00Z",
+   "views": 953,
+   "likes": 16,
+   "comments": 0,
+   "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg"
+  },
+  {
+   "date": "2026-12-15",
+   "story_key": "hundimiento-barco-vasa-1628",
+   "title": "El buque de guerra invencible que se hundió a los diez minutos",
+   "hook": "Un barco de guerra invencible se hundió apenas diez minutos después de zarpar.",
+   "mood": "jig",
+   "seconds": 46.3,
+   "era": "early-modern",
+   "series": "desastres",
+   "question": "¿Crees que la culpa fue del rey o del capitán por callar?",
+   "first_comment": "¿De quién fue la culpa: del rey caprichoso o del capitán por callar? 👇",
+   "youtube_id": "6JBwV5nxbgQ",
+   "publish_at": "2026-12-16T00:00:00Z"
   }
  ],
  "playlists": {
