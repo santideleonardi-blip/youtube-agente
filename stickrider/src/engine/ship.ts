@@ -113,7 +113,9 @@ const squareSail = (b: B, yTop: number, h: number, wT: number, wB: number, z0: n
 };
 
 /** media manga del casco a la altura de z (proa curva de z = -9 a z = -14.5) */
-const halfW = (z: number) => (z >= -9 ? 4 : 4 * Math.sqrt(Math.max(0, 1 - Math.pow((-9 - z) / 5.5, 2))));
+// 15/12: proa en punta (parábola: sale tangente al costado y termina en ángulo). Antes era media elipse y, vista
+// desde afuera en el plano de presentación, la proa parecía una bañera redonda.
+const halfW = (z: number) => (z >= -9 ? 4 : 4 * Math.max(0, 1 - Math.pow((-9 - z) / 5.5, 1.7)));
 const BOW: number[] = []; for (let k = 0; k <= 12; k++) BOW.push(-9 - 5.5 * Math.pow(k / 12, 0.8));
 
 /** el barco entero, con la cubierta en y = 1.2 y el palo en z = -3, en coordenadas locales (b ya movido) */

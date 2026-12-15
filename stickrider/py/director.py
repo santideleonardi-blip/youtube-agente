@@ -168,7 +168,7 @@ def _no_empty_frames(keys, spec_of, cast, props, crowd, y0, st, fx=()):
             for u in (0.15, 0.5, 0.85):
                 for w in (0.2, 0.8):
                     pts.append((cr["x"][0] + (cr["x"][1] - cr["x"][0]) * u, cr.get("y0", y0) + 1.2, cr["z"][0] + (cr["z"][1] - cr["z"][0]) * w))
-        if k.pop("_follow", False) or not pts or _sees(k, pts):
+        if k.pop("_follow", False) or k.pop("_est", False) or not pts or _sees(k, pts):
             continue
         L = k["look"]
         if who:
@@ -182,6 +182,15 @@ def _no_empty_frames(keys, spec_of, cast, props, crowd, y0, st, fx=()):
         fixed += 1
     return fixed
 
+
+# 15/12: plano de presentación por set: (pos, look, fov, cuadro, dur) relativo al comienzo de la escena.
+# sea: el barco entero desde adelante y a estribor (en 9:16 entra alto: velas y casco), sube por encima de la
+# jarcia por el lado de estribor, detrás del palo, y baja a cubierta (no atraviesa velas ni bauprés).
+ESTABLISH = {
+    "sea": {"keys": [((15.0, 6.5, -44.0), (0.0, 5.2, -3.0), 40, 0, 1),
+                     ((11.0, 15.5, 1.5), (0.0, 3.0, -4.0), 44, 34, 34)],
+            "land": 58, "land_dur": 34, "need": 100},
+}
 
 RUN = 40               # 07/12: cuadros que tarda en salir corriendo de cuadro (7 m: ~5 m/s, la cámara lo sigue)
 STEP = 45              # 07/12: "walk" sin "enter": da unos pasos hacia adelante (o vuelve), no camina en el lugar
@@ -505,6 +514,13 @@ def build(script, timings, total_s):
             k["f"] = kf
             if j > 0:
                 k["dur"] = 14
+            # 15/12: plano de presentación. La primera vez que la historia llega a un lugar que se nombra (el barco),
+            # la cámara arranca desde afuera mostrándolo entero y después baja a donde está la acción.
+            est = ESTABLISH.get(st) if j == 0 and (si == 0 or scenes[si - 1]["set"] != st) else None
+            if est and nxt_f - kf >= est["need"]:
+                for e in est["keys"]:
+                    keys.append({"pos": e[0], "look": e[1], "fov": e[2], "cInf": 0, "f": kf + e[3], "dur": e[4], "_est": True})
+                k["f"], k["dur"] = kf + est["land"], est["land_dur"]
             keys.append(k)
             # ---- cámara a la palabra (solo si el objetivo está quieto y en cuadro en ese momento) ----
             def settled(cid, f_, _s=spec_of):
