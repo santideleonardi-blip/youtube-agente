@@ -247,7 +247,7 @@
    "first_comment": "¿Caerías en una estafa así de brillante? 👇",
    "youtube_id": "ZqmKa3RzASw",
    "publish_at": "2026-12-09T00:00:00Z",
-   "views": 1017,
+   "views": 1020,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
@@ -267,11 +267,11 @@
    "first_comment": "¿Habrías perdonado a la abuelita por semejante corte? 👇",
    "youtube_id": "St9dLVYabVI",
    "publish_at": "2026-12-10T00:00:00Z",
-   "views": 1575,
+   "views": 1576,
    "likes": 26,
    "comments": 1,
    "comment_id": "UgwjBQg26MnY1k_RJXN4AaABAg",
-   "avg_view_pct": 46.3,
+   "avg_view_pct": 45.0,
    "avg_view_s": 19.0
   },
   {
@@ -291,8 +291,8 @@
    "likes": 27,
    "comments": 1,
    "comment_id": "UgzoAbVp06NkyonBelF4AaABAg",
-   "avg_view_pct": 56.8,
-   "avg_view_s": 26.0
+   "avg_view_pct": 55.4,
+   "avg_view_s": 25.0
   },
   {
    "date": "2026-12-11",
@@ -307,12 +307,12 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1127,
+   "views": 1130,
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
-   "avg_view_pct": 47.9,
-   "avg_view_s": 25.0
+   "avg_view_pct": 41.5,
+   "avg_view_s": 21.0
   },
   {
    "date": "2026-12-12",
@@ -327,10 +327,12 @@
    "first_comment": "¿Tú te hubieras hecho el valiente frente a piratas armados? 👇",
    "youtube_id": "j9oX-usDA_E",
    "publish_at": "2026-12-13T00:00:00Z",
-   "views": 1107,
+   "views": 1108,
    "likes": 25,
    "comments": 1,
-   "comment_id": "UgxVl-UHDSo2gqNYfx54AaABAg"
+   "comment_id": "UgxVl-UHDSo2gqNYfx54AaABAg",
+   "avg_view_pct": 108.5,
+   "avg_view_s": 53.0
   },
   {
    "date": "2026-12-13",
@@ -345,7 +347,7 @@
    "first_comment": "¿Qué habrías dicho tú si te tocaba ser el abogado del cadáver? 💀🏛️",
    "youtube_id": "f4bFQk7y8XU",
    "publish_at": "2026-12-14T00:00:00Z",
-   "views": 899,
+   "views": 984,
    "likes": 39,
    "comments": 1,
    "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg"
@@ -363,9 +365,9 @@
    "first_comment": "¿Estrategia maestra o el mayor golpe de suerte de la historia? Los leo 👇",
    "youtube_id": "-Mf3q2rS3dU",
    "publish_at": "2026-12-15T00:00:00Z",
-   "views": 953,
-   "likes": 16,
-   "comments": 0,
+   "views": 957,
+   "likes": 17,
+   "comments": 1,
    "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg"
   },
   {
@@ -380,7 +382,25 @@
    "question": "¿Crees que la culpa fue del rey o del capitán por callar?",
    "first_comment": "¿De quién fue la culpa: del rey caprichoso o del capitán por callar? 👇",
    "youtube_id": "6JBwV5nxbgQ",
-   "publish_at": "2026-12-16T00:00:00Z"
+   "publish_at": "2026-12-16T00:00:00Z",
+   "views": 259,
+   "likes": 6,
+   "comments": 0,
+   "comment_id": "Ugyyo0keVWk1KgRdAjJ4AaABAg"
+  },
+  {
+   "date": "2026-12-16",
+   "story_key": "soapy-smith-telegrafo-skagway-1898",
+   "title": "El estafador que abrió un telégrafo sin cables",
+   "hook": "Un estafador cobraba fortunas enviando mensajes por un telégrafo sin cables.",
+   "mood": "playful",
+   "seconds": 50.1,
+   "era": "old-west",
+   "series": "enganos",
+   "question": "¿Tú hubieras revisado el cable antes de pagar?",
+   "first_comment": "¿Habrías caído en la trampa del falso telégrafo? 👇",
+   "youtube_id": "92I6Efvl7ko",
+   "publish_at": "2026-12-17T00:00:00Z"
   }
  ],
  "playlists": {
