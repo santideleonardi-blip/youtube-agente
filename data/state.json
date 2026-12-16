@@ -2356,7 +2356,7 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 31,
+      "views": 33,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
       "avg_view_pct": 24.6,
@@ -2855,20 +2855,55 @@
       "publish_at": "2026-12-15T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "How many days do you think you could last in Mount Everest's Death Zone? 👇",
-      "comment_id": "Ugws9IAdS7k-WiY4EnJ4AaABAg"
+      "comment_id": "Ugws9IAdS7k-WiY4EnJ4AaABAg",
+      "views": 1,
+      "likes": 0
+    },
+    {
+      "job_id": "20261216_201519",
+      "youtube_id": "qOBh8BXe1tQ",
+      "title": "What Would Happen If You Drank Only Soda For 30 Days? #shorts",
+      "topic": "What would happen if you drank only soda for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 51.35,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "Your tooth enamel melts the instant pure soda replaces every drop of water in your body."
+        },
+        {
+          "start": 5.88,
+          "narration": "Corrosive phosphoric acid eats through your gums, igniting a fiery bacterial wildfire across your screaming nerves."
+        },
+        {
+          "start": 13.41,
+          "narration": "By Day Three, sudden insulin spikes crash your energy, trapping you in an endless loop of craving sweet poison."
+        },
+        {
+          "start": 20.61,
+          "narration": "By Day Ten, the real horror strikes. Razor-sharp calcium oxalate stones crystallize, shredding through your kidneys like crushed glass."
+        },
+        {
+          "start": 29.41,
+          "narration": "By Day Twenty, your liver chokes on toxic fat deposits while severe cellular dehydration triggers blinding, skull-cracking migraines."
+        },
+        {
+          "start": 38.36,
+          "narration": "By Day Thirty, your immune defenses collapse, leaving you battered by chronic exhaustion, bleeding gums, and wrecked internal organs."
+        },
+        {
+          "start": 46.5,
+          "narration": "You beg for one pure glass of water to survive, only to realize that..."
+        }
+      ],
+      "uploaded_at": "2026-12-16T20:24:10.798828+00:00",
+      "publish_at": "2026-12-17T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Could you give up water and drink only soda for one full day? Yes or no? 🥤"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-28T18:54:01.116912+00:00",
-      "notes": [
-        "Hook within the first 1.5 seconds by showing the extreme physical consequence immediately (e.g. bones crushing or voltage discharging) rather than explaining the setup.",
-        "For high-concept survival scenarios ('Swallowed by a Blue Whale', '30 Days Underwater'), accelerate pacing and eliminate scientific preamble to prevent the steep drop-offs seen at 16.8% retention.",
-        "Double down on human vs. animal superpower comparisons ('Electric Eel', 'Dung Beetle') which prove to hold audience attention best (47% to 65% retention).",
-        "Incorporate audio-visual pattern interrupts every 3 to 4 seconds (sound effects, camera shakes, quick cuts) to combat mid-video viewer fatigue."
-      ],
-      "reason": "Long-form currently accounts for exactly 20% of catalog output (4 of 20 total videos) while averaging only 2 views. Sticking to Shorts is crucial for algorithmic discovery and gaining initial subscribers before expanding long-form frequency."
-    },
     {
       "date": "2026-11-29T19:14:16.136284+00:00",
       "notes": [
@@ -3059,6 +3094,16 @@
         "Focus script narratives on intense, immediate physical sensations and body consequences rather than abstract environmental facts."
       ],
       "reason": "Four Shorts have been released since the last long-form video. To maintain the growth strategy target mix of 20% long-form content (1 in every 5 videos), the next video should be long, focusing on repurposing a top-performing bodily challenge concept."
+    },
+    {
+      "date": "2026-12-16T20:15:19.717128+00:00",
+      "notes": [
+        "Hook viewers in the first 2 seconds by immediately showcasing the biological consequence rather than asking a rhetorical question.",
+        "Use extreme sensory and visual words in the opening hook (e.g., 'your stomach lining dissolves' rather than 'what happens if you drink lemon juice').",
+        "Eliminate any channel branding or greeting; jump straight into second-by-second bodily reactions to maintain pacing.",
+        "Deploy pattern interrupts every 4 to 6 seconds (sound effects, sudden zooms, or animated cutaways) to prevent swipe-aways during Shorts explanations."
+      ],
+      "reason": "Shorts average 119 views compared to only 2 views for long-form videos. At 11 subscribers, the channel relies entirely on Shorts for discovery and audience acquisition, making another Short optimal before scheduling the next 1-in-5 long video."
     }
   ],
   "format_stats": {
@@ -3067,7 +3112,7 @@
       "avg_views": 119
     },
     "long": {
-      "count": 6,
+      "count": 7,
       "avg_views": 2
     }
   },
@@ -3075,9 +3120,9 @@
     15
   ],
   "topic_insights": [
-    "The 'Challenge' series (55 avg views) and '30-day body transformation' concepts continue to significantly outperform 'Curiosity' (12 avg views) and 'Classic' hypotheticals (8 avg views).",
-    "High-stakes bodily peril and extreme biological impact ('Volcano', 'King Cobra Venom') generate higher view counts and subscriber conversion compared to theoretical physics topics ('Black Hole', 'Spacesuit').",
-    "Shorts remain the sole driver of channel discovery (119 average views vs. 2 average views for long-form content), making it essential to test concepts as Shorts before expanding them into long-form videos."
+    "The 'Challenge' series (55 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') drive significantly higher retention (>50% avg view pct) and views compared to 'Classic' hypotheticals (8 avg views).",
+    "Extreme bodily survival and biological peril ('King Cobra Venom', 'Carrots', '100 Lbs') strongly outperform theoretical space and physics topics ('Black Hole', 'Spacesuit').",
+    "Shorts remain the sole driver of channel discovery (119 avg views vs. 2 avg views for long-form), indicating that unproven topics must be validated as Shorts before any long-form adaptation."
   ],
   "strategy": {
     "daily_target": 1,
@@ -3405,8 +3450,8 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-15",
-    "images": 17,
+    "date": "2026-12-16",
+    "images": 7,
     "exhausted": false
   },
   "series_stats": {
@@ -3423,7 +3468,7 @@
       "avg_views": 12
     },
     "classic": {
-      "count": 7,
+      "count": 8,
       "avg_views": 8
     }
   },
