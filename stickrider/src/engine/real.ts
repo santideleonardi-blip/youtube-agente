@@ -54,7 +54,7 @@ const load = (file: string, srgb: boolean) => {
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   return t;
 };
-const pbr = (role: string): Maps => {
+export const pbr = (role: string): Maps => {
   let m = maps.get(role);
   if (!m) {
     m = { diff: load(`${role}_diff.jpg`, true), nor: load(`${role}_nor.jpg`, false), rough: load(`${role}_rough.jpg`, false) };

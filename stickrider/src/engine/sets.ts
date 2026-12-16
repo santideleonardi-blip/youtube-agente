@@ -13,6 +13,7 @@ import { realBarrel as woodBarrel, realCrate } from "./barrel";
 import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
 import { realShip } from "./ship";
+import { realPyramid } from "./pyramid";
 import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner } from "./castle";
 import { treasureChest, cannon, moneyBags, realTable } from "./props";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
@@ -812,7 +813,10 @@ export const buildSets = (root: THREE.Object3D) => {
     const [ox, oz] = ORIGIN.desert;
     ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.sand, 5);
     for (let k = 0; k < 8; k++) b.add(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(25 + r() * 30, 5 + r() * 6, 20 + r() * 20).translate(ox + (r() - 0.5) * 260, -0.3, oz - 40 - r() * 200), lam("sandDune", () => ({ map: (m.sand as THREE.MeshLambertMaterial).map ?? undefined })));
-    for (const [px, pz, sz] of [[-60, -200, 70], [30, -260, 90], [110, -230, 50]]) b.add(new THREE.ConeGeometry(sz, sz * 0.8, 4).rotateY(Math.PI / 4).translate(ox + px, sz * 0.4 - 0.5, oz + pz), lam("pyramidStone", () => ({ map: (m.sand as THREE.MeshLambertMaterial).map ?? undefined })));
+    // 16/12: con el look real, pirámides de verdad (pyramid.ts): hiladas escalonadas de bloques gastados, la de
+    // adelante con el revestimiento liso arriba (como Kefrén), arena contra la base y bloques caídos
+    if (REAL.on) for (const [px, pz, sz, k] of [[-60, -200, 70, 1], [30, -260, 90, 2], [110, -230, 50, 3]]) realPyramid(b, ox + px, oz + pz, sz * 0.78, sz * 0.95, k, k === 1);
+    else for (const [px, pz, sz] of [[-60, -200, 70], [30, -260, 90], [110, -230, 50]]) b.add(new THREE.ConeGeometry(sz, sz * 0.8, 4).rotateY(Math.PI / 4).translate(ox + px, sz * 0.4 - 0.5, oz + pz), lam("pyramidStone", () => ({ map: (m.sand as THREE.MeshLambertMaterial).map ?? undefined })));
     for (let k = 0; k < 10; k++) {   // 12/12: con el look real, piedras de arenisca redondeadas (antes poliedros negros)
       const rs = 0.6 + r() * 1.4, rx = ox + (r() - 0.5) * 60, rz = oz - 8 - r() * 40;
       if (REAL.on) desertRock(b, rx, rz, rs, k + 70, true); else b.add(new THREE.DodecahedronGeometry(rs).translate(rx, 0.3, rz), m.rock);
