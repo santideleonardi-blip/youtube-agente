@@ -14,6 +14,8 @@ import { realHorse } from "./horse";
 import { cityBuilding, car, CAR_COLORS, NIGHT_GLOW } from "./city";
 import { realShip } from "./ship";
 import { realPyramid } from "./pyramid";
+import { realDune, duneSandMat } from "./dune";
+import { realPalm } from "./palm";
 import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner } from "./castle";
 import { treasureChest, cannon, moneyBags, realTable } from "./props";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
@@ -339,6 +341,7 @@ const haystack = (b: Batch, x: number, z: number, r: number) => {
   b.add(new THREE.SphereGeometry(r, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 1.1, 1).translate(x, 0, z), lam("hay", () => ({ color: "#e0bb5a" })));
 };
 const palm = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, h: number) => {
+  if (REAL.on) { realPalm(b, x, z, h, x * 0.31 + z * 0.17); return; }   // 17/12: palmera datilera de verdad (palm.ts)
   b.add(new THREE.CylinderGeometry(0.16, 0.26, h, 8).translate(x, h / 2, z), lam("palmTrunk", () => ({ color: "#a07850" })));
   for (let i = 0; i < 6; i++) b.add(new THREE.ConeGeometry(0.35, 2.6, 4).rotateZ(Math.PI / 2 - 0.5).translate(1.2, 0, 0).rotateY((i / 6) * Math.PI * 2).translate(x, h, z), m.leaf[i % 3]);
 };
@@ -811,8 +814,14 @@ export const buildSets = (root: THREE.Object3D) => {
   // ---------- desert: dunes, pyramids, a few rocks ----------
   {
     const [ox, oz] = ORIGIN.desert;
-    ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.sand, 5);
-    for (let k = 0; k < 8; k++) b.add(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(25 + r() * 30, 5 + r() * 6, 20 + r() * 20).translate(ox + (r() - 0.5) * 260, -0.3, oz - 40 - r() * 200), lam("sandDune", () => ({ map: (m.sand as THREE.MeshLambertMaterial).map ?? undefined })));
+    ground(b, ox - 400, ox + 400, oz - 400, oz + 400, REAL.on ? duneSandMat() : m.sand, 5);
+    // 17/12: con el look real, dunas de verdad (dune.ts): lomo suave, cresta filosa y cara de avalancha, todas al
+    // mismo viento; antes eran medias esferas lisas ("bollos"). Mismo azar consumido que antes (no cambia el resto).
+    if (REAL.on) for (let k = 0; k < 8; k++) {
+      const L = 25 + r() * 30, hh = 5 + r() * 6, Wd = 20 + r() * 20, dx = (r() - 0.5) * 260, dz = -40 - r() * 200;
+      realDune(b, ox + dx, oz + dz, L * 1.5, Wd * 2.2, hh * 1.1, k + 1);
+    }
+    else for (let k = 0; k < 8; k++) b.add(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).scale(25 + r() * 30, 5 + r() * 6, 20 + r() * 20).translate(ox + (r() - 0.5) * 260, -0.3, oz - 40 - r() * 200), lam("sandDune", () => ({ map: (m.sand as THREE.MeshLambertMaterial).map ?? undefined })));
     // 16/12: con el look real, pirámides de verdad (pyramid.ts): hiladas escalonadas de bloques gastados, la de
     // adelante con el revestimiento liso arriba (como Kefrén), arena contra la base y bloques caídos
     if (REAL.on) for (const [px, pz, sz, k] of [[-60, -200, 70, 1], [30, -260, 90, 2], [110, -230, 50, 3]]) realPyramid(b, ox + px, oz + pz, sz * 0.78, sz * 0.95, k, k === 1);

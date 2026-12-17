@@ -11,9 +11,10 @@
 //  - arena amontonada contra la base y bloques caídos alrededor.
 // Todo es geometría (pocos miles de caras por pirámide) + un shader: no cambia el tiempo por cuadro.
 import * as THREE from "three";
-import { Batch, lam } from "./build";
+import { Batch } from "./build";
 import { rng } from "./paint";
 import { pbr } from "./real";
+import { duneSandMat } from "./dune";
 
 const lin = (h: string) => { const c = new THREE.Color(h); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; };
 let stoneM: THREE.Material | null = null;
@@ -242,7 +243,7 @@ export const realPyramid = (b: Batch, cx: number, cz: number, half: number, H: n
       quad(sand, a, bq, c, d, [0, 0], [1, 0], [1, 1], [0, 1]);
     }
   }
-  b.add(geoOf(sand), lam("sandDune", () => ({ color: "#e6c890" })));
+  b.add(geoOf(sand), duneSandMat());   // 17/12: la misma arena que el piso y las dunas (dune.ts)
 
   // bloques caídos alrededor de la base
   const rub: P = { pos: [], uv: [] };
