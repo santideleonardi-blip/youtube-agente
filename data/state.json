@@ -2240,7 +2240,7 @@
       "publish_hour_et": 17,
       "first_comment": "Would you eat only carrots for 30 days if it turned you orange? 🥕",
       "comment_id": "UgwCxF-ztXO-BVcWmHt4AaABAg",
-      "views": 36,
+      "views": 37,
       "likes": 2,
       "avg_view_pct": 32.5,
       "subs_gained": 0,
@@ -2356,7 +2356,7 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 33,
+      "views": 34,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
       "avg_view_pct": 24.6,
@@ -2903,20 +2903,55 @@
       "uploaded_at": "2026-12-16T20:24:10.798828+00:00",
       "publish_at": "2026-12-17T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Could you give up water and drink only soda for one full day? Yes or no? 🥤"
+      "first_comment": "Could you give up water and drink only soda for one full day? Yes or no? 🥤",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261217_171238",
+      "youtube_id": "X58kE57vX5I",
+      "title": "What Would Happen If You Camouflaged Like An Octopus? #shorts",
+      "topic": "What would happen if your skin could camouflage like an octopus?",
+      "format": "short",
+      "series": "curiosity",
+      "duration": 50.78,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If your skin worked like an octopus, a single accidental touch would make you instantly vanish."
+        },
+        {
+          "start": 6.02,
+          "narration": "Millions of microscopic pigment sacs called chromatophores would violently stretch open across your flesh in milliseconds."
+        },
+        {
+          "start": 13.82,
+          "narration": "Lean against a brick wall, and your back doesn't just match the red color—it sprouts 3D rocky textures."
+        },
+        {
+          "start": 20.45,
+          "narration": "That’s thanks to muscular skin bumps called papillae, turning your smooth cheeks into jagged, spiky sandpaper."
+        },
+        {
+          "start": 27.35,
+          "narration": "But keeping stealth mode running burns horrifying amounts of calories, leaving you constantly starving and exhausted."
+        },
+        {
+          "start": 34.69,
+          "narration": "Worse yet, your skin betrays your emotions—blushing furiously into flashing neon warning patterns whenever you panic."
+        },
+        {
+          "start": 42.32,
+          "narration": "So while hiding in plain sight sounds incredible, one tiny accidental brush against wallpaper makes you completely disappear."
+        }
+      ],
+      "uploaded_at": "2026-12-17T17:23:14.897343+00:00",
+      "publish_at": "2026-12-18T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "If you turned invisible every time you got embarrassed, would you ever leave the house? Yes or no? 🐙"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-11-29T19:14:16.136284+00:00",
-      "notes": [
-        "Hook within the first 2 seconds with a direct, visceral statement of consequence (e.g., 'If your body could discharge 860 volts...') to halt swiping immediately.",
-        "Ground every hypothetical in first-person human experience and tangible physics rather than passive narration or third-person exposition.",
-        "Implement pattern interrupts (fast visual zooms, sudden SFX, or perspective shifts) every 4 to 5 seconds to prevent the steep drop-offs seen in Pistol Shrimp and Darkness.",
-        "Keep open loops active throughout the video by deferring the most lethal or shocking consequence to the final 3 seconds."
-      ],
-      "reason": "Long-form videos represent ~19% of all channel uploads (4 of 21), perfectly matching the target 20% mix. Additionally, two of the last four uploads were long-form experiments that gained negligible reach (0-2 views), so returning to Shorts is essential to reignite viewer discovery."
-    },
     {
       "date": "2026-12-01T00:06:45.801690+00:00",
       "notes": [
@@ -3107,12 +3142,22 @@
         "Deploy pattern interrupts every 4 to 6 seconds (sound effects, sudden zooms, or animated cutaways) to prevent swipe-aways during Shorts explanations."
       ],
       "reason": "Shorts average 119 views compared to only 2 views for long-form videos. At 11 subscribers, the channel relies entirely on Shorts for discovery and audience acquisition, making another Short optimal before scheduling the next 1-in-5 long video."
+    },
+    {
+      "date": "2026-12-17T17:12:38.733527+00:00",
+      "notes": [
+        "Hook the audience within the first 2 seconds by stating the extreme consequence immediately (e.g., 'Your stomach would dissolve from the inside out...').",
+        "Avoid slow backstories or theoretical explanations at the start; dive straight into bodily reactions and immediate stakes.",
+        "Use pattern interrupts (visual changes, sound effects, zoom-ins) every 3-5 seconds to maintain visual engagement in Shorts.",
+        "For dietary/challenge concepts ('30 Days' themes), structure the narrative by timeline progression (Day 1 vs. Day 15 vs. Day 30) to create open loops that keep viewers until the end."
+      ],
+      "reason": "Shorts generate exponentially higher reach (115 avg views) compared to long-form videos (2 avg views) for a small channel with 11 subscribers. Relying on Shorts for discovery aligns with the current channel stage before expanding long-form output."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 33,
-      "avg_views": 119
+      "count": 34,
+      "avg_views": 115
     },
     "long": {
       "count": 7,
@@ -3123,9 +3168,9 @@
     15
   ],
   "topic_insights": [
-    "The 'Challenge' series (55 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') drive significantly higher retention (>50% avg view pct) and views compared to 'Classic' hypotheticals (8 avg views).",
+    "The 'Challenge' series (55 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') drive significantly higher retention (>50% avg view pct) and engagement compared to 'Classic' hypotheticals (8 avg views).",
     "Extreme bodily survival and biological peril ('King Cobra Venom', 'Carrots', '100 Lbs') strongly outperform theoretical space and physics topics ('Black Hole', 'Spacesuit').",
-    "Shorts remain the sole driver of channel discovery (119 avg views vs. 2 avg views for long-form), indicating that unproven topics must be validated as Shorts before any long-form adaptation."
+    "Shorts remain the primary driver of channel discovery (115 avg views vs. 2 avg views for long-form), confirming that concepts must be validated as Shorts before attempting long-form versions."
   ],
   "strategy": {
     "daily_target": 1,
@@ -3462,7 +3507,7 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "images": 7,
     "exhausted": false
   },
