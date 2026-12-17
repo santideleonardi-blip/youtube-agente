@@ -2557,9 +2557,9 @@
       "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg",
       "views": 9,
       "likes": 0,
-      "avg_view_pct": 59.9,
+      "avg_view_pct": 73.5,
       "subs_gained": 0,
-      "minutes_watched": 2
+      "minutes_watched": 1
     },
     {
       "job_id": "20261211_113305",
@@ -2655,7 +2655,7 @@
       "comment_id": "Ugzrnqr7U_LIK-aZdKx4AaABAg",
       "views": 9,
       "likes": 0,
-      "avg_view_pct": 54.1,
+      "avg_view_pct": 51.2,
       "subs_gained": 0,
       "minutes_watched": 2
     },
@@ -2703,7 +2703,10 @@
       "first_comment": "Would you stand for 30 days straight for $1,000,000? Yes or no? 👇",
       "comment_id": "UgyvJUnIxMstDM3bSX94AaABAg",
       "views": 6,
-      "likes": 0
+      "likes": 0,
+      "avg_view_pct": 51.1,
+      "subs_gained": 0,
+      "minutes_watched": 1
     },
     {
       "job_id": "20261215_112119",
@@ -3128,10 +3131,10 @@
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Profundizar en la serie biológica 'cuerpo humano con superpoderes animales' lanzando variaciones directas como 'What Would Happen If You Had Pistol Shrimp Claws?' y 'What Would Happen If You Had Electric Eel Shock?', dado que son los únicos formatos que han traccionado vistas reales.",
-      "Variar los ángulos narrativos e introducir la voz de 'Max' (nuestro científico cínico y curioso) para evitar la monotonía y cumplir con las directrices de contenido auténtico de YouTube, alternando experimentos corporales extremos con retos de supervivencia a 30 días.",
-      "Prohibir definitivamente los conceptos abstractos de física global (como parada de la Tierra o pérdida de fricción) tras sus pésimos resultados, centrando el 100% de la energía en la visceralidad biológica y los límites físicos del cuerpo humano.",
-      "Atacar de forma prioritaria el cuello de botella de las horas de reproducción lanzando el primer video largo de 8-10 minutos con un enfoque compilatorio estructurado: 'What Would Happen If You Combined 5 Extreme Animal Superpowers?'."
+      "Duplicar la apuesta en la franquicia de 'Superpoderes animales en humanos' (nuestro mayor motor de vistas y subs: Mantis Shrimp y Chimp Muscles generaron 10 de los 11 suscriptores). Probar 'What Would Happen If You Had Rhino Beetle Strength?' y 'What Would Happen If You Had Electric Eel Shock?'.",
+      "Integrar activamente la personalidad y voz cínica de 'Max' en los guiones para evitar alertas de 'contenido automatizado/repetitivo'. Variar el inicio de cada video: en lugar de empezar con la pregunta textual, arrancar con una consecuencia visceral inmediata (ej. 'Tus propios huesos se quebrarían en 0.2 segundos si...').",
+      "Aprovechar la cuota del 20% de videos largos para atacar las 8,000 horas: producir un video largo (8-10 min) agrupando conceptos ganadores, por ejemplo 'What Would Happen If You Injected 5 Extreme Animal Superpowers Into The Human Body?', con animaciones explicativas y desgloses anatómicos reales.",
+      "Eliminar por completo los conceptos abstractos o globales sin componente humano directo (como fricción o rotación terrestre), ya que registraron 1 vista y retención nula; el público del canal busca impacto biológico y corporal."
     ],
     "cadence_changed_at": "2026-12-12T04:07:43.426780+00:00",
     "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
@@ -3139,23 +3142,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 3909,
-      "total_views": 3928,
+      "shorts_views_90d": 3914,
+      "total_views": 3931,
       "video_count": 40,
       "long_minutes_28d": 4.0,
-      "shorts_views_28d": 2257
+      "shorts_views_28d": 1141
     },
     "pace": {
-      "views_day": 87.3,
-      "subs_day": 0.35,
+      "views_day": 44.4,
+      "subs_day": 0.15,
       "long_hours_day": 0.0,
-      "shorts_views_day": 81,
+      "shorts_views_day": 41,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-16T05:00:38.856548+00:00",
-    "experiment": "Probar un gancho visual sin repetición del título en los siguientes 7 Shorts, arrancando el segundo 0 con un efecto de sonido seco y una acción extrema inmediata (ej. huesos rompiéndose o explosión), midiendo el éxito si la retención media supera el 45% (superando el promedio actual de ~35%).",
-    "summary_es": "Che, el canal viene sumando vistas muy de a poco en los Shorts pero estamos estancados con cero horas en videos largos y riesgo de que YouTube nos vea como repetitivos. El sistema va a volcarse de lleno a explotar los superpoderes animales con un toque más personal y dinámico, y vamos a largar por fin el primer compilado largo para arrancar a sumar horas de reproducción."
+    "last_run": "2026-12-17T02:19:32.203267+00:00",
+    "experiment": "Probar un cambio de gancho en los próximos 4 Shorts de animales: 2 empezando con el formato clásico de pregunta ('What would happen if...?') vs 2 arrancando in medias res con una consecuencia gore/fisiológica ('Your arm would shatter immediately...'). El éxito se medirá si la retención promedio supera el 50% frente a la media actual del 36-37%.",
+    "summary_es": "El canal viene arrancando despacio pero con una señal clarísima: los videos que fusionan habilidades animales extremas con el cuerpo humano son los únicos que traen visitas y suscriptores. Para esta semana vamos a exprimir esa veta sumando la personalidad de Max para que YouTube no nos marque como contenido en serie, y lanzaremos el primer video largo para empezar a mover el contador de horas de monetización."
   },
   "growth_history": [
     {
@@ -3434,6 +3437,15 @@
       "watch_hours_365d": 0.1,
       "shorts_views_90d": 3909,
       "views_day": 87.3,
+      "daily_target": 1,
+      "long_share": 0.2
+    },
+    {
+      "date": "2026-12-17",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 3914,
+      "views_day": 44.4,
       "daily_target": 1,
       "long_share": 0.2
     }
