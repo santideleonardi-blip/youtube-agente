@@ -247,12 +247,12 @@
    "first_comment": "¿Caerías en una estafa así de brillante? 👇",
    "youtube_id": "ZqmKa3RzASw",
    "publish_at": "2026-12-09T00:00:00Z",
-   "views": 1020,
+   "views": 1021,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
-   "avg_view_pct": 29.1,
-   "avg_view_s": 14.0
+   "avg_view_pct": 31.0,
+   "avg_view_s": 15.0
   },
   {
    "date": "2026-12-09",
@@ -267,7 +267,7 @@
    "first_comment": "¿Habrías perdonado a la abuelita por semejante corte? 👇",
    "youtube_id": "St9dLVYabVI",
    "publish_at": "2026-12-10T00:00:00Z",
-   "views": 1576,
+   "views": 1577,
    "likes": 26,
    "comments": 1,
    "comment_id": "UgwjBQg26MnY1k_RJXN4AaABAg",
@@ -291,8 +291,8 @@
    "likes": 27,
    "comments": 1,
    "comment_id": "UgzoAbVp06NkyonBelF4AaABAg",
-   "avg_view_pct": 55.4,
-   "avg_view_s": 25.0
+   "avg_view_pct": 56.8,
+   "avg_view_s": 26.0
   },
   {
    "date": "2026-12-11",
@@ -307,12 +307,12 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1130,
+   "views": 1131,
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
-   "avg_view_pct": 41.5,
-   "avg_view_s": 21.0
+   "avg_view_pct": 30.5,
+   "avg_view_s": 16.0
   },
   {
    "date": "2026-12-12",
@@ -327,12 +327,12 @@
    "first_comment": "¿Tú te hubieras hecho el valiente frente a piratas armados? 👇",
    "youtube_id": "j9oX-usDA_E",
    "publish_at": "2026-12-13T00:00:00Z",
-   "views": 1108,
+   "views": 1112,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgxVl-UHDSo2gqNYfx54AaABAg",
-   "avg_view_pct": 108.5,
-   "avg_view_s": 53.0
+   "avg_view_pct": 106.0,
+   "avg_view_s": 51.0
   },
   {
    "date": "2026-12-13",
@@ -347,10 +347,12 @@
    "first_comment": "¿Qué habrías dicho tú si te tocaba ser el abogado del cadáver? 💀🏛️",
    "youtube_id": "f4bFQk7y8XU",
    "publish_at": "2026-12-14T00:00:00Z",
-   "views": 984,
+   "views": 994,
    "likes": 39,
    "comments": 1,
-   "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg"
+   "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg",
+   "avg_view_pct": 62.6,
+   "avg_view_s": 28.0
   },
   {
    "date": "2026-12-14",
@@ -365,8 +367,8 @@
    "first_comment": "¿Estrategia maestra o el mayor golpe de suerte de la historia? Los leo 👇",
    "youtube_id": "-Mf3q2rS3dU",
    "publish_at": "2026-12-15T00:00:00Z",
-   "views": 957,
-   "likes": 17,
+   "views": 1022,
+   "likes": 19,
    "comments": 1,
    "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg"
   },
@@ -383,9 +385,9 @@
    "first_comment": "¿De quién fue la culpa: del rey caprichoso o del capitán por callar? 👇",
    "youtube_id": "6JBwV5nxbgQ",
    "publish_at": "2026-12-16T00:00:00Z",
-   "views": 259,
-   "likes": 6,
-   "comments": 0,
+   "views": 918,
+   "likes": 21,
+   "comments": 1,
    "comment_id": "Ugyyo0keVWk1KgRdAjJ4AaABAg"
   },
   {
@@ -400,7 +402,25 @@
    "question": "¿Tú hubieras revisado el cable antes de pagar?",
    "first_comment": "¿Habrías caído en la trampa del falso telégrafo? 👇",
    "youtube_id": "92I6Efvl7ko",
-   "publish_at": "2026-12-17T00:00:00Z"
+   "publish_at": "2026-12-17T00:00:00Z",
+   "views": 906,
+   "likes": 33,
+   "comments": 0,
+   "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg"
+  },
+  {
+   "date": "2026-12-17",
+   "story_key": "pfeilstorch-ciguena-lanza-1822",
+   "title": "La cigüeña que resolvió un misterio con una lanza",
+   "hook": "Una cigüeña resolvió el mayor misterio de la ciencia con una lanza atravesada.",
+   "mood": "mystery",
+   "seconds": 48.4,
+   "era": "1800s",
+   "series": "animales",
+   "question": "¿Crees que fue pura suerte o resistencia sobrehumana del pájaro?",
+   "first_comment": "¿Habrías creído la teoría de que las aves iban a la Luna? 👇",
+   "youtube_id": "4454Qb_HdME",
+   "publish_at": "2026-12-18T00:00:00Z"
   }
  ],
  "playlists": {
@@ -408,6 +428,7 @@
   "guerras": "PLF9FH5a2SmmE",
   "desastres": "PLFswS7Zx6h7k",
   "locuras": "PLa8Oqd0HYxH0",
-  "juicios": "PLH55slOPxQZQ"
+  "juicios": "PLH55slOPxQZQ",
+  "animales": "PLYNR4VFkkmEk"
  }
 }
