@@ -2359,9 +2359,9 @@
       "views": 38,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
-      "avg_view_pct": 24.6,
+      "avg_view_pct": 30.9,
       "subs_gained": 0,
-      "minutes_watched": 2
+      "minutes_watched": 3
     },
     {
       "job_id": "20261209_003908",
@@ -2954,7 +2954,8 @@
       "publish_hour_et": 15,
       "first_comment": "If you turned invisible every time you got embarrassed, would you ever leave the house? Yes or no? 🐙",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "UgyAapIZv_HLmES_sv14AaABAg"
     },
     {
       "job_id": "20261218_164500",
@@ -3225,10 +3226,10 @@
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Consolidar la franquicia ganadora 'Animal Upgrades on Humans' creando una subserie con identidad visual propia: 'Bio-Hacks From Nature'. Enfocar en habilidades biomecánicas extremas comprobables (ej. 'What Would Happen If You Had Pistol Shrimp Claws?' o 'What Would Happen If You Had Woodpecker Skull Padding?'), ya que Mantis Shrimp y Chimp Muscles aportaron el 90% de los suscriptores.",
-      "Romper la plantilla de guion repetitivo: prohibir abrir el Short con la frase textual 'What would happen if...'. Iniciar directamente in media res con una consecuencia biomecánica brutal dicha por Max (ej. 'Your arm would literally explode from supersonic pressure—here is why'), variando el delivery para esquivar la clasificación de contenido automatizado.",
-      "Suspender temporalmente la fórmula 'Ate/Drank Only [X] for 30 Days' y preguntas geofísicas abstractas (ej. fricción, rotación de la Tierra), que están estancadas en 1 vista y diluyen la autoridad de nicho que el algoritmo empieza a reconocer en biología y biofísica.",
-      "Para la cuota del 20% de videos largos, compilar y profundizar en lugar de lanzar temas sueltos que fracasan: guionar 'What Would Happen If Humans Stole 5 Lethal Animal Weapons?', estructurado con Max interactuando con diagramas anatómicos reales, pausas explicativas y cambios de ritmo visual para construir horas de reproducción genuinas."
+      "Duplicar la apuesta en 'Bio-Upgrades Animales' aplicados al cuerpo humano (como Mantis Shrimp y Chimp Muscles, que generaron casi el 100% de los suscriptores). Probar superpoderes con impacto biomecánico claro y visual: descarga de anguila eléctrica, armadura dérmica de rinoceronte o aceleración de guepardo.",
+      "Matar definitivamente las temáticas estancadas: pausar por completo los desafíos de dieta/estilo de vida de '30 Days' (zanahorias, ramen, limón) y la física abstracta (fricción cero, rotación terrestre), que reciben 1 o menos vistas y confunden el perfil temático del canal.",
+      "Ataque urgente a la retención en Shorts: el % visto ronda el 35-37%, insuficiente para que el algoritmo viralice. Implementar bucles perfectos (seamless loops) y cortes de escena cada 1.8 segundos, obligando a Max a reaccionar físicamente a los efectos secundarios dentro del primer segundo.",
+      "Para el 20% de videos largos, producir un episodio comparativo estructurado: 'What Would Happen If Humans Stole 5 Lethal Animal Weapons?'. Utilizar a Max como anfitrión con pizarras explicativas, gráficos de rayos X y humor científico para construir horas de reproducción y evitar el flag de contenido automatizado o repetitivo."
     ],
     "cadence_changed_at": "2026-12-12T04:07:43.426780+00:00",
     "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
@@ -3236,23 +3237,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 3914,
-      "total_views": 3933,
-      "video_count": 41,
+      "shorts_views_90d": 3918,
+      "total_views": 3955,
+      "video_count": 42,
       "long_minutes_28d": 4.0,
-      "shorts_views_28d": 1050
+      "shorts_views_28d": 1054
     },
     "pace": {
-      "views_day": 40.9,
-      "subs_day": 0.12,
+      "views_day": 39.5,
+      "subs_day": 0.11,
       "long_hours_day": 0.0,
       "shorts_views_day": 38,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-18T01:28:19.909751+00:00",
-    "experiment": "A/B Hook Test en Shorts de Bio-Upgrades: Publicar 2 videos sobre superpoderes de insectos/animales con 'Cold Open visceral de Max' (arrancando con la consecuencia física en el segundo 0, sin título en off) vs 2 con 'Pregunta de desafío directo' ('Could your body survive a Pistol Shrimp punch?'). Medidor de éxito: superar el 50% de Average Percentage Viewed y al menos 60% en 'Viewed vs Swiped Away'.",
-    "summary_es": "El canal ya encontró su veta de oro: a la gente le fascina ver qué le pasaría al cuerpo humano si tuviera superpoderes animales, que es de donde vinieron casi todos los suscriptores. Vamos a cortar con los temas abstractos o de dietas de 30 días que no traccionan nada y meterle fichas a esa serie de bio-hacks. Además, vamos a variar los arranques con la voz de Max para que YouTube no nos marque como contenido repetitivo y podamos monetizar sin drama."
+    "last_run": "2026-12-18T21:52:34.956995+00:00",
+    "experiment": "A/B Hook Test en Shorts: Publicar 3 videos usando un gancho de consecuencia destructiva directa ('Your ribs would shatter instantly...') con bucle final hacia el inicio, frente a 3 videos con apertura de pregunta directa tradicional. Se medirá si el gancho de consecuencia logra superar el 55% de porcentaje promedio visto (AVD) versus el 36% histórico.",
+    "summary_es": "Los números demuestran claramente que la audiencia reacciona casi exclusivamente cuando le damos poderes animales extremos al cuerpo humano, mientras que los retos de 30 días y la física teórica están muertos. Vamos a concentrar la producción en bio-hacks animales y cambiar drásticamente el inicio de los Shorts con ganchos más explosivos para subir la retención del 36% a más del 60%."
   },
   "growth_history": [
     {
@@ -3549,6 +3550,15 @@
       "watch_hours_365d": 0.1,
       "shorts_views_90d": 3914,
       "views_day": 40.9,
+      "daily_target": 1,
+      "long_share": 0.2
+    },
+    {
+      "date": "2026-12-18",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 3918,
+      "views_day": 39.5,
       "daily_target": 1,
       "long_share": 0.2
     }
