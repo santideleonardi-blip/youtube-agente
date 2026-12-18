@@ -247,12 +247,12 @@
    "first_comment": "¿Caerías en una estafa así de brillante? 👇",
    "youtube_id": "ZqmKa3RzASw",
    "publish_at": "2026-12-09T00:00:00Z",
-   "views": 1021,
+   "views": 1022,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
-   "avg_view_pct": 31.0,
-   "avg_view_s": 15.0
+   "avg_view_pct": 27.8,
+   "avg_view_s": 14.0
   },
   {
    "date": "2026-12-09",
@@ -307,7 +307,7 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1131,
+   "views": 1132,
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
@@ -347,7 +347,7 @@
    "first_comment": "¿Qué habrías dicho tú si te tocaba ser el abogado del cadáver? 💀🏛️",
    "youtube_id": "f4bFQk7y8XU",
    "publish_at": "2026-12-14T00:00:00Z",
-   "views": 994,
+   "views": 995,
    "likes": 39,
    "comments": 1,
    "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg",
@@ -367,10 +367,12 @@
    "first_comment": "¿Estrategia maestra o el mayor golpe de suerte de la historia? Los leo 👇",
    "youtube_id": "-Mf3q2rS3dU",
    "publish_at": "2026-12-15T00:00:00Z",
-   "views": 1022,
+   "views": 1025,
    "likes": 19,
    "comments": 1,
-   "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg"
+   "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg",
+   "avg_view_pct": 29.5,
+   "avg_view_s": 12.0
   },
   {
    "date": "2026-12-15",
@@ -385,7 +387,7 @@
    "first_comment": "¿De quién fue la culpa: del rey caprichoso o del capitán por callar? 👇",
    "youtube_id": "6JBwV5nxbgQ",
    "publish_at": "2026-12-16T00:00:00Z",
-   "views": 918,
+   "views": 937,
    "likes": 21,
    "comments": 1,
    "comment_id": "Ugyyo0keVWk1KgRdAjJ4AaABAg"
@@ -403,9 +405,9 @@
    "first_comment": "¿Habrías caído en la trampa del falso telégrafo? 👇",
    "youtube_id": "92I6Efvl7ko",
    "publish_at": "2026-12-17T00:00:00Z",
-   "views": 906,
-   "likes": 33,
-   "comments": 0,
+   "views": 1115,
+   "likes": 44,
+   "comments": 1,
    "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg"
   },
   {
@@ -420,7 +422,25 @@
    "question": "¿Crees que fue pura suerte o resistencia sobrehumana del pájaro?",
    "first_comment": "¿Habrías creído la teoría de que las aves iban a la Luna? 👇",
    "youtube_id": "4454Qb_HdME",
-   "publish_at": "2026-12-18T00:00:00Z"
+   "publish_at": "2026-12-18T00:00:00Z",
+   "views": 353,
+   "likes": 2,
+   "comments": 0,
+   "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg"
+  },
+  {
+   "date": "2026-12-18",
+   "story_key": "batalla-pelusio-gatos-525ac",
+   "title": "El ejército que conquistó un imperio usando gatos",
+   "hook": "Un ejército conquistó un imperio entero usando gatos como escudos.",
+   "mood": "tense",
+   "seconds": 46.2,
+   "era": "ancient",
+   "series": "guerras",
+   "question": "¿Tú habrías atacado a los gatos para salvar a tu país?",
+   "first_comment": "¿Habrías lanzado la flecha o salvabas a los gatos? 🐱👇",
+   "youtube_id": "UIR5UJFjsew",
+   "publish_at": "2026-12-19T00:00:00Z"
   }
  ],
  "playlists": {
