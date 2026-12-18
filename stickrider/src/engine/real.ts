@@ -20,6 +20,7 @@ const ROLE: [RegExp, Role][] = [
   [/^planksHD$|^hull$/, { r: "planks", k: 1 }],
   [/^floorPlanks$/, { r: "floor", k: 2.2 }],
   [/^deckPlanks$/, { r: "floor", k: 1, tint: "#a48a6c", c: 1.1 }],   // 14/12: cubierta del barco (ship.ts), tablas grises gastadas
+  [/^stoneChapel$/, { r: "castle", k: 1, tint: "#c9b79d", c: 1.0 }],   // 18/12: capilla (chapel.ts): piedra caliza cálida
   [/^stoneHDw$|^castleStone$|^stone/, { r: "castle", k: 1 }],
   [/^roof/, { r: "roof", k: 1 }],
   [/^sandHD$/, { r: "sand", k: 1.4, tint: "#e6c890", c: 1.5 }],
@@ -104,6 +105,8 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     m.roughness = 0.22; m.metalness = 0.35;         // 06/12: pintura de auto brillante (refleja el cielo)
   } else if (/^goldMetal$/.test(key)) {
     m.roughness = 0.32; m.metalness = 1;            // 13/12: oro del castillo (trono, remates)
+  } else if (/^bellBronze$/.test(key)) {
+    m.roughness = 0.42; m.metalness = 0.9;          // 18/12: campana de la capilla (chapel.ts)
   } else if (/^chrome$/.test(key)) {
     m.roughness = 0.12; m.metalness = 1;
   } else if (/^tyre$|^carGrille$/.test(key)) {

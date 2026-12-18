@@ -12,14 +12,14 @@ import { ctex } from "./paint";
 import { NIGHT_GLOW } from "./city";
 
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
-const trimStone = () => lam("trimCastleStone", () => ({ color: "#d8cfbf" }));      // piedra clara de marcos y dovelas
+export const trimStone = () => lam("trimCastleStone", () => ({ color: "#d8cfbf" }));      // piedra clara de marcos y dovelas
 const iron = () => lam("ironDark", () => ({ color: "#26232a" }));
 const goldM = () => lam("goldMetal", () => ({ color: "#d9a53a" }));
 const doorWood = () => lam("woodDoorCastle", () => ({ color: "#5e3a22" }));
 const throneWood = () => lam("woodThrone", () => ({ color: "#4a2a18" }));
 
 /** contorno de arco (medio punto si pointed = 0; en punta si > 0) de ancho w, desde y0, como lista de puntos */
-const archPts = (w: number, y0: number, pointed: number, n = 14) => {
+export const archPts = (w: number, y0: number, pointed: number, n = 14) => {
   const r = w / 2, pts: THREE.Vector2[] = [];
   if (!pointed) for (let i = 0; i <= n; i++) { const a = Math.PI - (i / n) * Math.PI; pts.push(new THREE.Vector2(Math.cos(a) * r, y0 + Math.sin(a) * r)); }
   else {
@@ -32,7 +32,7 @@ const archPts = (w: number, y0: number, pointed: number, n = 14) => {
 };
 
 /** silueta de una abertura (rectángulo + arco) como Shape, centrada en x = 0, pie en y = 0 */
-const openingShape = (w: number, h: number, pointed: number) => {
+export const openingShape = (w: number, h: number, pointed: number) => {
   const s = new THREE.Shape();
   s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h);
   const a = archPts(w, h, pointed);
@@ -42,7 +42,7 @@ const openingShape = (w: number, h: number, pointed: number) => {
 };
 
 /** marco de piedra alrededor de una abertura: jambas de bloques alternados + dovelas siguiendo el arco */
-const stoneFrame = (b: Batch, x: number, y: number, z: number, w: number, h: number, pointed: number, depth: number, t: number) => {
+export const stoneFrame = (b: Batch, x: number, y: number, z: number, w: number, h: number, pointed: number, depth: number, t: number) => {
   const st = trimStone();
   // jambas: bloques alternados (uno sobresale más), como sillares
   const nb = Math.max(2, Math.round(h / 0.55));
@@ -64,9 +64,9 @@ const stoneFrame = (b: Batch, x: number, y: number, z: number, w: number, h: num
 };
 
 /** portón del patio: arco de piedra + puerta doble de tablas con herrajes. Centro x, cara del muro en zWall (mira a +z) */
-export const castleGate = (b: Batch, x: number, zWall: number) => {
-  const w = 4.6, h = 4.6, z = zWall;
-  stoneFrame(b, x, 0, z, w, h, 0, 0.42, 0.55);
+export const castleGate = (b: Batch, x: number, zWall: number, w = 4.6, h = 4.6) => {   // 18/12: w, h para la puerta de la capilla
+  const z = zWall, big = w > 3;
+  stoneFrame(b, x, 0, z, w, h, 0, big ? 0.42 : 0.3, big ? 0.55 : 0.34);
   // fondo oscuro del hueco (por si se ve entre el marco y la puerta) y la puerta, apenas metida
   const holeG = new THREE.ShapeGeometry(openingShape(w, h, 0), 16); holeG.translate(x, 0, z + 0.01);
   b.add(holeG, lam("slit", () => ({ color: "#2a2230" })));
@@ -75,7 +75,7 @@ export const castleGate = (b: Batch, x: number, zWall: number) => {
     const r = w / 2; return h + Math.sqrt(Math.max(0, r * r - px * px));
   };
   // tablas verticales (con una ranura entre cada una), cada una hasta el arco
-  const nP = 12, pw = w / nP;
+  const nP = big ? 12 : 7, pw = w / nP;
   for (let i = 0; i < nP; i++) {
     const x0 = -w / 2 + i * pw + 0.012, x1 = x0 + pw - 0.024;
     const top = Math.min(topAt(x0), topAt(x1)) - 0.02;
@@ -85,7 +85,7 @@ export const castleGate = (b: Batch, x: number, zWall: number) => {
   // junta del medio
   b.add(boxGeo(V(x - 0.03, 0.02, z + 0.12), V(x + 0.03, h + w / 2 - 0.05, z + 0.15)), ir);
   // bandas de hierro horizontales con remate en flor de lis (rombo) y clavos
-  for (const yb of [0.7, 2.1, 3.5, 4.9]) for (const s of [-1, 1]) {
+  for (const yb of big ? [0.7, 2.1, 3.5, 4.9] : [0.45, h * 0.62, h + w * 0.22]) for (const s of [-1, 1]) {
     const xa = s > 0 ? 0.12 : -w / 2 + 0.15, xb = s > 0 ? w / 2 - 0.15 : -0.12;
     b.add(boxGeo(V(x + xa, yb - 0.07, z + 0.13), V(x + xb, yb + 0.07, z + 0.16)), ir);
     const tip = s > 0 ? x + xa : x + xb;
@@ -94,11 +94,12 @@ export const castleGate = (b: Batch, x: number, zWall: number) => {
   }
   // aldabas
   for (const s of [-1, 1]) {
-    b.add(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 10).rotateX(Math.PI / 2).translate(x + s * 0.45, 2.75, z + 0.17), ir);
-    b.add(new THREE.TorusGeometry(0.2, 0.03, 6, 18).translate(x + s * 0.45, 2.55, z + 0.2), ir);
+    const ka = big ? 2.75 : h * 0.47, kx = big ? 0.45 : 0.22, kr = big ? 0.2 : 0.12;
+    b.add(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 10).rotateX(Math.PI / 2).translate(x + s * kx, ka, z + 0.17), ir);
+    b.add(new THREE.TorusGeometry(kr, 0.03, 6, 18).translate(x + s * kx, ka - kr, z + 0.2), ir);
   }
   // umbral de piedra
-  b.add(boxGeo(V(x - w / 2 - 0.7, 0, z), V(x + w / 2 + 0.7, 0.14, z + 0.62)), trimStone());
+  if (big) b.add(boxGeo(V(x - w / 2 - 0.7, 0, z), V(x + w / 2 + 0.7, 0.14, z + 0.62)), trimStone());
 };
 
 /** vidrio emplomado: rombos de vidrio verdoso/ámbar con varillas de plomo oscuras */
@@ -116,6 +117,8 @@ const leaded = () => ctex("leadedGlassT", 256, 512, (g, r) => {
   }
 });
 
+export const leadGlass = () => glow(lam("castleGlassLead", () => ({ map: leaded(), emissiveMap: leaded(), color: "#ffffff", emissive: new THREE.Color("#ffc070") })));
+
 /** ventana gótica en una pared que mira a +z (cara en zWall): marco de piedra, alféizar, vidrio emplomado y parteluz */
 export const castleWindow = (b: Batch, x: number, y: number, zWall: number, w = 1.25, h = 1.7) => {
   stoneFrame(b, x, y, zWall, w, h, 0.6, 0.28, 0.24);
@@ -124,7 +127,7 @@ export const castleWindow = (b: Batch, x: number, y: number, zWall: number, w = 
   const pos = gg.attributes.position, uv = gg.attributes.uv, H = h + w;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + w / 2) / 1.3, pos.getY(i) / H * (H / 2.6));
   gg.translate(x, y, zWall + 0.06);
-  b.add(gg, glow(lam("castleGlassLead", () => ({ map: leaded(), emissiveMap: leaded(), color: "#ffffff", emissive: new THREE.Color("#ffc070") }))));
+  b.add(gg, leadGlass());
   // parteluz (columnita del medio) y alféizar
   b.add(boxGeo(V(x - 0.05, y, zWall + 0.06), V(x + 0.05, y + h + w * 0.35, zWall + 0.16)), trimStone());
   b.add(boxGeo(V(x - w / 2 - 0.35, y - 0.16, zWall), V(x + w / 2 + 0.35, y, zWall + 0.38)), trimStone());

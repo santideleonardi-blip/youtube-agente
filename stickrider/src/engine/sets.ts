@@ -16,6 +16,7 @@ import { realShip } from "./ship";
 import { realPyramid } from "./pyramid";
 import { realDune, duneSandMat } from "./dune";
 import { realPalm } from "./palm";
+import { realChapel, CHAPEL_LAMPS } from "./chapel";
 import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner } from "./castle";
 import { treasureChest, cannon, moneyBags, realTable } from "./props";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
@@ -770,13 +771,20 @@ export const buildSets = (root: THREE.Object3D) => {
     const [ox, oz] = ORIGIN.shrine;
     ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.grass, 4);
     ground(b, ox - 2.2, ox + 2.2, oz - 12, oz + 40, m.dirt, 4, 0.01);
-    house(b, ox, oz - 20, 0, 9, 12, 7, 5);
-    // bell tower
-    const tx = ox + 6.6;
-    b.add(boxGeo(V(tx - 1.6, 0, oz - 17), V(tx + 1.6, 13, oz - 13.8), 2), m.stone);
-    b.add(new THREE.ConeGeometry(2.6, 4, 4).rotateY(Math.PI / 4).translate(tx, 15, oz - 15.4), m.roof);
-    b.add(boxGeo(V(tx - 0.08, 17, oz - 15.48), V(tx + 0.08, 19.2, oz - 15.32)), m.wood);
-    b.add(boxGeo(V(tx - 0.7, 18.2, oz - 15.48), V(tx + 0.7, 18.36, oz - 15.32)), m.wood);
+    // 18/12: con el look real, capilla de verdad (chapel.ts): nave de piedra con contrafuertes, rosetón, ventanas góticas,
+    // puerta de tablas con arco, campanario con campana y aguja, faroles en la puerta y cementerito. Antes era una casa.
+    if (REAL.on) {
+      realChapel(b, ox, oz);
+      for (const [x, y, z] of CHAPEL_LAMPS) LAMPS.push([ox + x, y, oz + z, 0]);
+    } else {
+      house(b, ox, oz - 20, 0, 9, 12, 7, 5);
+      // bell tower
+      const tx = ox + 6.6;
+      b.add(boxGeo(V(tx - 1.6, 0, oz - 17), V(tx + 1.6, 13, oz - 13.8), 2), m.stone);
+      b.add(new THREE.ConeGeometry(2.6, 4, 4).rotateY(Math.PI / 4).translate(tx, 15, oz - 15.4), m.roof);
+      b.add(boxGeo(V(tx - 0.08, 17, oz - 15.48), V(tx + 0.08, 19.2, oz - 15.32)), m.wood);
+      b.add(boxGeo(V(tx - 0.7, 18.2, oz - 15.48), V(tx + 0.7, 18.36, oz - 15.32)), m.wood);
+    }
     for (let k = 0; k < 14; k++) tree(b, m, ox + (k % 2 ? 1 : -1) * (10 + r() * 25), oz - 10 - r() * 40, 5 + r() * 3, k);
     if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 202, (x, z) => (Math.abs(x - ox) < 2.7 && z > oz - 13) ||
       (Math.abs(x - ox) < 5.8 && z > oz - 26.5 && z < oz - 13.5) || (Math.abs(x - ox - 6.6) < 2 && z > oz - 17.5 && z < oz - 13.3));
