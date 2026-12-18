@@ -2356,7 +2356,7 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 34,
+      "views": 38,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
       "avg_view_pct": 24.6,
@@ -2653,7 +2653,7 @@
       "publish_hour_et": 15,
       "first_comment": "Could you survive 30 straight days eating only instant ramen? Yes or no? 👇",
       "comment_id": "Ugzrnqr7U_LIK-aZdKx4AaABAg",
-      "views": 9,
+      "views": 10,
       "likes": 0,
       "avg_view_pct": 51.2,
       "subs_gained": 0,
@@ -2907,7 +2907,7 @@
       "publish_at": "2026-12-17T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Could you give up water and drink only soda for one full day? Yes or no? 🥤",
-      "views": 0,
+      "views": 18,
       "likes": 0,
       "comment_id": "Ugxh2quKday68jDH63h4AaABAg"
     },
@@ -2952,20 +2952,55 @@
       "uploaded_at": "2026-12-17T17:23:14.897343+00:00",
       "publish_at": "2026-12-18T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "If you turned invisible every time you got embarrassed, would you ever leave the house? Yes or no? 🐙"
+      "first_comment": "If you turned invisible every time you got embarrassed, would you ever leave the house? Yes or no? 🐙",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261218_164500",
+      "youtube_id": "RDiYBl8eXPo",
+      "title": "What Would Happen If You Had A Woodpecker Skull? #shorts",
+      "topic": "What would happen if you had a woodpecker's skull for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 46.77,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you had a woodpecker's skull, a single accidental headbutt would smash a solid brick wall into dust."
+        },
+        {
+          "start": 6.43,
+          "narration": "Day one: you trip and slam face-first into concrete, yet walk away without a scratch or headache."
+        },
+        {
+          "start": 12.56,
+          "narration": "By day seven, you discover your secret weapon: your tongue coils around your brain like an internal seatbelt!"
+        },
+        {
+          "start": 19.26,
+          "narration": "Spongy, microscopic bone plates crush brutal shockwaves, dispersing violent vibrations before they reach your fragile brain."
+        },
+        {
+          "start": 27.66,
+          "narration": "By day twenty, you are casually driving iron railroad spikes through hardwood planks using only your forehead."
+        },
+        {
+          "start": 34.46,
+          "narration": "Day thirty: you are an indestructible human battering ram, completely immune to even the nastiest concussions."
+        },
+        {
+          "start": 41.76,
+          "narration": "Which means surviving lethal blunt impacts is shockingly effortless, but only..."
+        }
+      ],
+      "uploaded_at": "2026-12-18T17:00:14.382185+00:00",
+      "publish_at": "2026-12-19T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you trade your head for an unbreakable woodpecker skull for 30 days? Yes or no? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-01T00:06:45.801690+00:00",
-      "notes": [
-        "Hook viewers within the first 1-2 seconds with immediate graphic or high-stakes phrasing rather than repeating the title question.",
-        "Avoid descriptive lulls around seconds 5-10; use a pattern interrupt or open loop before teasing 'the worst part' to prevent early drop-offs.",
-        "Focus script concepts on visceral bodily impacts and extreme survival consequences, which consistently hold higher retention.",
-        "Maintain fast pacing in Shorts narration—get straight into day-by-day progression without repeating introductory hook premises."
-      ],
-      "reason": "Shorts are driving 100% of channel discovery and view velocity (175 avg views vs 2 for long-form). Given the channel size (9 subscribers), Shorts must continue to lead to establish an audience baseline before expanding long-form."
-    },
     {
       "date": "2026-12-02T12:25:04.161053+00:00",
       "notes": [
@@ -3156,12 +3191,22 @@
         "For dietary/challenge concepts ('30 Days' themes), structure the narrative by timeline progression (Day 1 vs. Day 15 vs. Day 30) to create open loops that keep viewers until the end."
       ],
       "reason": "Shorts generate exponentially higher reach (115 avg views) compared to long-form videos (2 avg views) for a small channel with 11 subscribers. Relying on Shorts for discovery aligns with the current channel stage before expanding long-form output."
+    },
+    {
+      "date": "2026-12-18T16:45:00.222210+00:00",
+      "notes": [
+        "Hook within the first 2 seconds: Open directly on the most shocking physical consequence (e.g., 'On Day 3, your stomach lining dissolves') instead of generic setup phrases.",
+        "Structure dietary and physical challenges into clear temporal milestones (Day 1, Day 7, Day 30) to create open loops that hold viewers to the end.",
+        "Deploy pattern interrupts every 3 to 4 seconds (sound cues, rapid zooms, animation shifts) to combat mid-video drop-offs.",
+        "Use tactile, sensory language (e.g., burning, melting, crushing) over abstract medical or scientific jargon to keep stakes immediate and visceral."
+      ],
+      "reason": "Only two Shorts have been released since the last long-form video ('What Would Happen If You Spent 30 Days In The Death Zone?'). Adhering to the 1-in-5 (20%) target cadence requires at least two more Shorts before the next long-form release, especially given Shorts' superior reach (113 avg views vs. 2 for long-form)."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 34,
-      "avg_views": 115
+      "count": 35,
+      "avg_views": 113
     },
     "long": {
       "count": 7,
@@ -3172,9 +3217,9 @@
     15
   ],
   "topic_insights": [
-    "The 'Challenge' series (55 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') drive significantly higher retention (>50% avg view pct) and engagement compared to 'Classic' hypotheticals (8 avg views).",
-    "Extreme bodily survival and biological peril ('King Cobra Venom', 'Carrots', '100 Lbs') strongly outperform theoretical space and physics topics ('Black Hole', 'Spacesuit').",
-    "Shorts remain the primary driver of channel discovery (115 avg views vs. 2 avg views for long-form), confirming that concepts must be validated as Shorts before attempting long-form versions."
+    "The 'Challenge' series (56 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') consistently generate the highest retention (up to 73.5% avg view pct) and discovery compared to other themes.",
+    "Extreme bodily perils and biological survival ('King Cobra Venom', '100 Lbs') heavily outperform physics/space hypotheticals ('Spacesuit', 'Black Hole'), which struggle for engagement.",
+    "The 'Classic' and 'Curiosity' series lag significantly behind (8-12 avg views); concepts in these categories should be reframed into personal, high-stakes 'Challenge' scenarios whenever possible."
   ],
   "strategy": {
     "daily_target": 1,
@@ -3520,18 +3565,18 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "images": 7,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 7,
-      "avg_views": 24
+      "count": 8,
+      "avg_views": 21
     },
     "challenge": {
       "count": 12,
-      "avg_views": 55
+      "avg_views": 56
     },
     "curiosity": {
       "count": 7,
