@@ -2,7 +2,7 @@
 // Lighting, cards, ink and lens are the look engine of the MIT "claude-animated-shorts" (Mr omi), reused as is.
 import * as THREE from "three";
 import { REAL, REAL_LIGHT, realSkies, SKY_HORIZON, MTN_FILL, WATER_T } from "./real";
-import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, fxPuddle, fxExclaim, fxQuestion, fxSweat, fxAnger, Outfit, FrontOpts, SideOpts, Expr, INK } from "./toon";
+import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, fxPuddle, fxExclaim, fxQuestion, fxSweat, fxAnger, Outfit, FrontOpts, SideOpts, Expr, INK, Hold } from "./toon";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -185,6 +185,8 @@ type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: nu
 type FxPlaced = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; blob?: boolean };
 
 const actAt = (a: ActorSpec, f: number): Act => { let act = a.act ?? "stand"; for (const [t, x] of a.actAt ?? []) if (f >= t) act = x; return act; };
+/** 19/12: objeto en la mano en el cuadro f (null = manos libres) */
+const holdAt = (a: ActorSpec, f: number): Hold | null => { let h: Hold | null = (a.hold as Hold) ?? null; for (const [t, x] of a.holdAt ?? []) if (f >= t) h = (x as Hold) ?? null; return h; };
 const exprAt = (a: ActorSpec, f: number): Expr => { let e = a.expr ?? "neutral"; for (const [t, x] of a.exprAt ?? []) if (f >= t) e = x; return e; };
 /** eyelid: a 4-frame blink every 0.5-2.3 s per character */
 const LID = [0.5, 1, 1, 0.5];
@@ -444,6 +446,8 @@ export class World {
       if (a.side || across) {
         const mirror = across ? vx < 0 : !!a.mirror, run = act === "run";
         const so: SideOpts = { expr, mode: act === "walk" || run ? "march" : "stand", phase: q((tt * (run ? 2.6 : across ? 1.5 : 1.0) + ph) % 1), stride: run ? 1.25 : 0.8, light: light2D(mirror), seed, blink };
+        const hs = holdAt(a, fs);
+        if (hs) { so.hold = hs; so.holdT = ["torch", "flag", "whiteflag"].includes(hs) ? q(tt % 2, 8) : 0; }
         places.push({ key: `S|${okey}|${JSON.stringify(so)}`, draw: (p) => bodySide(p, o, so), x, y: y0, z, mirror, size: [w, h, k], scale: sc2 });
       } else {
         let fo: FrontOpts = { expr, mode: "stand", light: light2D(false), seed, facing: a.facing ?? 0, blink };
@@ -463,6 +467,8 @@ export class World {
         else if (act === "fall") fo = { ...fo, mode: "fall" };
         else if (act === "stand" && idx < 100) fo = { ...fo, tilt: q(1.6 * Math.sin(2 * Math.PI * (tt * 0.33 + ph)), 1),   // 12/12: quieto pero vivo:
           headTilt: q(3.5 * Math.sin(2 * Math.PI * (tt * 0.21 + ph * 1.7)), 1) };                              // se balancea y mueve la cabeza
+        const hd = holdAt(a, fs);
+        if (hd) fo = { ...fo, hold: hd, holdT: ["torch", "flag", "whiteflag"].includes(hd) ? q(tt % 2, 8) : 0 };
         places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
       }
       if (act !== "fall") contact(x, z, sc2, y0 - hop);

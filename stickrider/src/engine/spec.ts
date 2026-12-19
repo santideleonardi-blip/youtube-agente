@@ -33,6 +33,8 @@ export type ActorSpec = {
   /** 07/12: vestuario propio del personaje: color principal y un accesorio (lo elige el guionista) */
   costume?: { color?: string; accessory?: string };
   scale?: number;
+  /** 19/12: objeto en la mano (espada, antorcha, carta...) y cambios [cuadro de la toma, objeto o null] */
+  hold?: string; holdAt?: [number, string | null][];
 };
 export type CrowdSpec = {
   n: number; x: [number, number]; z: [number, number]; act: Act; expr?: Expr;

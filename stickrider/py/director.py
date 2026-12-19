@@ -15,6 +15,7 @@ CROWD_LOOKS = {"city": ["suit", "woman", "worker"], "sea": ["sailor"], "snow": [
                "western": ["cowboy", "townsman", "townswoman"], "castle": ["noble", "soldier", "townswoman"]}
 ENTER = 40  # cuadros que tarda un personaje en entrar caminando
 # StickRider 02/12: animales (se dibujan de perfil, más bajos que una persona): altura de la cabeza en metros
+HOLDS = ("sword", "spear", "torch", "scroll", "map", "bag", "lantern", "book", "flag", "whiteflag", "cup", "flower", "key", "spyglass")
 ANIMAL_HEAD = {"pig": 0.6, "dog": 0.75, "chicken": 0.5, "sheep": 0.7, "cow": 1.3, "horse": 1.75}
 HUMAN_HEAD = 1.5
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
@@ -269,6 +270,7 @@ def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
     if cs.get("color") or cs.get("accessory") not in (None, "", "none"):
         a_spec["costume"] = {k: v for k, v in cs.items() if v and v != "none"}
     acts, exprs, path, hidden = [], [], [], []
+    holds, cur_hold = [], None   # 19/12: objeto en la mano, desde la línea que lo nombra hasta el final de la escena
     act0 = expr0 = first = gone = None
     cur = (x, z)
     for i in sc["lines"]:
@@ -277,6 +279,10 @@ def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
             continue
         f = max(0, rel(i) - 2)   # la reacción cae 0-3 cuadros antes de la palabra
         act, expr = o["act"], o["expr"]
+        h = o.get("hold")
+        if h in HOLDS and h != cur_hold and c["look"] not in ANIMAL_HEAD:
+            holds.append([f, h])
+            cur_hold = h
         arrive = (first is None and o.get("enter")) or gone is not None
         if gone is not None:
             hidden.append([gone, f])
@@ -309,6 +315,8 @@ def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
     if gone is not None:
         hidden.append([gone, 10 ** 7])
     a_spec.update(act=act0, expr=expr0, actAt=sorted(acts, key=lambda e: e[0]), exprAt=exprs)
+    if holds:
+        a_spec["holdAt"] = holds
     if path:
         a_spec["path"] = path
     if hidden:

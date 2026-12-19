@@ -655,6 +655,121 @@ const costumeFront = (p: Pen, o: Outfit, tcx: number, ta: number, chin: number, 
   if (o.collar) p.poly([[tcx - 6 * u, chin - 0.01 * HH], [tcx + 6 * u, chin - 0.01 * HH], [tcx + 5 * u, chin + 0.08 * HH], [tcx - 5 * u, chin + 0.08 * HH]], "#f7f7f2", 1.4 * u);
 };
 
+// ---------------- 19/12: objetos en la mano ----------------
+/** objeto que el personaje tiene en la mano (lo pone el guionista/director cuando la línea lo nombra) */
+export type Hold = "sword" | "spear" | "torch" | "scroll" | "map" | "bag" | "lantern" | "book" | "flag" | "whiteflag"
+  | "cup" | "flower" | "key" | "spyglass";
+/** los que cuelgan de la mano (brazo estirado al costado); los demás se sostienen con el antebrazo levantado */
+export const HOLD_HANGS: Hold[] = ["bag", "lantern", "book", "scroll", "map"];
+/** se pueden llevar en la mano izquierda colgando mientras la derecha señala o saluda */
+const HOLD_LEFT: Hold[] = [...HOLD_HANGS, "sword"];
+
+const drawHeld = (p: Pen, kind: Hold, hx: number, hy: number, ang: number, u0: number, t = 0) => {
+  const ol = 2.2 * u0, u = 1.4 * u0;   // 1,4: que se lean bien en plano medio
+  const T = (pts: P2[]): P2[] => rotPts(pts.map(([x, y]) => [hx + x * u, hy + y * u] as P2), rad(ang), hx, hy);
+  const E = (cx: number, cy: number, rx: number, ry: number, a0 = 0, a1 = 360): P2[] => T(ellPts(cx, cy, rx, ry, a0, a1, 0));
+  const fist = () => p.dot(hx, hy, 5.5 * u0);
+  switch (kind) {
+    case "sword": {
+      p.poly(T([[-4.6, -12], [4.6, -12], [4.2, -96], [0, -110], [-4.2, -96]]), "#d9dee4", ol);
+      p.stroke(T([[0, -16], [0, -92]]), 1.4 * u, "#a9b1ba");
+      p.poly(T([[-15, -13], [15, -13], [16, -8], [-16, -8]]), "#c9a03a", ol);
+      p.poly(T([[-3.2, -8], [3.2, -8], [3.2, 11], [-3.2, 11]]), "#5a3520", ol);
+      p.poly(E(0, 14, 5, 4.5), "#d8b04a", 1.8 * u);
+      fist(); break;
+    }
+    case "spear": {
+      p.band(T([[0, 48], [0, -118]]), "#8a5a34", 4.2 * u, 1.5 * u, "round");
+      p.poly(T([[0, -150], [6.5, -128], [3.2, -116], [-3.2, -116], [-6.5, -128]]), "#c9ced5", ol);
+      p.poly(T([[-3.8, -118], [3.8, -118], [3.4, -110], [-3.4, -110]]), "#5a5f66", 1.6 * u);
+      fist(); break;
+    }
+    case "torch": {
+      p.poly(T([[-3.6, 20], [3.6, 20], [5.2, -38], [-5.2, -38]]), "#6e4527", ol);
+      p.poly(T([[-6.5, -38], [6.5, -38], [6, -48], [-6, -48]]), "#4a3a2e", ol);
+      const k = 0.85 + 0.15 * Math.sin(t * 9.0), k2 = Math.sin(t * 6.3);
+      p.poly(T([[-11, -48], [11, -48], [12, -60], [5 + 3 * k2, -72 * k], [2, -66], [-2 + 2 * k2, -86 * k], [-6, -66], [-10 - 2 * k2, -70 * k], [-12, -58]]), "#f08a24", 1.6 * u);
+      p.poly(T([[-6, -49], [6, -49], [6.5, -58], [1 + k2, -70 * k], [-3, -60], [-6.5, -57]]), "#ffd75a", 0);
+      fist(); break;
+    }
+    case "scroll": case "map": {   // hoja enrollada arriba y abajo, colgando de la mano
+      const x0 = -2, w = 34, y0 = 2, h = 42;
+      p.poly(T([[x0, y0], [x0 + w, y0], [x0 + w, y0 + h], [x0, y0 + h]]), kind === "map" ? "#e8d29a" : "#f1e4c0", ol);
+      if (kind === "map") {
+        p.stroke(T([[x0 + 5, y0 + 30], [x0 + 12, y0 + 22], [x0 + 18, y0 + 26], [x0 + 26, y0 + 14]]), 1.6 * u, "#b4552f");
+        p.poly(T([[x0 + 7, y0 + 8], [x0 + 15, y0 + 6], [x0 + 17, y0 + 13], [x0 + 9, y0 + 15]]), "#8fa66a", 1.2 * u);
+        p.stroke(T([[x0 + 24, y0 + 10], [x0 + 30, y0 + 16]]), 2 * u, "#a8322a"); p.stroke(T([[x0 + 30, y0 + 10], [x0 + 24, y0 + 16]]), 2 * u, "#a8322a");
+      } else for (let i = 0; i < 5; i++) p.stroke(T([[x0 + 6, y0 + 10 + i * 6.5], [x0 + w - (i === 4 ? 16 : 6), y0 + 10 + i * 6.5]]), 1.3 * u, "#8a7a5a");
+      for (const yy of [y0, y0 + h]) p.poly(T([[x0 - 3, yy - 3.5], [x0 + w + 3, yy - 3.5], [x0 + w + 3, yy + 3.5], [x0 - 3, yy + 3.5]]), "#dcc898", 1.8 * u);
+      if (kind === "scroll") p.poly(E(x0 + w / 2, y0 + h + 6, 4.5, 4.5), "#b0302a", 1.4 * u);   // sello de lacre
+      fist(); break;
+    }
+    case "bag": {   // bolsa de monedas atada, colgando
+      p.poly(T([[-4, 2], [4, 2], [7, 10], [17, 20], [20, 33], [15, 44], [0, 47], [-15, 44], [-20, 33], [-17, 20], [-7, 10]]), "#b58a52", ol);
+      p.poly(T([[-6, 7], [6, 7], [6, 11], [-6, 11]]), "#6b4a2a", 1.6 * u);
+      p.ell(...(T([[0, 29]])[0]), 7.5 * u, 7.5 * u, "#e7bd3f", 1.6 * u);
+      p.stroke(T([[-1.5, 25], [1.5, 25], [-1.5, 33], [1.5, 33]]), 1.4 * u, "#8a6a1a");
+      fist(); break;
+    }
+    case "lantern": {
+      p.arc(hx, hy + 6 * u, 7 * u, 7 * u, 200, 340, 2 * u);
+      p.poly(T([[-10, 8], [10, 8], [7, 14], [-7, 14]]), "#2e3136", ol);
+      p.poly(T([[-9, 14], [9, 14], [10, 34], [-10, 34]]), "#ffd36a", ol);
+      p.ell(...(T([[0, 24]])[0]), 3 * u, 5 * u, "#fff3c2", 0);
+      for (const xx of [-4, 4]) p.stroke(T([[xx, 15], [xx, 33]]), 1.6 * u, "#2e3136");
+      p.poly(T([[-12, 34], [12, 34], [12, 39], [-12, 39]]), "#2e3136", ol);
+      p.dot(hx, hy, 5.5 * u0); break;
+    }
+    case "book": {   // libro tomado por el lomo, colgando
+      p.poly(T([[-3, 0], [25, 4], [25, 42], [-3, 38]]), "#f3ecd8", ol);
+      p.poly(T([[-6, -1], [22, 3], [22, 41], [-6, 37]]), "#7a2a2a", ol);
+      p.poly(T([[0, 12], [16, 14], [16, 18], [0, 16]]), "#d8b04a", 0);
+      p.stroke(T([[-6, -1], [-6, 37]]), 2.4 * u, "#4e1a1a");
+      fist(); break;
+    }
+    case "flag": case "whiteflag": {
+      p.band(T([[0, 30], [0, -132]]), "#7a4e2c", 3.8 * u, 1.4 * u, "round");
+      p.dot(...(T([[0, -134]])[0]), 4 * u, "#d8b04a");
+      const pts: P2[] = [];
+      for (let i = 0; i <= 8; i++) pts.push([2 + i * 5.5, -128 + 3.5 * Math.sin(i * 0.9 + t * 5)]);
+      for (let i = 8; i >= 0; i--) pts.push([2 + i * 5.5, -96 + 3.5 * Math.sin(i * 0.9 + t * 5 + 0.4)]);
+      const cloth = T(pts);
+      p.poly(cloth, kind === "whiteflag" ? "#f4f2ec" : "#c4302b", ol);
+      if (kind === "flag") p.clip(cloth, () => p.stroke(T([[2, -112], [50, -112]]), 8 * u, "#f0c64a"));
+      p.poly(cloth, null, ol);
+      fist(); break;
+    }
+    case "cup": {   // copa dorada
+      p.poly(E(0, -22, 12, 13, 0, 180).concat(T([[-12, -22], [-12, -26], [12, -26]])), "#e0b643", ol);
+      p.poly(E(0, -26, 12, 3.5), "#7a1c2a", 1.6 * u);
+      p.poly(T([[-2.2, -10], [2.2, -10], [2.2, 8], [-2.2, 8]]), "#d4a83a", 1.6 * u);
+      p.poly(E(0, 10, 9, 3.2), "#d4a83a", 1.6 * u);
+      fist(); break;
+    }
+    case "flower": {
+      p.stroke(T([[0, 8], [1, -30], [0, -50]]), 3 * u, "#3d7a35");
+      p.poly(T([[1, -28], [12, -38], [16, -32], [4, -24]]), "#4d8a3f", 1.4 * u);
+      p.poly(T([[-9, -50], [-10, -62], [-5, -58], [0, -66], [5, -58], [10, -62], [9, -50], [0, -45]]), "#d8344a", ol);
+      p.stroke(T([[0, -48], [0, -60]]), 1.2 * u, "#a32236");
+      fist(); break;
+    }
+    case "key": {
+      p.poly(E(0, -34, 9, 9), null, 3.2 * u);
+      p.stroke(T(ellPts(0, -34, 9, 9, 0, 360, 0)), 3 * u, "#d8b04a");
+      p.band(T([[0, -25], [0, 14]]), "#d8b04a", 4 * u, 1.4 * u, "round");
+      p.poly(T([[0, 6], [9, 6], [9, 10], [6, 10], [6, 13], [0, 13]]), "#d8b04a", 1.4 * u);
+      fist(); break;
+    }
+    case "spyglass": {   // catalejo de bronce, apuntando hacia afuera y arriba
+      p.poly(T([[-4, 14], [4, 14], [4.6, -14], [-4.6, -14]]), "#6b4a2a", ol);
+      p.poly(T([[-5.6, -14], [5.6, -14], [6.2, -44], [-6.2, -44]]), "#c9a03a", ol);
+      p.poly(T([[-7, -44], [7, -44], [7.4, -62], [-7.4, -62]]), "#d8b04a", ol);
+      p.poly(E(0, -62, 7.4, 2.4), "#2b3a4a", 1.4 * u);
+      fist(); break;
+    }
+  }
+};
+
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
@@ -673,6 +788,8 @@ export type FrontOpts = {
   dance?: number; arms?: "up";
   /** 07/12: poses de brazos: señalar (hacia facing), mano en el mentón (pensar), manos juntas al pecho (miedo) */
   pose?: "point" | "think" | "cower";
+  /** 19/12: objeto en la mano (espada, antorcha, carta, bolsa de monedas...) y el tiempo en segundos (llama, bandera) */
+  hold?: Hold; holdT?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -684,7 +801,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1, dance, arms: armsUp, pose } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, dance, arms: armsUp, pose, hold, holdT = 0 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -789,7 +906,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const E = lerp2([tcx + 1.1 * T.a + 10 * u, S[1] - 0.15 * HH], [tcx + 1.2 * T.a + 10 * u, S[1] + 0.3 * HH], k);
       const Hd = lerp2([tcx + 1.15 * T.a + 14 * u, S[1] - 0.55 * HH], [tcx + 1.45 * T.a + 22 * u, S[1] + 0.35 * HH], k);
       arms.push({ pts: [S, E, Hd], front: true });
-    } else arms.push({ pts: hang(1, sw), front: false });
+    } else if (hold && !HOLD_HANGS.includes(hold)) {   // 19/12: antebrazo levantado sosteniendo el objeto
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.12 * T.a + 5 * u, S[1] + 0.46 * HH], [tcx + 1.12 * T.a + 17 * u, S[1] + 0.34 * HH]], front: false });
+    } else arms.push({ pts: hang(1, hold ? 0 : sw), front: false });
   }
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
   // behind the body: rifle, sword, arms
@@ -864,6 +984,15 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.dot(hx, hy, 5.5 * u);
     }
   }
+  // 19/12: objeto en la mano: en la derecha si está libre; si la derecha señala o saluda, en la izquierda (solo lo que cuelga y la espada)
+  if (hold && mode !== "sit" && mode !== "fall" && dance === undefined && !armsUp && !rifle && prop === null && pose !== "think" && pose !== "cower") {
+    const free = pose === undefined && wave === undefined;
+    if (free) drawHeld(p, hold, arms[1].pts[2][0], arms[1].pts[2][1], HOLD_HANGS.includes(hold) ? 0 : 14, u, holdT);
+    else if (HOLD_LEFT.includes(hold)) {
+      const [hx, hy] = arms[0].pts[2], left = arms[0].pts[2][0] < 300;
+      drawHeld(p, hold, hx, hy, hold === "sword" ? (left ? 200 : 160) : 0, u, holdT);
+    }
+  }
   if (prop === "shako") { // carried by the left hand
     const [hx, hy] = arms[0].pts[2];
     p.poly([[hx - 14 * u, hy + 3 * u], [hx + 14 * u, hy + 3 * u], [hx + 16 * u, hy + 30 * u], [hx - 16 * u, hy + 30 * u]], "#3a3d47", 2.2 * u);
@@ -889,6 +1018,8 @@ export type SideOpts = {
   stride?: number; light?: number; seed?: number;
   /** push mode: where the hands land at pose 1, in final canvas units (e.g. the swing kid's back) */
   hand?: [number, number];
+  /** 19/12: objeto en la mano (de perfil, en la mano de adelante) */
+  hold?: Hold; holdT?: number;
 };
 
 /** two-bone leg, knee bending forward (+x) */
@@ -980,7 +1111,11 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     near = [S, [(S[0] + hN[0]) / 2, (S[1] + hN[1]) / 2 + 0.06 * HH], hN];
     far = [S, [(S[0] + hN[0]) / 2 - 4 * u, (S[1] + hN[1]) / 2 - 0.02 * HH], [hN[0] - 6 * u, hN[1] - 0.08 * HH]];
   } else if (rifle) { near = [S, [S[0] - 4 * u, S[1] + 0.42 * HH], B0]; far = mode === "march" ? swingArm(rad(30) * nearFwd) : swingArm(0); }
-  else { near = swingArm(rad(-30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
+  else if (opts.hold && !HOLD_HANGS.includes(opts.hold)) {   // 19/12: lo lleva adelante con el antebrazo levantado
+    near = [S, [S[0] + 0.12 * HH, S[1] + 0.44 * HH], [S[0] + 0.55 * HH, S[1] + 0.3 * HH]];
+    far = mode === "march" ? swingArm(rad(30) * nearFwd) : null;
+  }
+  else { near = swingArm(rad(opts.hold ? -8 : -30) * nearFwd); far = mode === "march" ? swingArm(rad(30) * nearFwd) : null; }
   if (far) { p.stroke(curve(far[0], far[1], far[2]), 5.2 * u, farArm); p.dot(far[2][0], far[2][1], 5.5 * u); }
   p.gradFill(tp, o.jacket, mul(o.jacket, SH_CLOTH), light);
   p.clip(tp, () => {
@@ -995,6 +1130,8 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
     p.band([lerp2(B0, B1, 0.6), B1], "#8d949c", 2.4 * u, 1.2 * u, "round");
   }
   p.stroke(curve(near[0], near[1], near[2]), 5.2 * u, armCol); p.dot(near[2][0], near[2][1], 5.5 * u);
+  if (opts.hold && !rifle && mode !== "swing" && mode !== "push")
+    drawHeld(p, opts.hold, near[2][0], near[2][1], HOLD_HANGS.includes(opts.hold) ? 0 : opts.hold === "spyglass" ? 70 : 30, u, opts.holdT ?? 0);
   // ---- head ----
   const hx = 300 + 4 * u;
   hatBehind(p, o, H, hx, hc, light, thick, ow, true);

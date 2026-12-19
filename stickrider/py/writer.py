@@ -620,6 +620,28 @@ _PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carruaj
 _MODERN = {"1900s", "today", "modern", "2000s"}
 
 
+# 19/12: objetos que un personaje tiene EN LA MANO cuando la línea los nombra (el motor los dibuja en su mano).
+# En orden: el primero que aparece en la línea gana.
+_HOLD_WORDS = [
+    ("whiteflag", r"bandera blanca|se rindi[oó]|se rindieron|rendici[oó]n"),
+    ("flag", r"banderas?|estandartes?"),
+    ("sword", r"espadas?|sables?|dagas?|pu[ñn]al(es)?"),
+    ("spear", r"lanzas?|tridentes?|arpones?|arp[oó]n"),
+    ("torch", r"antorchas?"),
+    ("lantern", r"linternas?|candil(es)?|l[aá]mparas? de aceite"),
+    ("spyglass", r"catalejos?|telescopios?"),
+    ("map", r"mapas?"),
+    ("scroll", r"cartas?|pergaminos?|documentos?|contratos?|decretos?|testamentos?|telegramas?|cheques?|t[ií]tulos? de propiedad"
+               r"|firm[oó]|firmaron|recibos?|manuscritos?|peri[oó]dicos?|diplomas?|certificados?|acciones de la"),
+    ("book", r"libros?|biblias?|cuadernos?"),
+    ("key", r"llaves?"),
+    ("cup", r"copas?|c[aá]liz|vino|cerveza|brind[oó]|brindis|trofeos?"),
+    ("flower", r"flor(es)?|tulip[aá]n(es)?|bulbos?|ramos? de"),
+    ("bag", r"bolsas?|sacos? de|monedas|dinero|fortuna|sobornos?|soborn[oó]|recompensa|pag[oó]|pagaron|cobr[oó]|cobraron"),
+]
+HOLDS = [k for k, _ in _HOLD_WORDS]
+
+
 def _has(rx, text):
     return re.search(r"(?<![a-záéíóúñ])(" + rx + r")", text) is not None
 
@@ -708,6 +730,16 @@ def sync_beats(cast, lines):
                 continue
             if _has(rx, t) and kind not in ln["props"] and len(ln["props"]) < 2:
                 ln["props"].append(kind)
+                changes += 1
+        # 7) 19/12: el objeto que se nombra, en la mano de quien lo usa (el nombrado en la línea, si no el que está en foco)
+        hk = next((k for k, rx in _HOLD_WORDS if _has(rx, t)), None)
+        if hk:
+            humans = [o for o in ln["on_screen"] if by_id.get(o["id"], {}).get("look") not in ANIMALS]
+            named_h = [o for o in humans if any(len(w) > 2 and _has(re.escape(w), t)
+                       for w in {o["id"].replace("_", " "), by_id.get(o["id"], {}).get("name", "").lower()})]
+            who = (named_h or [o for o in humans if o["id"] == ln["focus"]] or [None])[0]
+            if who is not None and who.get("hold") != hk:
+                who["hold"] = hk
                 changes += 1
         # 6) "miles de personas", "el pueblo", "el ejército": que se vea la gente
         if _has(_CROWD, t) and ln["crowd"]["size"] == "none" and ln["set"] not in ("room",):
