@@ -2356,7 +2356,7 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 38,
+      "views": 41,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
       "avg_view_pct": 30.9,
@@ -2555,7 +2555,7 @@
       "publish_hour_et": 13,
       "first_comment": "Could you survive even 24 hours drinking pure lemon juice without quitting? 🍋",
       "comment_id": "UgxjBAtwSM7dCptTNAt4AaABAg",
-      "views": 9,
+      "views": 10,
       "likes": 0,
       "avg_view_pct": 73.5,
       "subs_gained": 0,
@@ -2653,8 +2653,8 @@
       "publish_hour_et": 15,
       "first_comment": "Could you survive 30 straight days eating only instant ramen? Yes or no? 👇",
       "comment_id": "Ugzrnqr7U_LIK-aZdKx4AaABAg",
-      "views": 10,
-      "likes": 0,
+      "views": 14,
+      "likes": 1,
       "avg_view_pct": 51.2,
       "subs_gained": 0,
       "minutes_watched": 2
@@ -2907,7 +2907,7 @@
       "publish_at": "2026-12-17T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Could you give up water and drink only soda for one full day? Yes or no? 🥤",
-      "views": 18,
+      "views": 28,
       "likes": 0,
       "comment_id": "Ugxh2quKday68jDH63h4AaABAg"
     },
@@ -2953,7 +2953,7 @@
       "publish_at": "2026-12-18T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "If you turned invisible every time you got embarrassed, would you ever leave the house? Yes or no? 🐙",
-      "views": 0,
+      "views": 26,
       "likes": 0,
       "comment_id": "UgyAapIZv_HLmES_sv14AaABAg"
     },
@@ -2998,20 +2998,55 @@
       "uploaded_at": "2026-12-18T17:00:14.382185+00:00",
       "publish_at": "2026-12-19T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Would you trade your head for an unbreakable woodpecker skull for 30 days? Yes or no? 👇"
+      "first_comment": "Would you trade your head for an unbreakable woodpecker skull for 30 days? Yes or no? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261219_155147",
+      "youtube_id": "Ry7j02MNG5E",
+      "title": "What Would Happen If You Were Buried Alive? #shorts",
+      "topic": "What would happen if you were buried alive for 24 hours?",
+      "format": "short",
+      "series": "classic",
+      "duration": 49.17,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you are buried alive inside a sealed wooden coffin, your own breath instantly turns into a lethal poison."
+        },
+        {
+          "start": 7.01,
+          "narration": "Panic surges immediately, forcing your heart to hammer wildly while pitch-black claustrophobia crushes your lungs."
+        },
+        {
+          "start": 14.21,
+          "narration": "Minute 10: Frantic screaming burns through remaining oxygen, replacing it with a suffocating cloud of carbon dioxide."
+        },
+        {
+          "start": 22.43,
+          "narration": "Hour 2: Toxic gases burn your throat, causing blinding migraines, nausea, and terrifying physical paralysis."
+        },
+        {
+          "start": 30.05,
+          "narration": "Hour 6: Severe brain hypoxia sets in, triggering vivid visual hallucinations as your body enters total agony."
+        },
+        {
+          "start": 38.15,
+          "narration": "Hour 12: Your failing heart slows down, slipping you into an irreversible coma before organ failure strikes."
+        },
+        {
+          "start": 45.45,
+          "narration": "But you will never survive twenty-four hours unless you know..."
+        }
+      ],
+      "uploaded_at": "2026-12-19T16:13:55.952552+00:00",
+      "publish_at": "2026-12-20T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Be honest: would you immediately panic or try to sleep through it? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-02T12:25:04.161053+00:00",
-      "notes": [
-        "Hook the viewer in the first 2 seconds with an extreme visual or high-stakes question to prevent early drop-off.",
-        "Open loops early in the script to maintain curiosity and prevent viewers from swiping away mid-video.",
-        "Avoid slow introductions or unnecessary context setting; jump straight into the hypothetical scenario.",
-        "Use frequent pattern interrupts (sound effects, visual scale changes) to boost average view percentage, building on the success of high-retention animal superpower shorts."
-      ],
-      "reason": "The channel currently has 9 subscribers and Shorts drive virtually all channel reach (175 avg views vs 2 avg views for Longs). Following the 80/20 strategy for a small channel, Shorts remain the essential engine for early growth before allocating more effort to long-form content."
-    },
     {
       "date": "2026-12-03T13:19:12.937637+00:00",
       "notes": [
@@ -3202,12 +3237,22 @@
         "Use tactile, sensory language (e.g., burning, melting, crushing) over abstract medical or scientific jargon to keep stakes immediate and visceral."
       ],
       "reason": "Only two Shorts have been released since the last long-form video ('What Would Happen If You Spent 30 Days In The Death Zone?'). Adhering to the 1-in-5 (20%) target cadence requires at least two more Shorts before the next long-form release, especially given Shorts' superior reach (113 avg views vs. 2 for long-form)."
+    },
+    {
+      "date": "2026-12-19T15:51:47.813447+00:00",
+      "notes": [
+        "Hook immediately within the first 1-2 seconds with the primary visual stakes; never open with greetings or slow scene-setting.",
+        "Structure scripts around a progressive timeline (e.g., 'Day 1... Day 7... Day 30') to create natural open loops that pull viewers toward the conclusion.",
+        "Implement pattern interrupts every 4 to 6 seconds using sound design, camera zooms, or abrupt animated shifts to prevent viewer drop-off.",
+        "Delay the ultimate consequence or medical twist until the final 5 seconds to maximize average view percentage."
+      ],
+      "reason": "Only 3 shorts have been published since the last long-form video ('Death Zone'), so producing another short aligns with the 1-in-5 (20%) long-form cadence while maximizing subscriber acquisition where avg views (111) dramatically outpace long-form (2)."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 35,
-      "avg_views": 113
+      "count": 36,
+      "avg_views": 111
     },
     "long": {
       "count": 7,
@@ -3218,9 +3263,9 @@
     15
   ],
   "topic_insights": [
-    "The 'Challenge' series (56 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') consistently generate the highest retention (up to 73.5% avg view pct) and discovery compared to other themes.",
-    "Extreme bodily perils and biological survival ('King Cobra Venom', '100 Lbs') heavily outperform physics/space hypotheticals ('Spacesuit', 'Black Hole'), which struggle for engagement.",
-    "The 'Classic' and 'Curiosity' series lag significantly behind (8-12 avg views); concepts in these categories should be reframed into personal, high-stakes 'Challenge' scenarios whenever possible."
+    "The 'Challenge' series (56 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') consistently generate the highest discovery and retention (peaking at 73.5% avg view duration).",
+    "Macroscopic space and environmental survival topics ('Black Hole', 'Death Zone') severely underperform (1-4 views, <11% retention), indicating hypothetical concepts must focus on personal, visceral human body experiences.",
+    "Curiosity and Classic concepts continue to lag behind (8-12 avg views); reframing abstract curiosities into active, first-person endurance challenges significantly boosts performance."
   ],
   "strategy": {
     "daily_target": 1,
@@ -3575,7 +3620,7 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "images": 7,
     "exhausted": false
   },
