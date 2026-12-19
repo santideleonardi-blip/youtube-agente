@@ -3271,34 +3271,34 @@
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Duplicar la apuesta en 'Bio-Upgrades Animales' aplicados al cuerpo humano (como Mantis Shrimp y Chimp Muscles, que generaron casi el 100% de los suscriptores). Probar superpoderes con impacto biomecánico claro y visual: descarga de anguila eléctrica, armadura dérmica de rinoceronte o aceleración de guepardo.",
-      "Matar definitivamente las temáticas estancadas: pausar por completo los desafíos de dieta/estilo de vida de '30 Days' (zanahorias, ramen, limón) y la física abstracta (fricción cero, rotación terrestre), que reciben 1 o menos vistas y confunden el perfil temático del canal.",
-      "Ataque urgente a la retención en Shorts: el % visto ronda el 35-37%, insuficiente para que el algoritmo viralice. Implementar bucles perfectos (seamless loops) y cortes de escena cada 1.8 segundos, obligando a Max a reaccionar físicamente a los efectos secundarios dentro del primer segundo.",
-      "Para el 20% de videos largos, producir un episodio comparativo estructurado: 'What Would Happen If Humans Stole 5 Lethal Animal Weapons?'. Utilizar a Max como anfitrión con pizarras explicativas, gráficos de rayos X y humor científico para construir horas de reproducción y evitar el flag de contenido automatizado o repetitivo."
+      "Consolidar la franquicia 'Animal Hybrid Powers' con Max: los únicos videos que atraen suscriptores reales son superpoderes animales en humanos (Mantis Shrimp, Chimp Muscles, Flea Jump). Próximas ideas obligatorias: 'What Would Happen If You Had Electric Eel Shocks?', 'What Would Happen If You Had Cheetah Acceleration?', 'What Would Happen If You Had Rhino Armor?'.",
+      "Erradicar la fórmula 'For 30 Days' y la física teórica abstracta: los videos de comer zanahorias, ramen o limón por 30 días, y los de gravedad/fricción tienen 1 visita o están estancados. Variar el ángulo de las preguntas para no sonar repetitivos o 'fábrica de contenido'.",
+      "Intervención de retención en los primeros 2 segundos de Shorts: el porcentaje visto (~36%) es demasiado bajo para la viralidad masiva. En lugar de leer el título como gancho, abrir 'in media res' con Max sufriendo la consecuencia cómica o un efecto de sonido explosivo antes de plantear la ciencia.",
+      "Estrategia de Video Largo (20%): Producir un video de 6-8 minutos tipo tier-list o comparativa narrativa: 'What Would Happen If Humans Stole 5 Lethal Animal Powers?'. Incluir a Max dibujando diagramas ridículos en una pizarra y simulaciones anatómicas reales para acumular horas de reproducción orgánicas y demostrar valor educativo original ante YouTube."
     ],
     "cadence_changed_at": "2026-12-12T04:07:43.426780+00:00",
-    "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
+    "cadence_reason": "se mantiene en 1/día (mediana de vistas 6 vs 13)",
     "long_share_reason": "canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
       "shorts_views_90d": 3918,
-      "total_views": 3955,
+      "total_views": 3999,
       "video_count": 42,
       "long_minutes_28d": 4.0,
-      "shorts_views_28d": 1054
+      "shorts_views_28d": 975
     },
     "pace": {
-      "views_day": 39.5,
-      "subs_day": 0.11,
+      "views_day": 38.0,
+      "subs_day": 0.08,
       "long_hours_day": 0.0,
-      "shorts_views_day": 38,
+      "shorts_views_day": 35,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-18T21:52:34.956995+00:00",
-    "experiment": "A/B Hook Test en Shorts: Publicar 3 videos usando un gancho de consecuencia destructiva directa ('Your ribs would shatter instantly...') con bucle final hacia el inicio, frente a 3 videos con apertura de pregunta directa tradicional. Se medirá si el gancho de consecuencia logra superar el 55% de porcentaje promedio visto (AVD) versus el 36% histórico.",
-    "summary_es": "Los números demuestran claramente que la audiencia reacciona casi exclusivamente cuando le damos poderes animales extremos al cuerpo humano, mientras que los retos de 30 días y la física teórica están muertos. Vamos a concentrar la producción en bio-hacks animales y cambiar drásticamente el inicio de los Shorts con ganchos más explosivos para subir la retención del 36% a más del 60%."
+    "last_run": "2026-12-19T18:17:14.258786+00:00",
+    "experiment": "A/B Hook Test en Shorts de Biología Animal: Publicar un video con 'Gancho Invertido' (Max sufriendo el efecto del superpoder en los primeros 1.2 segundos sin narrar la pregunta inicial hasta el segundo 3) versus el formato tradicional de narrar la pregunta en el segundo 0. Mediremos el éxito si el nuevo formato eleva la retención promedio (APV) del actual 36% a más del 50%.",
+    "summary_es": "El canal viene sumando de a poco pero la data es contundente: las mutaciones y poderes animales aplicados a Max son lo único que nos trae suscriptores y miles de vistas, mientras que los videos de '30 días' y física teórica no traccionan nada. Esta semana vamos a matar las fórmulas repetitivas para no alertar a YouTube y nos enfocaremos al 100% en superpoderes biológicos con ganchos mucho más rápidos y dinámicos para disparar la retención."
   },
   "growth_history": [
     {
@@ -3604,6 +3604,15 @@
       "watch_hours_365d": 0.1,
       "shorts_views_90d": 3918,
       "views_day": 39.5,
+      "daily_target": 1,
+      "long_share": 0.2
+    },
+    {
+      "date": "2026-12-19",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 3918,
+      "views_day": 38.0,
       "daily_target": 1,
       "long_share": 0.2
     }
