@@ -33,7 +33,12 @@ HDRI = {
     "golden": ["kloofendal_misty_morning_puresky", "belfast_sunset_puresky", "qwantani_sunset_puresky", "venice_sunset"],
     "night": ["kloppenheim_02_puresky", "moonless_golf", "satara_night_no_lamps", "dikhololo_night"],
     "interior": ["brown_photostudio_02", "lebombo", "small_empty_room_1", "artist_workshop"],
+    # 20/12: candidatos para el atardecer (el "golden" de arriba es una mañana con neblina: cielo blanco grisáceo)
+    "sunset_a": ["belfast_sunset_puresky", "qwantani_sunset_puresky"],
+    "sunset_b": ["qwantani_dusk_2_puresky", "qwantani_dusk_1_puresky", "kloofendal_48d_partly_cloudy_puresky"],
+    "sunset_c": ["spruit_sunrise_puresky", "rustig_koppie_puresky", "kiara_1_dawn"],
 }
+HDRI_WORDS = {"sunset_a": ["sunset_puresky", "sunset"], "sunset_b": ["dusk_puresky", "dusk"], "sunset_c": ["sunrise_puresky", "dawn"]}
 
 # vegetación real: los modelos de Poly Haven tienen millones de polígonos (no entran en el render por software), así
 # que de cada uno se bajan SOLO sus texturas de hojas / corteza / pasto (1k) a public/pbr/veg/ y el motor arma sus
@@ -87,8 +92,9 @@ def main():
         man["textures"][role] = {"slug": slug, **got}
         print(f"[pbr] {role}: {slug} {got}")
     hd = json.loads(get("https://api.polyhaven.com/assets?t=hdris"))
+    print("[pbr] cielos de atardecer disponibles:", sorted(k for k in hd if any(w in k for w in ("sunset", "dusk", "sunrise", "dawn"))))
     for role, names in HDRI.items():
-        slug = pick(hd, names, [])
+        slug = pick(hd, names, HDRI_WORDS.get(role, []))
         if not slug:
             print(f"[pbr] cielo {role}: no encontré"); continue
         files = json.loads(get(f"https://api.polyhaven.com/files/{slug}"))
