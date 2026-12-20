@@ -347,12 +347,12 @@
    "first_comment": "¿Qué habrías dicho tú si te tocaba ser el abogado del cadáver? 💀🏛️",
    "youtube_id": "f4bFQk7y8XU",
    "publish_at": "2026-12-14T00:00:00Z",
-   "views": 995,
+   "views": 990,
    "likes": 39,
    "comments": 1,
    "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg",
    "avg_view_pct": 91.3,
-   "avg_view_s": 42.0
+   "avg_view_s": 41.0
   },
   {
    "date": "2026-12-14",
@@ -371,8 +371,8 @@
    "likes": 19,
    "comments": 1,
    "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg",
-   "avg_view_pct": 37.4,
-   "avg_view_s": 16.0
+   "avg_view_pct": 37.0,
+   "avg_view_s": 15.0
   },
   {
    "date": "2026-12-15",
@@ -387,11 +387,11 @@
    "first_comment": "¿De quién fue la culpa: del rey caprichoso o del capitán por callar? 👇",
    "youtube_id": "6JBwV5nxbgQ",
    "publish_at": "2026-12-16T00:00:00Z",
-   "views": 938,
+   "views": 939,
    "likes": 21,
    "comments": 1,
    "comment_id": "Ugyyo0keVWk1KgRdAjJ4AaABAg",
-   "avg_view_pct": 46.6,
+   "avg_view_pct": 46.5,
    "avg_view_s": 21.0
   },
   {
@@ -410,7 +410,9 @@
    "views": 1118,
    "likes": 44,
    "comments": 1,
-   "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg"
+   "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg",
+   "avg_view_pct": 80.0,
+   "avg_view_s": 40.0
   },
   {
    "date": "2026-12-17",
@@ -425,7 +427,7 @@
    "first_comment": "¿Habrías creído la teoría de que las aves iban a la Luna? 👇",
    "youtube_id": "4454Qb_HdME",
    "publish_at": "2026-12-18T00:00:00Z",
-   "views": 354,
+   "views": 356,
    "likes": 2,
    "comments": 1,
    "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg"
@@ -443,9 +445,9 @@
    "first_comment": "¿Habrías lanzado la flecha o salvabas a los gatos? 🐱👇",
    "youtube_id": "UIR5UJFjsew",
    "publish_at": "2026-12-19T00:00:00Z",
-   "views": 55,
-   "likes": 1,
-   "comments": 0,
+   "views": 473,
+   "likes": 8,
+   "comments": 1,
    "comment_id": "UgxZn3kU-RCo9oyFijR4AaABAg"
   },
   {
@@ -460,7 +462,25 @@
    "question": "¿Habrías perdonado a los soldados o atacarías por la trampa?",
    "first_comment": "¿Genialidad de las mujeres o el rey fue demasiado blando? Los leo 👇",
    "youtube_id": "XWu7TIj51VU",
-   "publish_at": "2026-12-20T00:00:00Z"
+   "publish_at": "2026-12-20T00:00:00Z",
+   "views": 970,
+   "likes": 29,
+   "comments": 0,
+   "comment_id": "UgxICka-tJ5dozo_0NF4AaABAg"
+  },
+  {
+   "date": "2026-12-20",
+   "story_key": "mcarthur-wheeler-jugo-limon-1995",
+   "title": "El ladrón que usó jugo de limón para ser invisible",
+   "hook": "Un hombre asaltó dos bancos creyéndose completamente invisible.",
+   "mood": "playful",
+   "seconds": 47.2,
+   "era": "1900s",
+   "series": "locuras",
+   "question": "¿Crees que Wheeler de verdad creía en el jugo o se burlaba de todos?",
+   "first_comment": "¿Ignorancia extrema o una broma muy pesada? Los leo 👇",
+   "youtube_id": "kbbOjAXKn9Q",
+   "publish_at": "2026-12-21T00:00:00Z"
   }
  ],
  "playlists": {
