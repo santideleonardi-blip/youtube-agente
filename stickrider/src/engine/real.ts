@@ -390,6 +390,36 @@ const horizonOf = (t: THREE.DataTexture) => {
     for (let x = 0; x < W; x += 4) { const k = (row * W + x) * ch; r += val(k); g += val(k + 1); b += val(k + 2); n++; }
   return n ? new THREE.Color().setRGB(r / n, g / n, b / n, THREE.LinearSRGBColorSpace) : null;
 };
+/** 20/12: color del horizonte según el ángulo con el sol (0°, 10°, … 180°). En un cielo de atardecer el horizonte
+ *  del lado del sol brilla 10 veces más que el del lado opuesto: el promedio de toda la vuelta daba una niebla
+ *  naranja-beige muy clara que lavaba las montañas. La niebla usa el horizonte que la cámara tiene adelante. */
+export const SKY_HORIZON_AZ: Record<string, THREE.Color[]> = {};
+const horizonByAz = (t: THREE.DataTexture) => {
+  const img = t.image as { data: ArrayLike<number>; width: number; height: number };
+  const { width: W, height: H, data } = img;
+  if (!data || !W || !H) return null;
+  const half = data instanceof Uint16Array, ch = Math.round(data.length / (W * H));
+  const val = (k: number) => (half ? THREE.DataUtils.fromHalfFloat(data[k]) : data[k]);
+  const cols: number[][] = [];
+  for (let x = 0; x < W; x += 2) {
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let row = Math.floor(H * (0.5 - 7 / 180)); row <= Math.floor(H * (0.5 - 1 / 180)); row += 2) { const k = (row * W + x) * ch; r += val(k); g += val(k + 1); b += val(k + 2); n++; }
+    cols.push([r / n, g / n, b / n]);
+  }
+  const N = cols.length, lum = cols.map((c) => c[0] + c[1] + c[2]);
+  let best = 0, bi = 0;   // columna del sol: la más brillante (suavizada ±10°)
+  for (let i = 0; i < N; i++) { let a = 0; for (let j = -14; j <= 14; j++) a += lum[(i + j + N) % N]; if (a > best) { best = a; bi = i; } }
+  const out: THREE.Color[] = [];
+  for (let deg = 0; deg <= 180; deg += 10) {
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < N; i++) {
+      const d = (Math.abs(((i - bi + N * 1.5) % N) - N / 2) / N) * 360;
+      if (Math.abs(d - deg) <= 25) { r += cols[i][0]; g += cols[i][1]; b += cols[i][2]; n++; }
+    }
+    out.push(new THREE.Color().setRGB(r / n, g / n, b / n, THREE.LinearSRGBColorSpace));
+  }
+  return out;
+};
 
 // ---- real sky (HDRI): light + reflections + background ----
 let skies: Record<string, THREE.Texture> | null = null;
@@ -399,7 +429,7 @@ export const realSkies = () => {
   const one = (name: string) => {
     const h = delayRender("sky " + name, { timeoutInMilliseconds: 170000 });
     const t = hl.load(staticFile(`pbr/sky_${name}.hdr`), (tx) => {
-      try { const c = horizonOf(tx as THREE.DataTexture); if (c) SKY_HORIZON[name] = c; } catch { /* sin color: queda la niebla de siempre */ }
+      try { const c = horizonOf(tx as THREE.DataTexture); if (c) SKY_HORIZON[name] = c; const az = horizonByAz(tx as THREE.DataTexture); if (az) SKY_HORIZON_AZ[name] = az; } catch { /* sin color: queda la niebla de siempre */ }
       continueRender(h);
     }, undefined, () => continueRender(h));
     t.mapping = THREE.EquirectangularReflectionMapping;
@@ -412,6 +442,6 @@ export const realSkies = () => {
 /** per light: background/env intensity and how much the sun + hemisphere still add on top of the sky light */
 export const REAL_LIGHT: Record<string, { env: number; bg: number; sun: number; hemi: number; exposure: number }> = {
   day: { env: 0.9, bg: 1.0, sun: 2.4, hemi: 0.25, exposure: 1.0 },
-  golden: { env: 0.8, bg: 0.95, sun: 2.0, hemi: 0.2, exposure: 1.0 },
+  golden: { env: 0.7, bg: 0.95, sun: 3.0, hemi: 0.2, exposure: 1.0 },   // 20/12: cielo de atardecer de verdad (belfast_sunset); sol un poco más fuerte y cálido
   night: { env: 1.6, bg: 1.4, sun: 0.35, hemi: 0.35, exposure: 1.0 },
 };

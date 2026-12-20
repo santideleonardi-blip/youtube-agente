@@ -88,12 +88,9 @@
  },
  "hdri": {
   "day": "kloofendal_48d_partly_cloudy_puresky",
-  "golden": "kloofendal_misty_morning_puresky",
+  "golden": "belfast_sunset_puresky",
   "night": "kloppenheim_02_puresky",
-  "interior": "brown_photostudio_02",
-  "sunset_a": "belfast_sunset_puresky",
-  "sunset_b": "qwantani_dusk_2_puresky",
-  "sunset_c": "rustig_koppie_puresky"
+  "interior": "brown_photostudio_02"
  },
  "veg": {
   "tree": {
