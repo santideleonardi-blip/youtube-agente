@@ -2126,7 +2126,7 @@
       "publish_at": "2026-12-06T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Could you survive 30 days in sub-zero cold for $1,000,000, or are you tapping out on Day 1? 🥶",
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comment_id": "UgxZcw8iz9gJFsdL_4Z4AaABAg",
       "avg_view_pct": 0.0,
@@ -2359,9 +2359,28 @@
       "views": 41,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
-      "avg_view_pct": 30.9,
+      "avg_view_pct": 31.4,
       "subs_gained": 0,
-      "minutes_watched": 3
+      "minutes_watched": 3,
+      "retention_end": 0.182,
+      "drops": [
+        {
+          "second": 11.6,
+          "drop_pct": 18.2,
+          "narration": "Day one feels heroic, until your burning arches scream and your calves turn to rigid stone."
+        },
+        {
+          "second": 1.9,
+          "drop_pct": 18.2,
+          "narration": "Strap heavy iron armor across your chest, and your very first step drives your knees into grinding agony."
+        },
+        {
+          "second": 11.1,
+          "drop_pct": 9.1,
+          "narration": "Day one feels heroic, until your burning arches scream and your calves turn to rigid stone."
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261209_003908",
@@ -2653,7 +2672,7 @@
       "publish_hour_et": 15,
       "first_comment": "Could you survive 30 straight days eating only instant ramen? Yes or no? 👇",
       "comment_id": "Ugzrnqr7U_LIK-aZdKx4AaABAg",
-      "views": 14,
+      "views": 19,
       "likes": 1,
       "avg_view_pct": 51.2,
       "subs_gained": 0,
@@ -2907,9 +2926,31 @@
       "publish_at": "2026-12-17T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Could you give up water and drink only soda for one full day? Yes or no? 🥤",
-      "views": 28,
+      "views": 29,
       "likes": 0,
-      "comment_id": "Ugxh2quKday68jDH63h4AaABAg"
+      "comment_id": "Ugxh2quKday68jDH63h4AaABAg",
+      "avg_view_pct": 32.6,
+      "subs_gained": 0,
+      "minutes_watched": 3,
+      "retention_end": 0.091,
+      "drops": [
+        {
+          "second": 5.1,
+          "drop_pct": 18.2,
+          "narration": "Your tooth enamel melts the instant pure soda replaces every drop of water in your body."
+        },
+        {
+          "second": 8.2,
+          "drop_pct": 9.1,
+          "narration": "Corrosive phosphoric acid eats through your gums, igniting a fiery bacterial wildfire across your screaming nerves."
+        },
+        {
+          "second": 6.7,
+          "drop_pct": 9.1,
+          "narration": "Corrosive phosphoric acid eats through your gums, igniting a fiery bacterial wildfire across your screaming nerves."
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261217_171238",
@@ -2999,7 +3040,7 @@
       "publish_at": "2026-12-19T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Would you trade your head for an unbreakable woodpecker skull for 30 days? Yes or no? 👇",
-      "views": 0,
+      "views": 17,
       "likes": 0,
       "comment_id": "UgzJQtzUw9DyVBQXN494AaABAg"
     },
@@ -3044,19 +3085,59 @@
       "uploaded_at": "2026-12-19T16:13:55.952552+00:00",
       "publish_at": "2026-12-20T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Be honest: would you immediately panic or try to sleep through it? 👇"
+      "first_comment": "Be honest: would you immediately panic or try to sleep through it? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261220_160547",
+      "youtube_id": "52GtrarrIUQ",
+      "title": "What Would Happen If You Entered The Quietest Room? #shorts",
+      "topic": "What would happen if you were trapped in the world's quietest room?",
+      "format": "short",
+      "series": "adventure",
+      "duration": 41.8,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you got locked in the world's quietest room, your own body would instantly deafen you."
+        },
+        {
+          "start": 5.43,
+          "narration": "With zero background noise, your thumping heartbeat hits your ears like a giant bass drum."
+        },
+        {
+          "start": 11.03,
+          "narration": "Next comes a rushing roar: you can actually hear blood surging through your skull."
+        },
+        {
+          "start": 15.86,
+          "narration": "Turn your head, and your grinding neck bones sound like crunching gravel."
+        },
+        {
+          "start": 20.06,
+          "narration": "Starved of external noise, your frantic brain cranks its internal amplifier to the max."
+        },
+        {
+          "start": 25.66,
+          "narration": "Within minutes, you hallucinate phantom whispers and screeching sirens out of thin air."
+        },
+        {
+          "start": 30.79,
+          "narration": "Deprived of sound cues, you lose all balance and crawl desperately toward the heavy door."
+        },
+        {
+          "start": 36.39,
+          "narration": "Bursting into loud chaos saves your sanity, but leaves you terrified of what happens..."
+        }
+      ],
+      "uploaded_at": "2026-12-20T16:18:35.409898+00:00",
+      "publish_at": "2026-12-21T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "How many minutes do you think you could survive in absolute silence? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-03T13:19:12.937637+00:00",
-      "notes": [
-        "Cut the preamble completely: avoid lengthy setup sentences like 'Minute one: you spot lunch across the room' because data shows immediate drop-offs around seconds 4 to 8.",
-        "Make the opening hook punchy and instantly physical—lead directly with the extreme consequence (e.g., your neck snapping or body turning to glass) in the very first 2 seconds.",
-        "Repeat the high-performing biological superpower theme ('Chameleon', 'Tardigrade') but accelerate the pacing of the narrative right after the hook to prevent mid-video retention bleed."
-      ],
-      "reason": "Shorts consistently dominate the channel's reach (averaging 172 views compared to 2 for long-form), and with the channel in early-stage growth, Shorts remain the mandatory format to build initial subscribers before pushing long-form content."
-    },
     {
       "date": "2026-12-03T19:29:05.158653+00:00",
       "notes": [
@@ -3248,12 +3329,22 @@
         "Delay the ultimate consequence or medical twist until the final 5 seconds to maximize average view percentage."
       ],
       "reason": "Only 3 shorts have been published since the last long-form video ('Death Zone'), so producing another short aligns with the 1-in-5 (20%) long-form cadence while maximizing subscriber acquisition where avg views (111) dramatically outpace long-form (2)."
+    },
+    {
+      "date": "2026-12-20T16:09:32.262906+00:00",
+      "notes": [
+        "Avoid wordy, overly melodramatic prose early in the script; retention dropped up to 18.2% at seconds 1.9 and 5.1 during descriptive phrases like 'grinding agony' and 'fiery bacterial wildfire'.",
+        "Keep the opening hook (0-2s) direct, visual, and punchy without intro filler to stop immediate drop-offs.",
+        "Double down on '30 Days' personal endurance and dietary extremes, which achieve peak view percentages (e.g., Lemon Juice at 73.5% and Ramen at 51.2%).",
+        "Pace mid-video narration tightly between seconds 5 and 12 to prevent viewer fatigue during descriptive explanations."
+      ],
+      "reason": "Shorts generate 108 average views compared to just 2 views for long-form videos, making Shorts the primary growth engine for acquiring subscribers on a small channel."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 36,
-      "avg_views": 111
+      "count": 37,
+      "avg_views": 108
     },
     "long": {
       "count": 7,
@@ -3264,42 +3355,42 @@
     15
   ],
   "topic_insights": [
-    "The 'Challenge' series (56 avg views) and consumable/dietary extremes ('Lemon Juice', 'Carrots', 'Ramen') consistently generate the highest discovery and retention (peaking at 73.5% avg view duration).",
-    "Macroscopic space and environmental survival topics ('Black Hole', 'Death Zone') severely underperform (1-4 views, <11% retention), indicating hypothetical concepts must focus on personal, visceral human body experiences.",
-    "Curiosity and Classic concepts continue to lag behind (8-12 avg views); reframing abstract curiosities into active, first-person endurance challenges significantly boosts performance."
+    "The 'Challenge' series (55 avg views) and consumable/dietary extremes ('Lemon Juice', 'Ramen', '100 Lbs') consistently generate the highest discovery and retention (peaking at 73.5% avg view duration).",
+    "Macroscopic space and environmental survival topics ('Black Hole', 'Death Zone') severely underperform (1-4 views, <11% retention), indicating hypotheticals must focus on personal, visceral human body experiences.",
+    "Curiosity and Classic concepts continue to lag behind (8-12 avg views); reframing abstract curiosities into active, first-person physical challenges significantly boosts performance."
   ],
   "strategy": {
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Consolidar la franquicia 'Animal Hybrid Powers' con Max: los únicos videos que atraen suscriptores reales son superpoderes animales en humanos (Mantis Shrimp, Chimp Muscles, Flea Jump). Próximas ideas obligatorias: 'What Would Happen If You Had Electric Eel Shocks?', 'What Would Happen If You Had Cheetah Acceleration?', 'What Would Happen If You Had Rhino Armor?'.",
-      "Erradicar la fórmula 'For 30 Days' y la física teórica abstracta: los videos de comer zanahorias, ramen o limón por 30 días, y los de gravedad/fricción tienen 1 visita o están estancados. Variar el ángulo de las preguntas para no sonar repetitivos o 'fábrica de contenido'.",
-      "Intervención de retención en los primeros 2 segundos de Shorts: el porcentaje visto (~36%) es demasiado bajo para la viralidad masiva. En lugar de leer el título como gancho, abrir 'in media res' con Max sufriendo la consecuencia cómica o un efecto de sonido explosivo antes de plantear la ciencia.",
-      "Estrategia de Video Largo (20%): Producir un video de 6-8 minutos tipo tier-list o comparativa narrativa: 'What Would Happen If Humans Stole 5 Lethal Animal Powers?'. Incluir a Max dibujando diagramas ridículos en una pizarra y simulaciones anatómicas reales para acumular horas de reproducción orgánicas y demostrar valor educativo original ante YouTube."
+      "Eliminar definitivamente el formato 'For 30 Days': videos como los de zanahorias, ramen o la zona de la muerte tienen 1 sola visita y huelen a contenido genérico/automatizado que YouTube penaliza.",
+      "Duplicar la apuesta en 'Bio-mejoras animales' con Max: los 3 mejores videos del canal (Mantis Shrimp, Chimp Muscles, Flea Jump) generaron casi todos los suscriptores. Producir ideas como 'What Would Happen If You Had Electric Eel Shocks?' o 'What Would Happen If You Had Cheetah Acceleration?'.",
+      "Optimizar el gancho de los primeros 2 segundos: el porcentaje promedio visto ronda el 36%, insuficiente para que el algoritmo explote los Shorts. Prohibido leer el título al inicio; arrancar con un gag visual o impacto físico de Max sufriendo el superpoder antes de explicar la ciencia.",
+      "Implementar la cuota del 20% de video largo: armar un video educativo profundo de 6 a 8 minutos ('What Would Happen If Humans Stole 5 Lethal Animal Powers?') usando a Max como hilo conductor y diagramas científicos reales para empezar a sumar horas de visualización legítimas."
     ],
     "cadence_changed_at": "2026-12-12T04:07:43.426780+00:00",
-    "cadence_reason": "se mantiene en 1/día (mediana de vistas 6 vs 13)",
+    "cadence_reason": "se mantiene en 1/día (mediana de vistas 6 vs 14)",
     "long_share_reason": "canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 3918,
-      "total_views": 3999,
-      "video_count": 42,
+      "shorts_views_90d": 3940,
+      "total_views": 4002,
+      "video_count": 43,
       "long_minutes_28d": 4.0,
-      "shorts_views_28d": 975
+      "shorts_views_28d": 947
     },
     "pace": {
-      "views_day": 38.0,
+      "views_day": 36.8,
       "subs_day": 0.08,
       "long_hours_day": 0.0,
-      "shorts_views_day": 35,
+      "shorts_views_day": 34,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-19T18:17:14.258786+00:00",
-    "experiment": "A/B Hook Test en Shorts de Biología Animal: Publicar un video con 'Gancho Invertido' (Max sufriendo el efecto del superpoder en los primeros 1.2 segundos sin narrar la pregunta inicial hasta el segundo 3) versus el formato tradicional de narrar la pregunta en el segundo 0. Mediremos el éxito si el nuevo formato eleva la retención promedio (APV) del actual 36% a más del 50%.",
-    "summary_es": "El canal viene sumando de a poco pero la data es contundente: las mutaciones y poderes animales aplicados a Max son lo único que nos trae suscriptores y miles de vistas, mientras que los videos de '30 días' y física teórica no traccionan nada. Esta semana vamos a matar las fórmulas repetitivas para no alertar a YouTube y nos enfocaremos al 100% en superpoderes biológicos con ganchos mucho más rápidos y dinámicos para disparar la retención."
+    "last_run": "2026-12-20T16:05:47.892627+00:00",
+    "experiment": "Testear dos tipos de ganchos en los próximos 6 Shorts: 3 videos con apertura directa in-media-res (efecto de sonido y Max sufriendo la consecuencia antes de la pregunta) vs 3 videos con pregunta verbal clásica. Mediremos si la apertura in-media-res eleva el porcentaje de visualización promedio por encima del 50% y la tasa de 'Viewed' frente a 'Swiped away'.",
+    "summary_es": "Los videos de superpoderes animales con Max son los únicos que están traccionando visitas y suscriptores, mientras que la fórmula repetitiva de '30 días' quedó estancada y no funciona. Vamos a frenar el contenido repetitivo para que YouTube no nos marque como automatizado y meteremos ganchos visuales más agresivos para levantar la retención de los Shorts. Además, ya empezamos a diagramar el primer video largo para arrancar a sumar horas de reproducción de verdad."
   },
   "growth_history": [
     {
@@ -3616,6 +3707,15 @@
       "views_day": 38.0,
       "daily_target": 1,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-20",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 3940,
+      "views_day": 36.8,
+      "daily_target": 1,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -3630,8 +3730,8 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-19",
-    "images": 7,
+    "date": "2026-12-20",
+    "images": 8,
     "exhausted": false
   },
   "series_stats": {
@@ -3640,8 +3740,8 @@
       "avg_views": 21
     },
     "challenge": {
-      "count": 12,
-      "avg_views": 56
+      "count": 13,
+      "avg_views": 55
     },
     "curiosity": {
       "count": 7,
