@@ -3130,7 +3130,7 @@
       "publish_at": "2026-12-20T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Be honest: would you immediately panic or try to sleep through it? 👇",
-      "views": 13,
+      "views": 15,
       "likes": 0,
       "comment_id": "UgyPM7CXwfna1swMZG54AaABAg"
     },
@@ -3181,7 +3181,7 @@
       "publish_hour_et": 15,
       "first_comment": "How many minutes do you think you could survive in absolute silence? 👇",
       "comment_id": "UgwcJREVuct4zHxBY5N4AaABAg",
-      "views": 3,
+      "views": 4,
       "likes": 0
     },
     {
@@ -3225,20 +3225,115 @@
       "uploaded_at": "2026-12-21T20:28:36.099141+00:00",
       "publish_at": "2026-12-22T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "Would you swallow a chicken bone whole if you knew it would instantly dissolve? 👇"
+      "first_comment": "Would you swallow a chicken bone whole if you knew it would instantly dissolve? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261221_220022",
+      "youtube_id": "UpjY0kxzdls",
+      "title": "What Would Happen If You Stood Next To Chernobyl's Elephant's Foot #Chernobyl",
+      "topic": "What would happen if you stood next to the Chernobyl Elephant's Foot for 5 minutes?",
+      "format": "long",
+      "series": "classic",
+      "duration": 435.05,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "What happens if you stand next to the Chernobyl Elephant’s Foot for just five minutes? Deep under reactor four sits a two-ton blob of lethal corium lava so intensely radioactive it blasted out ten thousand roentgens per hour when discovered. That is enough radiation to deliver a lethal dose in under three minutes flat."
+        },
+        {
+          "start": 18.83,
+          "narration": "The second you walk into that subterranean chamber, invisible gamma photons traveling at the speed of light tear straight through your clothing, skin, and organs. Trillions of these high-energy bullets collide with your molecular structure, instantly snapping the chemical bonds holding your DNA together. Your double helix completely shatters into useless biological shrapnel."
+        },
+        {
+          "start": 39.0,
+          "narration": "Before you can even finish inhaling the stale, radioactive basement air, a strange metallic tang floods your mouth, tasting like you sucked on a handful of old copper pennies. It is not your imagination playing tricks. The sheer density of ionizing radiation is literally cleaving water molecules on your tongue into reactive free radicals."
+        },
+        {
+          "start": 58.74,
+          "narration": "By the end of minute one, your face and exposed hands flush bright crimson with radiation erythema. Millions of microscopic capillaries near the skin’s surface rupture simultaneously from extreme cellular stress. A prickling, unnatural heat washes over your face, exactly like you leaned your head directly into a roaring commercial blast furnace."
+        },
+        {
+          "start": 78.91,
+          "narration": "Minute two hits you straight in the gut. The rapidly dividing cells lining your stomach and esophagus are among the most sensitive in your body. As the gamma storm obliterates them, your digestive tract halts cellular mitosis completely. Your brain gets slammed by an overwhelming chemical alarm, triggering violent, dry-heaving nausea."
+        },
+        {
+          "start": 98.14,
+          "narration": "At minute three, the devastation penetrates deep into the spongy interior of your skeleton. Your bone marrow, the vital factory manufacturing hundreds of billions of blood cells every day, suffers catastrophic irreversible damage. Hemopoietic stem cells stop dividing on the spot, turning your circulatory system into a ticking biological time bomb."
+        },
+        {
+          "start": 118.86,
+          "narration": "Minute four pushes your central nervous system off a cliff. A blinding migraine hammers behind your eyeballs as fluid pressure builds inside your skull from acute vascular leakage. Dizziness overwhelms you as your inner ear balance mechanisms malfunction under the relentless electromagnetic assault, forcing you against cold concrete just to stay upright."
+        },
+        {
+          "start": 139.03,
+          "narration": "Five minutes are finally up. You scramble out of the chamber, your dosimeter screaming in frantic protest. In those three hundred seconds, your body absorbed roughly eight to ten grays of radiation—far above the four-gray threshold considered universally lethal without medical intervention. You escaped the room, but your cells were handed a death sentence."
+        },
+        {
+          "start": 158.36,
+          "narration": "If you are fascinated by what extreme physics can do to the human body, hit that subscribe button right now. Because escaping the room was actually the easy part. The cellular horror that unfolds over the next thirty days inside an isolation ward is about to get unimaginably more brutal."
+        },
+        {
+          "start": 175.7,
+          "narration": "Welcome to Day One of Acute Radiation Syndrome. You wake up in a sterile biocontainment suite, exhausted and shaking. Your lymph nodes have collapsed, and your circulating white blood cells—your body’s primary defense against everyday microbes—plummet off a statistical cliff. Your immune system is effectively neutralized, leaving you defenseless against ordinary microscopic organisms."
+        },
+        {
+          "start": 196.7,
+          "narration": "By Day Two, thrombocytopenia takes hold as your platelet count crashes into oblivion. Without these tiny biological bandages patrolling your bloodstream, minor micro-tears in blood vessels refuse to clot. A tiny scratch on your arm bleeds persistently through thick gauze, and purple petechiae spots begin blooming across your skin as blood leaks internally."
+        },
+        {
+          "start": 217.2,
+          "narration": "Day Three unleashes the full horror of the gastrointestinal syndrome. Your intestinal lining normally replaces itself every few days, but with stem cell division completely eradicated, that regeneration simply stops. The delicate mucosal barrier literally detaches and sloughs off your digestive tract, leaving your intestines stripped raw like a severe internal burn."
+        },
+        {
+          "start": 238.36,
+          "narration": "Without an intact gut wall, your body’s worst enemy is now itself. Trillions of normally helpful gut bacteria breach the denuded tissue and flood directly into your sterile bloodstream. Your body plunges into acute sepsis. Doctors pump maximum-strength broad-spectrum antibiotics through your intravenous lines, racing desperately to hold off a fatal systemic infection."
+        },
+        {
+          "start": 259.2,
+          "narration": "Day Seven arrives with a chilling milestone known as acute epilation. When you reach up to wipe sweat from your brow, large handfuls of hair slide right off your scalp without the slightest tug of resistance. Hair follicles rely on rapid cell division, meaning every single root died back during minute one next to the Foot."
+        },
+        {
+          "start": 277.76,
+          "narration": "By Day Ten, your entire body turns a bizarre, muddy mahogany shade. Do not confuse this with a healthy vacation tan. It is severe radiation-induced hyperpigmentation, caused by dying melanocytes releasing massive amounts of emergency pigment into damaged tissue layers. Beneath that dark surface, your deepest dermis is blistering and peeling away."
+        },
+        {
+          "start": 298.76,
+          "narration": "Day Fourteen marks the height of the hematopoietic crisis. Your absolute neutrophil count approaches zero, meaning your body possesses no active immune response whatsoever. A single airborne spore or ordinary bacterium living on your own bedsheets could now trigger a lethal systemic infection. You are sealed inside a plastic isolation tent, completely isolated from human touch."
+        },
+        {
+          "start": 319.83,
+          "narration": "By Day Seventeen, your body temperature spikes past one hundred and four degrees Fahrenheit. Your organs are drowning in cellular debris, trying desperately to process toxic breakdown products from trillions of disintegrated cells. Your liver and kidneys work at maximum overdrive to filter biological waste while medical staff constantly pack ice around your limbs."
+        },
+        {
+          "start": 339.99,
+          "narration": "Day Twenty-One is the ultimate fork in the road between survival and total systemic collapse. At this radiation threshold, the median lethal dose window either closes or claims you. Either deep, shielded pockets of stem cells inside your pelvis miraculously begin replicating again, or multiple organ failure cascades through your lungs, kidneys, and heart."
+        },
+        {
+          "start": 360.57,
+          "narration": "Against staggering odds, a microscopic miracle occurs deep within the dense core of your hip bones. A few dormant stem cells managed to dodge the fatal photon barrage and begin multiplying into tiny islands of life. Slowly, imperceptibly, your blood counts register their first upward tick in three weeks. You are clawing your way back."
+        },
+        {
+          "start": 380.24,
+          "narration": "By Day Thirty, you survive the immediate blast zone of acute radiation syndrome, but your battle has permanently altered your biology. Every surviving cell in your body carries mutated chromosomal scars from that five-minute encounter with the Elephant’s Foot. You survived the immediate aftermath, but a lifetime of secondary health consequences has only just begun."
+        },
+        {
+          "start": 400.74,
+          "narration": "Mutated cells multiply unchecked, triggering catastrophic health complications years down the line. Your bone marrow struggles to recover, leaving your immune system permanently devastated. You paid an astronomical biological price for just three hundred seconds in the most radioactive room on Earth, proving that invisibility is terrifying when it is radiation destroying you from the inside out."
+        },
+        {
+          "start": 421.74,
+          "narration": "What would happen if you fell directly into a supermassive black hole? Find out in our next video, and make sure to subscribe so you never miss another wild scientific adventure exploring the most extreme physics in the universe!"
+        }
+      ],
+      "uploaded_at": "2026-12-21T22:29:38.738129+00:00",
+      "publish_at": "2026-12-22T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Could you survive even 30 seconds next to the Elephant's Foot? ☢️"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-04T11:06:00.340136+00:00",
-      "notes": [
-        "Hook viewers in the first 2 seconds with an immediate visual consequence rather than complex framing.",
-        "Avoid dense, repetitive jargon mid-script—narration like 'massive caffeine acid strips your stomach lining' caused severe drop-offs between seconds 7 and 10.",
-        "Maintain fast pacing with pattern interrupts every 3-5 seconds to prevent drop-off during scientific explanation phases.",
-        "Frame scenarios around first-person visceral experiences ('You') rather than third-person theoretical concepts."
-      ],
-      "reason": "With only 9 subscribers and Shorts outperforming Longs by 157 average views to 2, Shorts are the primary driver of channel growth and concept testing. Maintaining a Short format aligns with building top-of-funnel reach before expanding long-form output."
-    },
     {
       "date": "2026-12-04T19:42:19.762857+00:00",
       "notes": [
@@ -3430,12 +3525,22 @@
         "Avoid passive intro setups: Transition immediately from the hook to the first physical symptom without filler narrative bridges."
       ],
       "reason": "Shorts are driving 106 average views compared to long-form's 2 average views, making Shorts the primary growth engine for reaching the initial subscriber threshold before expanding long-form content."
+    },
+    {
+      "date": "2026-12-21T22:00:22.618682+00:00",
+      "notes": [
+        "Deliver the core hook within the first 2 seconds; show the climactic visual consequence before resetting to the premise.",
+        "Adopt a progressive timeline format (Day 1, Day 7, Day 30) to establish open loops that maintain retention through the final second.",
+        "Eliminate all introductory exposition, channel greetings, or abstract scientific definitions; jump straight into immediate physical action.",
+        "Incorporate a pattern interrupt (sound effect, angle change, visual zoom) every 3 to 4 seconds to combat drop-offs."
+      ],
+      "reason": "Six consecutive Shorts have been published since the last long-form video ('Death Zone'), fulfilling the 1-in-5 (20%) long-form cadence set by the growth strategist. To avoid previous long-form drop-offs, the next long video should apply the proven 'Challenge' series format (e.g., an extended day-by-day bodily challenge) rather than macro adventure or space topics."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 38,
-      "avg_views": 106
+      "count": 39,
+      "avg_views": 103
     },
     "long": {
       "count": 7,
@@ -3447,9 +3552,10 @@
     15
   ],
   "topic_insights": [
-    "Dietary and consumable extreme challenges ('Soda', 'Lemon Juice', 'Ramen') are the channel's top performers, reaching up to 78.5% average view duration and driving high view counts.",
-    "Visceral, personal human body experiences vastly outperform macro space or environmental survival topics ('Black Hole', 'Death Zone'), which struggle to cross 4 views and drop below 11% retention.",
-    "Abstract biology curiosities ('Octopus Camouflage', 'Woodpecker Skull') underperform relative to daily body challenges unless framed as active first-person survival tests."
+    "Consumable and dietary extreme challenges ('Soda', 'Lemon Juice', 'Ramen') consistently deliver the channel's highest retention (50%-78.5%) and best view traction.",
+    "The 'Challenge' series decisively outperforms all other series with an average of 52 views, outperforming 'Adventure' (21 views), 'Curiosity' (14 views), and 'Classic' (8 views).",
+    "Visceral, personal bodily transformations far outperform external environment survival or macro-space topics ('Black Hole', 'Death Zone'), which fail to exceed 4 views and drop below 11% retention.",
+    "Curiosity and biology topics ('Octopus Camouflage', 'Pain') garner initial clicks but suffer severe drop-offs (21%-26% retention) unless anchored in high-stakes survival stakes."
   ],
   "strategy": {
     "daily_target": 2,
@@ -3832,7 +3938,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-21",
-    "images": 7,
+    "images": 18,
     "exhausted": false
   },
   "series_stats": {
