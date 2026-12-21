@@ -104,7 +104,7 @@ const vnoise = (x: number, y: number) => {
   return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
 };
 const fbm = (x: number, y: number, o = 5) => { let s = 0, a = 0.5, f = 1; for (let i = 0; i < o; i++) { s += a * vnoise(x * f, y * f); a *= 0.5; f *= 2.03; } return s; };
-const realMountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: number, h: number, snowy = false) => {
+const realMountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: number, h: number, snowy = false, noSnow = false) => {
   const NR = 34, NS = 72, sd = (x * 0.37 + z * 0.11) % 97;
   // 09/12: con las caras bien orientadas se ve la ladera de adelante (antes, la de atrás por dentro): se corre la
   // montaña hacia el fondo para que quede a la misma distancia que se veía y no tape todo el cielo
@@ -147,7 +147,7 @@ const realMountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r
   const p: number[] = [], n: number[] = [], uv: number[] = [];
   const put = (j: number, i: number) => {
     const v = P[j][i], k = id(j, i);
-    p.push(v.x, v.y, v.z); n.push(GN.getX(k), GN.getY(k), GN.getZ(k)); uv.push(h * snowL[j] - 2, h);
+    p.push(v.x, v.y, v.z); n.push(GN.getX(k), GN.getY(k), GN.getZ(k)); uv.push(noSnow ? 1e4 : h * snowL[j] - 2, h);
   };
   for (let j = 0; j < NS; j++) for (let i = 0; i < NR; i++)
     for (const [jj, ii] of [[j, i], [j + 1, i], [j + 1, i + 1], [j, i], [j + 1, i + 1], [j, i + 1]]) put(jj, ii);
@@ -159,6 +159,21 @@ const mountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: nu
   if (REAL.on) { realMountain(b, m, x, z, r, h, snowy); return; }
   b.add(new THREE.ConeGeometry(r, h, 7).translate(x, h / 2 - 2, z), m.rock);
   b.add(new THREE.ConeGeometry(r * 0.32, h * 0.32, 7).translate(x, h - h * 0.16 - 2 + 0.05, z), m.snow);
+};
+// 21/12 (mejora diaria): con el look real, en el campo, el camino y la capilla, las 1-3 montañas enormes a ~350 m
+// (tapaban casi todo el cielo) pasan a ser un paisaje en capas: estribaciones bajas con bosque (sin nieve) a 300-420 m
+// y detrás una cordillera de 7 picos nevados a 520-760 m, que la niebla de distancia vuelve azulada. Se ve cielo
+// arriba y hay profundidad (cerca verde, medio oscuro, lejos azul). Sin azar del set (no cambia nada más).
+const realRange = (b: Batch, m: ReturnType<typeof M>, ox: number, oz: number, k: number) => {
+  const q = (i: number) => hash(k * 13.17 + i * 1.91, 5.3 + i * 0.7);
+  for (let i = 0; i < 7; i++) {   // cordillera del fondo
+    const hh = 95 + q(i + 20) * 105 * (i === 3 || i === 1 ? 1.25 : 1);
+    realMountain(b, m, ox - 420 + i * 140 + (q(i) - 0.5) * 70, oz - 520 - q(i + 10) * 240, hh * (0.95 + q(i + 30) * 0.5), hh);
+  }
+  for (let i = 0; i < 4; i++) {   // estribaciones con bosque, más cerca
+    const hh = 45 + q(i + 50) * 35;
+    realMountain(b, m, ox - 270 + i * 180 + (q(i + 40) - 0.5) * 80, oz - 300 - q(i + 60) * 120, hh * (2.0 + q(i + 70) * 0.8), hh, false, true);
+  }
 };
 // 05/12 (mejora diaria): colinas reales para el look "real". Antes eran medias esferas lisas con borde duro contra
 // el piso; ahora una loma que nace del piso sin escalón (perfil de campana), contorno irregular, ondulaciones,
@@ -764,7 +779,8 @@ export const buildSets = (root: THREE.Object3D) => {
       tree(b, m, x, z, 5 + r() * 4, k);
     }
     if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 101, (x) => Math.abs(x - ox) < 2.9);
-    mountain(b, m, ox - 60, oz - 330, 90, 160); mountain(b, m, ox + 70, oz - 300, 80, 130); mountain(b, m, ox + 10, oz - 380, 120, 200);
+    if (REAL.on) realRange(b, m, ox, oz, 1);
+    else { mountain(b, m, ox - 60, oz - 330, 90, 160); mountain(b, m, ox + 70, oz - 300, 80, 130); mountain(b, m, ox + 10, oz - 380, 120, 200); }
   }
   // ---------- shrine: a chapel on a green hilltop, mountains behind ----------
   {
@@ -788,7 +804,8 @@ export const buildSets = (root: THREE.Object3D) => {
     for (let k = 0; k < 14; k++) tree(b, m, ox + (k % 2 ? 1 : -1) * (10 + r() * 25), oz - 10 - r() * 40, 5 + r() * 3, k);
     if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 202, (x, z) => (Math.abs(x - ox) < 2.7 && z > oz - 13) ||
       (Math.abs(x - ox) < 5.8 && z > oz - 26.5 && z < oz - 13.5) || (Math.abs(x - ox - 6.6) < 2 && z > oz - 17.5 && z < oz - 13.3));
-    mountain(b, m, ox - 80, oz - 260, 110, 180); mountain(b, m, ox + 90, oz - 300, 120, 210); mountain(b, m, ox, oz - 360, 140, 240);
+    if (REAL.on) realRange(b, m, ox, oz, 2);
+    else { mountain(b, m, ox - 80, oz - 260, 110, 180); mountain(b, m, ox + 90, oz - 300, 120, 210); mountain(b, m, ox, oz - 360, 140, 240); }
   }
   // ---------- field: open countryside ----------
   {
@@ -796,7 +813,7 @@ export const buildSets = (root: THREE.Object3D) => {
     ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.grass, 4);
     hill(b, m, ox - 60, oz - 140, 60, 20); hill(b, m, ox + 70, oz - 150, 70, 26);
     for (let k = 0; k < 25; k++) tree(b, m, ox + (r() - 0.5) * 160, oz - 20 - r() * 120, 5 + r() * 4, k);
-    mountain(b, m, ox, oz - 340, 130, 190);
+    if (REAL.on) realRange(b, m, ox, oz, 3); else mountain(b, m, ox, oz - 340, 130, 190);
     if (REAL.on) realGrass(gb, ox, oz - 2, 14, 32, 303);
   }
   // ---------- sea: open water, a wooden ship deck at the origin (deck top y = 1.2), coast far away ----------
