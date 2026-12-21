@@ -101,7 +101,7 @@
    "youtube_id": "GFICE94us_I",
    "publish_at": "2026-12-01T00:00:00Z",
    "views": 1046,
-   "likes": 36,
+   "likes": 35,
    "comments": 0,
    "avg_view_pct": 52.8,
    "avg_view_s": 23.0
@@ -247,7 +247,7 @@
    "first_comment": "¿Caerías en una estafa así de brillante? 👇",
    "youtube_id": "ZqmKa3RzASw",
    "publish_at": "2026-12-09T00:00:00Z",
-   "views": 1022,
+   "views": 1023,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
@@ -307,12 +307,12 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1136,
+   "views": 1139,
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
-   "avg_view_pct": 27.8,
-   "avg_view_s": 14.0
+   "avg_view_pct": 33.2,
+   "avg_view_s": 17.0
   },
   {
    "date": "2026-12-12",
@@ -411,7 +411,7 @@
    "likes": 44,
    "comments": 1,
    "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg",
-   "avg_view_pct": 80.0,
+   "avg_view_pct": 79.4,
    "avg_view_s": 40.0
   },
   {
@@ -427,10 +427,12 @@
    "first_comment": "¿Habrías creído la teoría de que las aves iban a la Luna? 👇",
    "youtube_id": "4454Qb_HdME",
    "publish_at": "2026-12-18T00:00:00Z",
-   "views": 356,
+   "views": 358,
    "likes": 2,
    "comments": 1,
-   "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg"
+   "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg",
+   "avg_view_pct": 85.7,
+   "avg_view_s": 42.0
   },
   {
    "date": "2026-12-18",
@@ -445,8 +447,8 @@
    "first_comment": "¿Habrías lanzado la flecha o salvabas a los gatos? 🐱👇",
    "youtube_id": "UIR5UJFjsew",
    "publish_at": "2026-12-19T00:00:00Z",
-   "views": 473,
-   "likes": 8,
+   "views": 588,
+   "likes": 16,
    "comments": 1,
    "comment_id": "UgxZn3kU-RCo9oyFijR4AaABAg"
   },
@@ -463,9 +465,9 @@
    "first_comment": "¿Genialidad de las mujeres o el rey fue demasiado blando? Los leo 👇",
    "youtube_id": "XWu7TIj51VU",
    "publish_at": "2026-12-20T00:00:00Z",
-   "views": 970,
-   "likes": 29,
-   "comments": 0,
+   "views": 1198,
+   "likes": 40,
+   "comments": 1,
    "comment_id": "UgxICka-tJ5dozo_0NF4AaABAg"
   },
   {
@@ -480,7 +482,25 @@
    "question": "¿Crees que Wheeler de verdad creía en el jugo o se burlaba de todos?",
    "first_comment": "¿Ignorancia extrema o una broma muy pesada? Los leo 👇",
    "youtube_id": "kbbOjAXKn9Q",
-   "publish_at": "2026-12-21T00:00:00Z"
+   "publish_at": "2026-12-21T00:00:00Z",
+   "views": 1047,
+   "likes": 14,
+   "comments": 0,
+   "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg"
+  },
+  {
+   "date": "2026-12-21",
+   "story_key": "atasco-falso-google-maps-weckert-2020",
+   "title": "El hombre que engañó a Google Maps con un carrito de juguete",
+   "hook": "Un hombre vació avenidas enteras tirando de un carrito de juguete.",
+   "mood": "playful",
+   "seconds": 49.3,
+   "era": "today",
+   "series": "enganos",
+   "question": "¿Harías este truco para vaciar la calle de tu casa?",
+   "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
+   "youtube_id": "0lhfz_DUuCc",
+   "publish_at": "2026-12-22T00:00:00Z"
   }
  ],
  "playlists": {
