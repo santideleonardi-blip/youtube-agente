@@ -247,3 +247,69 @@ export const clothBanner = (b: Batch, x: number, y: number, z: number, yaw: numb
   grp.rotation.y = yaw; grp.position.set(x, y, z); grp.updateMatrixWorld(true);
   grp.traverse((o) => { const mm = o as THREE.Mesh; if (mm.isMesh) b.add(mm.geometry.clone().applyMatrix4(mm.matrixWorld), mm.material as THREE.Material); });
 };
+
+// ---------- 22/12 (mejora diaria): torres de verdad ----------
+// Antes cada torre era un cilindro liso con la piedra estirada (cada piedra medía casi un metro: la textura daba una
+// sola vuelta a todo el perímetro) y un cono azul liso de juguete encima. Ahora (solo look real):
+//  - fuste con la piedra a la misma escala que la muralla (uv en metros / 3, como boxGeo(..., 3)), base en talud,
+//    cordón de piedra clara a media altura y saeteras con marco claro;
+//  - matacán arriba: anillo de piedra que vuela sobre ménsulas escalonadas, con cornisa clara;
+//  - techo cónico de pizarra (lámina con faldón que se abre abajo, como los castillos del Loira), dibujado pizarra
+//    por pizarra (canvas: hileras trabadas, tonos gris azulado, borde de abajo iluminado y sombra de la de arriba),
+//    con remate de hierro, bola dorada y banderín.
+const slateTex = () => ctex("slateRoofT", 512, 512, (g, r) => {
+  // 512 px = 2 m de techo; hileras de 0,22 m, pizarras de 0,28 m trabadas
+  g.fillStyle = "#3a4048"; g.fillRect(0, 0, 512, 512);
+  const rows = 9, rh = 512 / rows, cols = 7, cw = 512 / cols;
+  for (let j = 0; j < rows; j++) for (let i = -1; i <= cols; i++) {
+    const x = i * cw + (j % 2) * cw / 2, y = j * rh;
+    const t = r(), base = 66 + t * 30 + (r() < 0.08 ? 18 : 0);
+    const c = (k: number, a = 1) => `rgba(${Math.round(base * k * 0.92)},${Math.round(base * k * 0.98)},${Math.round(base * k * 1.1)},${a})`;
+    g.fillStyle = c(1); g.fillRect(x + 1.5, y, cw - 3, rh - 1);
+    const gr = g.createLinearGradient(0, y, 0, y + rh);   // más claro abajo (el borde que asoma), sombra arriba
+    gr.addColorStop(0, "rgba(0,0,0,0.38)"); gr.addColorStop(0.25, "rgba(0,0,0,0)"); gr.addColorStop(0.9, "rgba(255,255,255,0.06)"); gr.addColorStop(1, "rgba(255,255,255,0.16)");
+    g.fillStyle = gr; g.fillRect(x + 1.5, y, cw - 3, rh - 1);
+    if (r() < 0.25) { g.fillStyle = `rgba(110,120,96,${0.15 + r() * 0.2})`; g.fillRect(x + 2 + r() * cw * 0.5, y + rh * 0.5, cw * 0.3, rh * 0.45); }   // liquen
+    g.fillStyle = "rgba(0,0,0,0.5)"; g.fillRect(x, y, 1.5, rh); g.fillRect(x, y + rh - 1, cw, 1.5);
+  }
+});
+const slate = () => lam("slateCone", () => ({ map: slateTex(), color: "#ffffff", side: THREE.DoubleSide }));
+/** uv de una geometría de revolución (u 0..1 alrededor, v 0..1 a lo largo) pasadas a metros / k */
+const uvM = (g: THREE.BufferGeometry, around: number, along: number, k: number) => {
+  const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * around / k, uv.getY(i) * along / k); return g;
+};
+export const realTower = (b: Batch, wall: THREE.Material, x: number, z: number, r: number, h: number) => {
+  const st = trimStone(), seg = 36, C = 2 * Math.PI * r;
+  // base en talud + fuste
+  b.add(uvM(new THREE.CylinderGeometry(r * 1.06, r * 1.16, 1.6, seg, 1, true), C * 1.1, 1.6, 3).translate(x, 0.8, z), wall);
+  b.add(uvM(new THREE.CylinderGeometry(r, r * 1.04, h - 1.6, seg, 1, true), C, h - 1.6, 3).translate(x, 1.6 + (h - 1.6) / 2, z), wall);
+  b.add(new THREE.CylinderGeometry(r * 1.07, r * 1.07, 0.22, seg).translate(x, 1.65, z), st);              // cordón del talud
+  b.add(new THREE.CylinderGeometry(r * 1.035, r * 1.035, 0.26, seg).translate(x, h * 0.55, z), st);         // cordón a media altura
+  // saeteras con marco claro (mirando a varios lados)
+  for (const [a, yy] of [[0.3, 0.68], [2.4, 0.68], [4.4, 0.68], [1.3, 0.36], [3.5, 0.36], [5.4, 0.36]] as const) {
+    const sx = Math.sin(a), sz = Math.cos(a), yc = h * yy;
+    b.add(boxGeo(V(-0.24, -0.75, -0.06), V(0.24, 0.75, 0.06)).rotateY(a).translate(x + sx * (r + 0.01), yc, z + sz * (r + 0.01)), st);
+    b.add(boxGeo(V(-0.07, -0.6, -0.05), V(0.07, 0.6, 0.05)).rotateY(a).translate(x + sx * (r + 0.07), yc, z + sz * (r + 0.07)), lam("slit", () => ({ color: "#2a2230" })));
+  }
+  // matacán: ménsulas escalonadas + anillo volado + cornisa
+  const R2 = r + 0.5, n = Math.max(12, Math.round(C / 0.9));
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    for (const [d0, d1, y0, y1] of [[0, 0.2, -1.1, -0.75], [0, 0.36, -0.75, -0.4], [0, 0.52, -0.4, 0]] as const)
+      b.add(boxGeo(V(-0.16, y0, r - 0.05 + d0), V(0.16, y1, r + d1)).rotateY(a).translate(x, h, z), st);
+  }
+  b.add(uvM(new THREE.CylinderGeometry(R2, R2, 1.5, seg, 1, true), 2 * Math.PI * R2, 1.5, 3).translate(x, h + 0.75, z), wall);
+  b.add(new THREE.CylinderGeometry(R2, r, 0.02, seg).translate(x, h + 0.01, z), wall);                     // fondo del vuelo
+  b.add(new THREE.CylinderGeometry(R2 + 0.12, R2 + 0.12, 0.24, seg).translate(x, h + 1.55, z), st);        // cornisa
+  // techo cónico de pizarra con faldón
+  const RR = R2 + 0.6, Rm = R2 + 0.2, H = r * 2.6, y0 = h + 1.35, pts: THREE.Vector2[] = [new THREE.Vector2(RR, y0 - 0.3)];
+  for (let k = 0; k <= 14; k++) { const t = k / 14; pts.push(new THREE.Vector2(Math.max(0.03, Rm * Math.pow(1 - t, 1.08)), y0 + 0.2 + (H - 0.2) * t)); }
+  let slant = 0; for (let k = 1; k < pts.length; k++) slant += pts[k].distanceTo(pts[k - 1]);
+  b.add(uvM(new THREE.LatheGeometry(pts, seg), 2 * Math.PI * RR, slant, 2).translate(x, 0, z), slate());
+  b.add(new THREE.CylinderGeometry(RR * 0.98, RR * 0.98, 0.05, seg).translate(x, y0 - 0.27, z), lam("woodDark", () => ({ color: "#5a3a26" })));   // tapa de abajo del alero
+  // remate: vara de hierro, bola dorada y banderín
+  const top = y0 + H;
+  b.add(new THREE.CylinderGeometry(0.05, 0.07, 2.2, 8).translate(x, top + 1.0, z), iron());
+  b.add(new THREE.SphereGeometry(0.16, 12, 10).translate(x, top + 0.55, z), goldM());
+  b.add(new THREE.PlaneGeometry(1.1, 0.6).translate(x + 0.58, top + 1.75, z), lam("flagRed", () => ({ color: "#c8323a", side: THREE.DoubleSide })));
+};

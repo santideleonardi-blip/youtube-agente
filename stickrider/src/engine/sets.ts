@@ -17,7 +17,7 @@ import { realPyramid } from "./pyramid";
 import { realDune, duneSandMat } from "./dune";
 import { realPalm } from "./palm";
 import { realChapel, CHAPEL_LAMPS } from "./chapel";
-import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner } from "./castle";
+import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner, realTower } from "./castle";
 import { treasureChest, cannon, moneyBags, realTable } from "./props";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
@@ -671,6 +671,7 @@ const castleWall = (b: Batch, mat: THREE.Material, x0: number, z0: number, x1: n
   }
 };
 const castleTower = (b: Batch, mat: THREE.Material, roof: THREE.Material, x: number, z: number, r: number, h: number) => {
+  if (REAL.on) { realTower(b, mat, x, z, r, h); return; }   // 22/12: piedra a escala, matacán y techo de pizarra
   b.add(new THREE.CylinderGeometry(r, r * 1.08, h, 18).translate(x, h / 2, z), mat);
   b.add(new THREE.CylinderGeometry(r * 1.12, r * 1.12, 0.6, 18).translate(x, h + 0.3, z), mat);
   b.add(new THREE.ConeGeometry(r * 1.25, r * 2.2, 18).translate(x, h + 0.6 + r * 1.1, z), roof);
@@ -730,7 +731,9 @@ const buildCastle = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   haystack(b, ox - 15, oz + 10, 1.4);
   hill(b, m, ox - 90, oz - 160, 70, 26); hill(b, m, ox + 100, oz - 180, 80, 30);
   for (let k = 0; k < 18; k++) { const x = (r() < 0.5 ? -1 : 1) * (32 + r() * 60); tree(b, m, ox + x, oz + 30 - r() * 120, 6 + r() * 4, k); }
-  mountain(b, m, ox - 60, oz - 330, 110, 170); mountain(b, m, ox + 90, oz - 360, 120, 200);
+  // 22/12: con el look real, paisaje en capas (estribaciones con bosque + cordillera azulada), como field/road/shrine
+  if (REAL.on) realRange(b, m, ox, oz, 4);
+  else { mountain(b, m, ox - 60, oz - 330, 110, 170); mountain(b, m, ox + 90, oz - 360, 120, 200); }
 };
 
 export const buildSets = (root: THREE.Object3D) => {
