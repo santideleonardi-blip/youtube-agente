@@ -46,14 +46,26 @@ def plan(spec, chunk=CHUNK):
     return out
 
 
+# 22/12: lugares cuyo fondo se hace en Blender cuando SR_RENDERER=blender (render_bl.py); ahí cada cuadro cuesta ~10
+# veces más que con el motor de siempre, y el reparto entre máquinas lo tiene en cuenta
+BL_SETS = {"field"}
+
+
+def _cost(spec, t):
+    i, a, b, _ = t
+    if os.getenv("SR_RENDERER") == "blender" and spec["shots"][i]["set"] in BL_SETS:
+        return (b - a) * 10 + 120
+    return b - a + 40   # +40: arranque de Chrome y calentamiento
+
+
 def parts(spec, n, chunk):
     """Reparte los tramos entre n máquinas (03/12: render en paralelo en GitHub). Devuelve lista de listas de índices."""
     pl = plan(spec, chunk)
-    order = sorted(range(len(pl)), key=lambda k: -(pl[k][2] - pl[k][1]))
+    order = sorted(range(len(pl)), key=lambda k: -_cost(spec, pl[k]))
     load, out = [0] * n, [[] for _ in range(n)]
     for k in order:
         j = load.index(min(load))
-        out[j].append(k); load[j] += pl[k][2] - pl[k][1] + 40   # +40: arranque de Chrome y calentamiento
+        out[j].append(k); load[j] += _cost(spec, pl[k])
     return out
 
 

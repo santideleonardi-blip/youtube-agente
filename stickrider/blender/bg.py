@@ -98,19 +98,20 @@ nm = nd.new("ShaderNodeNormalMap"); ln.new(txn.outputs["Color"], nm.inputs["Colo
 bs.inputs["Roughness"].default_value = 0.95
 haze(nt, nd, ln, bs.outputs["BSDF"], 80, 900, 0.55)
 ground.data.materials.append(m)
+ground.visible_shadow = False   # 22/12: las lomas lejanas tapaban el sol bajo del atardecer (todo en sombra)
 
 # ---------------- pasto 3D: hojas curvas de verdad, instanciadas ----------------
 blades = bpy.data.collections.new("blades")
 gm, gnt, gnd, gln, gbs = mat("blade")
 grad = gnd.new("ShaderNodeTexCoord"); sep = gnd.new("ShaderNodeSeparateXYZ"); gln.new(grad.outputs["UV"], sep.inputs["Vector"])
-gr = gnd.new("ShaderNodeValToRGB"); gr.color_ramp.elements[0].color = (0.05, 0.11, 0.02, 1); gr.color_ramp.elements[1].color = (0.35, 0.52, 0.12, 1)
+gr = gnd.new("ShaderNodeValToRGB"); gr.color_ramp.elements[0].color = (0.04, 0.10, 0.015, 1); gr.color_ramp.elements[1].color = (0.30, 0.52, 0.08, 1)
 gln.new(sep.outputs["Y"], gr.inputs["Fac"])
 oi = gnd.new("ShaderNodeObjectInfo"); hv = gnd.new("ShaderNodeHueSaturation")
 gln.new(gr.outputs["Color"], hv.inputs["Color"])
 rmp = gnd.new("ShaderNodeMapRange"); rmp.inputs["To Min"].default_value = 0.75; rmp.inputs["To Max"].default_value = 1.2
 gln.new(oi.outputs["Random"], rmp.inputs["Value"]); gln.new(rmp.outputs["Result"], hv.inputs["Value"])
 gln.new(hv.outputs["Color"], gbs.inputs["Base Color"])
-gbs.inputs["Roughness"].default_value = 0.6
+gbs.inputs["Roughness"].default_value = 0.85   # 22/12: con sol bajo las hojas brillaban blancas
 gbs.inputs["Subsurface Weight"].default_value = 0.0
 try:
     gbs.inputs["Transmission Weight"].default_value = 0.0
@@ -274,6 +275,7 @@ mln.new(snow.outputs["Value"], c2.inputs["Factor"]); mln.new(c1.outputs["Result"
 mln.new(c2.outputs["Result"], mbs.inputs["Base Color"]); mbs.inputs["Roughness"].default_value = 0.85
 haze(mnt, mnd, mln, mbs.outputs["BSDF"], 150, 1100, 0.7)
 mtn.data.materials.append(mm)
+mtn.visible_shadow = False
 
 
 # ---------------- cielo y sol según la luz de la toma ----------------
@@ -288,7 +290,7 @@ so = bpy.data.objects.new("sun", sun); sc.collection.objects.link(so)
 # (hdr, fuerza del cielo, sol, color del sol, elevación, acimut respecto de la cámara, color de la niebla) — lights.ts
 LIGHT = {
     "day": ("sky_day.hdr", 1.0, 3.2, (1.0, 0.96, 0.9), 48, 75, (0.68, 0.78, 0.92)),
-    "golden": ("sky_golden.hdr", 1.0, 3.6, (1.0, 0.72, 0.45), 16, 120, (0.95, 0.72, 0.55)),
+    "golden": ("sky_golden.hdr", 1.0, 6.5, (1.0, 0.7, 0.42), 16, 120, (0.62, 0.58, 0.66)),
     "night": ("sky_night.hdr", 1.0, 0.25, (0.6, 0.7, 1.0), 28, 110, (0.05, 0.07, 0.13)),
 }
 _sky_az = {}
@@ -316,10 +318,10 @@ def set_light(light, fwd_b):
     d = Vector((math.cos(sa) * math.cos(math.radians(el)), math.sin(sa) * math.cos(math.radians(el)), math.sin(math.radians(el))))
     so.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()   # la lámpara ilumina hacia su -Z
     sun.energy = se; sun.color = scol
-    # el sol del cielo HDRI hacia el mismo lado que la lámpara: Blender lee el equirectangular con
-    # u = (atan2(y, -x) / 2pi + 0.5) del vector ya girado R  ->  R = -acimut_lámpara - 2pi*u_sol
-    map_.inputs["Rotation"].default_value[2] = (-sa - sky_sun_az(hdr)) if light != "night" else 0.0
-    sc.view_settings.exposure = 0.55 if light != "night" else 0.9
+    # el sol del cielo HDRI hacia el mismo lado que la lámpara: Cycles lee el equirectangular con
+    # u = 0.5 - atan2(y, x) / 2pi del vector ya girado R  ->  R = pi - acimut_lámpara - 2pi*u_sol
+    map_.inputs["Rotation"].default_value[2] = (math.pi - sa - sky_sun_az(hdr)) if light != "night" else 0.0
+    sc.view_settings.exposure = {"day": 0.55, "golden": 0.9, "night": 0.9}.get(light, 0.55)
 
 # ---------------- cámara (camAt de spec.ts) ----------------
 cam = bpy.data.cameras.new("cam"); cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24.0
@@ -377,6 +379,9 @@ for job in cfg["jobs"]:
     for f in job["frames"]:
         outp = os.path.join(job["out"], f"bg_{f:05d}.png")
         if os.path.exists(outp): continue
+        if os.getenv("SR_BL_DEADLINE") and time.time() > float(os.environ["SR_BL_DEADLINE"]):
+            print("[blender] ⚠️ llegó la hora límite: dejo de renderizar (el resto va con el motor de siempre)", flush=True)
+            sys.exit(0)
         d = place_cam(s, f)
         if fwd is None:
             c0 = cam_at(s, 0); fwd = B(c0[1]) - B(c0[0]); fwd.z = 0; fwd.normalize()

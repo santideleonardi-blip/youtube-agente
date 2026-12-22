@@ -32,11 +32,18 @@ concurrency:
 env:
   # 03/12: render en paralelo. El video se parte en tramos de SR_CHUNK cuadros y SR_PARTS máquinas los renderizan a la
   # vez (el repo es público: GitHub da hasta 20 máquinas gratis al mismo tiempo). Así entra un render más pesado.
-  SR_CHUNK: "100"
-  SR_PARTS: "14"
+  SR_CHUNK: "80"
+  SR_PARTS: "20"
   REMOTION_GL: swangle
   REMOTION_CONCURRENCY: "4"
   SR_SCALE: ${{ vars.SR_SCALE || '1' }}
+  # 22/12 (Santi: "dale perfecto"): las escenas de campo con el fondo hecho en Blender (pasto 3D, árboles reales,
+  # luz de verdad; py/render_bl.py + stickrider/blender/bg.py). Los demás lugares, con el motor de siempre. Si Blender
+  # falla o no llega a tiempo, ese tramo sale con el motor de siempre. Para apagarlo: variable de GitHub SR_RENDERER=remotion.
+  SR_RENDERER: ${{ vars.SR_RENDERER || 'blender' }}
+  SR_BLENDER_PY: python3.13
+  SR_BL_RES: "720"
+  SR_BL_SAMPLES: "12"
 
 jobs:
   prepare:
@@ -126,7 +133,9 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: |
+            3.13
+            3.12
           cache: pip
 
       - uses: actions/setup-node@v4
@@ -141,6 +150,7 @@ jobs:
       - name: Instalar dependencias
         run: |
           pip install -r requirements.txt kokoro-onnx soundfile scipy onnx
+          if [ "$SR_RENDERER" = "blender" ]; then python3.13 -m pip install -q bpy==5.3.1 numpy || echo "no pude instalar Blender: va todo con el motor de siempre"; fi
           cd stickrider && npm ci --no-audit --no-fund
 
       - uses: actions/download-artifact@v4
