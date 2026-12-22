@@ -247,7 +247,7 @@
    "first_comment": "¿Caerías en una estafa así de brillante? 👇",
    "youtube_id": "ZqmKa3RzASw",
    "publish_at": "2026-12-09T00:00:00Z",
-   "views": 1023,
+   "views": 1024,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
@@ -351,8 +351,8 @@
    "likes": 39,
    "comments": 1,
    "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg",
-   "avg_view_pct": 91.3,
-   "avg_view_s": 41.0
+   "avg_view_pct": 62.4,
+   "avg_view_s": 28.0
   },
   {
    "date": "2026-12-14",
@@ -367,7 +367,7 @@
    "first_comment": "¿Estrategia maestra o el mayor golpe de suerte de la historia? Los leo 👇",
    "youtube_id": "-Mf3q2rS3dU",
    "publish_at": "2026-12-15T00:00:00Z",
-   "views": 1026,
+   "views": 1028,
    "likes": 19,
    "comments": 1,
    "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg",
@@ -407,7 +407,7 @@
    "first_comment": "¿Habrías caído en la trampa del falso telégrafo? 👇",
    "youtube_id": "92I6Efvl7ko",
    "publish_at": "2026-12-17T00:00:00Z",
-   "views": 1118,
+   "views": 1119,
    "likes": 44,
    "comments": 1,
    "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg",
@@ -427,12 +427,12 @@
    "first_comment": "¿Habrías creído la teoría de que las aves iban a la Luna? 👇",
    "youtube_id": "4454Qb_HdME",
    "publish_at": "2026-12-18T00:00:00Z",
-   "views": 358,
+   "views": 359,
    "likes": 2,
    "comments": 1,
    "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg",
-   "avg_view_pct": 85.7,
-   "avg_view_s": 42.0
+   "avg_view_pct": 50.0,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-12-18",
@@ -447,10 +447,12 @@
    "first_comment": "¿Habrías lanzado la flecha o salvabas a los gatos? 🐱👇",
    "youtube_id": "UIR5UJFjsew",
    "publish_at": "2026-12-19T00:00:00Z",
-   "views": 588,
+   "views": 595,
    "likes": 16,
    "comments": 1,
-   "comment_id": "UgxZn3kU-RCo9oyFijR4AaABAg"
+   "comment_id": "UgxZn3kU-RCo9oyFijR4AaABAg",
+   "avg_view_pct": 51.0,
+   "avg_view_s": 23.0
   },
   {
    "date": "2026-12-19",
@@ -465,8 +467,8 @@
    "first_comment": "¿Genialidad de las mujeres o el rey fue demasiado blando? Los leo 👇",
    "youtube_id": "XWu7TIj51VU",
    "publish_at": "2026-12-20T00:00:00Z",
-   "views": 1198,
-   "likes": 40,
+   "views": 1199,
+   "likes": 41,
    "comments": 1,
    "comment_id": "UgxICka-tJ5dozo_0NF4AaABAg"
   },
@@ -483,9 +485,9 @@
    "first_comment": "¿Ignorancia extrema o una broma muy pesada? Los leo 👇",
    "youtube_id": "kbbOjAXKn9Q",
    "publish_at": "2026-12-21T00:00:00Z",
-   "views": 1047,
+   "views": 1055,
    "likes": 14,
-   "comments": 0,
+   "comments": 1,
    "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg"
   },
   {
@@ -500,7 +502,25 @@
    "question": "¿Harías este truco para vaciar la calle de tu casa?",
    "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
    "youtube_id": "0lhfz_DUuCc",
-   "publish_at": "2026-12-22T00:00:00Z"
+   "publish_at": "2026-12-22T00:00:00Z",
+   "views": 229,
+   "likes": 5,
+   "comments": 0,
+   "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg"
+  },
+  {
+   "date": "2026-12-22",
+   "story_key": "roy-bean-multa-cadaver-1880s",
+   "title": "El juez que multó a un cadáver",
+   "hook": "Un juez del Lejano Oeste declaró culpable a un cadáver en pleno juicio.",
+   "mood": "playful",
+   "seconds": 53.2,
+   "era": "old-west",
+   "series": "juicios",
+   "question": "¿Tú le habrías cobrado la multa al difunto?",
+   "first_comment": "¿Culpable por estar muerto? 👇",
+   "youtube_id": "F5VoZWqxYu8",
+   "publish_at": "2026-12-23T00:00:00Z"
   }
  ],
  "playlists": {
