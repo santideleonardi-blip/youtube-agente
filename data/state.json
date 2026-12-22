@@ -3226,8 +3226,9 @@
       "publish_at": "2026-12-22T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you swallow a chicken bone whole if you knew it would instantly dissolve? 👇",
-      "views": 0,
-      "likes": 0
+      "views": 1,
+      "likes": 0,
+      "comment_id": "UgxOECSKq03Tr2bbhhh4AaABAg"
     },
     {
       "job_id": "20261221_220022",
@@ -3332,7 +3333,8 @@
       "publish_hour_et": 15,
       "first_comment": "Could you survive even 30 seconds next to the Elephant's Foot? ☢️",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "Ugzr4iLCx6TSV0UB9AF4AaABAg"
     },
     {
       "job_id": "20261222_175747",
@@ -3375,21 +3377,55 @@
       "uploaded_at": "2026-12-22T18:29:21.339798+00:00",
       "publish_at": "2026-12-23T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "Could you survive hanging upside down for even 1 hour? Yes or no? 👇"
+      "first_comment": "Could you survive hanging upside down for even 1 hour? Yes or no? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261222_202901",
+      "youtube_id": "5RNiujsX_7Y",
+      "title": "What Would Happen If You Stepped On Venus? #shorts",
+      "topic": "What would happen if you stepped onto the surface of Venus?",
+      "format": "short",
+      "series": "adventure",
+      "duration": 46.35,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you stepped onto Venus, a single footstep would instantly crush your body like an aluminum soda can!"
+        },
+        {
+          "start": 6.41,
+          "narration": "Before you can even scream, the suffocating atmosphere slams down with the weight of an entire ocean trench."
+        },
+        {
+          "start": 13.21,
+          "narration": "Second one: superheated toxic carbon gas roasts your lungs, sizzling your airways from the inside out."
+        },
+        {
+          "start": 19.85,
+          "narration": "Second two: blistering heat hot enough to melt solid lead instantly scorches your skin to absolute ash."
+        },
+        {
+          "start": 26.45,
+          "narration": "Second three: swirling yellow storm clouds dump boiling sulfuric acid, dissolving your gear right off your bones."
+        },
+        {
+          "start": 33.97,
+          "narration": "Second four: the crushing atmospheric vice flattens whatever remains into a microscopic smudge of scorched carbon."
+        },
+        {
+          "start": 41.37,
+          "narration": "You are completely obliterated in under five seconds, which is guaranteed to happen..."
+        }
+      ],
+      "uploaded_at": "2026-12-22T20:34:56.986697+00:00",
+      "publish_at": "2026-12-23T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you rather endure 5 seconds on Venus or 1 minute on Mars? Let me know! 🚀"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-05T19:14:57.994549+00:00",
-      "notes": [
-        "Hook within the first 1.5 seconds by jumping straight into the immediate physical sensation or consequence rather than setting up context.",
-        "Eliminate explanatory definitions and abstract science intros; explain the science strictly through what the protagonist experiences in real-time.",
-        "Incorporate an open loop before the midway point (e.g., 'but the worst effect kicks in on Day 15...') to prevent the drop-off seen around the 15-second mark.",
-        "Use dynamic visual changes and sound design pattern interrupts every 3-4 seconds to hold visual attention.",
-        "Avoid macro 'overview' shots; ground the camera in a first-person or close-up perspective to keep bodily stakes visceral."
-      ],
-      "reason": "Shorts outperform long-form videos by a factor of 76x (152 avg views vs 2 avg views), and with a long video published recently ('Chameleon Tongue'), adhering to the 1-in-5 long-form ratio requires continuing with Shorts to build subscriber momentum."
-    },
     {
       "date": "2026-12-05T21:51:49.779868+00:00",
       "notes": [
@@ -3581,12 +3617,22 @@
         "Frame animal/biology traits as direct bodily survival challenges rather than passive curiosities to protect mid-video retention."
       ],
       "reason": "The most recent upload was a long-form video ('Chernobyl's Elephant's Foot'). In alignment with the 20% target mix (1 long per 4-5 shorts) and the massive discovery edge of Shorts (104 avg views vs. 2 avg views), the next video must be a Short."
+    },
+    {
+      "date": "2026-12-22T20:29:03.193939+00:00",
+      "notes": [
+        "Deliver the core premise within the first 1.5 seconds without generic channel intros or preamble.",
+        "Structure dietary and bodily challenge scripts around progressive milestones (e.g., Day 1, Day 7, Day 30) to create natural open loops and sustain watch time.",
+        "Add visual or auditory pattern interrupts every 3 to 4 seconds to combat drop-offs seen in passive curiosity concepts.",
+        "Ground scientific hypotheticals in direct personal consequences (sensory pain, bodily transformation) rather than abstract biological trivia."
+      ],
+      "reason": "Long-form content is currently yielding virtually no algorithmic discovery (avg 2 views vs 101 on Shorts), and a long-form video was published only two uploads ago ('Chernobyl'). To adhere to the 1-in-5 (20%) target mix and drive subscriber growth, the next upload must be a Short."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 39,
-      "avg_views": 104
+      "count": 40,
+      "avg_views": 101
     },
     "long": {
       "count": 8,
@@ -3594,14 +3640,14 @@
     }
   },
   "publish_slots_et": [
-    13,
-    15
+    15,
+    17
   ],
   "topic_insights": [
-    "Consumable and dietary extreme challenges ('Soda', 'Lemon Juice', 'Ramen') reliably generate the channel's highest retention (50%-78.5%) and strongest viewer engagement.",
-    "The 'Challenge' series decisively outperforms all other formats with an average of 52 views, compared to 'Adventure' (21 views), 'Curiosity' (14 views), and 'Classic' (8 views).",
-    "Long-form external/environmental exploration ('Chernobyl', 'Death Zone') continues to yield near-zero traction (0-1 views, ~3% retention), confirming that discovery currently depends on Shorts.",
-    "Curiosity and biology themes ('Octopus Camouflage', 'Woodpecker Skull') attract baseline curiosity (15-27 views) but suffer steep retention drops (<40%) unless grounded in personal, tangible stakes."
+    "Consumable and dietary extreme challenges ('Soda', 'Ramen') reliably generate the channel's highest retention (50.6%–78.5%) and strongest viewer engagement.",
+    "The 'Challenge' series decisively outperforms all other formats with an average of 52 views, compared to 'Adventure' (21 views), 'Curiosity' (14 views), and 'Classic' (9 views).",
+    "Long-form external/environmental exploration ('Chernobyl', 'Death Zone') continues to yield near-zero traction (0–1 views, ~3% retention), confirming that channel discovery remains dependent on Shorts.",
+    "Curiosity and biology themes ('Octopus Camouflage', 'Woodpecker Skull') reach baseline viewership (15–27 views) but suffer steep retention drops (<40%) unless tied directly to survival stakes."
   ],
   "strategy": {
     "daily_target": 2,
@@ -3993,7 +4039,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-22",
-    "images": 7,
+    "images": 14,
     "exhausted": false
   },
   "series_stats": {
@@ -4010,8 +4056,8 @@
       "avg_views": 14
     },
     "classic": {
-      "count": 8,
-      "avg_views": 8
+      "count": 9,
+      "avg_views": 9
     }
   },
   "failures": [
@@ -4023,5 +4069,6 @@
     "classic": "PLFrw1F30jgfo",
     "curiosity": "PLTvtBZK6cdQA"
   },
-  "slot_explored_at": 36
+  "slot_explored_at": 48,
+  "slot_exploring": 17
 }
