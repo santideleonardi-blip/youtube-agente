@@ -1,0 +1,40 @@
+name: StickRider — copiar el video de una corrida a una rama (para revisarlo)
+
+# 22/12 (Santi dio el OK): desde la sesión de Claude no se pueden bajar los Artifacts de GitHub (están en otro
+# servidor). Esto copia el video de una corrida a la rama "videos-prueba" (sola, sin historia), que sí se puede leer.
+# No toca main.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID de la corrida"
+        required: true
+      artifact:
+        description: "Nombre del artifact (por defecto stickrider-<ID>)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact || format('stickrider-{0}', inputs.run_id) }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: art
+      - name: Subir a la rama videos-prueba
+        run: |
+          mkdir out && find art -name "*.mp4" -exec cp {} out/ \; && find art -name "*.jpg" -exec cp {} out/ \;
+          cd out && ls -la
+          git init -q && git checkout -q -b videos-prueba
+          git config user.name "stickrider-bot" && git config user.email "actions@users.noreply.github.com"
+          git add . && git commit -q -m "Video de la corrida ${{ inputs.run_id }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" videos-prueba
