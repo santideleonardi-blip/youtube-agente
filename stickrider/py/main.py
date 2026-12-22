@@ -107,7 +107,10 @@ def render_part():
     mine = render.parts(spec, n, int(os.getenv("SR_CHUNK", render.CHUNK)))[k]
     t0 = time.time()
     print(f"[render] parte {k + 1}/{n}: tramos {mine}")
-    if mine:
+    if mine and os.getenv("SR_RENDERER") == "blender":   # 22/12: prueba con el fondo hecho en Blender (render_bl.py)
+        import render_bl
+        render_bl.render_spec(spec, os.path.join(wd, "render"), float(os.getenv("SR_SCALE", "1")), only=set(mine))
+    elif mine:
         render.render(spec, os.path.join(wd, "render"), float(os.getenv("SR_SCALE", "1")), only=set(mine))
     print(f"[render] parte {k + 1}/{n} lista en {(time.time() - t0) / 60:.1f} min")
 

@@ -1,0 +1,278 @@
+{
+ "story_key": "test-blender-emu",
+ "title": "El ejército que perdió una guerra contra unos pájaros",
+ "description": "",
+ "tags": [],
+ "mood": "jig",
+ "cast": [
+  {
+   "id": "mayor",
+   "look": "soldier",
+   "v": 0,
+   "name": "Meredith"
+  },
+  {
+   "id": "granjero",
+   "look": "farmer",
+   "v": 1,
+   "name": ""
+  },
+  {
+   "id": "ministro",
+   "look": "suit",
+   "v": 2,
+   "name": ""
+  }
+ ],
+ "lines": [
+  {
+   "text": "En mil novecientos treinta y dos, Australia le declaró la guerra a unos pájaros gigantes que no vuelan.",
+   "set": "field",
+   "light": "day",
+   "shot": "wide",
+   "focus": "mayor",
+   "on_screen": [
+    {
+     "id": "mayor",
+     "act": "stand",
+     "expr": "stern",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": "1932"
+  },
+  {
+   "text": "Los granjeros estaban desesperados: veinte mil emús se comían todo el trigo de sus campos.",
+   "set": "field",
+   "light": "day",
+   "shot": "medium",
+   "focus": "granjero",
+   "on_screen": [
+    {
+     "id": "granjero",
+     "act": "cower",
+     "expr": "nervous",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Así que fueron a ver al ministro de Defensa y le pidieron ayuda.",
+   "set": "field",
+   "light": "day",
+   "shot": "medium",
+   "focus": "ministro",
+   "on_screen": [
+    {
+     "id": "granjero",
+     "act": "stand",
+     "expr": "nervous",
+     "enter": false
+    },
+    {
+     "id": "ministro",
+     "act": "think",
+     "expr": "neutral",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "El ministro mandó al mayor Meredith con dos ametralladoras y diez mil balas.",
+   "set": "field",
+   "light": "day",
+   "shot": "medium",
+   "focus": "mayor",
+   "on_screen": [
+    {
+     "id": "ministro",
+     "act": "point",
+     "expr": "stern",
+     "enter": false
+    },
+    {
+     "id": "mayor",
+     "act": "stand",
+     "expr": "grin",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "El mayor caminó por el campo muy seguro de que en una semana iba a ganar.",
+   "set": "field",
+   "light": "day",
+   "shot": "wide",
+   "focus": "mayor",
+   "on_screen": [
+    {
+     "id": "mayor",
+     "act": "walk",
+     "expr": "grin",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Pero cuando apuntó, los emús salieron corriendo en todas las direcciones.",
+   "set": "field",
+   "light": "day",
+   "shot": "close",
+   "focus": "mayor",
+   "on_screen": [
+    {
+     "id": "mayor",
+     "act": "point",
+     "expr": "shock",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Gastaron miles de balas y casi no lograron nada.",
+   "set": "field",
+   "light": "day",
+   "shot": "medium",
+   "focus": "mayor",
+   "on_screen": [
+    {
+     "id": "mayor",
+     "act": "stand",
+     "expr": "dazed",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "El granjero se reía y pensaba que los pájaros eran más listos que el ejército.",
+   "set": "field",
+   "light": "day",
+   "shot": "medium",
+   "focus": "granjero",
+   "on_screen": [
+    {
+     "id": "granjero",
+     "act": "think",
+     "expr": "laugh",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Al final, el mayor se rindió y volvió a la ciudad con las manos vacías.",
+   "set": "field",
+   "light": "golden",
+   "shot": "wide",
+   "focus": "mayor",
+   "on_screen": [
+    {
+     "id": "mayor",
+     "act": "walk",
+     "expr": "pained",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  },
+  {
+   "text": "Los emús ganaron la guerra, y hasta hoy se cuenta como la batalla más rara de la historia.",
+   "set": "field",
+   "light": "golden",
+   "shot": "medium",
+   "focus": "granjero",
+   "on_screen": [
+    {
+     "id": "granjero",
+     "act": "cheer",
+     "expr": "laugh",
+     "enter": false
+    },
+    {
+     "id": "mayor",
+     "act": "stand",
+     "expr": "pained",
+     "enter": false
+    }
+   ],
+   "crowd": {
+    "size": "none",
+    "act": "stand",
+    "expr": "neutral"
+   },
+   "props": [],
+   "fx": "none",
+   "caption": ""
+  }
+ ],
+ "question": "¿Tú de qué lado hubieras estado?"
+}

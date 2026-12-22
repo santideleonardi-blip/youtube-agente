@@ -15,7 +15,8 @@ import { Spec, layersAt, camAt } from "./spec";
 import { ORIGIN } from "./sets";
 
 /** onlyShot: render that shot for every frame (the pipeline renders shot by shot and dissolves them with ffmpeg) */
-export type ShortProps = { spec: Spec; onlyShot?: number; lead?: number };
+/** layer "fg" (22/12): solo personajes, efectos, carteles y subtítulos sobre fondo transparente (el fondo lo renderiza Blender) */
+export type ShortProps = { spec: Spec; onlyShot?: number; lead?: number; layer?: "fg" };
 
 // caption font (Luckiest Guy, OFL), loaded from public/ so renders never need the network
 if (typeof document !== "undefined") {
@@ -56,7 +57,7 @@ const makeBloom = () => {
 };
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
-const Inner: React.FC<{ i: number; spec: Spec; lead: number }> = ({ i, spec, lead }) => {
+const Inner: React.FC<{ i: number; spec: Spec; lead: number; fg?: boolean }> = ({ i, spec, lead, fg }) => {
   const f = useCurrentFrame() - lead;
   const { camera, scene } = useThree();
   const world = useMemo(() => new World(spec), [spec]);
@@ -81,6 +82,7 @@ const Inner: React.FC<{ i: number; spec: Spec; lead: number }> = ({ i, spec, lea
   const s = spec.shots[i];
   const cam = camera as THREE.PerspectiveCamera;
   const target = world.update(s, f, cam, scene);
+  if (fg) world.bgOff(scene);
   noInkFallback(world.root);
   cam.getWorldDirection(fwd);
   const [ox, oz] = ORIGIN[s.set];
@@ -91,19 +93,20 @@ const Inner: React.FC<{ i: number; spec: Spec; lead: number }> = ({ i, spec, lea
   return (<><primitive object={world.root} dispose={null} />{post}</>);
 };
 
-const ShotView: React.FC<{ i: number; spec: Spec; alpha: number; lead: number }> = ({ i, spec, alpha, lead }) => {
+const ShotView: React.FC<{ i: number; spec: Spec; alpha: number; lead: number; fg?: boolean }> = ({ i, spec, alpha, lead, fg }) => {
   const { width, height } = useVideoConfig();
   return (
   <AbsoluteFill style={{ opacity: alpha }}>
-    <ThreeCanvas width={width} height={height} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+    <ThreeCanvas width={width} height={height} shadows gl={fg ? { antialias: true, alpha: true, premultipliedAlpha: false, stencil: false, toneMappingExposure: 1.0 } : { antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 36, near: 0.2, far: 1500 }}>
-      <Inner i={i} spec={spec} lead={lead} />
+      <Inner i={i} spec={spec} lead={lead} fg={fg} />
     </ThreeCanvas>
   </AbsoluteFill>
   );
 };
 
-export const Short: React.FC<ShortProps> = ({ spec, onlyShot, lead = 0 }) => {
+export const Short: React.FC<ShortProps> = ({ spec, onlyShot, lead = 0, layer }) => {
+  const fg = layer === "fg";
   const f = useCurrentFrame() - lead;
   const shot = onlyShot !== undefined ? spec.shots[onlyShot] : spec.shots.find((s) => f >= s.a && f < s.b);
   const layers = onlyShot !== undefined ? [{ i: onlyShot, alpha: 1 }] : layersAt(spec, f);
@@ -112,8 +115,8 @@ export const Short: React.FC<ShortProps> = ({ spec, onlyShot, lead = 0 }) => {
   const c2 = (spec.captions ?? []).find((c) => f >= c.a && f < c.b);
   const cap = c2?.text ?? shot?.caption, capIn = c2 ? Math.min(1, (f - c2.a) / 6) : shot ? Math.min(1, (f - shot.a) / 6) : 0;
   return (
-    <AbsoluteFill style={{ background: "#cfe3f2" }}>
-      {layers.map((l, k) => <ShotView key={k ? "over" : "base"} i={l.i} spec={spec} alpha={l.alpha} lead={lead} />)}
+    <AbsoluteFill style={{ background: fg ? "transparent" : "#cfe3f2" }}>
+      {layers.map((l, k) => <ShotView key={k ? "over" : "base"} i={l.i} spec={spec} alpha={l.alpha} lead={lead} fg={fg} />)}
       {flash > 0 ? <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} /> : null}
       {cap ? (
         <div style={{ position: "absolute", top: 230, width: "100%", textAlign: "center", fontFamily: "Luckiest Guy, Arial Black, sans-serif",

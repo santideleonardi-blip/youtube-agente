@@ -199,6 +199,8 @@ const lidAt = (f: number, i: number) => {
 // ---------------- world ----------------
 export class World {
   root = new THREE.Group();
+  /** 22/12: decorado del set (para la capa de personajes de Blender se oculta: el fondo lo hace Blender) */
+  setsGroup = new THREE.Group();
   private pool = new Pool(); private actors: Actor[] = []; private fxs: Fx[] = [];
   private hemi: THREE.HemisphereLight; private sun: THREE.DirectionalLight; private warm: THREE.PointLight[] = [];
   private lampLights: THREE.PointLight[] = []; private halos?: THREE.Points;
@@ -237,7 +239,7 @@ export class World {
       for (const [x, y, z] of ROOM_LIGHTS) { const pl = new THREE.PointLight("#ffa850", 0, 14, 1.4); pl.position.set(rx + x, y, rz + z); this.warm.push(pl); R.add(pl); }
     }
     if (REAL.on) this.skies = realSkies();
-    buildSets(R);
+    R.add(this.setsGroup); buildSets(this.setsGroup);
     R.add(this.props);
     if (REAL.on) {   // 08/12: faroles y antorchas de noche — 4 luces cálidas que se ponen en los más cercanos a la toma + halos
       for (let i = 0; i < 4; i++) { const pl = new THREE.PointLight("#ffb060", 0, 11, 2); this.lampLights.push(pl); R.add(pl); }
@@ -262,6 +264,15 @@ export class World {
     { const n = 420, g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
       this.partMat = new THREE.PointsMaterial({ map: dot(0.45), size: 0.07, transparent: true, depthWrite: false, fog: true });
       this.parts = new THREE.Points(g, this.partMat); this.parts.layers.set(NOINK); this.parts.frustumCulled = false; R.add(this.parts); }
+  }
+
+  /** 22/12: capa de personajes para Blender: sin decorado, cielo, nubes, estrellas ni luna; fondo transparente.
+   *  Quedan los personajes, sus sombras de contacto, los objetos de la toma, los efectos y las partículas. */
+  bgOff(scene: THREE.Scene) {
+    this.setsGroup.visible = false; this.sky.visible = false; this.stars.visible = false; this.moon.visible = false;
+    for (const m of this.clouds) m.visible = false;
+    if (this.halos) this.halos.visible = false;
+    scene.background = null;
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }

@@ -1,0 +1,233 @@
+name: StickRider — prueba con fondo de Blender (a mano, no sube nada)
+
+# 22/12: prueba del render con el fondo hecho en Blender (stickrider/blender/bg.py + py/render_bl.py). Mismo armado
+# que la corrida diaria (guion -> voz -> director -> 20 máquinas en paralelo -> armar), pero: solo a mano, nunca sube a
+# YouTube ni toca la memoria del canal, voz Kokoro (no gasta ElevenLabs) y por defecto un guion de prueba en el campo.
+# El video queda en Artifacts. No toca la corrida diaria.
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Guion ya escrito (por defecto, una historia en el campo)"
+        required: false
+        default: "stickrider/examples/blender-campo.es.script.json"
+      res:
+        description: "Ancho del fondo de Blender en píxeles (se agranda a 1080)"
+        required: false
+        default: "720"
+      samples:
+        description: "Muestras de Blender por píxel (más = menos ruido, más lento)"
+        required: false
+        default: "12"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stickrider-blender
+  cancel-in-progress: false
+
+env:
+  SR_CHUNK: "80"
+  SR_PARTS: "20"
+  REMOTION_GL: swangle
+  REMOTION_CONCURRENCY: "4"
+  SR_SCALE: "1"
+  SR_RENDERER: blender
+  SR_BL_RES: ${{ inputs.res }}
+  SR_BL_SAMPLES: ${{ inputs.samples }}
+  SR_BLENDER_PY: python3.13
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      skip: ${{ steps.prep.outputs.skip }}
+      job: ${{ steps.prep.outputs.job }}
+      parts: ${{ steps.prep.outputs.parts }}
+      nparts: ${{ steps.prep.outputs.nparts }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: stickrider/package-lock.json
+
+      - name: Instalar FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt kokoro-onnx soundfile scipy onnx
+          cd stickrider && npm ci --no-audit --no-fund
+
+      - name: Cache del modelo de voz (Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: sr-kokoro-v1
+
+      - name: Descargar modelo de voz si falta
+        run: |
+          mkdir -p models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro-v1.0.onnx ] || curl -sSL -o models/kokoro-v1.0.onnx $base/kokoro-v1.0.onnx
+          [ -f models/voices-v1.0.bin ] || curl -sSL -o models/voices-v1.0.bin $base/voices-v1.0.bin
+
+      - name: Guion, voz, director y sonido
+        id: prep
+        env:
+          DRY_RUN: "1"
+          KOKORO_DIR: models
+          SR_TTS: kokoro
+          SR_SCRIPT: ${{ inputs.script }}
+          SR_STAGE: prepare
+        run: python -u stickrider/py/main.py
+
+      - name: Pasar el trabajo a las máquinas de render
+        if: steps.prep.outputs.skip == '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-work-${{ github.run_id }}
+          path: output/stickrider/
+          retention-days: 3
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.skip == '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.prepare.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.13
+            3.12
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: stickrider/package-lock.json
+
+      - name: Instalar FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt kokoro-onnx soundfile scipy onnx
+          python3.13 -m pip install -q bpy==5.3.1 numpy
+          cd stickrider && npm ci --no-audit --no-fund
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: sr-work-${{ github.run_id }}
+          path: output/stickrider/
+
+      - name: Renderizar mi parte
+        env:
+          SR_STAGE: render
+          SR_JOB: ${{ needs.prepare.outputs.job }}
+          SR_PART: ${{ matrix.part }}
+          SR_PARTS: ${{ needs.prepare.outputs.nparts }}
+        timeout-minutes: 320
+        run: python -u stickrider/py/main.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sr-part-${{ github.run_id }}-${{ matrix.part }}
+          path: output/stickrider/${{ needs.prepare.outputs.job }}/render/shot_*.mp4
+          retention-days: 3
+          if-no-files-found: ignore
+
+  produce:
+    needs: [prepare, render]
+    # si alguna parte falló igual se arma: lo que falte se renderiza acá
+    if: always() && needs.prepare.outputs.skip == '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: stickrider/package-lock.json
+
+      - name: Instalar FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt kokoro-onnx soundfile scipy onnx
+          cd stickrider && npm ci --no-audit --no-fund
+
+      - name: Cache del modelo de voz (Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: sr-kokoro-v1
+
+      - name: Descargar modelo de voz si falta
+        run: |
+          mkdir -p models
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro-v1.0.onnx ] || curl -sSL -o models/kokoro-v1.0.onnx $base/kokoro-v1.0.onnx
+          [ -f models/voices-v1.0.bin ] || curl -sSL -o models/voices-v1.0.bin $base/voices-v1.0.bin
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: sr-work-${{ github.run_id }}
+          path: output/stickrider/
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sr-part-${{ github.run_id }}-*
+          merge-multiple: true
+          path: output/stickrider/${{ needs.prepare.outputs.job }}/render/
+
+      - name: Armar, portada y subir
+        env:
+          DRY_RUN: "1"
+          KOKORO_DIR: models
+          SR_TTS: kokoro
+          SR_SCRIPT: ${{ inputs.script }}
+          SR_STAGE: finish
+          SR_JOB: ${{ needs.prepare.outputs.job }}
+        timeout-minutes: 310
+        run: python -u stickrider/py/main.py
+
+      - name: Guardar el video como artifact (para revisarlo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickrider-${{ github.run_id }}
+          path: |
+            output/stickrider/*.mp4
+            output/stickrider/*.jpg
+            output/stickrider/*/script.json
+            output/stickrider/*/research.txt
+          retention-days: 7
+          if-no-files-found: ignore
