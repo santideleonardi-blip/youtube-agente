@@ -19,6 +19,7 @@ import { realPalm } from "./palm";
 import { realChapel, CHAPEL_LAMPS } from "./chapel";
 import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner, realTower } from "./castle";
 import { treasureChest, cannon, moneyBags, realTable } from "./props";
+import { roomCurtain, curtainRod, oilPainting, roomDoor, baseboard } from "./room";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
 export const ROOM_LIGHTS: [number, number, number, number][] = [[4.4, 1.7, -4.6, 1], [0.5, 1.35, -5.45, 0.25]];
@@ -423,11 +424,16 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
     // la cámara medium ve ~3,5 m de la pared del fondo: los muebles van cerca de la ventana para que se vean
     b.add(boxGeo(V(ox - 6, 0, oz - 5.99), V(ox + 6, 1.05, oz - 5.9)), m.wood);                       // zócalo de madera
     b.add(boxGeo(V(ox - 6, 1.05, oz - 5.99), V(ox + 6, 1.13, oz - 5.86)), m.woodL);                 // moldura
-    for (const sx of [-1, 1]) {                                                                     // cortinas + barral
-      b.add(boxGeo(V(ox + sx * 1.62 - 0.36, 0.95, oz - 5.86), V(ox + sx * 1.62 + 0.36, 3.55, oz - 5.74)), m.red);
-      b.add(boxGeo(V(ox + sx * 1.62 - 0.38, 1.9, oz - 5.73), V(ox + sx * 1.62 + 0.38, 1.98, oz - 5.7)), lam("tieback", () => ({ color: "#e0b040" })));
+    if (REAL.on) {   // 23/12: cortinas de terciopelo con pliegues, recogidas con cordón y borla; barral con argollas (room.ts)
+      for (const sx of [-1, 1]) roomCurtain(b, ox, oz - 5.86, sx, sx > 0 ? 1 : 0);
+      curtainRod(b, ox, 3.6, oz - 5.66, 2.2);
+    } else {
+      for (const sx of [-1, 1]) {                                                                     // cortinas + barral
+        b.add(boxGeo(V(ox + sx * 1.62 - 0.36, 0.95, oz - 5.86), V(ox + sx * 1.62 + 0.36, 3.55, oz - 5.74)), m.red);
+        b.add(boxGeo(V(ox + sx * 1.62 - 0.38, 1.9, oz - 5.73), V(ox + sx * 1.62 + 0.38, 1.98, oz - 5.7)), lam("tieback", () => ({ color: "#e0b040" })));
+      }
+      b.add(new THREE.CylinderGeometry(0.035, 0.035, 4.4, 8).rotateZ(Math.PI / 2).translate(ox, 3.6, oz - 5.8), lam("iron", () => ({ color: "#3a3644" })));
     }
-    b.add(new THREE.CylinderGeometry(0.035, 0.035, 4.4, 8).rotateZ(Math.PI / 2).translate(ox, 3.6, oz - 5.8), lam("iron", () => ({ color: "#3a3644" })));
     b.add(boxGeo(V(ox - 1.0, 0, oz - 5.86), V(ox + 1.0, 0.85, oz - 5.35), 1), m.woodL);           // aparador bajo la ventana
     b.add(boxGeo(V(ox - 0.95, 0.85, oz - 5.86), V(ox + 0.95, 0.9, oz - 5.3)), m.wood);
     b.add(new THREE.CylinderGeometry(0.12, 0.09, 0.32, 10).translate(ox - 0.55, 1.06, oz - 5.6), lam("vase", () => ({ color: "#3a6ab0" })));
@@ -442,11 +448,14 @@ const dress = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
       for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++)
         b.add(boxGeo(V(ox - 4.2 + j * 0.3, 0.3 + i * 1.05, oz - 5.75), V(ox - 3.98 + j * 0.3, 1.0 + i * 1.05 - (j % 3) * 0.08, oz - 5.28)), lam(`book${(i + j) % 4}`, () => ({ color: ["#c8323a", "#3a6ab0", "#e0b040", "#3a9a5a"][(i + j) % 4] })));
     }
-    b.add(boxGeo(V(ox + 2.45, 1.6, oz - 5.98), V(ox + 4.05, 3.0, oz - 5.86)), m.woodL);             // cuadro
-    b.add(boxGeo(V(ox + 2.6, 1.75, oz - 5.86), V(ox + 3.9, 2.85, oz - 5.82)), lam("painting", () => ({ map: ctex("paintingT", 256, 160, (g) => {
-      g.fillStyle = "#8fc0e0"; g.fillRect(0, 0, 256, 160); g.fillStyle = "#5a9a4a"; g.fillRect(0, 100, 256, 60);
-      g.fillStyle = "#f0d060"; g.beginPath(); g.arc(190, 45, 22, 0, 7); g.fill();
-    }) })));
+    if (REAL.on) oilPainting(b, ox + 2.45, ox + 4.05, 1.6, 2.95, oz - 6);   // 23/12: óleo de paisaje en marco dorado (room.ts)
+    else {
+      b.add(boxGeo(V(ox + 2.45, 1.6, oz - 5.98), V(ox + 4.05, 3.0, oz - 5.86)), m.woodL);             // cuadro
+      b.add(boxGeo(V(ox + 2.6, 1.75, oz - 5.86), V(ox + 3.9, 2.85, oz - 5.82)), lam("painting", () => ({ map: ctex("paintingT", 256, 160, (g) => {
+        g.fillStyle = "#8fc0e0"; g.fillRect(0, 0, 256, 160); g.fillStyle = "#5a9a4a"; g.fillRect(0, 100, 256, 60);
+        g.fillStyle = "#f0d060"; g.beginPath(); g.arc(190, 45, 22, 0, 7); g.fill();
+      }) })));
+    }
     b.add(new THREE.CylinderGeometry(0.05, 0.08, 1.7, 8).translate(ox + 4.4, 0.85, oz - 4.6), lam("iron", () => ({ color: "#3a3644" })));
     b.add(new THREE.ConeGeometry(0.4, 0.45, 12, 1, true).translate(ox + 4.4, 1.85, oz - 4.6), glow(lam("lampShade", () => ({ color: "#f0e0b0", emissive: "#ffb050", side: THREE.DoubleSide }))));
     b.add(new THREE.SphereGeometry(0.09, 10, 8).translate(ox + 4.4, 1.72, oz - 4.6), glow(lam("lampBulb", () => ({ color: "#fff0c0", emissive: "#ffc070" }))));
@@ -889,7 +898,10 @@ export const buildSets = (root: THREE.Object3D) => {
       lam("windowGlass", () => ({ color: "#dfe8ee", transparent: true, opacity: 0.12 })));
     for (const x of [0]) b.add(boxGeo(V(ox + x - 0.05, WY0, oz - 6.2), V(ox + x + 0.05, WY1, oz - 6.1), 0, true), fr);
     b.add(boxGeo(V(ox - WX, 2.17, oz - 6.2), V(ox + WX, 2.23, oz - 6.1), 0, true), fr);
-    b.add(boxGeo(V(ox + 5.84, 0, oz - 2), V(ox + 5.88, 2.6, oz - 0.6)), m.wood);
+    if (REAL.on) {   // 23/12: puerta de 6 tableros con contramarco y picaporte, zócalo en las paredes de los costados
+      roomDoor(b, ox + 5.85, oz - 1.3);
+      baseboard(b, ox + 5.85, 1, oz - 5.86, oz - 1.92); baseboard(b, ox + 5.85, 1, oz - 0.68, oz + 6); baseboard(b, ox - 5.85, -1, oz - 5.86, oz + 6);
+    } else b.add(boxGeo(V(ox + 5.84, 0, oz - 2), V(ox + 5.88, 2.6, oz - 0.6)), m.wood);
     b.add(boxGeo(V(ox - 6, 4.2, oz - 6.3), V(ox + 6, 4.35, oz + 6), 0, true), lam("ceiling", () => ({ color: "#f0e6d0" })));
     for (let k = 0; k < 5; k++) b.add(boxGeo(V(ox - 6, 3.98, oz - 5 + k * 2.4), V(ox + 6, 4.2, oz - 4.8 + k * 2.4), 0, true), m.wood);   // vigas
     // afuera: jardín con cerco, arbustos, árboles y lomas (se ve por la ventana)

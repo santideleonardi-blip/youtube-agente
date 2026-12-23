@@ -105,13 +105,15 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     m.roughness = 0.22; m.metalness = 0.35;         // 06/12: pintura de auto brillante (refleja el cielo)
   } else if (/^goldMetal$/.test(key)) {
     m.roughness = 0.32; m.metalness = 1;            // 13/12: oro del castillo (trono, remates)
+  } else if (/^roomFrameGold/.test(key)) {
+    m.roughness = 0.45; m.metalness = 0.85;         // 23/12: marco dorado del cuadro del cuarto (room.ts), oro viejo
   } else if (/^bellBronze$/.test(key)) {
     m.roughness = 0.42; m.metalness = 0.9;          // 18/12: campana de la capilla (chapel.ts)
   } else if (/^chrome$/.test(key)) {
     m.roughness = 0.12; m.metalness = 1;
   } else if (/^tyre$|^carGrille$/.test(key)) {
     m.roughness = 0.85;
-  } else if (/^rope|^sailCloth$/.test(key)) {
+  } else if (/^rope|^sailCloth$|^roomCloth|^roomOil/.test(key)) {
     m.roughness = 0.95;                             // 14/12: cabos y lona de las velas (ship.ts): mate, con su dibujo
   } else if (/glass/i.test(key)) {
     m.roughness = 0.08; m.metalness = 0.4;          // vidrio: refleja el cielo
