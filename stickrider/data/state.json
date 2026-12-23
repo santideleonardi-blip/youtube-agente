@@ -267,7 +267,7 @@
    "first_comment": "¿Habrías perdonado a la abuelita por semejante corte? 👇",
    "youtube_id": "St9dLVYabVI",
    "publish_at": "2026-12-10T00:00:00Z",
-   "views": 1577,
+   "views": 1578,
    "likes": 26,
    "comments": 1,
    "comment_id": "UgwjBQg26MnY1k_RJXN4AaABAg",
@@ -311,8 +311,8 @@
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
-   "avg_view_pct": 33.2,
-   "avg_view_s": 17.0
+   "avg_view_pct": 35.0,
+   "avg_view_s": 18.0
   },
   {
    "date": "2026-12-12",
@@ -431,8 +431,8 @@
    "likes": 2,
    "comments": 1,
    "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg",
-   "avg_view_pct": 50.0,
-   "avg_view_s": 24.0
+   "avg_view_pct": 37.2,
+   "avg_view_s": 18.0
   },
   {
    "date": "2026-12-18",
@@ -447,12 +447,12 @@
    "first_comment": "¿Habrías lanzado la flecha o salvabas a los gatos? 🐱👇",
    "youtube_id": "UIR5UJFjsew",
    "publish_at": "2026-12-19T00:00:00Z",
-   "views": 595,
+   "views": 596,
    "likes": 16,
    "comments": 1,
    "comment_id": "UgxZn3kU-RCo9oyFijR4AaABAg",
-   "avg_view_pct": 51.0,
-   "avg_view_s": 23.0
+   "avg_view_pct": 52.0,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-12-19",
@@ -467,10 +467,12 @@
    "first_comment": "¿Genialidad de las mujeres o el rey fue demasiado blando? Los leo 👇",
    "youtube_id": "XWu7TIj51VU",
    "publish_at": "2026-12-20T00:00:00Z",
-   "views": 1199,
+   "views": 1201,
    "likes": 41,
    "comments": 1,
-   "comment_id": "UgxICka-tJ5dozo_0NF4AaABAg"
+   "comment_id": "UgxICka-tJ5dozo_0NF4AaABAg",
+   "avg_view_pct": 69.2,
+   "avg_view_s": 34.0
   },
   {
    "date": "2026-12-20",
@@ -485,8 +487,8 @@
    "first_comment": "¿Ignorancia extrema o una broma muy pesada? Los leo 👇",
    "youtube_id": "kbbOjAXKn9Q",
    "publish_at": "2026-12-21T00:00:00Z",
-   "views": 1055,
-   "likes": 14,
+   "views": 1058,
+   "likes": 15,
    "comments": 1,
    "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg"
   },
@@ -503,9 +505,9 @@
    "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
    "youtube_id": "0lhfz_DUuCc",
    "publish_at": "2026-12-22T00:00:00Z",
-   "views": 229,
-   "likes": 5,
-   "comments": 0,
+   "views": 952,
+   "likes": 13,
+   "comments": 1,
    "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg"
   },
   {
@@ -520,7 +522,25 @@
    "question": "¿Tú le habrías cobrado la multa al difunto?",
    "first_comment": "¿Culpable por estar muerto? 👇",
    "youtube_id": "F5VoZWqxYu8",
-   "publish_at": "2026-12-23T00:00:00Z"
+   "publish_at": "2026-12-23T00:00:00Z",
+   "views": 865,
+   "likes": 26,
+   "comments": 1,
+   "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg"
+  },
+  {
+   "date": "2026-12-23",
+   "story_key": "engano-berners-street-1810",
+   "title": "El hombre que paralizó Londres entero para ganar una simple apuesta",
+   "hook": "Un hombre paralizó Londres entero para ganar una simple apuesta.",
+   "mood": "playful",
+   "seconds": 48.5,
+   "era": "1800s",
+   "series": "enganos",
+   "question": "¿Harías una broma tan pesada solo para ganar una apuesta?",
+   "first_comment": "¿Crees que Theodore se pasó de la raya o fue un genio? 👇",
+   "youtube_id": "f0fQkZc2IB8",
+   "publish_at": "2026-12-24T00:00:00Z"
   }
  ],
  "playlists": {
