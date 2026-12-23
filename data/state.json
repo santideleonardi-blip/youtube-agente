@@ -3381,8 +3381,9 @@
       "publish_at": "2026-12-23T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive hanging upside down for even 1 hour? Yes or no? 👇",
-      "views": 0,
-      "likes": 0
+      "views": 20,
+      "likes": 0,
+      "comment_id": "UgxWjeMDADjJ-0jWlhZ4AaABAg"
     },
     {
       "job_id": "20261222_202901",
@@ -3470,20 +3471,55 @@
       "uploaded_at": "2026-12-23T18:07:47.947055+00:00",
       "publish_at": "2026-12-23T22:00:00+00:00",
       "publish_hour_et": 17,
-      "first_comment": "What's the absolute longest you've ever held your pee? Be honest! 👇"
+      "first_comment": "What's the absolute longest you've ever held your pee? Be honest! 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261223_195519",
+      "youtube_id": "5wCEneM4buQ",
+      "title": "What Would Happen If Your Feet Could Taste? #shorts",
+      "topic": "What would happen if you had taste buds on the soles of your feet for 24 hours?",
+      "format": "short",
+      "series": "curiosity",
+      "duration": 47.37,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you had taste buds on your feet, a single morning step would violently flood your mouth with rancid floor dust!"
+        },
+        {
+          "start": 6.81,
+          "narration": "Just like a butterfly, thousands of chemoreceptors on your soles instantly fire real flavor signals straight to your brain."
+        },
+        {
+          "start": 14.81,
+          "narration": "Slipping into sneakers tastes like chewing on sour, sweaty gym socks. But stepping outside gets far worse."
+        },
+        {
+          "start": 21.91,
+          "narration": "A regular city sidewalk suddenly hits your tongue like fermented bird droppings, puddle sludge, and sizzling street tar."
+        },
+        {
+          "start": 29.21,
+          "narration": "To survive, you could hack it: stomping directly onto chocolate cake delivers pure, mouth-watering dessert euphoria!"
+        },
+        {
+          "start": 36.75,
+          "narration": "Until you tread on stray dog hair, triggering a violent gag reflex with every single step you take."
+        },
+        {
+          "start": 43.15,
+          "narration": "So keep your shoes glued on, or that next innocent barefoot step..."
+        }
+      ],
+      "uploaded_at": "2026-12-23T20:05:04.960148+00:00",
+      "publish_at": "2026-12-24T18:00:00+00:00",
+      "publish_hour_et": 13,
+      "first_comment": "Would you rather step barefoot in melted ice cream or hot dog water? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-06T19:18:03.107150+00:00",
-      "notes": [
-        "Deliver the core hypothetical hook within the first 2 seconds (e.g., 'Your tongue shoots out at 60 mph...') with zero warm-up or introductory filler.",
-        "Introduce a ticking clock or visual open loop at second 5 to sustain tension across the entire narrative (e.g., 'At day 7, the real damage begins...').",
-        "Incorporate a pattern interrupt (sound effect, sudden animation zoom, or visual perspective shift) every 4-5 seconds to maintain visual stimulation.",
-        "Prioritize immediate visceral and bodily sensations over abstract physics or numerical explanations to keep viewers emotionally invested."
-      ],
-      "reason": "Long-form content was published just two uploads ago ('Friction Disappeared') and current long videos average only 1 view. To maintain the 80/20 mix while capitalizing on Shorts as the primary discovery funnel, the next video should be a Short."
-    },
     {
       "date": "2026-12-06T21:47:19.396006+00:00",
       "notes": [
@@ -3674,12 +3710,22 @@
         "Ground abstract biological/scientific facts in immediate sensory human experiences (e.g., feeling the blood rush, suffocation, burning sensations) to maintain the 80%+ retention seen in 'Buried Alive' and 'Only Soda'."
       ],
       "reason": "Long-form content continues to show near-zero engagement (0–1 views, 3% retention) and a recent long video ('Chernobyl') was published only two uploads ago. Producing a Short maintains the required ~80/20 cadence while leaning into formats that drive the channel's 99-view average."
+    },
+    {
+      "date": "2026-12-23T19:55:20.127168+00:00",
+      "notes": [
+        "Hook viewers within the first 2 seconds by stating immediate high-stakes bodily consequences rather than background context.",
+        "Incorporate visual and audio pattern interrupts every 3-5 seconds to prevent drop-offs during short-form animations.",
+        "Frame all hypothetical premises around direct personal survival or extreme physical tests rather than passive scientific observations.",
+        "Eliminate introductory filler words; start scripts directly on the main action or question to maximize early retention."
+      ],
+      "reason": "Shorts are heavily outperforming long-form videos (97 avg views vs 2 avg views, up to 85% retention vs 3%), making them essential to build early subscriber momentum before allocating resources to long-form."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 41,
-      "avg_views": 99
+      "count": 42,
+      "avg_views": 97
     },
     "long": {
       "count": 8,
@@ -3687,8 +3733,8 @@
     }
   },
   "publish_slots_et": [
-    15,
-    17
+    13,
+    15
   ],
   "topic_insights": [
     "High-stakes bodily jeopardy and extreme dietary challenges ('Buried Alive' at 85.0%, 'Drank Only Soda' at 81.1%) decisively drive the highest retention on the channel.",
@@ -4095,7 +4141,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-23",
-    "images": 7,
+    "images": 14,
     "exhausted": false
   },
   "series_stats": {
@@ -4125,6 +4171,5 @@
     "classic": "PLFrw1F30jgfo",
     "curiosity": "PLTvtBZK6cdQA"
   },
-  "slot_explored_at": 48,
-  "slot_exploring": 17
+  "slot_explored_at": 48
 }
