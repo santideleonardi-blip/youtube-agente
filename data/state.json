@@ -3542,7 +3542,8 @@
       "publish_hour_et": 13,
       "first_comment": "Would you rather step barefoot in melted ice cream or hot dog water? 👇",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "UgwRdlpD-y1XG-E9DKR4AaABAg"
     },
     {
       "job_id": "20261224_174119",
@@ -3585,20 +3586,55 @@
       "uploaded_at": "2026-12-24T17:54:19.516401+00:00",
       "publish_at": "2026-12-25T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "Could you survive inside an EF5 tornado or are you instantly cooked? Tell me below! 👇"
+      "first_comment": "Could you survive inside an EF5 tornado or are you instantly cooked? Tell me below! 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261224_195522",
+      "youtube_id": "cyx4m0Xsgvg",
+      "title": "What Would Happen If You Kicked Like A Kangaroo? #shorts",
+      "topic": "What would happen if you had the kick of a kangaroo?",
+      "format": "short",
+      "series": "curiosity",
+      "duration": 44.76,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you had the kick of a kangaroo, a single tap of a soccer ball would blast it straight through a brick wall!"
+        },
+        {
+          "start": 6.09,
+          "narration": "Boom! The explosive kinetic recoil instantly shreds your sneakers and dislocates your fragile human hip."
+        },
+        {
+          "start": 12.99,
+          "narration": "Minute five: you try to stand, but your spring-loaded Achilles tendons act like high-tension steel coils."
+        },
+        {
+          "start": 19.25,
+          "narration": "One twitch unleashes seven hundred pounds of force, rocketing your head straight through the ceiling!"
+        },
+        {
+          "start": 24.99,
+          "narration": "Without a heavy tail for counterbalance, every regular step triggers an uncontrollable, bone-cracking backflip."
+        },
+        {
+          "start": 31.79,
+          "narration": "Hour one: your knees buckle under massive shockwaves that kangaroos absorb with specialized double-jointed ankles."
+        },
+        {
+          "start": 39.2,
+          "narration": "Which is why, if you had the kick of a kangaroo, even the gentlest tap is pure disaster."
+        }
+      ],
+      "uploaded_at": "2026-12-24T19:59:59.181990+00:00",
+      "publish_at": "2026-12-25T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you take kangaroo legs if it meant breaking your hips every time you kick? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-08T00:31:03.105584+00:00",
-      "notes": [
-        "Cut hook setup down to under 2 seconds: the Volcano short lost 11.8% at second 5.6 because the core premise took too long to resolve. State the shocking twist immediately.",
-        "Avoid delayed cliché suspense lines like 'the real horror begins three seconds later'—these caused a 5.9% drop at second 10. Instead, jump straight into the visual explanation.",
-        "Pair intense biological and physical shockers (e.g., flash-boiling internal water) with rapid-fire visual pattern interrupts to prevent retention decay past the 15-second mark.",
-        "Prioritize active first-person phrasing ('You transform' or 'You survive') over passive hypothetical descriptions to maximize initial viewer investment."
-      ],
-      "reason": "Although the target distribution aims for roughly 20% long-form content, the data clearly warrants deviation: long-form videos currently average only 1 view with zero discoverability, while Shorts average 139 views and provide the only subscriber conversions needed to build initial channel authority."
-    },
     {
       "date": "2026-12-08T22:21:42.242998+00:00",
       "notes": [
@@ -3789,12 +3825,23 @@
         "Insert visual pattern interrupts around the 10-second and 17-second marks: Noticeable mid-video drops indicate viewer fatigue; change perspective, zoom, or pacing right before these timestamps to reset attention."
       ],
       "reason": "The data clearly justifies deviating from the 20% long-form target mix: long videos average only 2 views with catastrophic 3.0% retention and zero subscriber conversion, whereas Shorts average 95 views and drive all channel engagement. At 11 subscribers, production bandwidth must focus exclusively on Shorts to build the baseline audience needed for long-form recommendation."
+    },
+    {
+      "date": "2026-12-24T19:55:22.864485+00:00",
+      "notes": [
+        "Hook instantly within the first 1.5 seconds by stating the immediate, visceral consequence rather than setting the premise (e.g., 'By hour 12, your bladder stretches like an overfilled balloon' instead of 'What if you held your pee?').",
+        "Structure scripts with timestamped micro-escalations ('Day 1, Day 10, Day 30' or 'Minute 1 vs Minute 60'); this chronological progression directly drove 81.1% retention on the 30-day soda video.",
+        "Eliminate passive educational explanations; every scientific fact must be framed as an active survival obstacle or bodily threat to prevent drops seen in passive curiosity topics (e.g., Octopus at 25.4%).",
+        "Incorporate pattern interrupts (audio stings, sudden zoom-ins, or visual perspective shifts) every 3 to 4 seconds to combat mid-video scroll-away.",
+        "Leverage claustrophobic or psychological sensory stakes (similar to 'Quietest Room' at 60.5% retention) to sustain tension through the middle third of the script."
+      ],
+      "reason": "Although the target strategy prescribes a 20% long-form mix, the data overwhelmingly indicates that long-form videos currently receive zero algorithmic impressions (0 views on Chernobyl, averaging 2 views overall). Shorts represent 98% of all viewer traction (averaging 93 views with retention peaks up to 81.1%). Channel discovery is strictly dependent on Shorts until a foundational subscriber base is established."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 43,
-      "avg_views": 95
+      "count": 44,
+      "avg_views": 93
     },
     "long": {
       "count": 8,
@@ -3806,10 +3853,10 @@
     15
   ],
   "topic_insights": [
-    "High-stakes bodily jeopardy and extreme dietary challenges ('Buried Alive' at 54.4%, 'Drank Only Soda' at 81.1%) decisively drive the highest retention and engagement across the channel.",
-    "The 'Challenge' series remains the undisputed top performer, averaging 52 views per video compared to 'Adventure' (22 views), 'Curiosity' (14 views), and 'Classic' (9 views).",
-    "Passive animal anatomy and sensory hypotheticals ('Octopus Camouflage' at 25.4%, 'Woodpecker Skull' at 38.9%) bleed retention rapidly unless framed around an immediate life-or-death survival test.",
-    "Long-form content is currently non-viable for discovery ('Death Zone' at 1 view and 3.0% retention; 'Chernobyl' at 0 views), confirming algorithm distribution is nonexistent for long-form at 11 subscribers."
+    "High-stakes bodily degradation and duration challenges ('Drank Only Soda For 30 Days' at 81.1% retention) vastly outperform passive animal adaptations ('Camouflaged Like An Octopus' at 25.4%, 'Woodpecker Skull' at 38.9%).",
+    "Psychological endurance and claustrophobic isolation themes ('Quietest Room' at 60.5%, 'Buried Alive' at 54.4%) consistently deliver reliable, above-average retention.",
+    "The 'Challenge' series remains the channel's clear frontrunner, averaging 49 views per video—more than double 'Adventure' (22 views) and substantially higher than 'Curiosity' (14 views) and 'Classic' (9 views).",
+    "Long-form content remains algorithmically non-viable at 11 subscribers ('Elephant's Foot' sitting at 0 views; long-form format averaging only 2 views vs. 93 for Shorts), meaning discovery is entirely powered by Shorts."
   ],
   "strategy": {
     "daily_target": 2,
@@ -4219,7 +4266,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-24",
-    "images": 7,
+    "images": 14,
     "exhausted": false
   },
   "series_stats": {
@@ -4228,8 +4275,8 @@
       "avg_views": 22
     },
     "challenge": {
-      "count": 14,
-      "avg_views": 52
+      "count": 15,
+      "avg_views": 49
     },
     "curiosity": {
       "count": 8,
