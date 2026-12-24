@@ -168,7 +168,7 @@
    "youtube_id": "vWirBdGjQ9U",
    "publish_at": "2026-12-05T00:00:00Z",
    "facebook_id": "2245328376402532",
-   "views": 1077,
+   "views": 1078,
    "likes": 29,
    "comments": 0,
    "avg_view_pct": 39.5,
@@ -307,7 +307,7 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1139,
+   "views": 1140,
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
@@ -411,7 +411,7 @@
    "likes": 44,
    "comments": 1,
    "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg",
-   "avg_view_pct": 79.4,
+   "avg_view_pct": 78.8,
    "avg_view_s": 40.0
   },
   {
@@ -431,8 +431,8 @@
    "likes": 2,
    "comments": 1,
    "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg",
-   "avg_view_pct": 37.2,
-   "avg_view_s": 18.0
+   "avg_view_pct": 49.8,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-12-18",
@@ -451,7 +451,7 @@
    "likes": 16,
    "comments": 1,
    "comment_id": "UgxZn3kU-RCo9oyFijR4AaABAg",
-   "avg_view_pct": 52.0,
+   "avg_view_pct": 51.7,
    "avg_view_s": 24.0
   },
   {
@@ -467,11 +467,11 @@
    "first_comment": "¿Genialidad de las mujeres o el rey fue demasiado blando? Los leo 👇",
    "youtube_id": "XWu7TIj51VU",
    "publish_at": "2026-12-20T00:00:00Z",
-   "views": 1201,
+   "views": 1204,
    "likes": 41,
    "comments": 1,
    "comment_id": "UgxICka-tJ5dozo_0NF4AaABAg",
-   "avg_view_pct": 69.2,
+   "avg_view_pct": 68.7,
    "avg_view_s": 34.0
   },
   {
@@ -487,10 +487,12 @@
    "first_comment": "¿Ignorancia extrema o una broma muy pesada? Los leo 👇",
    "youtube_id": "kbbOjAXKn9Q",
    "publish_at": "2026-12-21T00:00:00Z",
-   "views": 1058,
+   "views": 1073,
    "likes": 15,
    "comments": 1,
-   "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg"
+   "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg",
+   "avg_view_pct": 202.6,
+   "avg_view_s": 97.0
   },
   {
    "date": "2026-12-21",
@@ -505,8 +507,8 @@
    "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
    "youtube_id": "0lhfz_DUuCc",
    "publish_at": "2026-12-22T00:00:00Z",
-   "views": 952,
-   "likes": 13,
+   "views": 981,
+   "likes": 14,
    "comments": 1,
    "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg"
   },
@@ -523,9 +525,9 @@
    "first_comment": "¿Culpable por estar muerto? 👇",
    "youtube_id": "F5VoZWqxYu8",
    "publish_at": "2026-12-23T00:00:00Z",
-   "views": 865,
-   "likes": 26,
-   "comments": 1,
+   "views": 924,
+   "likes": 36,
+   "comments": 2,
    "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg"
   },
   {
@@ -540,7 +542,25 @@
    "question": "¿Harías una broma tan pesada solo para ganar una apuesta?",
    "first_comment": "¿Crees que Theodore se pasó de la raya o fue un genio? 👇",
    "youtube_id": "f0fQkZc2IB8",
-   "publish_at": "2026-12-24T00:00:00Z"
+   "publish_at": "2026-12-24T00:00:00Z",
+   "views": 888,
+   "likes": 18,
+   "comments": 0,
+   "comment_id": "UgztYu6XCcrzf5AQLnh4AaABAg"
+  },
+  {
+   "date": "2026-12-24",
+   "story_key": "craso-bomberos-inmobiliarios-roma",
+   "title": "El hombre que inventó los bomberos para comprar casas en llamas",
+   "hook": "Un millonario apagaba incendios solo si antes le vendías la casa.",
+   "mood": "playful",
+   "seconds": 44.2,
+   "era": "ancient",
+   "series": "locuras",
+   "question": "¿Habrías vendido tu casa a cambio de monedas antes de verla quemarse?",
+   "first_comment": "¿Venderías por monedas o dejarías que arda todo? 👇",
+   "youtube_id": "p_PC-YNHNWI",
+   "publish_at": "2026-12-25T00:00:00Z"
   }
  ],
  "playlists": {
