@@ -10,6 +10,7 @@
 import * as THREE from "three";
 import { Batch, lam } from "./build";
 import { rng } from "./paint";
+import { pbr } from "./real";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 const mats = new Map<string, THREE.Material>();
@@ -133,19 +134,137 @@ export const realBarrel = (b: Batch, x: number, z: number, h: number, seed: numb
   b.add(ribbedStem([V3(x, -0.15, z), V3(x, h * 0.45, z), V3(x, h, z)], R, 18 + Math.floor(r() * 6), V3(1, 0, 0), 3, -0.1), skinMat());
 };
 
-/** piedra de arenisca: icosaedro deformado y aplastado, medio enterrado */
-export const desertRock = (b: Batch, x: number, z: number, s: number, seed: number, sand = false) => {
-  const r = rng(Math.abs(Math.floor(seed * 4271)) % 200000 + 3);
-  const g = mergeVertices(new THREE.IcosahedronGeometry(1, 3).deleteAttribute("normal").deleteAttribute("uv"));   // normales suaves
-  const p = g.attributes.position as THREE.BufferAttribute, f1 = r() * 10, f2 = r() * 10;
+/** 24/12 (mejora diaria): roca de verdad. Antes era la foto de roca a 2,5 m sobre un icosaedro liso y aplastado:
+ *  "bollos" con dibujo de empedrado. Ahora el color lo pinta el shader: arenisca/caliza con estratos horizontales
+ *  ondulados (vetas claras y oscuras), tonos que cambian por zonas, polvo de arena en las caras que miran arriba,
+ *  base y grietas más oscuras, barniz del desierto que chorrea por los costados; la foto de roca solo da el grano
+ *  (a dos escalas, poco contraste). La normal se inclina con los estratos (surcos) y un ruido crestado (fisuras). */
+const boulderMat = (sand: boolean) => {
+  const key = sand ? "boulderSand" : "boulderRed";
+  let m = mats.get(key);
+  if (!m) {
+    const s = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.93, metalness: 0 });
+    s.envMapIntensity = 0.7;
+    const tex = pbr("rock").diff;
+    s.onBeforeCompile = (sh) => {
+      sh.uniforms.uBdT = { value: tex };
+      sh.vertexShader = "varying vec3 vBdW; varying vec3 vBdN; varying vec3 vBdO;\n" + sh.vertexShader.replace("#include <project_vertex>",
+        "#include <project_vertex>\n vBdW = (modelMatrix * vec4(transformed, 1.0)).xyz; vBdN = normalize(mat3(modelMatrix) * objectNormal); vBdO = vec3(uv, 0.0);");
+      sh.fragmentShader = `uniform sampler2D uBdT; varying vec3 vBdW; varying vec3 vBdN; varying vec3 vBdO;
+        float bdH(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+        float bdN(vec3 p) { vec3 i = floor(p), f = fract(p); vec3 u = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(bdH(i), bdH(i + vec3(1,0,0)), u.x), mix(bdH(i + vec3(0,1,0)), bdH(i + vec3(1,1,0)), u.x), u.y),
+                     mix(mix(bdH(i + vec3(0,0,1)), bdH(i + vec3(1,0,1)), u.x), mix(bdH(i + vec3(0,1,1)), bdH(i + vec3(1,1,1)), u.x), u.y), u.z); }
+        float bdF(vec3 p) { return 1.0 - abs(2.0 * bdN(p) - 1.0); }
+        vec3 bdTri(vec3 bw, float s) { return texture2D(uBdT, vBdW.zy * s).rgb * bw.x + texture2D(uBdT, vBdW.xz * s).rgb * bw.y + texture2D(uBdT, vBdW.xy * s).rgb * bw.z; }
+        float bdY() { return vBdW.y - vBdO.y; }   // altura sobre el piso (uv.y = y del piso)
+        ` + sh.fragmentShader.replace(
+        "#include <map_fragment>",
+        `vec3 hn = normalize(vBdN); vec3 bw = pow(abs(hn), vec3(4.0)); bw /= (bw.x + bw.y + bw.z);
+         vec3 P = vBdW; float h = bdY(), sz = max(vBdO.x, 0.15);
+         float l1 = dot(bdTri(bw, 1.0 / 0.9), vec3(0.299, 0.587, 0.114)), l2 = dot(bdTri(bw, 1.0 / 3.1), vec3(0.299, 0.587, 0.114));
+         float grain = clamp(1.0 + ((0.55 * l1 + 0.45 * l2) / 0.2 - 1.0) * 0.5, 0.65, 1.35);
+         float n1 = bdN(P * 0.6 / sz + 3.1) * 0.6 + bdN(P * 1.9 / sz + 8.7) * 0.4;
+         float n2 = bdN(P * 4.0 / sz + 1.7) * 0.6 + bdN(P * 11.0 / sz + 4.2) * 0.4;
+         // estratos: bandas horizontales que se cortan y ondulan, de grosor distinto
+         float sy = h / sz * 7.0 + (n1 - 0.5) * 2.2 + bdN(P * vec3(0.8, 0.0, 0.8) / sz) * 1.5;
+         float layer = bdH(vec3(floor(sy), 3.7, 1.1));
+         float edge = smoothstep(0.0, 0.08, fract(sy)) * smoothstep(1.0, 0.9, fract(sy));
+         ${sand
+           ? `vec3 col = mix(${lin("#c4955f")}, ${lin("#d9b07c")}, layer);          // caliza / arenisca clara (Egipto)
+         col = mix(col, ${lin("#a97a50")}, smoothstep(0.5, 0.8, n1) * 0.45);`
+           : `vec3 col = mix(${lin("#97593c")}, ${lin("#b87a52")}, layer);          // arenisca roja (Oeste)
+         col = mix(col, ${lin("#7a432d")}, smoothstep(0.5, 0.8, n1) * 0.45);`}
+         col *= mix(0.86, 1.0, edge) * mix(0.9, 1.08, n2);
+         float side = 1.0 - smoothstep(0.35, 0.8, hn.y);
+         // barniz del desierto: manchas oscuras que chorrean por los costados
+         float drip = bdN(vec3(P.x * 2.5 / sz, h * 0.4 / sz, P.z * 2.5 / sz) + 5.0) * 0.7 + n2 * 0.3;
+         col = mix(col, col * vec3(0.55, 0.5, 0.48), smoothstep(0.55, 0.85, drip) * side * 0.45);
+         // líquenes / manchas claras de sal
+         col = mix(col, ${sand ? lin("#e2d4b8") : lin("#d0a88a")}, smoothstep(0.72, 0.9, bdN(P * 6.0 / sz + 9.0)) * 0.35);
+         // base y caras que miran abajo, más oscuras (sombra de contacto)
+         col *= mix(0.6, 1.0, smoothstep(-0.6, 0.3, hn.y)) * mix(0.62, 1.0, smoothstep(0.0, 0.15 * sz, h));
+         // polvo de arena en lo que mira arriba y arena pegada al pie
+         float dust = smoothstep(0.6, 0.95, hn.y + (n2 - 0.5) * 0.6) * 0.55 + (1.0 - smoothstep(0.0, 0.1 * sz, h + (n2 - 0.5) * 0.06 * sz)) * 0.75;
+         col = mix(col, ${sand ? lin("#d8b47e") : lin("#b88c62")}, clamp(dust, 0.0, 0.85));
+         diffuseColor.rgb = col * grain * 1.12;`).replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+         { // superficie áspera: la normal se inclina con un ruido de 3 escalas (picado, grietas) y los escalones de los estratos
+           vec3 P = vBdW; float sz = max(vBdO.x, 0.15);
+           vec3 g = vec3(0.0); float e = 0.01 * sz;
+           for (int o = 0; o < 3; o++) {
+             float fq = (4.0 * pow(2.7, float(o))) / sz, am = 0.32 / pow(1.6, float(o));
+             float hA = bdF(P * fq), hX = bdF((P + vec3(e, 0, 0)) * fq), hY = bdF((P + vec3(0, e, 0)) * fq), hZ = bdF((P + vec3(0, 0, e)) * fq);
+             g += vec3(hX - hA, hY - hA, hZ - hA) / e / fq * am;
+           }
+           float sy = bdY() / sz * 7.0 + (bdN(P * 0.6 / sz + 3.1) * 0.6 + bdN(P * 1.9 / sz + 8.7) * 0.4 - 0.5) * 2.2 + bdN(P * vec3(0.8, 0.0, 0.8) / sz) * 1.5;
+           g.y -= (1.0 - smoothstep(0.0, 0.12, fract(sy))) * 0.45 * smoothstep(0.35, 0.65, bdN(P * 1.3 / sz + 6.0));   // escalón de algunos estratos
+           vec3 nw = normalize(vBdN);
+           g -= nw * dot(g, nw);
+           normal = normalize(normal + (viewMatrix * vec4(g * 0.9, 0.0)).xyz);
+         }`);
+    };
+    s.customProgramCacheKey = () => "boulder_" + key;
+    m = s; mats.set(key, m);
+  }
+  return m;
+};
+
+/** forma de roca: icosaedro recortado por 5-8 planos al azar (caras planas y aristas, como una piedra partida), con
+ *  la cara de arriba casi plana (estrato), ondulaciones suaves y un poco de ruido fino; aplastada y medio enterrada.
+ *  uv = (tamaño, y de la base) para el shader. */
+const boulderGeo = (r: () => number, s: number, flat: number) => {
+  const det = s > 1.2 ? 5 : s > 0.5 ? 4 : s > 0.2 ? 3 : 2;
+  const g = mergeVertices(new THREE.IcosahedronGeometry(1, det).deleteAttribute("normal").deleteAttribute("uv"));
+  const p = g.attributes.position as THREE.BufferAttribute;
+  const planes: [THREE.Vector3, number][] = [];
+  const nP = 7 + Math.floor(r() * 5);
+  for (let k = 0; k < nP; k++) {
+    const a = r() * Math.PI * 2, el = (r() - 0.25) * 1.3;
+    planes.push([new THREE.Vector3(Math.cos(a) * Math.cos(el), Math.sin(el), Math.sin(a) * Math.cos(el)), 0.5 + r() * 0.32]);
+  }
+  planes.push([new THREE.Vector3((r() - 0.5) * 0.35, 1, (r() - 0.5) * 0.35).normalize(), 0.42 + r() * 0.3]);   // arriba casi plano
+  // ondulaciones: 7 ondas en direcciones al azar, de grandes a chicas (la piedra no queda redonda ni pareja)
+  const waves: [THREE.Vector3, number, number, number][] = [];
+  for (let k = 0; k < 7; k++) {
+    const d = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize(), fr = 1.6 * Math.pow(1.75, k) * (0.8 + r() * 0.4);
+    waves.push([d, fr, r() * 6.28, 0.16 / Math.pow(1.8, k)]);
+  }
+  const sx = 0.85 + r() * 0.4, sz2 = 0.7 + r() * 0.35;
+  const v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
-    const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
-    const k = 1 + 0.18 * Math.sin(vx * 2.7 + f1) * Math.cos(vz * 2.3 + f2) + 0.08 * Math.sin(vy * 5.1 + f2) - (vy > 0.55 ? (vy - 0.55) * 0.6 : 0);
-    p.setXYZ(i, vx * k * (1.1 + r() * 0.04), vy * k * (sand ? 0.85 : 0.62), vz * k);
+    v.set(p.getX(i), p.getY(i), p.getZ(i));
+    let k = 1;
+    for (const [d, fr, ph, am] of waves) k += am * Math.sin(v.dot(d) * fr + ph);
+    v.multiplyScalar(k);
+    for (const [n, d] of planes) { const t = v.dot(n); if (t > d) v.addScaledVector(n, -(t - d) * 0.9); }
+    p.setXYZ(i, v.x * sx, v.y * flat, v.z * sz2);
   }
   g.computeVertexNormals();
-  g.rotateY(r() * 6.28).scale(s, s, s).translate(x, s * 0.12, z);
-  b.add(g, sand ? lam("desertRockSand", () => ({ color: "#cdb48e" })) : lam("desertRock", () => ({ color: "#b07a58" })));
+  return g;
+};
+
+/** piedra del desierto: roca grande partida (boulderGeo + boulderMat), medio enterrada, con 2-5 lajas y piedritas
+ *  sueltas alrededor. sand = caliza clara de Egipto; si no, arenisca roja del Oeste. Usa su propio azar (seed). */
+export const desertRock = (b: Batch, x: number, z: number, s: number, seed: number, sand = false) => {
+  const r = rng(Math.abs(Math.floor(seed * 4271)) % 200000 + 3);
+  const mat = boulderMat(sand);
+  const one = (cx: number, cz: number, cs: number, flat: number) => {
+    const g = boulderGeo(r, cs, flat);
+    const y0 = cs * flat * (0.4 + r() * 0.15);   // la mitad de abajo queda enterrada
+    g.rotateY(r() * 6.28).rotateZ((r() - 0.5) * 0.2).scale(cs, cs, cs).translate(cx, y0, cz);
+    const n = g.attributes.position.count, uv = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) { uv[i * 2] = cs; uv[i * 2 + 1] = 0; }   // y del piso
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    b.add(g, mat);
+  };
+  one(x, z, s, sand ? 0.72 : 0.6);
+  const nb = 2 + Math.floor(r() * 4);
+  for (let k = 0; k < nb; k++) {   // lajas y piedritas que se desprendieron
+    const a = r() * Math.PI * 2, d = s * (0.95 + r() * 0.9), cs = s * (0.12 + r() * 0.22);
+    one(x + Math.cos(a) * d, z + Math.sin(a) * d, cs, 0.45 + r() * 0.3);
+  }
 };
 
 const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
