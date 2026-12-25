@@ -271,7 +271,7 @@
    "likes": 26,
    "comments": 1,
    "comment_id": "UgwjBQg26MnY1k_RJXN4AaABAg",
-   "avg_view_pct": 45.0,
+   "avg_view_pct": 45.4,
    "avg_view_s": 19.0
   },
   {
@@ -348,7 +348,7 @@
    "youtube_id": "f4bFQk7y8XU",
    "publish_at": "2026-12-14T00:00:00Z",
    "views": 990,
-   "likes": 39,
+   "likes": 38,
    "comments": 1,
    "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg",
    "avg_view_pct": 62.4,
@@ -487,7 +487,7 @@
    "first_comment": "¿Ignorancia extrema o una broma muy pesada? Los leo 👇",
    "youtube_id": "kbbOjAXKn9Q",
    "publish_at": "2026-12-21T00:00:00Z",
-   "views": 1073,
+   "views": 1076,
    "likes": 15,
    "comments": 1,
    "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg",
@@ -507,7 +507,7 @@
    "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
    "youtube_id": "0lhfz_DUuCc",
    "publish_at": "2026-12-22T00:00:00Z",
-   "views": 981,
+   "views": 990,
    "likes": 14,
    "comments": 1,
    "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg"
@@ -525,8 +525,8 @@
    "first_comment": "¿Culpable por estar muerto? 👇",
    "youtube_id": "F5VoZWqxYu8",
    "publish_at": "2026-12-23T00:00:00Z",
-   "views": 924,
-   "likes": 36,
+   "views": 1014,
+   "likes": 34,
    "comments": 2,
    "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg"
   },
@@ -543,9 +543,9 @@
    "first_comment": "¿Crees que Theodore se pasó de la raya o fue un genio? 👇",
    "youtube_id": "f0fQkZc2IB8",
    "publish_at": "2026-12-24T00:00:00Z",
-   "views": 888,
-   "likes": 18,
-   "comments": 0,
+   "views": 1029,
+   "likes": 28,
+   "comments": 1,
    "comment_id": "UgztYu6XCcrzf5AQLnh4AaABAg"
   },
   {
@@ -560,7 +560,25 @@
    "question": "¿Habrías vendido tu casa a cambio de monedas antes de verla quemarse?",
    "first_comment": "¿Venderías por monedas o dejarías que arda todo? 👇",
    "youtube_id": "p_PC-YNHNWI",
-   "publish_at": "2026-12-25T00:00:00Z"
+   "publish_at": "2026-12-25T00:00:00Z",
+   "views": 956,
+   "likes": 23,
+   "comments": 0,
+   "comment_id": "UgzA2C26g2SJX8-AuBZ4AaABAg"
+  },
+  {
+   "date": "2026-12-25",
+   "story_key": "falsificador-van-meegeren-goring-1945",
+   "title": "El pintor que engañó a los nazis para salvar su vida",
+   "hook": "Un pintor evitó la pena de muerte confesando que era un estafador.",
+   "mood": "playful",
+   "seconds": 48.2,
+   "era": "1900s",
+   "series": "enganos",
+   "question": "¿Tú habrías perdonado a este genial falsificador?",
+   "first_comment": "¿Héroe nacional o simple criminal? Déjame tu opinión 👇",
+   "youtube_id": "SEMgZawtwtw",
+   "publish_at": "2026-12-26T00:00:00Z"
   }
  ],
  "playlists": {
