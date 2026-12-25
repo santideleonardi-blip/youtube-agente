@@ -3253,7 +3253,10 @@
       "first_comment": "Would you swallow a chicken bone whole if you knew it would instantly dissolve? 👇",
       "views": 1,
       "likes": 0,
-      "comment_id": "UgxOECSKq03Tr2bbhhh4AaABAg"
+      "comment_id": "UgxOECSKq03Tr2bbhhh4AaABAg",
+      "avg_view_pct": 20.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261221_220022",
@@ -3359,7 +3362,10 @@
       "first_comment": "Could you survive even 30 seconds next to the Elephant's Foot? ☢️",
       "views": 0,
       "likes": 0,
-      "comment_id": "Ugzr4iLCx6TSV0UB9AF4AaABAg"
+      "comment_id": "Ugzr4iLCx6TSV0UB9AF4AaABAg",
+      "avg_view_pct": 0.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261222_175747",
@@ -3631,20 +3637,12 @@
       "uploaded_at": "2026-12-24T19:59:59.181990+00:00",
       "publish_at": "2026-12-25T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Would you take kangaroo legs if it meant breaking your hips every time you kick? 👇"
+      "first_comment": "Would you take kangaroo legs if it meant breaking your hips every time you kick? 👇",
+      "views": 0,
+      "likes": 0
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-08T22:21:42.242998+00:00",
-      "notes": [
-        "Hook within the first 1.5 seconds by showing the immediate consequence rather than setting up the premise (e.g., show a mouth snapping a fly instantly instead of asking 'Have you ever wondered...?').",
-        "Focus on visceral, first-person bodily sensations—mentioning pain, taste, and bizarre physical adaptations directly correlates with our highest view counts and retention.",
-        "Use micro open-loops every 10-15 seconds (e.g., 'By day 3, your tongue does something worse...') to push retention over the 50% mark on Shorts.",
-        "Avoid abstract macro-science scenarios ('Gravity Doubled', 'Spacesuit') as they struggle to pull algorithm traction compared to personal biological challenges."
-      ],
-      "reason": "With 28 Shorts and 5 long-form videos published (long-form currently sits at ~15% of total catalog, with recent long videos achieving negligible views), maintaining discovery and subscriber growth through high-performing Shorts takes priority right now."
-    },
     {
       "date": "2026-12-09T00:39:08.085631+00:00",
       "notes": [
@@ -3836,12 +3834,22 @@
         "Leverage claustrophobic or psychological sensory stakes (similar to 'Quietest Room' at 60.5% retention) to sustain tension through the middle third of the script."
       ],
       "reason": "Although the target strategy prescribes a 20% long-form mix, the data overwhelmingly indicates that long-form videos currently receive zero algorithmic impressions (0 views on Chernobyl, averaging 2 views overall). Shorts represent 98% of all viewer traction (averaging 93 views with retention peaks up to 81.1%). Channel discovery is strictly dependent on Shorts until a foundational subscriber base is established."
+    },
+    {
+      "date": "2026-12-25T17:42:45.801236+00:00",
+      "notes": [
+        "Hook viewers within the first 2 seconds with a high-stakes prompt or visceral visual premise; eliminate intros and greeting fluff entirely.",
+        "Introduce pattern interrupts (zooms, sound effects, visual switches) every 3 to 5 seconds to maintain visual momentum.",
+        "Open curiosity loops early by teasing a surprising consequence (e.g., '...and that's when your organs start failing') and reserve the payoff for the climax.",
+        "Prioritize first-person active scenarios ('What If YOU...') over abstract or third-person historical summaries to heighten personal stakes."
+      ],
+      "reason": "Following the growth strategist's target mix of ~20% long-form content (1 long video for every 4-5 Shorts), a long video is due after 6 consecutive Shorts since the last long-form release ('Chernobyl Elephant's Foot')."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 44,
-      "avg_views": 93
+      "count": 45,
+      "avg_views": 91
     },
     "long": {
       "count": 8,
@@ -3855,17 +3863,17 @@
   "topic_insights": [
     "High-stakes bodily degradation and duration challenges ('Drank Only Soda For 30 Days' at 81.1% retention) vastly outperform passive animal adaptations ('Camouflaged Like An Octopus' at 25.4%, 'Woodpecker Skull' at 38.9%).",
     "Psychological endurance and claustrophobic isolation themes ('Quietest Room' at 60.5%, 'Buried Alive' at 54.4%) consistently deliver reliable, above-average retention.",
-    "The 'Challenge' series remains the channel's clear frontrunner, averaging 49 views per video—more than double 'Adventure' (22 views) and substantially higher than 'Curiosity' (14 views) and 'Classic' (9 views).",
-    "Long-form content remains algorithmically non-viable at 11 subscribers ('Elephant's Foot' sitting at 0 views; long-form format averaging only 2 views vs. 93 for Shorts), meaning discovery is entirely powered by Shorts."
+    "The 'Challenge' series remains the channel's clear frontrunner, averaging 49 views per video—more than double 'Adventure' (22 views) and substantially higher than 'Curiosity' (14 views) and 'Classic' (8 views).",
+    "Long-form content remains algorithmically non-viable at 11 subscribers ('Elephant's Foot' sitting at 0 views; long-form format averaging only 2 views vs. 91 for Shorts), meaning Shorts must drive discovery while long-form fulfills channel schedule goals."
   ],
   "strategy": {
     "daily_target": 2,
     "long_share": 0.2,
     "focus_notes": [
-      "Priorizar superpoderes animales cinéticos y destructivos: los datos demuestran que la fuerza bruta ('Mantis Shrimp', 'Chimp Muscles', 'Jumped Like A Flea') convierte vistas y suscriptores, mientras que habilidades estáticas ('Gecko Grip') o conceptos astronómicos abstractos fracasan por completo.",
-      "Reestructurar el hook inicial de los Shorts para romper la barrera del 36% de retención: arrancar 'in media res' con el clímax visual o el fallo físico de Max (sonido de fractura, explosión cinética) antes de plantear la pregunta científica.",
-      "Para la cuota del 20% de videos largos, abandonar el formato de una sola pregunta teórica y estructurarlo como 'Torneo/Gauntlet' de Max (ej. 'What Would Happen If You Survived 5 Extreme Animal Weapons?'). Esto aporta valor añadido original, combate el riesgo de 'contenido repetitivo' de YouTube y genera horas de reproducción reales.",
-      "Variar el rol y reacciones de Max para darle identidad propia: Max no debe ser un maniquí genérico, sino un conejillo de indias con humor cínico, introduciendo notas médicas/anatómicas en pantalla estilo radiografía con datos científicos reales."
+      "Duplicar la apuesta en 'Biología y Superpoderes Cinéticos': los datos validan rotundamente que las modificaciones corporales de impacto bruto ('Mantis Shrimp', 'Chimp Muscles', 'Flea Jump') generan prácticamente el 100% de las visitas y suscriptores. Priorizar conceptos de impacto físico directo (ej. mordida de cocodrilo, patada de avestruz, caparazón de armadillo).",
+      "Optimizar el hook para romper el techo del 37% de retención en Shorts: el corte actual en los primeros 3 segundos está estancando el alcance. Eliminar la lectura literal del título al inicio y abrir directamente con la consecuencia catastrófica o animación de impacto en 0-1.5 segundos, agregando efectos visuales de rayos X/daño anatómico a Max.",
+      "Eliminar definitivamente los escenarios de física abstracta o planetaria estática: títulos como 'Earth Stopped 5 Seconds' o 'Friction Disappeared' consiguieron entre 0 y 1 reproducción. Todo escenario hipotético debe tener a Max en el centro sufriendo un impacto biológico o físico medible e inmediato.",
+      "Estructurar los videos largos (20%) como 'Torneos de Supervivencia' episódicos para evitar la penalización de contenido repetitivo: agrupar 4-5 hipótesis en formato comparativo o escala de supervivencia (ej. 'Max vs. 5 Animal Super-Weapons: Ranked by Lethality') con gráficos explicativos, curvas de daño y comentarios científicos reales para sumar horas de visualización legítimas."
     ],
     "cadence_changed_at": "2026-12-21T20:11:53.136120+00:00",
     "cadence_reason": "se mantiene en 2/día (la próxima revisión es a los 7 días del último cambio)",
@@ -3873,23 +3881,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 4054,
-      "total_views": 4103,
-      "video_count": 50,
-      "long_minutes_28d": 4.0,
-      "shorts_views_28d": 1004
+      "shorts_views_90d": 4056,
+      "total_views": 4105,
+      "video_count": 51,
+      "long_minutes_28d": 3.0,
+      "shorts_views_28d": 1005
     },
     "pace": {
-      "views_day": 39.1,
+      "views_day": 39.0,
       "subs_day": 0.08,
       "long_hours_day": 0.0,
       "shorts_views_day": 36,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-24T17:41:19.587802+00:00",
-    "experiment": "Probar ganchos 'In Media Res' vs. 'Pregunta Tradicional' en los próximos 6 Shorts de biomutaciones: 3 iniciarán leyendo el título 'What would happen if...', y 3 iniciarán con Max sufriendo la consecuencia inmediata en el segundo 0 (ej. 'Max just shattered every bone in his arm!'). Evaluaremos el éxito si la retención promedio sube del 37% histórico a más del 50%.",
-    "summary_es": "El canal viene creciendo despacito, pero los datos ya nos marcan el camino: los videos donde Max adquiere poderes físicos de animales (como el camarón mantis o músculos de chimpancé) son los únicos que atraen visitas y suscriptores. Nuestro principal freno es la retención de los Shorts (clavada en 36%), así que vamos a meter ganchos de impacto inmediato y usar los videos largos para armar comparativas más completas que empiecen a sumar horas de visualización."
+    "last_run": "2026-12-25T17:40:48.579681+00:00",
+    "experiment": "A/B Hook Test en Shorts: Publicar 3 pares de Shorts de temática biomecánica similar comparando (A) apertura tradicional enunciando la pregunta vs. (B) apertura 'In Media Res' con sonido de impacto/fractura y visual de rayos X en el segundo 0 antes de nombrar la hipótesis. Mediremos el éxito si la variante B eleva la retención promedio (APV) de ~37% a más de 55%.",
+    "summary_es": "El canal está encontrando su camino con las transformaciones biomecánicas animales, que son las únicas que nos están trayendo vistas y suscriptores, pero la retención del 37% todavía nos frena en el algoritmo. Esta semana vamos a meter ganchos mucho más agresivos e inmediatos en los primeros dos segundos de los Shorts para duplicar la retención. Además, vamos a transformar los videos largos en comparativas y torneos con Max para acumular horas de reproducción reales y blindarnos contra el rechazo de monetización por contenido repetitivo."
   },
   "growth_history": [
     {
@@ -4251,6 +4259,15 @@
       "views_day": 39.1,
       "daily_target": 2,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-25",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 4056,
+      "views_day": 39.0,
+      "daily_target": 2,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -4283,8 +4300,8 @@
       "avg_views": 14
     },
     "classic": {
-      "count": 9,
-      "avg_views": 9
+      "count": 10,
+      "avg_views": 8
     }
   },
   "failures": [
