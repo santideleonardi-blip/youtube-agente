@@ -76,7 +76,7 @@ SERIES = {
     "desastres": ("Desastres absurdos", "#DesastresAbsurdos"),
 }
 SHOTS = ["wide", "medium", "close", "low", "crowd", "aerial"]
-PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock", "cannon", "coins"]
+PROPS = ["stage", "wagon", "table", "statue", "barrel", "crate", "chest", "car", "tent", "rock", "cannon", "coins", "well"]
 FX = ["none", "burst", "stars", "puff", "splash", "exclaim", "question", "sweat", "anger"]
 MOODS = ["jig", "playful", "mystery", "tense", "epic"]
 # 03/12: sonidos de cosas que pasan en la línea (además de los automáticos: caídas, pasos, efectos, multitud)
@@ -322,7 +322,8 @@ ACTS: {", ".join(ACTS)}   (play = playing a drum/instrument; fall = lying on the
 EXPRESSIONS: {", ".join(EXPRS)}
 PROPS (optional, max 2 per line): {", ".join(PROPS)}
   (chest = open treasure chest full of gold; coins = money bags and gold coins (money, fortune, bribes, wages);
-  cannon = old bronze cannon on a wooden carriage (wars, ships, forts); use them whenever the line talks about them)
+  cannon = old bronze cannon on a wooden carriage (wars, ships, forts); well = old stone water well with a roof, a
+  windlass and a bucket (villages, castles, farms; never an oil well); use them whenever the line talks about them)
 FX (optional cartoon effect on the focus character, ONLY the character who feels it, and that character must be
   on_screen in that line; never on a narration line where nobody reacts): {", ".join(FX)}
   (burst = impact/shock behind the head; stars = dizzy over the head; puff = dust cloud at the feet (vanishing,
@@ -616,7 +617,8 @@ _PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carruaj
                "crate": r"cajas?|cajones?|caj[oó]n", "stage": r"escenarios?|tarimas?",
                # 15/12: cañones y dinero (aparecen en muchas historias: guerras, barcos, estafas, herencias)
                "cannon": r"cañ[oó]n|cañones|artiller[ií]a",
-               "coins": r"monedas?|dinero|fortuna|riquezas?|florines|d[oó]lares|pesos de oro|lingotes?|su oro|el oro"}
+               "coins": r"monedas?|dinero|fortuna|riquezas?|florines|d[oó]lares|pesos de oro|lingotes?|su oro|el oro",
+               "well": r"pozos?(?! de petr[oó]leo| petrol)|aljibes?"}   # 25/12: pozo de agua de piedra
 _MODERN = {"1900s", "today", "modern", "2000s"}
 
 

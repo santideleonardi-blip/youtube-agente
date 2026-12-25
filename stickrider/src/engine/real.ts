@@ -21,6 +21,12 @@ const ROLE: [RegExp, Role][] = [
   [/^floorPlanks$/, { r: "floor", k: 2.2 }],
   [/^deckPlanks$/, { r: "floor", k: 1, tint: "#a48a6c", c: 1.1 }],   // 14/12: cubierta del barco (ship.ts), tablas grises gastadas
   [/^stoneChapel$/, { r: "castle", k: 1, tint: "#c9b79d", c: 1.0 }],   // 18/12: capilla (chapel.ts): piedra caliza cálida
+  // 25/12: sillares del pozo del castillo (well.ts): roca real triplanar, cada bloque con su tono; 3 = corona más clara
+  [/^wellStone0$/, { r: "rock", tri: 0.9, tint: "#b9ad9a", c: 0.8 }],
+  [/^wellStone1$/, { r: "rock", tri: 0.9, tint: "#a39888", c: 0.8 }],
+  [/^wellStone2$/, { r: "rock", tri: 0.9, tint: "#c2b6a0", c: 0.8 }],
+  [/^wellStone3$/, { r: "rock", tri: 0.9, tint: "#d3c8b4", c: 0.75 }],
+  [/^wellStone4$/, { r: "rock", tri: 0.7, tint: "#7c7366", c: 1.0 }],   // zócalo rústico
   [/^stoneHDw$|^castleStone$|^stone/, { r: "castle", k: 1 }],
   [/^roof/, { r: "roof", k: 1 }],
   [/^sandHD$/, { r: "sand", k: 1.4, tint: "#e6c890", c: 1.5 }],
@@ -113,7 +119,7 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     m.roughness = 0.12; m.metalness = 1;
   } else if (/^tyre$|^carGrille$/.test(key)) {
     m.roughness = 0.85;
-  } else if (/^rope|^sailCloth$|^roomCloth|^roomOil/.test(key)) {
+  } else if (/^rope|^sailCloth$|^roomCloth|^roomOil|^wellShingle/.test(key)) {
     m.roughness = 0.95;                             // 14/12: cabos y lona de las velas (ship.ts): mate, con su dibujo
   } else if (/glass/i.test(key)) {
     m.roughness = 0.08; m.metalness = 0.4;          // vidrio: refleja el cielo

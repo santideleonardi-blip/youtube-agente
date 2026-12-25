@@ -41,7 +41,7 @@ export type CrowdSpec = {
   grow?: [number, number];              // members appear one by one between these shot frames
   looks?: Look[]; seed?: number; y0?: number;
 };
-export type PropName = "stage" | "drum" | "wagon" | "table" | "statue" | "shoes" | "barrel" | "crate" | "chest" | "car" | "tent" | "rock" | "cannon" | "coins";
+export type PropName = "stage" | "drum" | "wagon" | "table" | "statue" | "shoes" | "barrel" | "crate" | "chest" | "car" | "tent" | "rock" | "cannon" | "coins" | "well";
 export type PropSpec = { kind: PropName; x: number; z: number; y?: number; yaw?: number; s?: number };
 export type FxSpec = { kind: "burst" | "stars" | "puff" | "splash" | "puddle" | "exclaim" | "question" | "sweat" | "anger";
   x: number; y: number; z: number; at: number; size?: number;

@@ -25,7 +25,8 @@ PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carros?|
               "table": r"mesas?|escritorios?", "statue": r"estatuas?", "chest": r"cofres?|baul(es)?|tesoros?",
               "car": r"autos?|coches?|carros?|automovil(es)?", "tent": r"carpas?|tiendas?", "rock": r"rocas?|piedras?",
               "crate": r"cajas?|cajones?|cajon", "stage": r"escenarios?|tarimas?",
-              "cannon": r"canon|canones|artilleria", "coins": r"monedas?|dinero|fortuna|riquezas?|florines|oro|lingotes?"}
+              "cannon": r"canon|canones|artilleria", "coins": r"monedas?|dinero|fortuna|riquezas?|florines|oro|lingotes?",
+              "well": r"pozos?|aljibes?"}   # 25/12: pozo de piedra con torno y techito (well.ts)
 FX_WORDS = {"splash": r"agua|ola|olas|mojo|mojado|empapado|lluvia|cayo|chapuzon|salto",
             "exclaim": r"grito|gritaron|asusto|helado|creer|descubrio|vio", "anger": r"enojo|furioso|furiosa|rabia|enfurecio",
             "sweat": r"nervioso|nerviosa|sudaba|desesperado|preocupado", "question": r"confundido|confundida|entendia|sabia",
@@ -44,6 +45,8 @@ def _prop_cam(p, y0):
     x, z = p["x"], p["z"]
     if p.get("kind") == "car":   # 06/12: el auto es largo (4,7 m): verlo entero, de tres cuartos de frente, desde el centro de la calle
         return {"pos": [round(x + (-3.0 if x > 0 else 3.0), 3), round(y0 + 1.9, 3), round(z + 8.6, 3)], "look": [x, round(y0 + 0.75, 3), round(z + 0.2, 3)], "fov": 34, "cInf": 10}
+    if p.get("kind") == "well":   # 25/12: el pozo mide 2,6 m de ancho y 3,3 de alto: entero, de tres cuartos y un poco desde arriba
+        return {"pos": [round(x + (-3.2 if x > 0 else 3.2), 3), round(y0 + 2.5, 3), round(z + 7.6, 3)], "look": [x, round(y0 + 1.45, 3), z], "fov": 40, "cInf": 8}
     if p.get("kind") in ("cannon", "table"):   # 15/12: objetos largos (2,2-2,3 m): de tres cuartos, enteros
         return {"pos": [round(x + (-1.9 if x > 0 else 1.9), 3), round(y0 + 1.45, 3), round(z + 3.3, 3)], "look": [x, round(y0 + 0.6, 3), z], "fov": 36, "cInf": 10}
     return {"pos": [round(x + 0.35, 3), round(y0 + 1.25, 3), round(z + 2.5, 3)], "look": [x, round(y0 + 0.55, 3), z], "fov": 34, "cInf": 14}
@@ -492,6 +495,12 @@ def build(script, timings, total_s):
                     continue
                 k = len(props)
                 side = 1 if k % 2 == 0 else -1
+                if p == "well":   # 25/12: el pozo va al aire libre y con lugar (no en el barco, el cuarto, la ciudad ni la calle angosta), más atrás
+                    if st in ("sea", "room", "city") or LANE.get(st, 9) < 5:
+                        continue
+                    px = side * min((n * 1.45) / 2 + 3.0, LANE.get(st, 9) - 1.7)
+                    props.append({"kind": p, "x": round(px, 2), "z": -3.6, "s": 1})
+                    continue
                 px = side * min((n * 1.45) / 2 + 1.6, LANE.get(st, 9) - 0.8)
                 props.append({"kind": p, "x": round(px, 2), "z": -1.8, "s": 1, **({"y": y0} if y0 else {})})   # 15/12: en el barco, sobre la cubierta
         # ---- cámara y efectos por línea ----

@@ -20,6 +20,7 @@ import { realChapel, CHAPEL_LAMPS } from "./chapel";
 import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner, realTower } from "./castle";
 import { treasureChest, cannon, moneyBags, realTable } from "./props";
 import { roomCurtain, curtainRod, oilPainting, roomDoor, baseboard } from "./room";
+import { realWell } from "./well";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
 export const ROOM_LIGHTS: [number, number, number, number][] = [[4.4, 1.7, -4.6, 1], [0.5, 1.35, -5.45, 0.25]];
@@ -733,9 +734,12 @@ const buildCastle = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
     torch(b, ox + s * 20.7, 3.2, oz + z + 5);
   }
   // detalles del patio: pozo, barriles, carreta de heno, árboles
+  if (REAL.on) realWell(b, ox + 11, oz - 8);   // 25/12: pozo de sillares con torno, balde y techito de tejuelas (well.ts)
+  else {
   b.add(new THREE.CylinderGeometry(1.3, 1.4, 1.0, 16, 1, true).translate(ox + 11, 0.5, oz - 8), wall);
   for (const s of [-1, 1]) b.add(boxGeo(V(ox + 11 + s * 1.2 - 0.08, 0, oz - 8.08), V(ox + 11 + s * 1.2 + 0.08, 2.6, oz - 7.92)), m.wood);
   b.add(new THREE.ConeGeometry(1.8, 1.0, 4).rotateY(Math.PI / 4).translate(ox + 11, 3.0, oz - 8), m.roof);
+  }
   barrels(b, m, ox - 16, oz - 18); barrels(b, m, ox + 16, oz + 6);
   haystack(b, ox - 15, oz + 10, 1.4);
   hill(b, m, ox - 90, oz - 160, 70, 26); hill(b, m, ox + 100, oz - 180, 80, 30);
@@ -943,7 +947,7 @@ export const propObject = (p: PropSpec): THREE.Object3D | null => {
   if (!o) {
     const b = new Batch(), m = M(), g = new THREE.Group();
     // 15/12: con el look real, los objetos que nombra el relato son de verdad (props.ts, barrel.ts, desert.ts)
-    const real = REAL.on && ["chest", "barrel", "crate", "rock", "table", "cannon", "coins"].includes(p.kind);
+    const real = REAL.on && ["chest", "barrel", "crate", "rock", "table", "cannon", "coins", "well"].includes(p.kind);
     if (real) {
       if (p.kind === "chest") treasureChest(b);
       else if (p.kind === "barrel") { woodBarrel(b, 0, 0, 0.92, 0.36, 3); woodBarrel(b, 0.62, -0.35, 0.92, 0.36, 5); }
@@ -952,7 +956,8 @@ export const propObject = (p: PropSpec): THREE.Object3D | null => {
       else if (p.kind === "table") realTable(b);
       else if (p.kind === "cannon") cannon(b);
       else if (p.kind === "coins") moneyBags(b);
-    } else if (p.kind === "cannon" || p.kind === "coins") {
+      else if (p.kind === "well") realWell(b, 0, 0);
+    } else if (p.kind === "cannon" || p.kind === "coins" || p.kind === "well") {
       return null;
     } else if (p.kind === "stage") {
       b.add(boxGeo(V(-5, 0, -2.5), V(5, 1.1, 2.5), 2), m.planks);
