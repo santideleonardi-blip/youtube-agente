@@ -3251,7 +3251,7 @@
       "publish_at": "2026-12-22T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you swallow a chicken bone whole if you knew it would instantly dissolve? 👇",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comment_id": "UgxOECSKq03Tr2bbhhh4AaABAg",
       "avg_view_pct": 20.0,
@@ -3411,7 +3411,26 @@
       "first_comment": "Could you survive hanging upside down for even 1 hour? Yes or no? 👇",
       "views": 22,
       "likes": 0,
-      "comment_id": "UgxWjeMDADjJ-0jWlhZ4AaABAg"
+      "comment_id": "UgxWjeMDADjJ-0jWlhZ4AaABAg",
+      "retention_end": 0.133,
+      "drops": [
+        {
+          "second": 10.9,
+          "drop_pct": 13.3,
+          "narration": "Your eyeballs bulge against their sockets as tiny retinal vessels pop, turning your vision violently crimson."
+        },
+        {
+          "second": 9.4,
+          "drop_pct": 6.7,
+          "narration": "Your eyeballs bulge against their sockets as tiny retinal vessels pop, turning your vision violently crimson."
+        },
+        {
+          "second": 12.3,
+          "drop_pct": 6.7,
+          "narration": "Your eyeballs bulge against their sockets as tiny retinal vessels pop, turning your vision violently crimson."
+        }
+      ],
+      "analyzed": true
     },
     {
       "job_id": "20261222_202901",
@@ -3593,7 +3612,7 @@
       "publish_at": "2026-12-25T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive inside an EF5 tornado or are you instantly cooked? Tell me below! 👇",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comment_id": "Ugz8Zo3YRjsNQSCEMGN4AaABAg"
     },
@@ -3640,7 +3659,8 @@
       "publish_hour_et": 15,
       "first_comment": "Would you take kangaroo legs if it meant breaking your hips every time you kick? 👇",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "UgwSz27JXJx59VYNuVt4AaABAg"
     },
     {
       "job_id": "20261225_194418",
@@ -3771,20 +3791,59 @@
       "uploaded_at": "2026-12-25T20:17:52.387575+00:00",
       "publish_at": "2026-12-26T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "Would you leap into Jupiter's Great Red Spot for $1 billion? Yes or no? 👇"
+      "first_comment": "Would you leap into Jupiter's Great Red Spot for $1 billion? Yes or no? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261225_224611",
+      "youtube_id": "jryfTtGUCho",
+      "title": "What Would Happen If You Had A Hummingbird Heart? #shorts",
+      "topic": "What would happen if your heart beat at 1,200 BPM like a hummingbird?",
+      "format": "short",
+      "series": "classic",
+      "duration": 49.33,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If your heart beat like a hummingbird, a single breath would superheat your chest cavity!"
+        },
+        {
+          "start": 5.15,
+          "narration": "Your torso would vibrate so violently that your skeleton blurs into a hyper-speed kinetic tremor!"
+        },
+        {
+          "start": 11.69,
+          "narration": "At twelve hundred beats per minute, blood friction turns your circulatory system into boiling pressure pipes."
+        },
+        {
+          "start": 18.19,
+          "narration": "But here’s the real danger: your heart isn’t even pumping anymore—it’s uselessly fluttering in place."
+        },
+        {
+          "start": 24.39,
+          "narration": "Without steady blood pressure, your brain starves of oxygen, triggering an instant blackout within seconds."
+        },
+        {
+          "start": 31.11,
+          "narration": "Hummingbirds survive this biological engine because their tiny frames radiate heat into the air instantly."
+        },
+        {
+          "start": 38.46,
+          "narration": "Your massive human body traps all that kinetic energy, rapidly cooking your internal tissue."
+        },
+        {
+          "start": 44.59,
+          "narration": "So keep your pulse steady, or a single breath will superheat your chest cavity!"
+        }
+      ],
+      "uploaded_at": "2026-12-25T22:53:15.819595+00:00",
+      "publish_at": "2026-12-26T02:00:00+00:00",
+      "publish_hour_et": 21,
+      "first_comment": "Could you survive a 1,200 BPM heart rate for even 5 seconds? Drop your guess below! 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-10T01:29:51.625123+00:00",
-      "notes": [
-        "Cut the premise repetition at second 0; launch straight into the immediate, visceral sensory consequence (e.g., dropping 20% at 1.4s on the plastic prompt indicates viewers bounce if the hook repeats the title).",
-        "Smooth out the 6-9 second transition: across all analyzed videos, retention plunges between seconds 6 and 9 when narration shifts from the initial shock into scientific exposition. Keep the pace moving with visual action instead of expository pauses.",
-        "Eliminate abstract jargon and technical measurements in the first 15 seconds (e.g., replace 'twenty thousand milligrams of beta-carotene' or generic phrases like 'wage war on your body' with tangible, visible bodily reactions).",
-        "Double down on direct bodily harm and sensory shocks (burning, dissolving, melting) rather than macro environmental shifts, as biological jeopardy maintains significantly stronger viewer retention."
-      ],
-      "reason": "With 6 long videos out of 35 total uploads (17.1%), the channel is near its 20% target mix. However, long-form content is currently registering near-zero discovery (averaging 1 view and 0 subscribers), making it critical to prioritize high-traction Shorts in the Challenge category to build baseline subscribers and trigger algorithmic recommendations."
-    },
     {
       "date": "2026-12-11T11:33:05.404478+00:00",
       "notes": [
@@ -3976,6 +4035,16 @@
         "Double down on relatable, intense somatic sensations—claustrophobia, pressure, and isolation consistently sustain high retention ('Quietest Room' at 60.5%, 'Buried Alive' at 54.4%)."
       ],
       "reason": "Following the growth strategist's target mix of 20% long-form (1 long video for every 5 videos). Since the last long-form video ('Elephant's Foot'), exactly 6 Shorts have been released, making the next scheduled upload a long-form video to seed the channel's catalog."
+    },
+    {
+      "date": "2026-12-25T22:46:12.247315+00:00",
+      "notes": [
+        "Avoid overly graphic medical descriptions; lingering on gruesome details ('eyeballs bulge... tiny retinal vessels pop') caused cumulative drops of over 26% between seconds 9 and 12.",
+        "Deliver the core premise within the first 2 seconds using high-stakes visual hooks (e.g., 'flooding your skull with suffocating blood') before getting into scientific details.",
+        "Insert rapid visual pattern interrupts at the 8-10 second mark to retain viewers through explanatory audio transitions.",
+        "Prioritize time-bound bodily endurance challenges ('For 24 Hours') as they outperform passive biological hypotheticals in audience retention."
+      ],
+      "reason": "Shorts generate virtually all channel traffic (averaging 91 views vs 2 views for long-form) and subscriber acquisition. Prioritizing a Short capitalizes on viewer retention data while maintaining the target 80/20 Short-to-long ratio strategy."
     }
   ],
   "format_stats": {
@@ -3984,17 +4053,17 @@
       "avg_views": 91
     },
     "long": {
-      "count": 8,
+      "count": 9,
       "avg_views": 2
     }
   },
   "publish_slots_et": [
-    13,
-    15
+    15,
+    21
   ],
   "topic_insights": [
-    "Visceral, sensory isolation and high-pressure physical survival scenarios ('Quietest Room' at 60.5%, 'Buried Alive' at 54.4%) achieve 2x to 3x higher retention than passive animal biology adaptations ('Octopus Camouflage' at 25.4%, 'Vulture Stomach Acid' at 20.0%).",
-    "The 'Challenge' series maintains top view counts across the channel (averaging 47 views vs. 22 for 'Adventure', 14 for 'Curiosity', and 8 for 'Classic').",
+    "Visceral physical survival and sensory isolation scenarios ('Quietest Room' at 60.5%, 'Buried Alive' at 54.4%) achieve 2x to 3x higher retention than passive animal biology adaptations ('Vulture Stomach Acid' at 20.0%, 'Woodpecker Skull' at 38.9%).",
+    "The 'Challenge' series maintains top view counts across the channel (averaging 45 views vs. 20 for 'Adventure', 14 for 'Curiosity', and 8 for 'Classic').",
     "Relatable bodily endurance scenarios with clear time bounds ('Hung Upside Down For 24 Hours', 'Held Your Pee For 24 Hours') spark immediate initial clicks compared to abstract cosmic or meteorological hazards ('Stepped On Venus', 'EF5 Tornado').",
     "Long-form content remains at near-zero distribution (averaging 2 views vs. 91 for Shorts), confirming that Shorts are the channel's sole subscriber acquisition engine while long-form serves as evergreen library seeding."
   ],
@@ -4415,17 +4484,17 @@
   ],
   "cf_usage": {
     "date": "2026-12-25",
-    "images": 15,
+    "images": 23,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 9,
-      "avg_views": 22
+      "count": 10,
+      "avg_views": 20
     },
     "challenge": {
-      "count": 16,
-      "avg_views": 47
+      "count": 17,
+      "avg_views": 45
     },
     "curiosity": {
       "count": 8,
@@ -4445,5 +4514,6 @@
     "classic": "PLFrw1F30jgfo",
     "curiosity": "PLTvtBZK6cdQA"
   },
-  "slot_explored_at": 48
+  "slot_explored_at": 54,
+  "slot_exploring": 21
 }
