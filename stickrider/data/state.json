@@ -71,7 +71,7 @@
    "youtube_id": "-sJwTz-EJM0",
    "publish_at": "2026-11-29T00:00:00Z",
    "views": 1216,
-   "likes": 33,
+   "likes": 32,
    "comments": 1,
    "avg_view_pct": 54.6,
    "avg_view_s": 28.0
@@ -151,7 +151,7 @@
    "youtube_id": "AHiubvreG_E",
    "publish_at": "2026-12-04T00:00:00Z",
    "facebook_id": "1720767146256537",
-   "views": 1209,
+   "views": 1210,
    "likes": 67,
    "comments": 0,
    "avg_view_pct": 99.3,
@@ -307,7 +307,7 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1140,
+   "views": 1143,
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
@@ -367,7 +367,7 @@
    "first_comment": "¿Estrategia maestra o el mayor golpe de suerte de la historia? Los leo 👇",
    "youtube_id": "-Mf3q2rS3dU",
    "publish_at": "2026-12-15T00:00:00Z",
-   "views": 1028,
+   "views": 1029,
    "likes": 19,
    "comments": 1,
    "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg",
@@ -491,8 +491,8 @@
    "likes": 15,
    "comments": 1,
    "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg",
-   "avg_view_pct": 202.6,
-   "avg_view_s": 97.0
+   "avg_view_pct": 103.5,
+   "avg_view_s": 49.0
   },
   {
    "date": "2026-12-21",
@@ -507,10 +507,12 @@
    "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
    "youtube_id": "0lhfz_DUuCc",
    "publish_at": "2026-12-22T00:00:00Z",
-   "views": 990,
+   "views": 994,
    "likes": 14,
    "comments": 1,
-   "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg"
+   "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg",
+   "avg_view_pct": 49.1,
+   "avg_view_s": 24.0
   },
   {
    "date": "2026-12-22",
@@ -525,10 +527,12 @@
    "first_comment": "¿Culpable por estar muerto? 👇",
    "youtube_id": "F5VoZWqxYu8",
    "publish_at": "2026-12-23T00:00:00Z",
-   "views": 1014,
+   "views": 1019,
    "likes": 34,
    "comments": 2,
-   "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg"
+   "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg",
+   "avg_view_pct": 251.0,
+   "avg_view_s": 135.0
   },
   {
    "date": "2026-12-23",
@@ -543,7 +547,7 @@
    "first_comment": "¿Crees que Theodore se pasó de la raya o fue un genio? 👇",
    "youtube_id": "f0fQkZc2IB8",
    "publish_at": "2026-12-24T00:00:00Z",
-   "views": 1029,
+   "views": 1032,
    "likes": 28,
    "comments": 1,
    "comment_id": "UgztYu6XCcrzf5AQLnh4AaABAg"
@@ -561,9 +565,9 @@
    "first_comment": "¿Venderías por monedas o dejarías que arda todo? 👇",
    "youtube_id": "p_PC-YNHNWI",
    "publish_at": "2026-12-25T00:00:00Z",
-   "views": 956,
-   "likes": 23,
-   "comments": 0,
+   "views": 1182,
+   "likes": 27,
+   "comments": 1,
    "comment_id": "UgzA2C26g2SJX8-AuBZ4AaABAg"
   },
   {
@@ -578,7 +582,25 @@
    "question": "¿Tú habrías perdonado a este genial falsificador?",
    "first_comment": "¿Héroe nacional o simple criminal? Déjame tu opinión 👇",
    "youtube_id": "SEMgZawtwtw",
-   "publish_at": "2026-12-26T00:00:00Z"
+   "publish_at": "2026-12-26T00:00:00Z",
+   "views": 960,
+   "likes": 40,
+   "comments": 0,
+   "comment_id": "Ugz5XUsYySkr_jll7c54AaABAg"
+  },
+  {
+   "date": "2026-12-26",
+   "story_key": "sancho-el-gordo-dieta-cordoba-958",
+   "title": "El rey que perdió su trono por gordo y lo recuperó a dieta",
+   "hook": "Un rey perdió su trono por gordo y lo recuperó a pura dieta.",
+   "mood": "jig",
+   "seconds": 46.1,
+   "era": "medieval",
+   "series": "locuras",
+   "question": "¿Tú te habrías sometido a una dieta tan extrema por una corona?",
+   "first_comment": "¡Vaya régimen medieval! ¿Aguantarías semanas tomando solo líquidos? 👇",
+   "youtube_id": "c8l3kiVATnQ",
+   "publish_at": "2026-12-27T00:00:00Z"
   }
  ],
  "playlists": {
