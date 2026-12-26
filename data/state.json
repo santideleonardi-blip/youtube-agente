@@ -3186,9 +3186,9 @@
       "comment_id": "UgwcJREVuct4zHxBY5N4AaABAg",
       "views": 28,
       "likes": 1,
-      "avg_view_pct": 60.5,
+      "avg_view_pct": 56.8,
       "subs_gained": 0,
-      "minutes_watched": 5,
+      "minutes_watched": 4,
       "retention_end": 0.333,
       "drops": [
         {
@@ -3430,7 +3430,10 @@
           "narration": "Your eyeballs bulge against their sockets as tiny retinal vessels pop, turning your vision violently crimson."
         }
       ],
-      "analyzed": true
+      "analyzed": true,
+      "avg_view_pct": 38.4,
+      "subs_gained": 0,
+      "minutes_watched": 5
     },
     {
       "job_id": "20261222_202901",
@@ -3476,7 +3479,10 @@
       "first_comment": "Would you rather endure 5 seconds on Venus or 1 minute on Mars? Let me know! 🚀",
       "views": 1,
       "likes": 0,
-      "comment_id": "Ugwc3URBs2vDubDt5Rh4AaABAg"
+      "comment_id": "Ugwc3URBs2vDubDt5Rh4AaABAg",
+      "avg_view_pct": 10.4,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261223_175300",
@@ -3522,7 +3528,10 @@
       "first_comment": "What's the absolute longest you've ever held your pee? Be honest! 👇",
       "views": 12,
       "likes": 1,
-      "comment_id": "UgwOGEU4pqgatC5nZNN4AaABAg"
+      "comment_id": "UgwOGEU4pqgatC5nZNN4AaABAg",
+      "avg_view_pct": 43.0,
+      "subs_gained": 0,
+      "minutes_watched": 2
     },
     {
       "job_id": "20261223_195519",
@@ -3612,7 +3621,7 @@
       "publish_at": "2026-12-25T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive inside an EF5 tornado or are you instantly cooked? Tell me below! 👇",
-      "views": 1,
+      "views": 7,
       "likes": 0,
       "comment_id": "Ugz8Zo3YRjsNQSCEMGN4AaABAg"
     },
@@ -3841,20 +3850,55 @@
       "publish_at": "2026-12-26T02:00:00+00:00",
       "publish_hour_et": 21,
       "first_comment": "Could you survive a 1,200 BPM heart rate for even 5 seconds? Drop your guess below! 👇",
-      "comment_id": "UgyT7zW3pZVNnxM8zAZ4AaABAg"
+      "comment_id": "UgyT7zW3pZVNnxM8zAZ4AaABAg",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261226_165012",
+      "youtube_id": "OtD9CbG6l4o",
+      "title": "What Would Happen If You Shrank To Ant Size? #shorts",
+      "topic": "What would happen if you shrank to the size of an ant?",
+      "format": "short",
+      "series": "curiosity",
+      "duration": 43.05,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you shrank to the size of an ant, your very first breath would feel like inhaling liquid glue!"
+        },
+        {
+          "start": 5.88,
+          "narration": "Instantly, your body heat radiates away, plunging your shivering organs into severe, terrifying hypothermia."
+        },
+        {
+          "start": 13.22,
+          "narration": "A single falling raindrop becomes a lethal liquid trap, snapping around your body like magnetic steel."
+        },
+        {
+          "start": 20.04,
+          "narration": "You break free, but at minute two, your microscopic ears experience a far worse nightmare."
+        },
+        {
+          "start": 25.66,
+          "narration": "Everyday sound waves transform into crushing sonic shockwaves that threaten to shatter your eardrums instantly."
+        },
+        {
+          "start": 32.36,
+          "narration": "Meanwhile, floating specks of household dust rain down on you like heavy, crushing boulders."
+        },
+        {
+          "start": 38.09,
+          "narration": "You would fight frantically to survive, praying you never shrank to the size of an ant."
+        }
+      ],
+      "uploaded_at": "2026-12-26T17:10:25.576864+00:00",
+      "publish_at": "2026-12-27T02:00:00+00:00",
+      "publish_hour_et": 21,
+      "first_comment": "Would you rather shrink to ant size for a day or grow to skyscraper size? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-11T11:33:05.404478+00:00",
-      "notes": [
-        "Deliver the core premise and hook within the first 2 seconds (e.g., show immediate visceral consequence visually and audibly right away).",
-        "Open immediate curiosity loops in the script (e.g., 'At day 5, your body does X, but by day 20, something far worse happens...') to prevent drop-offs.",
-        "Eliminate slow background introductions or channel intros entirely; dive directly into the action or hypothetical scenario.",
-        "Implement pattern interrupts every 3 to 5 seconds (sound effects, visual switches, text overlays) to maintain high retention on short-form content."
-      ],
-      "reason": "Shorts are heavily driving view traffic and subscriber growth (128 average views vs 2 average views for long-form). With the channel still at a small subscriber count, prioritizing Shorts maximizes discovery while keeping long-form around the 20% mix boundary."
-    },
     {
       "date": "2026-12-12T11:51:23.847619+00:00",
       "notes": [
@@ -4046,12 +4090,22 @@
         "Prioritize time-bound bodily endurance challenges ('For 24 Hours') as they outperform passive biological hypotheticals in audience retention."
       ],
       "reason": "Shorts generate virtually all channel traffic (averaging 91 views vs 2 views for long-form) and subscriber acquisition. Prioritizing a Short capitalizes on viewer retention data while maintaining the target 80/20 Short-to-long ratio strategy."
+    },
+    {
+      "date": "2026-12-26T16:53:01.262102+00:00",
+      "notes": [
+        "Hook within the first 2 seconds with immediate sensory dread or physical consequence (e.g., 'Within 30 seconds, your eardrums start hallucinating') instead of introductory setup.",
+        "Focus on visceral, first-person bodily sensations—extreme claustrophobia and sensory isolation ('Quietest Room', 'Buried Alive') retain over 50% retention, while passive animal mechanics shed viewers fast.",
+        "Insert micro-cliffhangers / open loops at 15-second marks (e.g., 'At hour 12, your organs do something irreversible') to sustain retention past the mid-point drop.",
+        "Avoid dry scientific explanations; translate every biological or physical fact into what the viewer directly feels, sees, or suffers in that exact moment."
+      ],
+      "reason": "Maintaining the targeted 20% (1-in-5) ratio requires Shorts right now, especially as a long video ('Jupiter's Great Red Spot') was uploaded very recently. Furthermore, Shorts generate all distribution momentum (89 avg views vs. 2 for long-form)."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 45,
-      "avg_views": 91
+      "count": 46,
+      "avg_views": 89
     },
     "long": {
       "count": 9,
@@ -4063,43 +4117,43 @@
     21
   ],
   "topic_insights": [
-    "Visceral physical survival and sensory isolation scenarios ('Quietest Room' at 60.5%, 'Buried Alive' at 54.4%) achieve 2x to 3x higher retention than passive animal biology adaptations ('Vulture Stomach Acid' at 20.0%, 'Woodpecker Skull' at 38.9%).",
-    "The 'Challenge' series maintains top view counts across the channel (averaging 45 views vs. 20 for 'Adventure', 14 for 'Curiosity', and 8 for 'Classic').",
-    "Relatable bodily endurance scenarios with clear time bounds ('Hung Upside Down For 24 Hours', 'Held Your Pee For 24 Hours') spark immediate initial clicks compared to abstract cosmic or meteorological hazards ('Stepped On Venus', 'EF5 Tornado').",
-    "Long-form content remains at near-zero distribution (averaging 2 views vs. 91 for Shorts), confirming that Shorts are the channel's sole subscriber acquisition engine while long-form serves as evergreen library seeding."
+    "Visceral sensory extremes and claustrophobic survival scenarios ('Quietest Room' at 56.8%, 'Buried Alive' at 54.4%) yield nearly 3x higher retention than passive animal adaptations ('Vulture Stomach Acid' at 20.0%).",
+    "The 'Challenge' series remains the channel's most reliable view magnet (averaging 45 views vs. 20 for 'Adventure', 14 for 'Curiosity', and 8 for 'Classic').",
+    "Relatable bodily endurance scenarios with explicit time boundaries ('Hung Upside Down For 24 Hours', 'Held Your Pee For 24 Hours') drive far more engagement than abstract planetary hazards ('Stepped On Venus' with 1 view and 10.4% retention).",
+    "Shorts continue to be the sole viewer acquisition format (89 avg views vs. 2 on long-form), reaffirming that long-form should strictly follow the 1-in-5 cadence for library seeding without diverting focus from Shorts."
   ],
   "strategy": {
     "daily_target": 2,
     "long_share": 0.2,
     "focus_notes": [
-      "Duplicar la apuesta en 'Biología y Superpoderes Cinéticos': los datos validan rotundamente que las modificaciones corporales de impacto bruto ('Mantis Shrimp', 'Chimp Muscles', 'Flea Jump') generan prácticamente el 100% de las visitas y suscriptores. Priorizar conceptos de impacto físico directo (ej. mordida de cocodrilo, patada de avestruz, caparazón de armadillo).",
-      "Optimizar el hook para romper el techo del 37% de retención en Shorts: el corte actual en los primeros 3 segundos está estancando el alcance. Eliminar la lectura literal del título al inicio y abrir directamente con la consecuencia catastrófica o animación de impacto en 0-1.5 segundos, agregando efectos visuales de rayos X/daño anatómico a Max.",
-      "Eliminar definitivamente los escenarios de física abstracta o planetaria estática: títulos como 'Earth Stopped 5 Seconds' o 'Friction Disappeared' consiguieron entre 0 y 1 reproducción. Todo escenario hipotético debe tener a Max en el centro sufriendo un impacto biológico o físico medible e inmediato.",
-      "Estructurar los videos largos (20%) como 'Torneos de Supervivencia' episódicos para evitar la penalización de contenido repetitivo: agrupar 4-5 hipótesis en formato comparativo o escala de supervivencia (ej. 'Max vs. 5 Animal Super-Weapons: Ranked by Lethality') con gráficos explicativos, curvas de daño y comentarios científicos reales para sumar horas de visualización legítimas."
+      "Doblar la apuesta en 'Biología y Superpoderes Cinéticos' pero introduciendo subtramas de Max (nuestro avatar científico): datos muestran que los animales con armas extremas ('Mantis Shrimp', 'Chimp') funcionan, pero necesitamos que Max experimente el cambio anatómicamente en primera persona para evitar fatiga de contenido.",
+      "Diversificar los ángulos narrativos para no parecer masivos ni repetitivos: alternar el formato clásico de 'superpoder animal' con escenarios de resistencia extrema del cuerpo humano ante la naturaleza (ej. presión de las Marianas, temperatura de Mercurio, velocidad terminal de un gato).",
+      "Romper el techo del 37% de retención en los primeros 1.5 segundos: prohibido arrancar diciendo 'What would happen if...'. Iniciar de golpe con el daño visual o la consecuencia fatal ('Your bones would instantly turn to liquid...') y luego plantear la pregunta.",
+      "Eliminar de raíz los escenarios hiper-abstractos de física planetaria ('Earth stopped', 'Friction disappeared') ya que tienen 0 visitas; todo debe involucrar dolor físico, transformación corporal o supervivencia extrema tangible."
     ],
     "cadence_changed_at": "2026-12-21T20:11:53.136120+00:00",
     "cadence_reason": "se mantiene en 2/día (la próxima revisión es a los 7 días del último cambio)",
-    "long_share_reason": "canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
+    "long_share_reason": "canal chico (10 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
-      "subs": 11,
+      "subs": 10,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 4056,
-      "total_views": 4105,
-      "video_count": 51,
+      "shorts_views_90d": 4087,
+      "total_views": 4108,
+      "video_count": 54,
       "long_minutes_28d": 3.0,
-      "shorts_views_28d": 1005
+      "shorts_views_28d": 1017
     },
     "pace": {
-      "views_day": 39.0,
+      "views_day": 39.5,
       "subs_day": 0.08,
       "long_hours_day": 0.0,
       "shorts_views_day": 36,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-25T17:40:48.579681+00:00",
-    "experiment": "A/B Hook Test en Shorts: Publicar 3 pares de Shorts de temática biomecánica similar comparando (A) apertura tradicional enunciando la pregunta vs. (B) apertura 'In Media Res' con sonido de impacto/fractura y visual de rayos X en el segundo 0 antes de nombrar la hipótesis. Mediremos el éxito si la variante B eleva la retención promedio (APV) de ~37% a más de 55%.",
-    "summary_es": "El canal está encontrando su camino con las transformaciones biomecánicas animales, que son las únicas que nos están trayendo vistas y suscriptores, pero la retención del 37% todavía nos frena en el algoritmo. Esta semana vamos a meter ganchos mucho más agresivos e inmediatos en los primeros dos segundos de los Shorts para duplicar la retención. Además, vamos a transformar los videos largos en comparativas y torneos con Max para acumular horas de reproducción reales y blindarnos contra el rechazo de monetización por contenido repetitivo."
+    "last_run": "2026-12-26T16:50:12.206453+00:00",
+    "experiment": "Probar un cambio radical en el gancho de los próximos 10 Shorts: reemplazar la lectura de la pregunta por un efecto visual de 'daño por rayos X' en el segundo 0 con una cifra o impacto numérico exagerado (ej. '10,000 PSI OF FORCE'). Sabremos que funcionó si superamos el 45% de retención promedio a los 30 segundos y rompemos la barrera de las 2,000 visualizaciones por video (superando el promedio actual de ~1,000).",
+    "summary_es": "Che, venimos creciendo lento pero firme con los cortos de superpoderes animales, aunque necesitamos evitar que YouTube nos pinte como spam repetitivo dándole más personalidad a Max. Esta semana vamos a afilar los primeros 1.5 segundos de cada video con impactos visuales zarpados y a meter variedad de escenarios extremos para romper el techo de reproducciones."
   },
   "growth_history": [
     {
@@ -4470,6 +4524,15 @@
       "views_day": 39.0,
       "daily_target": 2,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-26",
+      "subs": 10,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 4087,
+      "views_day": 39.5,
+      "daily_target": 2,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -4484,8 +4547,8 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-25",
-    "images": 23,
+    "date": "2026-12-26",
+    "images": 7,
     "exhausted": false
   },
   "series_stats": {
