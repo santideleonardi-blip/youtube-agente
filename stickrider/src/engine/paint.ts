@@ -522,7 +522,7 @@ export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
 /** Plaster / timber / brick facade at 96 px/m (2x the old 48, capped at 2048 px a side). Windows as in the ref:
  *  white trim with a thin dark line (no heavy ink), mid-tone blue-violet glass (never near-black), two diagonal
  *  glints, curtains in about a third, louvred shutters. Same options object as facade(). */
-export const facadeHD = (key: string, wm: number, hm: number, o: { wall: string; shutter: string; door?: boolean; timber?: boolean; brick?: boolean }) => {
+export const facadeHD = (key: string, wm: number, hm: number, o: { wall: string; shutter: string; door?: boolean; timber?: boolean; brick?: boolean; bare?: boolean }) => {
   const PX = Math.min(72, 2048 / Math.max(wm, hm)); // 72 px/m: half the GPU memory of 96 (textures.md 4)
   const W = Math.round(wm * PX), H = Math.round(hm * PX), m = (v: number) => v * PX;
   return ctex("facHD" + key, W, H, (g, r) => {
@@ -581,6 +581,7 @@ export const facadeHD = (key: string, wm: number, hm: number, o: { wall: string;
       path(0); g.strokeStyle = "rgba(40,25,15,0.7)"; g.lineWidth = 2; g.stroke();
       nail(g, cx + dw / 3, H - dh / 2, m(0.035), "#d9b04a");
     };
+    if (o.bare) return;   // 26/12: look real — ventanas y puerta en 3D (townhouse.ts), la fachada va lisa
     for (let fl = 0; fl < floors; fl++) for (let i = 0; i < nWin; i++) {
       const cx = ((i + 0.5) * W) / nWin, by = H - m(fl * 2.8 + 0.9);
       if (o.door && fl === 0 && i === Math.floor(nWin / 2)) { door(cx); continue; }

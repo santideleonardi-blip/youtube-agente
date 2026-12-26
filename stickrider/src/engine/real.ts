@@ -119,8 +119,10 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     m.roughness = 0.12; m.metalness = 1;
   } else if (/^tyre$|^carGrille$/.test(key)) {
     m.roughness = 0.85;
-  } else if (/^rope|^sailCloth$|^roomCloth|^roomOil|^wellShingle/.test(key)) {
+  } else if (/^rope|^sailCloth$|^roomCloth|^roomOil|^wellShingle|^houseShutter|^houseDoor/.test(key)) {
     m.roughness = 0.95;                             // 14/12: cabos y lona de las velas (ship.ts): mate, con su dibujo
+  } else if (/^houseWinGlass/.test(key)) {
+    m.roughness = 0.14; m.metalness = 0; m.envMapIntensity = 0.55;   // 26/12: ventanas de las casas (townhouse.ts): se ve el interior y algo de cielo
   } else if (/glass/i.test(key)) {
     m.roughness = 0.08; m.metalness = 0.4;          // vidrio: refleja el cielo
   } else if (/lamp|emiss|fire|candle/i.test(key)) {
