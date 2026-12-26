@@ -3802,7 +3802,8 @@
       "publish_hour_et": 13,
       "first_comment": "Would you leap into Jupiter's Great Red Spot for $1 billion? Yes or no? 👇",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "UgxkiQkrJXNTbdGlUyB4AaABAg"
     },
     {
       "job_id": "20261225_224611",
@@ -3895,20 +3896,55 @@
       "uploaded_at": "2026-12-26T17:10:25.576864+00:00",
       "publish_at": "2026-12-27T02:00:00+00:00",
       "publish_hour_et": 21,
-      "first_comment": "Would you rather shrink to ant size for a day or grow to skyscraper size? 👇"
+      "first_comment": "Would you rather shrink to ant size for a day or grow to skyscraper size? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261226_184629",
+      "youtube_id": "miHsIWLfimk",
+      "title": "What Would Happen If You Healed Like An Axolotl? #shorts",
+      "topic": "What would happen if you had the regenerative powers of an axolotl for 24 hours?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 48.84,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you had axolotl regeneration, snapping your arm in half would violently stitch itself together in seconds."
+        },
+        {
+          "start": 7.03,
+          "narration": "Deep cuts bubble closed like boiling wax, leaving smooth, pink tissue without a single scar."
+        },
+        {
+          "start": 13.09,
+          "narration": "By Hour 2, you feel completely invincible. But hyper-regeneration hides a monstrous bodily cost."
+        },
+        {
+          "start": 19.79,
+          "narration": "By Hour 8, voracious cell division burns fifty thousand calories, leaving your stomach devouring its own fat."
+        },
+        {
+          "start": 27.09,
+          "narration": "At Hour 16, runaway cells turn rogue, sprouting mutant patches of cartilage and extra skin across your limbs."
+        },
+        {
+          "start": 34.74,
+          "narration": "By Hour 23, your core temperature spikes dangerously high as your organs boil from sheer metabolic friction."
+        },
+        {
+          "start": 42.15,
+          "narration": "At Hour 24, your cells finally freeze, leaving you exhausted, starving, and terrified to ask..."
+        }
+      ],
+      "uploaded_at": "2026-12-26T18:54:06.679675+00:00",
+      "publish_at": "2026-12-27T18:00:00+00:00",
+      "publish_hour_et": 13,
+      "first_comment": "Would you snap a bone on purpose just to watch it instantly heal back? Yes or no? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-12T11:51:23.847619+00:00",
-      "notes": [
-        "Hook within the first 1.5 seconds with an extreme visual or visceral statement (e.g., show immediate bodily consequences rather than setup).",
-        "Avoid conceptual exposition or slow buildup; jump straight into second-by-second physiological degradation.",
-        "Maintain an open loop across the video by teasing the final, most catastrophic stage right at the start.",
-        "Incorporate visual or auditory pattern interrupts every 3 to 4 seconds to reset audience drop-off risk."
-      ],
-      "reason": "Following the 1-in-5 (20%) long-form strategy for early channel growth, only 2 shorts have been released since the previous long-form video ('Fell Into A Black Hole'). Shorts remain vital to building the initial subscriber base."
-    },
     {
       "date": "2026-12-14T02:28:48.256531+00:00",
       "notes": [
@@ -4100,12 +4136,22 @@
         "Avoid dry scientific explanations; translate every biological or physical fact into what the viewer directly feels, sees, or suffers in that exact moment."
       ],
       "reason": "Maintaining the targeted 20% (1-in-5) ratio requires Shorts right now, especially as a long video ('Jupiter's Great Red Spot') was uploaded very recently. Furthermore, Shorts generate all distribution momentum (89 avg views vs. 2 for long-form)."
+    },
+    {
+      "date": "2026-12-26T18:46:30.239458+00:00",
+      "notes": [
+        "Hook viewers in the first 1-2 seconds with an immediate visceral reaction or bodily consequence rather than setting the stage or repeating the title.",
+        "Structure scenarios around escalating time milestones (Minute 1, Hour 6, Hour 24) to create open loops that hold viewers to the end.",
+        "Prioritize relatable physical sensations (pressure, silence, organ failure) over abstract external data (barometric pressure or chemical compositions).",
+        "Use micro-pattern interrupts (rapid audio stingers, camera zooms, or abrupt text pops) every 3 to 4 seconds to maintain engagement on Shorts."
+      ],
+      "reason": "Only 2 Shorts have been published since the last long-form video ('Jupiter's Great Red Spot'). To adhere to the target 1-in-5 (20%) cadence and leverage Shorts for subscriber acquisition, at least 2 more Shorts should be produced before the next long video."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 46,
-      "avg_views": 89
+      "count": 47,
+      "avg_views": 87
     },
     "long": {
       "count": 9,
@@ -4113,14 +4159,14 @@
     }
   },
   "publish_slots_et": [
-    15,
-    21
+    13,
+    15
   ],
   "topic_insights": [
-    "Visceral sensory extremes and claustrophobic survival scenarios ('Quietest Room' at 56.8%, 'Buried Alive' at 54.4%) yield nearly 3x higher retention than passive animal adaptations ('Vulture Stomach Acid' at 20.0%).",
-    "The 'Challenge' series remains the channel's most reliable view magnet (averaging 45 views vs. 20 for 'Adventure', 14 for 'Curiosity', and 8 for 'Classic').",
-    "Relatable bodily endurance scenarios with explicit time boundaries ('Hung Upside Down For 24 Hours', 'Held Your Pee For 24 Hours') drive far more engagement than abstract planetary hazards ('Stepped On Venus' with 1 view and 10.4% retention).",
-    "Shorts continue to be the sole viewer acquisition format (89 avg views vs. 2 on long-form), reaffirming that long-form should strictly follow the 1-in-5 cadence for library seeding without diverting focus from Shorts."
+    "Bodily endurance challenges with explicit time constraints ('Held Your Pee For 24 Hours', 'Hung Upside Down') deliver the highest retention (38-43%) and viewership compared to abstract environmental hazards.",
+    "The 'Challenge' series remains the strongest performer (averaging 45 views vs. 20 for Adventure, 12 for Curiosity, and 8 for Classic); scripts should emphasize extreme survival tests.",
+    "Visceral sensory deprivation and claustrophobia ('Quietest Room' at 56.8%) outperform animal adaptations ('Vulture Stomach Acid' at 20.0%), confirming viewers prefer direct human vulnerability over animal trivia.",
+    "Shorts remain the sole driver of discovery (87 avg views vs. 2 for long-form), warranting an ongoing focus on Shorts optimization while long videos serve as passive library building."
   ],
   "strategy": {
     "daily_target": 2,
@@ -4548,7 +4594,7 @@
   ],
   "cf_usage": {
     "date": "2026-12-26",
-    "images": 7,
+    "images": 14,
     "exhausted": false
   },
   "series_stats": {
@@ -4561,8 +4607,8 @@
       "avg_views": 45
     },
     "curiosity": {
-      "count": 8,
-      "avg_views": 14
+      "count": 9,
+      "avg_views": 12
     },
     "classic": {
       "count": 10,
@@ -4578,6 +4624,5 @@
     "classic": "PLFrw1F30jgfo",
     "curiosity": "PLTvtBZK6cdQA"
   },
-  "slot_explored_at": 54,
-  "slot_exploring": 21
+  "slot_explored_at": 54
 }
