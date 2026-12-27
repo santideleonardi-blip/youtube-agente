@@ -3947,7 +3947,8 @@
       "publish_hour_et": 13,
       "first_comment": "Would you snap a bone on purpose just to watch it instantly heal back? Yes or no? 👇",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "UgzS3R2Jck-OeQNSGHF4AaABAg"
     },
     {
       "job_id": "20261227_172130",
@@ -3990,20 +3991,59 @@
       "uploaded_at": "2026-12-27T18:09:13.743598+00:00",
       "publish_at": "2026-12-28T18:00:00+00:00",
       "publish_hour_et": 13,
-      "first_comment": "Would you jump into a hole that goes straight through the Earth? Yes or no? 👇"
+      "first_comment": "Would you jump into a hole that goes straight through the Earth? Yes or no? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261227_184848",
+      "youtube_id": "IPOxo3VkP_w",
+      "title": "What Would Happen If You Ate Raw Meat For 30 Days? #shorts",
+      "topic": "What would happen if you ate only raw meat for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 53.68,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you ate only raw meat for 30 days, your gut instantly turns into a warzone."
+        },
+        {
+          "start": 5.49,
+          "narration": "Raw steak floods your digestive system with aggressive bacteria, triggering violent stomach cramps before nightfall."
+        },
+        {
+          "start": 12.79,
+          "narration": "By Day 5, zero carbs trigger extreme keto-flu fatigue, while total lack of fiber stops digestion cold."
+        },
+        {
+          "start": 20.59,
+          "narration": "By Day 15, your kidneys work double-time filtering lethal protein overload, leaving you dangerously dehydrated."
+        },
+        {
+          "start": 28.69,
+          "narration": "By Day 20, total lack of vitamin C triggers early scurvy—bleeding gums and reopening old scars."
+        },
+        {
+          "start": 35.7,
+          "narration": "But that isn't even the most painful punishment waiting for you."
+        },
+        {
+          "start": 39.27,
+          "narration": "By Day 30, severe malnutrition and bacterial toxicity spark complete digestive shutdown and hospital-level organ failure."
+        },
+        {
+          "start": 48.2,
+          "narration": "Proving your body collapses within a month if you ate only raw meat for 30 days."
+        }
+      ],
+      "uploaded_at": "2026-12-27T18:58:06.479281+00:00",
+      "publish_at": "2026-12-28T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you try a raw meat diet for $10,000, or are you passing? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-15T11:21:19.290994+00:00",
-      "notes": [
-        "Hook viewers within the first 2 seconds by jumping directly into the core hypothetical premise without channel intros.",
-        "Insert visual pattern interrupts (quick cuts, sound effects, animated zooms) every 2-3 seconds to prevent drop-off.",
-        "Use open loops early in the script (e.g., '...and by Day 10, the real horror begins') to push completion rate.",
-        "Focus script narratives on intense, immediate physical sensations and body consequences rather than abstract environmental facts."
-      ],
-      "reason": "Four Shorts have been released since the last long-form video. To maintain the growth strategy target mix of 20% long-form content (1 in every 5 videos), the next video should be long, focusing on repurposing a top-performing bodily challenge concept."
-    },
     {
       "date": "2026-12-16T20:15:19.717128+00:00",
       "notes": [
@@ -4195,12 +4235,22 @@
         "Create an open loop early in the script (e.g., '...but the final 2 hours cause irreversible damage') to pull viewers through to the end frame."
       ],
       "reason": "Shorts generate significantly higher views (85 avg views vs 2 for long-form) and drive channel discovery for a small channel (10 subscribers). Following 3 consecutive low-performing Shorts, another high-retention body challenge Short is needed to rebuild viewer momentum before producing the next long video."
+    },
+    {
+      "date": "2026-12-27T18:48:49.632789+00:00",
+      "notes": [
+        "Hook viewers within the first 2 seconds by stating the visual core premise immediately without any channel intros or preamble.",
+        "Utilize explicit time constraints (e.g., 'For 24 Hours') in titles and opening lines to create immediate open loops and suspense.",
+        "Integrate pattern interrupts every 3 to 5 seconds (rapid visual transitions, sound effects, framing changes) to maintain high visual pacing.",
+        "Focus narrative hooks on immediate human physical stakes (pain, body limits) rather than passive environmental facts."
+      ],
+      "reason": "Shorts drive significantly more discovery and initial subscriber acquisition (84 average views vs 2 for long-form). With 10 subscribers, the channel must prioritize Shorts to build its core viewer base before scaling up long-form production."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 48,
-      "avg_views": 85
+      "count": 49,
+      "avg_views": 84
     },
     "long": {
       "count": 9,
@@ -4213,9 +4263,9 @@
   ],
   "topic_insights": [
     "Bodily endurance challenges with explicit time constraints ('Held Your Pee For 24 Hours' at 43.0%, 'Hung Upside Down' at 36.2%) deliver the highest retention and viewership compared to abstract environmental hazards.",
-    "The 'Challenge' series remains the strongest performer (averaging 45 views vs. 20 for Adventure, 12 for Curiosity, and 8 for Classic); scripts should emphasize extreme human body tests.",
-    "Animal adaptation hypotheticals ('Vulture Stomach Acid' at 20.0% retention, 'Hummingbird Heart', 'Kicked Like A Kangaroo') fail to capture interest compared to direct human vulnerability.",
-    "Shorts continue to serve as the main discovery channel (85 average views vs. 2 for long-form), indicating long-form videos should strictly follow the minimal cadence while focusing primarily on Shorts."
+    "The 'Challenge' series remains the strongest performer (averaging 45 views vs. 19 for Adventure, 12 for Curiosity, and 8 for Classic); scripts should emphasize extreme human body tests.",
+    "Animal adaptation hypotheticals ('Hummingbird Heart', 'Kicked Like A Kangaroo') underperform compared to direct human body vulnerability.",
+    "Shorts continue to serve as the main discovery channel (84 average views vs. 2 for long-form), indicating long-form videos should maintain a minimal cadence while prioritizing Shorts for audience growth."
   ],
   "strategy": {
     "daily_target": 2,
@@ -4652,13 +4702,13 @@
   ],
   "cf_usage": {
     "date": "2026-12-27",
-    "images": 7,
+    "images": 15,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 10,
-      "avg_views": 20
+      "count": 11,
+      "avg_views": 19
     },
     "challenge": {
       "count": 17,
