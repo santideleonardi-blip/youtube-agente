@@ -168,13 +168,15 @@ const mountain = (b: Batch, m: ReturnType<typeof M>, x: number, z: number, r: nu
 // arriba y hay profundidad (cerca verde, medio oscuro, lejos azul). Sin azar del set (no cambia nada más).
 const realRange = (b: Batch, m: ReturnType<typeof M>, ox: number, oz: number, k: number) => {
   const q = (i: number) => hash(k * 13.17 + i * 1.91, 5.3 + i * 0.7);
-  for (let i = 0; i < 7; i++) {   // cordillera del fondo
-    const hh = 95 + q(i + 20) * 105 * (i === 3 || i === 1 ? 1.25 : 1);
-    realMountain(b, m, ox - 420 + i * 140 + (q(i) - 0.5) * 70, oz - 520 - q(i + 10) * 240, hh * (0.95 + q(i + 30) * 0.5), hh);
-  }
+  // 27/12: primero lo de adelante (estribaciones) y después la cordillera: la placa dibuja en ese orden y así los
+  // pedazos de montaña que quedan tapados se descartan antes de pintarlos (misma imagen, menos trabajo por cuadro)
   for (let i = 0; i < 4; i++) {   // estribaciones con bosque, más cerca
     const hh = 45 + q(i + 50) * 35;
     realMountain(b, m, ox - 270 + i * 180 + (q(i + 40) - 0.5) * 80, oz - 300 - q(i + 60) * 120, hh * (2.0 + q(i + 70) * 0.8), hh, false, true);
+  }
+  for (let i = 0; i < 7; i++) {   // cordillera del fondo
+    const hh = 95 + q(i + 20) * 105 * (i === 3 || i === 1 ? 1.25 : 1);
+    realMountain(b, m, ox - 420 + i * 140 + (q(i) - 0.5) * 70, oz - 520 - q(i + 10) * 240, hh * (0.95 + q(i + 30) * 0.5), hh);
   }
 };
 // 05/12 (mejora diaria): colinas reales para el look "real". Antes eran medias esferas lisas con borde duro contra
@@ -749,6 +751,23 @@ const buildCastle = (b: Batch, m: ReturnType<typeof M>, r: () => number) => {
   else { mountain(b, m, ox - 60, oz - 330, 110, 170); mountain(b, m, ox + 90, oz - 360, 120, 200); }
 };
 
+// 27/12 (mejora diaria): campiña entre el pueblo y las montañas (street, square). Antes, detrás de las casas había
+// una llanura verde plana y vacía hasta las montañas; ahora lomas bajas y bosquecitos de árboles reales a 110-260 m.
+// Azar propio (hash), así el resto del set no cambia. Solo look real.
+const countryside = (b: Batch, m: ReturnType<typeof M>, ox: number, oz: number, k: number, z0: number) => {
+  const q = (i: number) => hash(k * 7.31 + i * 2.17, 9.1 + i * 0.37);
+  for (let i = 0; i < 4; i++) {
+    const side = i % 2 ? 1 : -1;
+    hill(b, m, ox + side * (40 + q(i) * 90), oz + z0 - 60 - q(i + 5) * 110, 45 + q(i + 9) * 30, 10 + q(i + 13) * 10);
+  }
+  let n = 0;
+  for (let c = 0; c < 7; c++) {   // bosquecitos de 2-4 árboles
+    const cx = ox + (q(c + 20) - 0.5) * 300, cz = oz + z0 - 25 - q(c + 30) * 150;
+    if (Math.abs(cx - ox) < 18) continue;   // la vista por la calle queda libre
+    const nn = 2 + Math.floor(q(c + 40) * 3);
+    for (let t = 0; t < nn; t++, n++) tree(b, m, cx + (q(n + 60) - 0.5) * 14, cz + (q(n + 80) - 0.5) * 10, 7 + q(n + 100) * 5, n);
+  }
+};
 export const buildSets = (root: THREE.Object3D) => {
   const b = new Batch(), m = M(), r = rng(5);
   HILLS.length = 0;
@@ -766,8 +785,9 @@ export const buildSets = (root: THREE.Object3D) => {
       house(b, ox + 3.4 + d / 2, z - w / 2 - 1, -Math.PI / 2, w, d, h + (i % 2 ? 1.4 : 0), i + 3);
       z -= w + 0.3; i++;
     }
-    mountain(b, m, ox - 120, oz - 330, 90, 120);
-    mountain(b, m, ox + 80, oz - 360, 110, 150);
+    // 27/12 (mejora diaria): con el look real, las 2 montañas grandes y lisas del fondo pasan al paisaje en capas
+    if (REAL.on) { countryside(b, m, ox, oz, 5, -95); realRange(b, m, ox, oz, 5); }
+    else { mountain(b, m, ox - 120, oz - 330, 90, 120); mountain(b, m, ox + 80, oz - 360, 110, 150); }
   }
   // ---------- square: the market square, houses on three sides, open to +z ----------
   {
@@ -781,8 +801,8 @@ export const buildSets = (root: THREE.Object3D) => {
     }
     // town hall: wide, tall, red banner
     house(b, ox, oz - 32, 0, 16, 10, 11, 2);
-    mountain(b, m, ox - 150, oz - 330, 100, 140);
-    mountain(b, m, ox + 120, oz - 380, 120, 170);
+    if (REAL.on) { countryside(b, m, ox, oz, 6, -45); realRange(b, m, ox, oz, 6); }   // 27/12: paisaje en capas (antes 2 montañas enormes y lisas)
+    else { mountain(b, m, ox - 150, oz - 330, 100, 140); mountain(b, m, ox + 120, oz - 380, 120, 170); }
   }
   // ---------- road: a dirt road through fields and hills, mountains ahead (runs along -z) ----------
   {
