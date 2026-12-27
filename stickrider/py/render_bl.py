@@ -102,15 +102,18 @@ def render_spec(spec, wd, scale=1.0, only=None, chunk=None):
         for k, i, start, end, out in pend:   # 1) capa de personajes (rápida: si algo falla, falla antes de Blender)
             _fg(spec, wd, srv, i, start, end, os.path.join(wd, f"fg_{k:03d}"))
         print(f"[render-bl] capa de personajes lista en {(time.time() - t0) / 60:.1f} min", flush=True)
-        jobs = [{"shot": i, "frames": list(range(start, end)), "out": os.path.join(wd, f"bg_{k:03d}")} for k, i, start, end, _ in pend]
-        cfg = os.path.join(wd, f"bl_jobs_{pend[0][0]:03d}.json")
-        with open(cfg, "w") as f:
-            json.dump({"spec": spec, "jobs": jobs}, f)
         t1 = time.time()
-        try:   # 2) fondo en Blender (bg.py deja de renderizar al llegar a la hora límite)
-            render._run([_bl_python(), BG_PY, cfg], cwd=os.path.dirname(BG_PY), env={**os.environ, "SR_BL_DEADLINE": str(deadline)})
-        except subprocess.CalledProcessError as e:
-            print(f"[render-bl] ⚠️ Blender falló ({e}): lo que falte va con el motor de siempre", flush=True)
+        # 27/12: una corrida de Blender por lugar (cada lugar arma su propia escena: campo, camino...)
+        for st in sorted({spec["shots"][i]["set"] for _, i, *_ in pend}):
+            jobs = [{"shot": i, "frames": list(range(start, end)), "out": os.path.join(wd, f"bg_{k:03d}")}
+                    for k, i, start, end, _ in pend if spec["shots"][i]["set"] == st]
+            cfg = os.path.join(wd, f"bl_jobs_{st}_{pend[0][0]:03d}.json")
+            with open(cfg, "w") as f:
+                json.dump({"spec": spec, "jobs": jobs}, f)
+            try:   # 2) fondo en Blender (bg.py deja de renderizar al llegar a la hora límite)
+                render._run([_bl_python(), BG_PY, cfg], cwd=os.path.dirname(BG_PY), env={**os.environ, "SR_BL_DEADLINE": str(deadline)})
+            except subprocess.CalledProcessError as e:
+                print(f"[render-bl] ⚠️ Blender falló en {st} ({e}): lo que falte va con el motor de siempre", flush=True)
         nf = sum(len(glob.glob(os.path.join(wd, f"bg_{k:03d}", "bg_*.png"))) for k, *_ in pend)
         print(f"[render-bl] fondo de Blender: {nf} cuadros en {(time.time() - t1) / 60:.1f} min "
               f"({(time.time() - t1) / max(1, nf):.1f} s por cuadro)", flush=True)

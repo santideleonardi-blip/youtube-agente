@@ -3,8 +3,10 @@ corteza y copa de racimos de hojas reales, lomas, cordillera nevada lejos, cielo
 Los personajes, efectos, carteles y subtítulos NO van acá: los hace el motor de siempre (Remotion, capa "fg" con fondo
 transparente) y py/render_bl.py los pega encima. La cámara es la misma: camAt() de src/engine/spec.ts, portada abajo.
 
+27/12: también el set "road" (camino de tierra entre campos, cercas, árboles a los costados y fardos de heno).
 uso: python3.13 bg.py trabajos.json
   trabajos.json = {"spec": spec, "jobs": [{"shot": i, "frames": [f, ...], "out": "dir"}]}   (f = cuadro absoluto)
+  Todas las tomas de un mismo archivo tienen que ser del mismo lugar (render_bl.py los separa por lugar).
   env: SR_BL_RES (ancho, 720), SR_BL_SAMPLES (12), SR_GRASS (densidad del pasto, 1)
 Ejes: three.js (x, y, z) con y arriba -> Blender (-x, z, y) con z arriba (rotación, no espejo)."""
 import bpy, math, random, sys, os, json, time
@@ -14,6 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PBR = os.path.join(HERE, "..", "public", "pbr") + "/"
 RX = int(os.getenv("SR_BL_RES", "720")); SAMPLES = int(os.getenv("SR_BL_SAMPLES", "12"))
 random.seed(7)
+CFG = json.load(open(sys.argv[1]))
+SET = CFG["spec"]["shots"][CFG["jobs"][0]["shot"]]["set"] if CFG["jobs"] else "field"
+ROAD = SET == "road"
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -58,7 +63,18 @@ def haze(nt, nodes, links, shader_out, start, end, amt=0.85):
     links.new(mx.outputs["Shader"], nodes["Material Output"].inputs["Surface"])
 
 # ---------------- terreno: llano en el centro, lomas alrededor ----------------
+def road_mask(x, y):
+    """27/12: 1 sobre el camino de tierra (|x| < ~2,4 m, con el borde irregular), 0 en el pasto"""
+    e = 2.25 + noise.noise(Vector((x / 3, y / 3, 8.2))) * 0.35 + noise.noise(Vector((0.5, y / 17, 2.2))) * 0.3
+    return max(0.0, min(1.0, (e - abs(x)) / 0.5 + 0.5))
+
 def terrain_h(x, y):
+    if ROAD:   # 27/12: llano a lo largo del camino, lomas a los costados (más altas cuanto más lejos)
+        dx = abs(x)
+        k = max(0.0, min(1.0, (dx - 22) / 110))
+        h = (noise.noise(Vector((x / 80, y / 80, 0.3))) * 0.5 + 0.5) * 30 + noise.noise(Vector((x / 25, y / 25, 1.7))) * 4
+        flat = min(1.0, max(0.0, (dx - 4) / 10))
+        return k * k * h + noise.noise(Vector((x / 9, y / 9, 4.1))) * 0.15 * flat
     d = math.hypot(x, y + 20)
     k = max(0.0, min(1.0, (d - 35) / 90))
     h = (noise.noise(Vector((x / 70, y / 70, 0.3))) * 0.5 + 0.5) * 26 + noise.noise(Vector((x / 22, y / 22, 1.7))) * 4
@@ -78,7 +94,20 @@ def grid(name, size, n, fz, cx=0.0, cy=0.0):
     for p in me.polygons: p.use_smooth = True
     ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); return ob
 
-ground = grid("ground", 700, 220, terrain_h, 0, -250)
+ground = grid("ground", 700, 220 if not ROAD else 120, terrain_h, 0, -250)
+if ROAD:   # 27/12: franja fina a lo largo del camino (la máscara del camino necesita vértices cada ~0,25 m)
+    def strip(name, w, y0, y1, nx, ny):
+        me = bpy.data.meshes.new(name); vs, fs = [], []
+        for j in range(ny + 1):
+            for i in range(nx + 1):
+                x = (i / nx - 0.5) * w; y = y0 + (y1 - y0) * j / ny; vs.append((x, y, terrain_h(x, y) + 0.02))
+        for j in range(ny):
+            for i in range(nx):
+                a = j * (nx + 1) + i; fs.append((a, a + 1, a + nx + 2, a + nx + 1))
+        me.from_pydata(vs, [], fs); me.update()
+        for p in me.polygons: p.use_smooth = True
+        ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); return ob
+    road_ob = strip("road", 8, 60, -420, 32, 1440)
 m, nt, nd, ln, bs = mat("grass")
 tx = nd.new("ShaderNodeTexImage"); tx.image = img(PBR + "grass_diff.jpg")
 txn = nd.new("ShaderNodeTexImage"); txn.image = img(PBR + "grass_nor.jpg", colorspace="Non-Color")
@@ -93,11 +122,43 @@ r.elements[1].position = 0.7; r.elements[1].color = (0.70, 1.0, 0.36, 1)
 ln.new(ns.outputs["Fac"], ramp.inputs["Fac"])
 mul = nd.new("ShaderNodeMix"); mul.data_type = "RGBA"; mul.blend_type = "MULTIPLY"; mul.inputs["Factor"].default_value = 1.0
 ln.new(tx.outputs["Color"], mul.inputs["A"]); ln.new(ramp.outputs["Color"], mul.inputs["B"])
-ln.new(mul.outputs["Result"], bs.inputs["Base Color"])
-nm = nd.new("ShaderNodeNormalMap"); ln.new(txn.outputs["Color"], nm.inputs["Color"]); ln.new(nm.outputs["Normal"], bs.inputs["Normal"])
+nm = nd.new("ShaderNodeNormalMap"); ln.new(txn.outputs["Color"], nm.inputs["Color"])
+if ROAD:   # 27/12: camino de tierra con huellas de ruedas y pasto en el medio; la máscara va en el color del vértice
+    dtx = nd.new("ShaderNodeTexImage"); dtx.image = img(PBR + "dirt_diff.jpg"); dtx.projection = "FLAT"
+    dtn = nd.new("ShaderNodeTexImage"); dtn.image = img(PBR + "dirt_nor.jpg", colorspace="Non-Color")
+    dmp = nd.new("ShaderNodeMapping"); dmp.inputs["Scale"].default_value = (0.45, 0.45, 0.45)
+    ln.new(co.outputs["Object"], dmp.inputs["Vector"]); ln.new(dmp.outputs["Vector"], dtx.inputs["Vector"]); ln.new(dmp.outputs["Vector"], dtn.inputs["Vector"])
+    dmul = nd.new("ShaderNodeMix"); dmul.data_type = "RGBA"; dmul.blend_type = "MULTIPLY"; dmul.inputs["Factor"].default_value = 1.0
+    dmul.inputs["B"].default_value = (0.95, 0.82, 0.68, 1); ln.new(dtx.outputs["Color"], dmul.inputs["A"])
+    va = nd.new("ShaderNodeVertexColor"); va.layer_name = "road"
+    vsep = nd.new("ShaderNodeSeparateColor"); ln.new(va.outputs["Color"], vsep.inputs["Color"])
+    cmix = nd.new("ShaderNodeMix"); cmix.data_type = "RGBA"
+    ln.new(vsep.outputs["Red"], cmix.inputs["Factor"]); ln.new(mul.outputs["Result"], cmix.inputs["A"]); ln.new(dmul.outputs["Result"], cmix.inputs["B"])
+    # huellas: el canal verde oscurece y humedece un poco
+    rut = nd.new("ShaderNodeMix"); rut.data_type = "RGBA"; rut.blend_type = "MULTIPLY"
+    rut.inputs["B"].default_value = (0.62, 0.55, 0.5, 1); ln.new(vsep.outputs["Green"], rut.inputs["Factor"]); ln.new(cmix.outputs["Result"], rut.inputs["A"])
+    ln.new(rut.outputs["Result"], bs.inputs["Base Color"])
+    dnm = nd.new("ShaderNodeNormalMap"); ln.new(dtn.outputs["Color"], dnm.inputs["Color"])
+    nmix = nd.new("ShaderNodeMix"); nmix.data_type = "VECTOR"
+    ln.new(vsep.outputs["Red"], nmix.inputs["Factor"]); ln.new(nm.outputs["Normal"], nmix.inputs[4]); ln.new(dnm.outputs["Normal"], nmix.inputs[5])
+    ln.new(nmix.outputs[1], bs.inputs["Normal"])
+else:
+    ln.new(mul.outputs["Result"], bs.inputs["Base Color"]); ln.new(nm.outputs["Normal"], bs.inputs["Normal"])
 bs.inputs["Roughness"].default_value = 0.95
 haze(nt, nd, ln, bs.outputs["BSDF"], 80, 900, 0.55)
 ground.data.materials.append(m)
+if ROAD:
+    road_ob.data.materials.append(m)
+    road_ob.visible_shadow = False
+    for o_ in (ground,):   # el piso grande, sin camino (el camino va en la franja, 2 cm arriba)
+        c0 = o_.data.color_attributes.new("road", "FLOAT_COLOR", "POINT")
+        for v in o_.data.vertices: c0.data[v.index].color = (0, 0, 0, 1)
+    ground = road_ob
+    ca = ground.data.color_attributes.new("road", "FLOAT_COLOR", "POINT")
+    for v in ground.data.vertices:
+        x, y = v.co.x, v.co.y; rm = road_mask(x, y)
+        ruts = sum(max(0.0, 1 - abs(abs(x) - 0.8) / 0.35) for _ in [0]) * rm   # dos huellas a ±0,8 m
+        ca.data[v.index].color = (rm, ruts, 0, 1)
 ground.visible_shadow = False   # 22/12: las lomas lejanas tapaban el sol bajo del atardecer (todo en sombra)
 
 # ---------------- pasto 3D: hojas curvas de verdad, instanciadas ----------------
@@ -138,10 +199,17 @@ for k in range(16):
 
 def patch(name, size, cy, n, count):
     ob = grid(name, size, n, terrain_h, 0, cy)
+    if ROAD:   # 27/12: el pasto no se reparte sobre el camino: se sacan las caras que caen encima
+        import bmesh
+        bm_ = bmesh.new(); bm_.from_mesh(ob.data)
+        bmesh.ops.delete(bm_, geom=[f for f in bm_.faces if road_mask(f.calc_center_median().x, f.calc_center_median().y) > 0.5], context="FACES")
+        bm_.to_mesh(ob.data); bm_.free()
     vg = ob.vertex_groups.new(name="dens")
     for v in ob.data.vertices:
         d = math.hypot(v.co.x, v.co.y + 6)
-        vg.add([v.index], max(0.0, min(1.0, 1.0 - (d - 14) / 55)) ** 1.6, "REPLACE")
+        w_ = max(0.0, min(1.0, 1.0 - (d - 14) / 55)) ** 1.6
+        if ROAD: w_ *= max(0.0, 1.0 - road_mask(v.co.x * 0.88, v.co.y))   # 27/12: el pasto ralea al llegar al camino
+        vg.add([v.index], w_, "REPLACE")
     psys = ob.modifiers.new("hair", "PARTICLE_SYSTEM").particle_system
     psys.vertex_group_density = "dens"
     ps = psys.settings
@@ -153,7 +221,7 @@ def patch(name, size, cy, n, count):
     ob.show_instancer_for_render = False
     return ob
 
-patch("grass", 150, -20, 90, int(1100000 * float(os.getenv("SR_GRASS", "1"))))
+patch("grass", 150, -20, 90 if not ROAD else 300, int(1100000 * float(os.getenv("SR_GRASS", "1"))))
 
 # ---------------- árboles: tronco con corteza + copa de racimos de hojas reales ----------------
 leaf_img = img(PBR + "veg/leafcluster_a.png", alpha=True)
@@ -236,8 +304,74 @@ def tree(x, y, h, k):
 
 trees = [(-7, -16, 7.5), (6.5, -22, 8.5), (-14, -34, 9), (12, -40, 8), (-3, -58, 9.5), (20, -64, 10), (-24, -70, 9), (3, -95, 10),
          (-40, -110, 11), (35, -120, 10), (-60, -60, 9), (55, -85, 10)]
+if ROAD:   # 27/12: árboles a los dos lados del camino, como en el motor (6 a 36 m del centro), y algunos lejos
+    rr = random.Random(11); trees = []
+    for k in range(34):
+        side = 1 if k % 2 else -1
+        trees.append((side * (7 + rr.random() * 28), 18 - k * 7.5 - rr.random() * 4, 7 + rr.random() * 4.5))
+    for k in range(10):
+        side = 1 if k % 2 else -1
+        trees.append((side * (45 + rr.random() * 60), -40 - rr.random() * 200, 9 + rr.random() * 4))
 for k, (x, y, h) in enumerate(trees):
     tree(x, y, h, k)
+
+# ---------------- 27/12 camino: cercas de madera y fardos de heno ----------------
+if ROAD:
+    rr = random.Random(23)
+    wm, wnt, wnd, wln, wbs = mat("fencewood")
+    wt = wnd.new("ShaderNodeTexImage"); wt.image = img(PBR + "wood_diff.jpg"); wt.projection = "BOX"; wt.projection_blend = 0.3
+    wco = wnd.new("ShaderNodeTexCoord"); wmp = wnd.new("ShaderNodeMapping"); wmp.inputs["Scale"].default_value = (0.6, 0.6, 0.6)
+    wln.new(wco.outputs["Object"], wmp.inputs["Vector"]); wln.new(wmp.outputs["Vector"], wt.inputs["Vector"])
+    wmul = wnd.new("ShaderNodeMix"); wmul.data_type = "RGBA"; wmul.blend_type = "MULTIPLY"; wmul.inputs["Factor"].default_value = 1.0
+    wmul.inputs["B"].default_value = (0.95, 0.88, 0.8, 1); wln.new(wt.outputs["Color"], wmul.inputs["A"])   # madera gris, a la intemperie
+    wln.new(wmul.outputs["Result"], wbs.inputs["Base Color"]); wbs.inputs["Roughness"].default_value = 0.9
+    haze(wnt, wnd, wln, wbs.outputs["BSDF"], 80, 900, 0.55)
+
+    def box(vs, fs, c, sx, sy, sz, rz=0.0, rx=0.0):
+        from mathutils import Matrix
+        R = Matrix.Rotation(rz, 3, "Z") @ Matrix.Rotation(rx, 3, "X"); b0 = len(vs)
+        for dx, dy, dz in [(-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1), (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)]:
+            vs.append(tuple(Vector(c) + R @ Vector((dx * sx, dy * sy, dz * sz))))
+        for f_ in [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]:
+            fs.append(tuple(b0 + i for i in f_))
+
+    vs, fs = [], []
+    for sx_ in (-3.6, 3.6):   # cerca de postes y dos travesaños a cada lado (de y = 30 a -120)
+        ys = [30 - i * 2.5 for i in range(61)]
+        for y in ys:
+            z0 = terrain_h(sx_, y)
+            box(vs, fs, (sx_ + rr.uniform(-0.04, 0.04), y, z0 + 0.55), 0.06, 0.06, 0.62, rr.uniform(-0.2, 0.2), rr.uniform(-0.04, 0.04))
+        for a, b in zip(ys[:-1], ys[1:]):
+            for hgt in (0.55, 0.95):
+                z0 = terrain_h(sx_, (a + b) / 2) + hgt + rr.uniform(-0.03, 0.03)
+                box(vs, fs, (sx_ + 0.07 * (1 if sx_ > 0 else -1), (a + b) / 2, z0), 0.025, 1.3, 0.05, 0, rr.uniform(-0.02, 0.02))
+    me = bpy.data.meshes.new("fence"); me.from_pydata(vs, [], fs); me.update(); me.materials.append(wm)
+    ob = bpy.data.objects.new("fence", me); sc.collection.objects.link(ob)
+
+    # fardos redondos de heno acostados en los campos
+    hm, hnt, hnd, hln, hbs = mat("hay")
+    hco = hnd.new("ShaderNodeTexCoord")
+    hwv = hnd.new("ShaderNodeTexWave"); hwv.wave_type = "RINGS"; hwv.inputs["Scale"].default_value = 6; hwv.inputs["Distortion"].default_value = 6
+    hwv.inputs["Detail"].default_value = 3; hln.new(hco.outputs["Generated"], hwv.inputs["Vector"])
+    hns = hnd.new("ShaderNodeTexNoise"); hns.inputs["Scale"].default_value = 40; hns.inputs["Detail"].default_value = 6
+    hmp = hnd.new("ShaderNodeMapping"); hmp.inputs["Scale"].default_value = (1, 1, 12); hln.new(hco.outputs["Object"], hmp.inputs["Vector"]); hln.new(hmp.outputs["Vector"], hns.inputs["Vector"])
+    hmx = hnd.new("ShaderNodeMath"); hmx.operation = "MULTIPLY"; hln.new(hwv.outputs["Fac"], hmx.inputs[0]); hln.new(hns.outputs["Fac"], hmx.inputs[1])
+    hr = hnd.new("ShaderNodeValToRGB"); hr.color_ramp.elements[0].color = (0.22, 0.16, 0.06, 1); hr.color_ramp.elements[1].color = (0.78, 0.62, 0.32, 1)
+    hln.new(hmx.outputs["Value"], hr.inputs["Fac"]); hln.new(hr.outputs["Color"], hbs.inputs["Base Color"]); hbs.inputs["Roughness"].default_value = 0.95
+    hbump = hnd.new("ShaderNodeBump"); hbump.inputs["Strength"].default_value = 0.6; hln.new(hns.outputs["Fac"], hbump.inputs["Height"]); hln.new(hbump.outputs["Normal"], hbs.inputs["Normal"])
+    haze(hnt, hnd, hln, hbs.outputs["BSDF"], 80, 900, 0.55)
+    for k in range(9):
+        side = 1 if k % 2 else -1
+        x = side * (10 + rr.random() * 22); y = 8 - k * 13 - rr.random() * 6
+        for n in range(1 + int(rr.random() * 2.6)):
+            r_ = rr.uniform(0.7, 0.8); L = rr.uniform(1.15, 1.3); yaw = rr.uniform(0, math.pi)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=r_, depth=L,
+                                                location=(x + n * 1.5 * math.cos(yaw + 1.57), y + n * 1.5 * math.sin(yaw + 1.57), terrain_h(x, y) + r_ - 0.08),
+                                                rotation=(math.pi / 2, 0, yaw))
+            hb = bpy.context.active_object
+            bv = hb.modifiers.new("bv", "BEVEL"); bv.width = 0.12; bv.segments = 4
+            for p_ in hb.data.polygons: p_.use_smooth = True
+            hb.data.materials.append(hm)
 
 # ---------------- cordillera nevada lejos ----------------
 def mtn_h(x, y):
