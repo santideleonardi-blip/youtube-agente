@@ -491,8 +491,8 @@
    "likes": 15,
    "comments": 1,
    "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg",
-   "avg_view_pct": 103.5,
-   "avg_view_s": 49.0
+   "avg_view_pct": 95.7,
+   "avg_view_s": 45.0
   },
   {
    "date": "2026-12-21",
@@ -507,11 +507,11 @@
    "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
    "youtube_id": "0lhfz_DUuCc",
    "publish_at": "2026-12-22T00:00:00Z",
-   "views": 994,
+   "views": 993,
    "likes": 14,
    "comments": 1,
    "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg",
-   "avg_view_pct": 49.1,
+   "avg_view_pct": 49.0,
    "avg_view_s": 24.0
   },
   {
@@ -527,12 +527,12 @@
    "first_comment": "¿Culpable por estar muerto? 👇",
    "youtube_id": "F5VoZWqxYu8",
    "publish_at": "2026-12-23T00:00:00Z",
-   "views": 1019,
+   "views": 1024,
    "likes": 34,
    "comments": 2,
    "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg",
-   "avg_view_pct": 251.0,
-   "avg_view_s": 135.0
+   "avg_view_pct": 65.1,
+   "avg_view_s": 35.0
   },
   {
    "date": "2026-12-23",
@@ -547,10 +547,12 @@
    "first_comment": "¿Crees que Theodore se pasó de la raya o fue un genio? 👇",
    "youtube_id": "f0fQkZc2IB8",
    "publish_at": "2026-12-24T00:00:00Z",
-   "views": 1032,
+   "views": 1034,
    "likes": 28,
    "comments": 1,
-   "comment_id": "UgztYu6XCcrzf5AQLnh4AaABAg"
+   "comment_id": "UgztYu6XCcrzf5AQLnh4AaABAg",
+   "avg_view_pct": 43.8,
+   "avg_view_s": 21.0
   },
   {
    "date": "2026-12-24",
@@ -565,7 +567,7 @@
    "first_comment": "¿Venderías por monedas o dejarías que arda todo? 👇",
    "youtube_id": "p_PC-YNHNWI",
    "publish_at": "2026-12-25T00:00:00Z",
-   "views": 1182,
+   "views": 1188,
    "likes": 27,
    "comments": 1,
    "comment_id": "UgzA2C26g2SJX8-AuBZ4AaABAg"
@@ -583,9 +585,9 @@
    "first_comment": "¿Héroe nacional o simple criminal? Déjame tu opinión 👇",
    "youtube_id": "SEMgZawtwtw",
    "publish_at": "2026-12-26T00:00:00Z",
-   "views": 960,
-   "likes": 40,
-   "comments": 0,
+   "views": 1028,
+   "likes": 43,
+   "comments": 1,
    "comment_id": "Ugz5XUsYySkr_jll7c54AaABAg"
   },
   {
@@ -600,7 +602,25 @@
    "question": "¿Tú te habrías sometido a una dieta tan extrema por una corona?",
    "first_comment": "¡Vaya régimen medieval! ¿Aguantarías semanas tomando solo líquidos? 👇",
    "youtube_id": "c8l3kiVATnQ",
-   "publish_at": "2026-12-27T00:00:00Z"
+   "publish_at": "2026-12-27T00:00:00Z",
+   "views": 800,
+   "likes": 34,
+   "comments": 0,
+   "comment_id": "UgzS2eOkb_ASahy1FMJ4AaABAg"
+  },
+  {
+   "date": "2026-12-27",
+   "story_key": "submarino-s80-error-coma-2013",
+   "title": "El submarino militar que no podía flotar por culpa de un decimal",
+   "hook": "Un submarino gigante no podía flotar por culpa de una coma.",
+   "mood": "playful",
+   "seconds": 44.5,
+   "era": "today",
+   "series": "desastres",
+   "question": "¿A quién despedirías tú por semejante error millonario?",
+   "first_comment": "¿La culpa fue del que calculó o del que aprobó el plano? 🤔",
+   "youtube_id": "_VdEOLRmrcY",
+   "publish_at": "2026-12-28T00:00:00Z"
   }
  ],
  "playlists": {
