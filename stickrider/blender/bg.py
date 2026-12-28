@@ -19,6 +19,8 @@ random.seed(7)
 CFG = json.load(open(sys.argv[1]))
 SET = CFG["spec"]["shots"][CFG["jobs"][0]["shot"]]["set"] if CFG["jobs"] else "field"
 ROAD = SET == "road"
+MESH_SETS = {"castle"}   # 28/12: lugares con la geometría exportada del motor (setmesh.py)
+MESH = SET in MESH_SETS
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -69,6 +71,9 @@ def road_mask(x, y):
     return max(0.0, min(1.0, (e - abs(x)) / 0.5 + 0.5))
 
 def terrain_h(x, y):
+    if MESH:   # 28/12: llano alrededor del castillo, lomas lejos
+        d = math.hypot(x, y + 5); k = max(0.0, min(1.0, (d - 75) / 110))
+        return k * k * ((noise.noise(Vector((x / 70, y / 70, 0.3))) * 0.5 + 0.5) * 26 + noise.noise(Vector((x / 22, y / 22, 1.7))) * 4) - 0.04
     if ROAD:   # 27/12: llano a lo largo del camino, lomas a los costados (más altas cuanto más lejos)
         dx = abs(x)
         k = max(0.0, min(1.0, (dx - 22) / 110))
@@ -221,7 +226,7 @@ def patch(name, size, cy, n, count):
     ob.show_instancer_for_render = False
     return ob
 
-patch("grass", 150, -20, 90 if not ROAD else 300, int(1100000 * float(os.getenv("SR_GRASS", "1"))))
+if not MESH: patch("grass", 150, -20, 90 if not ROAD else 300, int(1100000 * float(os.getenv("SR_GRASS", "1"))))
 
 # ---------------- árboles: tronco con corteza + copa de racimos de hojas reales ----------------
 leaf_img = img(PBR + "veg/leafcluster_a.png", alpha=True)
@@ -312,6 +317,8 @@ if ROAD:   # 27/12: árboles a los dos lados del camino, como en el motor (6 a 3
     for k in range(10):
         side = 1 if k % 2 else -1
         trees.append((side * (45 + rr.random() * 60), -40 - rr.random() * 200, 9 + rr.random() * 4))
+if MESH:   # 28/12: árboles afuera de las murallas
+    trees = [(-34, -30, 11), (36, -44, 12), (-46, -62, 12), (30, -74, 13), (-28, -84, 12), (52, -20, 11), (-60, -10, 11), (14, -96, 13), (-10, -104, 13)]
 for k, (x, y, h) in enumerate(trees):
     tree(x, y, h, k)
 
@@ -412,6 +419,15 @@ mtn.data.materials.append(mm)
 mtn.visible_shadow = False
 
 
+GLOW, FLAMES = [], []
+if MESH:
+    sys.path.insert(0, HERE); import setmesh
+    GLOW, FLAMES = setmesh.build(SET, mat, img, PBR, haze)
+TORCH = []
+for x, y, z in FLAMES:   # 28/12: cada antorcha alumbra (de noche fuerte, al atardecer apenas)
+    pl = bpy.data.lights.new("torch", "POINT"); pl.color = (1.0, 0.5, 0.18); pl.shadow_soft_size = 0.15
+    po = bpy.data.objects.new("torch", pl); po.location = (-x + (0.35 if x > 0 else -0.35), z, y + 0.1); sc.collection.objects.link(po); TORCH.append(pl)
+
 # ---------------- cielo y sol según la luz de la toma ----------------
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
 wn, wl = w.node_tree.nodes, w.node_tree.links
@@ -444,6 +460,8 @@ def sky_sun_az(path):
 def set_light(light, fwd_b):
     hdr, sky, se, scol, el, az, hz = LIGHT.get(light, LIGHT["day"])
     env.image = bpy.data.images.load(PBR + hdr, check_existing=True); env.image.colorspace_settings.name = "Linear Rec.709"
+    if light == "day": sky, az, el = 1.5, 128, 44   # 28/12: el sol viene de atrás de la cámara (antes, a contraluz: camino y murallas oscuros)
+    if MESH and light == "golden": az = 138
     wn["Background"].inputs["Strength"].default_value = sky
     for n in HAZE_NODES: n.inputs["Color"].default_value = (*hz, 1)
     # sol: como el motor, relativo a la cámara de la toma (girado `az` grados desde adelante, a `el` de altura)
@@ -452,10 +470,12 @@ def set_light(light, fwd_b):
     d = Vector((math.cos(sa) * math.cos(math.radians(el)), math.sin(sa) * math.cos(math.radians(el)), math.sin(math.radians(el))))
     so.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()   # la lámpara ilumina hacia su -Z
     sun.energy = se; sun.color = scol
+    for pl in TORCH: pl.energy = {"night": 260, "golden": 60}.get(light, 0)
+    for g_ in GLOW: g_.inputs["Emission Strength"].default_value = {"night": 6.0, "golden": 1.2}.get(light, 0.0)
     # el sol del cielo HDRI hacia el mismo lado que la lámpara: Cycles lee el equirectangular con
     # u = 0.5 - atan2(y, x) / 2pi del vector ya girado R  ->  R = pi - acimut_lámpara - 2pi*u_sol
     map_.inputs["Rotation"].default_value[2] = (math.pi - sa - sky_sun_az(hdr)) if light != "night" else 0.0
-    sc.view_settings.exposure = {"day": 0.55, "golden": 0.9, "night": 0.9}.get(light, 0.55)
+    sc.view_settings.exposure = {"day": 0.55, "golden": 0.9, "night": 1.5 if MESH else 0.9}.get(light, 0.55)
 
 # ---------------- cámara (camAt de spec.ts) ----------------
 cam = bpy.data.cameras.new("cam"); cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24.0
@@ -503,6 +523,62 @@ def place_cam(s, f):
         cam.dof.use_dof = False
     return (l - p)
 
+# ---------------- 28/12: sombra de los personajes ----------------
+# Los personajes son la capa de arriba (Remotion); acá va un cuerpo que la cámara no ve pero que tapa el sol: la sombra cae
+# sobre el piso, los escalones y las paredes de Blender, y se mueve con el personaje.
+ANIMAL = {"pig": (0.55, 0.45), "dog": (0.45, 0.4), "chicken": (0.22, 0.3), "sheep": (0.55, 0.5), "cow": (0.95, 0.85), "horse": (1.0, 1.0)}
+_prox = []
+
+def _proxy(k):
+    while len(_prox) <= k:
+        parts = []
+        for nm in ("torso", "head", "legL", "legR"):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=1.0)
+            o_ = bpy.context.active_object; o_.name = f"proxy{len(_prox)}_{nm}"
+            o_.visible_camera = False; o_.visible_glossy = False; o_.visible_diffuse = False; o_.visible_transmission = False
+            parts.append(o_)
+        _prox.append(parts)
+    return _prox[k]
+
+def _at(L, f, first=None):
+    v = first
+    for t, x in L or []:
+        if f >= t: v = x
+    return v
+
+def place_shadows(s, f):
+    fs, n = f - s["a"], 0
+    for a in s.get("actors", []):
+        if fs < a.get("from", 0) or any(h0 <= fs < h1 for h0, h1 in a.get("hidden", [])): continue
+        x, z = a["x"], a["z"]; P = a.get("path")
+        if P:
+            if fs <= P[0][0]: x, z = P[0][1:]
+            elif fs >= P[-1][0]: x, z = P[-1][1:]
+            else:
+                for p0, p1 in zip(P, P[1:]):
+                    if fs <= p1[0]:
+                        u = (fs - p0[0]) / max(1, p1[0] - p0[0]); x = p0[1] + (p1[1] - p0[1]) * u; z = p0[2] + (p1[2] - p0[2]) * u; break
+        y0, sc_ = a.get("y0", 0), a.get("scale", 1)
+        act, body, load = _at(a.get("actAt"), fs, a.get("act")), _at(a.get("bodyAt"), fs, a.get("body")), _at(a.get("carryAt"), fs)
+        T, Hd, L1, L2 = _proxy(n); n += 1
+        an = ANIMAL.get(a["look"])
+        if an:
+            shp = [((0, 0, an[1]), (an[0], 0.22, an[1] * 0.42)), ((an[0] * (-1 if a.get("facing") == -1 else 1), 0, an[1] * 1.35), (0.2, 0.16, 0.2)),
+                   ((an[0] * 0.6, 0, an[1] * 0.35), (0.07, 0.07, an[1] * 0.4)), ((-an[0] * 0.6, 0, an[1] * 0.35), (0.07, 0.07, an[1] * 0.4))]
+        elif act == "fall":
+            shp = [((0, 0, 0.2), (0.45, 0.3, 0.2)), ((0.55, 0, 0.25), (0.24, 0.24, 0.24)), ((-0.5, 0.1, 0.08), (0.3, 0.05, 0.05)), ((-0.5, -0.1, 0.08), (0.3, 0.05, 0.05))]
+        else:
+            w_ = 0.46 if body == "fat" else 0.2
+            tw = (0.85, 0.24) if load and load.get("style") == "arms" else (w_, max(0.16, w_ * 0.7))
+            shp = [((0, 0, 0.92), (tw[0], tw[1], 0.36)), ((0, 0, 1.42 + (0.45 if load and load.get("style") == "back" else 0)), (0.26, 0.24, 0.26)),
+                   ((-0.1, 0, 0.34), (0.035, 0.035, 0.36)), ((0.1, 0, 0.34), (0.035, 0.035, 0.36))]
+        for o_, (c, d) in zip((T, Hd, L1, L2), shp):
+            o_.location = (-(x + c[0] * sc_), z + c[1] * sc_, y0 + c[2] * sc_); o_.scale = tuple(v * sc_ for v in d)
+    for parts in _prox[n:]:
+        for o_ in parts: o_.location = (0, 0, -500)
+
+if os.getenv("SR_BL_EXTRA"): exec(open(os.environ["SR_BL_EXTRA"]).read())   # pruebas (personaje 3D)
+
 # ---------------- render ----------------
 cfg = json.load(open(sys.argv[1]))
 spec = cfg["spec"]
@@ -520,6 +596,8 @@ for job in cfg["jobs"]:
         if fwd is None:
             c0 = cam_at(s, 0); fwd = B(c0[1]) - B(c0[0]); fwd.z = 0; fwd.normalize()
             set_light(s["light"], fwd)
+        place_shadows(s, f)
+        if "extra_frame" in globals(): extra_frame(s, f)
         sc.render.filepath = outp
         t0 = time.time()
         bpy.ops.render.render(write_still=True)
