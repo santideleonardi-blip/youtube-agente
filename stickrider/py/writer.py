@@ -356,7 +356,7 @@ Rules for beats:
   deserts -> "desert"; 1900s-today -> "city" or "room"; medieval/old towns -> "street"/"square". Allowed sets per
   era: {era_sets}. Never put a modern city in an old story or a medieval lane in a modern one.
 - When the place does not matter or the scene is simply outdoors (travelling, meeting, waiting, running away, a
-  battle), prefer "road" or "field" if the era allows them: they are our best-looking backgrounds (made in Blender).
+  battle), prefer "road", "field", "street", "square" or "castle" if the era allows them: they are our best-looking backgrounds (made in Blender).
   Never use them when the story clearly happens somewhere else.
 - Keep the SAME set for consecutive lines that happen in the same place (the camera then moves continuously
   between lines instead of cutting). Change set only when the story changes place (max 4 sets per video).

@@ -48,7 +48,7 @@ def plan(spec, chunk=CHUNK):
 
 # 22/12: lugares cuyo fondo se hace en Blender cuando SR_RENDERER=blender (render_bl.py); ahí cada cuadro cuesta ~10
 # veces más que con el motor de siempre, y el reparto entre máquinas lo tiene en cuenta
-BL_SETS = {"field", "road", "castle"}   # 27/12: + camino; 28/12: + castillo (setmesh.py)
+BL_SETS = {"field", "road", "castle", "street", "square"}   # 27/12: + camino; 28/12: + castillo (setmesh.py)
 
 
 def _cost(spec, t):

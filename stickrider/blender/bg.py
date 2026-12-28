@@ -19,8 +19,9 @@ random.seed(7)
 CFG = json.load(open(sys.argv[1]))
 SET = CFG["spec"]["shots"][CFG["jobs"][0]["shot"]]["set"] if CFG["jobs"] else "field"
 ROAD = SET == "road"
-MESH_SETS = {"castle"}   # 28/12: lugares con la geometría exportada del motor (setmesh.py)
+MESH_SETS = {"castle", "street", "square"}   # 28/12: lugares con la geometría exportada del motor (setmesh.py)
 MESH = SET in MESH_SETS
+TOWN = SET in ("street", "square")   # 28/12: calle y plaza
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -71,6 +72,9 @@ def road_mask(x, y):
     return max(0.0, min(1.0, (e - abs(x)) / 0.5 + 0.5))
 
 def terrain_h(x, y):
+    if TOWN:   # llano bajo las casas, lomas detrás
+        k = max(0.0, min(1.0, math.hypot(max(0.0, abs(x) - 40), max(0.0, -y - (100 if SET == "street" else 50), y - 45)) / 120))
+        return k * k * ((noise.noise(Vector((x / 70, y / 70, 0.3))) * 0.5 + 0.5) * 30 + noise.noise(Vector((x / 22, y / 22, 1.7))) * 4) - 0.04
     if MESH:   # 28/12: llano alrededor del castillo, lomas lejos
         d = math.hypot(x, y + 5); k = max(0.0, min(1.0, (d - 75) / 110))
         return k * k * ((noise.noise(Vector((x / 70, y / 70, 0.3))) * 0.5 + 0.5) * 26 + noise.noise(Vector((x / 22, y / 22, 1.7))) * 4) - 0.04
@@ -319,6 +323,10 @@ if ROAD:   # 27/12: árboles a los dos lados del camino, como en el motor (6 a 3
         trees.append((side * (45 + rr.random() * 60), -40 - rr.random() * 200, 9 + rr.random() * 4))
 if MESH:   # 28/12: árboles afuera de las murallas
     trees = [(-34, -30, 11), (36, -44, 12), (-46, -62, 12), (30, -74, 13), (-28, -84, 12), (52, -20, 11), (-60, -10, 11), (14, -96, 13), (-10, -104, 13)]
+if SET == "street":
+    trees = [(-9, -116, 11), (8, -124, 12), (-22, -132, 12), (24, -138, 13), (-3, -150, 12), (-40, -120, 12), (40, -110, 12)]
+if SET == "square":   # los cuatro árboles de la plaza (como en el motor) y algunos detrás de las casas; x de Blender = -x del motor
+    trees = [(23, 14, 7), (-23, 14, 7), (23, -26, 7), (-23, -26, 7), (-34, -58, 13), (16, -62, 13), (44, -50, 12), (-12, -70, 14), (-52, -20, 12), (52, -8, 12)]
 for k, (x, y, h) in enumerate(trees):
     tree(x, y, h, k)
 
@@ -423,6 +431,7 @@ GLOW, FLAMES = [], []
 if MESH:
     sys.path.insert(0, HERE); import setmesh
     GLOW, FLAMES = setmesh.build(SET, mat, img, PBR, haze)
+    if TOWN: setmesh.cobble([(-9, 9, -90, 30)] if SET == "street" else [(-26, 26, -26, 40)], mat, img, PBR, haze)
 TORCH = []
 for x, y, z in FLAMES:   # 28/12: cada antorcha alumbra (de noche fuerte, al atardecer apenas)
     pl = bpy.data.lights.new("torch", "POINT"); pl.color = (1.0, 0.5, 0.18); pl.shadow_soft_size = 0.15
@@ -463,6 +472,9 @@ def set_light(light, fwd_b):
     if light == "day": sky, se, az, el = 1.15, 4.6, 128, 40   # 28/12: el sol viene de atrás de la cámara (antes, a contraluz: camino y murallas oscuros)
     if MESH and light == "day": az, el, sky = 152, 46, 1.3   # castillo: más de frente, para que las torres no tapen de sombra el muro
     if MESH and light == "golden": az = 138
+    if SET == "street" and light == "day": az, el, sky, se = 164, 54, 1.7, 5.2   # calle angosta: a lo largo, para que entre el sol
+    if SET == "square" and light == "day": az, el = 140, 44
+    if TOWN and light == "golden": az, el, se, scol, sky = 160, 27, 8.0, (1.0, 0.6, 0.3), 0.8   # más alto: las casas tapaban el sol del atardecer
     wn["Background"].inputs["Strength"].default_value = sky
     for n in HAZE_NODES: n.inputs["Color"].default_value = (*hz, 1)
     # sol: como el motor, relativo a la cámara de la toma (girado `az` grados desde adelante, a `el` de altura)
@@ -471,12 +483,12 @@ def set_light(light, fwd_b):
     d = Vector((math.cos(sa) * math.cos(math.radians(el)), math.sin(sa) * math.cos(math.radians(el)), math.sin(math.radians(el))))
     so.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()   # la lámpara ilumina hacia su -Z
     sun.energy = se; sun.color = scol
-    for pl in TORCH: pl.energy = {"night": 260, "golden": 60}.get(light, 0)
-    for g_ in GLOW: g_.inputs["Emission Strength"].default_value = {"night": 6.0, "golden": 1.2}.get(light, 0.0)
+    for pl in TORCH: pl.energy = ({"night": 55, "golden": 12} if TOWN else {"night": 260, "golden": 60}).get(light, 0)
+    for g_ in GLOW: g_.inputs["Emission Strength"].default_value = ({"night": 2.4, "golden": 1.0} if TOWN else {"night": 6.0, "golden": 1.2}).get(light, 0.0)
     # el sol del cielo HDRI hacia el mismo lado que la lámpara: Cycles lee el equirectangular con
     # u = 0.5 - atan2(y, x) / 2pi del vector ya girado R  ->  R = pi - acimut_lámpara - 2pi*u_sol
     map_.inputs["Rotation"].default_value[2] = (math.pi - sa - sky_sun_az(hdr)) if light != "night" else 0.0
-    sc.view_settings.exposure = {"day": 0.55, "golden": 0.9, "night": 1.5 if MESH else 0.9}.get(light, 0.55)
+    sc.view_settings.exposure = {"day": 0.55, "golden": 0.9, "night": 0.7 if SET == "street" else 1.0 if TOWN else 1.5 if MESH else 0.9}.get(light, 0.55)
 
 # ---------------- cámara (camAt de spec.ts) ----------------
 cam = bpy.data.cameras.new("cam"); cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24.0
