@@ -113,6 +113,8 @@ export const realMaterial = (key: string, p: THREE.MeshLambertMaterialParameters
     m.roughness = 0.32; m.metalness = 1;            // 13/12: oro del castillo (trono, remates)
   } else if (/^roomFrameGold/.test(key)) {
     m.roughness = 0.45; m.metalness = 0.85;         // 23/12: marco dorado del cuadro del cuarto (room.ts), oro viejo
+  } else if (/^roomCeramic/.test(key)) {
+    m.roughness = 0.22; m.metalness = 0; m.envMapIntensity = 0.7;   // 28/12: loza esmaltada del florero del cuarto (room.ts)
   } else if (/^bellBronze$/.test(key)) {
     m.roughness = 0.42; m.metalness = 0.9;          // 18/12: campana de la capilla (chapel.ts)
   } else if (/^chrome$/.test(key)) {

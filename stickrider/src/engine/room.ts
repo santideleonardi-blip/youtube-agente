@@ -207,3 +207,151 @@ export const baseboard = (b: Batch, xWall: number, s: number, za: number, zb: nu
   b.add(boxGeo(V(Math.min(xWall, xWall - s * 0.025), 0, za), V(Math.max(xWall, xWall - s * 0.025), 0.14, zb)), tr);
   b.add(boxGeo(V(Math.min(xWall, xWall - s * 0.035), 0.12, za), V(Math.max(xWall, xWall - s * 0.035), 0.15, zb)), tr);
 };
+
+// ---------------- 28/12: aparador, florero, candelero, lámpara de pie y boiserie ----------------
+// Antes: el aparador bajo la ventana era una caja de madera con una tabla encima (la veta estirada), el florero un
+// cilindro azul liso, el candelero un disco amarillo, la lámpara de pie un cono de papel sobre un palo negro y el
+// zócalo de la pared del fondo una tabla lisa de 1 m. Ahora todo es mueble de verdad (solo look real).
+const lathe = (pts: [number, number][], seg = 28) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
+
+const delftT = () => ctex("roomDelftT", 512, 256, (g, r) => {
+  // loza de Delft: fondo blanco azulado, guardas y flores azul cobalto pintadas a pincel
+  g.fillStyle = "#e9eef2"; g.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(90,110,140,${r() * 0.05})`; g.fillRect(r() * 512, r() * 256, 2, 2); }
+  const blue = (a: number) => `rgba(28,58,132,${a})`;
+  g.fillStyle = blue(0.9); g.fillRect(0, 18, 512, 6); g.fillRect(0, 232, 512, 6);
+  g.fillStyle = blue(0.6); g.fillRect(0, 30, 512, 2); g.fillRect(0, 224, 512, 2);
+  for (let x = 0; x < 512; x += 32) { g.beginPath(); g.arc(x + 16, 44, 7, 0, Math.PI); g.strokeStyle = blue(0.8); g.lineWidth = 2.5; g.stroke(); }
+  for (let k = 0; k < 4; k++) {
+    const cx = 64 + k * 128, cy = 140;
+    g.strokeStyle = blue(0.75); g.lineWidth = 3; g.beginPath(); g.moveTo(cx, 215); g.bezierCurveTo(cx - 10, 180, cx + 12, 160, cx, 120); g.stroke();
+    for (const s of [-1, 1]) { g.fillStyle = blue(0.55); g.beginPath(); g.ellipse(cx + s * 16, 175, 18, 6, s * 0.6, 0, 7); g.fill(); }
+    g.fillStyle = blue(0.85);
+    for (let p = 0; p < 5; p++) { const a = -Math.PI / 2 + (p - 2) * 0.45; g.beginPath(); g.ellipse(cx + Math.cos(a) * 12, 108 + Math.sin(a) * 12, 11, 5, a, 0, 7); g.fill(); }
+    g.fillStyle = blue(0.4); g.beginPath(); g.arc(cx, 112, 6, 0, 7); g.fill();
+    for (let d = 0; d < 6; d++) { g.fillStyle = blue(0.5); g.beginPath(); g.arc(cx + 64 + (r() - 0.5) * 30, 90 + r() * 110, 2 + r() * 3, 0, 7); g.fill(); }
+  }
+});
+
+/** aparador de nogal bajo la ventana: patas torneadas, 2 cajones, 2 puertas con tableros, tapa con canto moldurado */
+export const roomSideboard = (b: Batch, ox: number, zWall: number) => {
+  const wd = lam("roomCabinetWood", () => ({ color: "#7a4a2c" })), dk = lam("roomCabinetWoodDark", () => ({ color: "#4a2c1a" }));
+  const br = lam("bellBronze", () => ({ color: "#b0823a" }));
+  const x0 = ox - 1.0, x1 = ox + 1.0, zb = zWall + 0.02, zf = zWall + 0.5, yL = 0.13, yT = 0.84;
+  // patas torneadas (bollo + cuello)
+  for (const x of [x0 + 0.06, x1 - 0.06]) for (const z of [zb + 0.06, zf - 0.04]) {
+    b.add(lathe([[0, 0], [0.028, 0], [0.04, 0.03], [0.045, 0.06], [0.03, 0.09], [0.026, 0.11], [0.04, yL], [0, yL]], 16).translate(x, 0, z), dk);
+  }
+  // cuerpo, costados y zócalo
+  b.add(boxGeo(V(x0 + 0.02, yL, zb), V(x1 - 0.02, yT - 0.02, zf - 0.03)), wd);
+  b.add(boxGeo(V(x0 + 0.01, yL, zf - 0.03), V(x1 - 0.01, yL + 0.06, zf + 0.005)), dk);           // faldón de abajo
+  // tapa con canto en dos escalones (vuela 4 cm)
+  b.add(boxGeo(V(x0 - 0.02, yT - 0.03, zb - 0.01), V(x1 + 0.02, yT - 0.01, zf + 0.025)), dk);
+  b.add(new THREE.BoxGeometry(x1 - x0 + 0.08, 0.035, zf - zb + 0.06, 1, 1, 1).translate(ox, yT + 0.0075, (zb + zf) / 2 + 0.02), wd);
+  b.add(new THREE.CylinderGeometry(0.0175, 0.0175, x1 - x0 + 0.08, 10, 1).rotateZ(Math.PI / 2).translate(ox, yT + 0.0075, zf + 0.05), wd);
+  // frente: montantes y travesaños (bastidor)
+  const zF = zf - 0.03, fr = (ax: number, ay: number, bx: number, by: number) => b.add(boxGeo(V(ax, ay, zF), V(bx, by, zF + 0.025)), wd);
+  fr(x0, yL + 0.06, x0 + 0.06, yT - 0.03); fr(x1 - 0.06, yL + 0.06, x1, yT - 0.03); fr(ox - 0.03, yL + 0.06, ox + 0.03, yT - 0.03);
+  fr(x0, yT - 0.06, x1, yT - 0.03); fr(x0, 0.58, x1, 0.62);
+  const zP = zF + 0.025;
+  for (const [a, c] of [[x0 + 0.06, ox - 0.03], [ox + 0.03, x1 - 0.06]]) {
+    // cajón: frente con bisel y tirador de bronce
+    const ya = 0.625, yb = yT - 0.065, xm = (a + c) / 2;
+    b.add(boxGeo(V(a + 0.006, ya + 0.005, zP - 0.02), V(c - 0.006, yb - 0.005, zP + 0.004)), dk);
+    b.add(new THREE.BoxGeometry(c - a - 0.05, yb - ya - 0.04, 0.012, 1, 1, 1).translate(xm, (ya + yb) / 2, zP + 0.008), wd);
+    b.add(new THREE.CylinderGeometry(0.006, 0.006, 0.13, 8).rotateZ(Math.PI / 2).translate(xm, (ya + yb) / 2, zP + 0.04), br);
+    for (const s of [-1, 1]) {
+      b.add(new THREE.CylinderGeometry(0.004, 0.004, 0.03, 6).rotateX(Math.PI / 2).translate(xm + s * 0.06, (ya + yb) / 2, zP + 0.025), br);
+      b.add(new THREE.CylinderGeometry(0.014, 0.014, 0.006, 12).rotateX(Math.PI / 2).translate(xm + s * 0.06, (ya + yb) / 2, zP + 0.013), br);
+    }
+    // puerta: marco hundido + tablero en relieve (bisel en 2 pasos) + bocallave y perilla
+    const y0 = yL + 0.07, y1 = 0.575;
+    b.add(boxGeo(V(a + 0.004, y0, zP - 0.02), V(c - 0.004, y1, zP + 0.004)), wd);
+    const pw = c - a - 0.13, ph = y1 - y0 - 0.12, pc = (y0 + y1) / 2;
+    b.add(new THREE.BoxGeometry(pw + 0.03, ph + 0.03, 0.008, 1, 1, 1).translate(xm, pc, zP + 0.004), dk);
+    b.add(new THREE.BoxGeometry(pw, ph, 0.018, 1, 1, 1).translate(xm, pc, zP + 0.009), wd);
+    b.add(new THREE.BoxGeometry(pw - 0.07, ph - 0.07, 0.008, 1, 1, 1).translate(xm, pc, zP + 0.022), wd);
+    const kx = a < ox ? c - 0.05 : a + 0.05;
+    b.add(new THREE.SphereGeometry(0.016, 12, 8).scale(1, 1, 0.8).translate(kx, pc + 0.03, zP + 0.02), br);
+    b.add(boxGeo(V(kx - 0.012, pc - 0.04, zP + 0.004), V(kx + 0.012, pc - 0.005, zP + 0.008)), br);
+    b.add(boxGeo(V(kx - 0.003, pc - 0.033, zP + 0.008), V(kx + 0.003, pc - 0.015, zP + 0.0095)), dk);
+  }
+};
+
+/** florero de loza de Delft (azul y blanco, esmaltado) apoyado en (x, y, z) */
+export const roomVase = (b: Batch, x: number, y: number, z: number) => {
+  const m = lam("roomCeramicDelft", () => ({ color: "#ffffff", map: delftT() }));
+  const g = lathe([[0, 0], [0.07, 0], [0.075, 0.01], [0.11, 0.06], [0.13, 0.13], [0.12, 0.2], [0.08, 0.26], [0.062, 0.29], [0.07, 0.31], [0.085, 0.325], [0.078, 0.33], [0.06, 0.32], [0.05, 0.3]], 32);
+  b.add(g.scale(1.15, 1.15, 1.15).translate(x, y, z), m);
+  b.add(new THREE.CircleGeometry(0.06, 16).rotateX(-Math.PI / 2).translate(x, y + 0.345, z), lam("roomVaseDark", () => ({ color: "#1a1612" })));
+};
+
+/** candelero de bronce torneado con vela de cera (chorreaduras); la llama la pone sets.ts */
+export const roomCandlestick = (b: Batch, x: number, y: number, z: number) => {
+  const br = lam("bellBronze", () => ({ color: "#b0823a" }));
+  b.add(lathe([[0, 0], [0.1, 0], [0.105, 0.008], [0.09, 0.02], [0.03, 0.035], [0.022, 0.05], [0.035, 0.065], [0.018, 0.08], [0.016, 0.15], [0.03, 0.165], [0.016, 0.175],
+    [0.016, 0.2], [0.05, 0.205], [0.052, 0.215], [0.03, 0.218], [0.022, 0.235], [0, 0.235]], 28).translate(x, y, z), br);
+  const wax = lam("candleWax", () => ({ color: "#efe6cf" }));
+  b.add(lathe([[0, 0], [0.024, 0], [0.023, 0.2], [0.02, 0.212], [0.008, 0.216], [0, 0.216]], 18).translate(x, y + 0.2, z), wax);
+  for (const [a, l] of [[0.4, 0.07], [2.3, 0.11], [4.1, 0.05]] as const)                       // chorreaduras
+    b.add(new THREE.CapsuleGeometry(0.006, l, 3, 6).translate(x + Math.cos(a) * 0.023, y + 0.4 - l / 2, z + Math.sin(a) * 0.023), wax);
+  b.add(new THREE.CylinderGeometry(0.0018, 0.0018, 0.025, 4).translate(x, y + 0.425, z), lam("candleWick", () => ({ color: "#1a1410" })));
+};
+
+const shadeT = () => ctex("roomShadeT", 512, 256, (g, r) => {
+  // tela de lino plisada: rayas finas de luz y sombra + trama + ribete de pasamanería arriba y abajo
+  g.fillStyle = "#efe2c2"; g.fillRect(0, 0, 512, 256);
+  for (let x = 0; x < 512; x += 8) { const gr = g.createLinearGradient(x, 0, x + 8, 0); gr.addColorStop(0, "rgba(120,90,50,.16)"); gr.addColorStop(0.5, "rgba(255,250,235,.1)"); gr.addColorStop(1, "rgba(120,90,50,.16)"); g.fillStyle = gr; g.fillRect(x, 0, 8, 256); }
+  for (let i = 0; i < 6000; i++) { g.fillStyle = r() < 0.5 ? "rgba(90,70,40,.05)" : "rgba(255,255,255,.05)"; g.fillRect(r() * 512, r() * 256, 1 + r() * 3, 1); }
+  for (const y of [0, 238]) { g.fillStyle = "#9a6a3a"; g.fillRect(0, y, 512, 18); for (let x = 0; x < 512; x += 6) { g.fillStyle = "#c8945a"; g.fillRect(x, y + 3, 3, 12); } }
+});
+
+/** lámpara de pie: base torneada de bronce, caña con anillos y pantalla de lino plisada (enciende de noche: glow) */
+export const roomFloorLamp = (b: Batch, x: number, z: number, glow: (m: THREE.Material) => THREE.Material) => {
+  const br = lam("bellBronze", () => ({ color: "#b0823a" })), dk = lam("ironDark", () => ({ color: "#26232a" }));
+  b.add(lathe([[0, 0], [0.2, 0], [0.205, 0.012], [0.19, 0.03], [0.12, 0.05], [0.09, 0.07], [0.1, 0.085], [0.05, 0.11], [0.03, 0.14], [0, 0.14]], 32).translate(x, 0, z), br);
+  b.add(new THREE.CylinderGeometry(0.016, 0.018, 1.45, 12).translate(x, 0.14 + 0.725, z), br);
+  for (const y of [0.55, 1.0, 1.42]) b.add(lathe([[0.016, -0.025], [0.03, -0.012], [0.032, 0], [0.03, 0.012], [0.016, 0.025]], 16).translate(x, y, z), br);
+  // portalámpara y foco, varillas del aro
+  b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.07, 12).translate(x, 1.64, z), dk);
+  b.add(new THREE.SphereGeometry(0.06, 14, 10).scale(1, 1.25, 1).translate(x, 1.73, z), glow(lam("lampBulb", () => ({ color: "#fff0c0", emissive: "#ffc070" }))));
+  for (let k = 0; k < 3; k++) { const a = k * 2.094; b.add(new THREE.CylinderGeometry(0.004, 0.004, 0.3, 4).rotateZ(Math.PI / 2).rotateY(-a).translate(x + Math.cos(a) * 0.15, 1.85, z + Math.sin(a) * 0.15), br); }
+  // pantalla tronco de cono, plisada (el borde ondula con los pliegues)
+  const N = 96, M = 6, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= M; j++) {
+    const v = j / M, y = 1.6 + v * 0.44, R = 0.34 + (0.19 - 0.34) * v + 0.02 * Math.sin(v * Math.PI);
+    for (let i = 0; i <= N; i++) {
+      const a = (i / N) * Math.PI * 2, rr = R * (1 + 0.025 * Math.abs(Math.sin(a * 24)));
+      pos.push(x + Math.cos(a) * rr, y, z + Math.sin(a) * rr); uv.push(i / N * 4, v);
+    }
+  }
+  for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, c = a + N + 1; idx.push(a, c, a + 1, a + 1, c, c + 1); }
+  const sg = new THREE.BufferGeometry();
+  sg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); sg.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  sg.setIndex(idx); sg.computeVertexNormals();
+  const tex = shadeT(); if (tex) { tex.wrapS = THREE.RepeatWrapping; }
+  b.add(sg, glow(lam("lampShadeLinen", () => ({ color: "#ffffff", map: tex ?? undefined, emissive: "#ffb050", emissiveMap: tex ?? undefined, side: THREE.DoubleSide }))));
+  b.add(new THREE.TorusGeometry(0.19, 0.006, 5, 40).rotateX(Math.PI / 2).translate(x, 2.04, z), br);
+  b.add(new THREE.TorusGeometry(0.34, 0.006, 5, 48).rotateX(Math.PI / 2).translate(x, 1.6, z), br);
+  b.add(lathe([[0, 0], [0.02, 0], [0.012, 0.04], [0, 0.05]], 10).translate(x, 2.04, z), br);   // remate
+};
+
+/** boiserie: zócalo de madera de la pared del fondo con tableros en relieve y moldura (cara en zWall, mira a +z) */
+export const roomWainscot = (b: Batch, ox: number, zWall: number, skip: [number, number][]) => {
+  const wd = lam("roomWainscotWood", () => ({ color: "#8a5a36" })), dk = lam("roomWainscotWoodDark", () => ({ color: "#5a3a22" }));
+  const H = 1.05;
+  b.add(boxGeo(V(ox - 6, 0, zWall), V(ox + 6, H, zWall + 0.03)), dk);                         // fondo
+  b.add(boxGeo(V(ox - 6, 0, zWall + 0.03), V(ox + 6, 0.16, zWall + 0.06)), wd);                 // zócalo
+  b.add(boxGeo(V(ox - 6, H - 0.1, zWall + 0.03), V(ox + 6, H, zWall + 0.055)), wd);             // travesaño de arriba
+  b.add(boxGeo(V(ox - 6, H, zWall), V(ox + 6, H + 0.035, zWall + 0.08)), wd);                    // moldura/repisa
+  b.add(new THREE.CylinderGeometry(0.014, 0.014, 12, 8).rotateZ(Math.PI / 2).translate(ox, H - 0.005, zWall + 0.07), wd);
+  const PW = 0.8;
+  for (let x = -6; x < 6 - 1e-3; x += PW) {
+    b.add(boxGeo(V(ox + x, 0.16, zWall + 0.03), V(ox + x + 0.09, H - 0.1, zWall + 0.055)), wd);   // montante
+    const a = x + 0.09, c = Math.min(6, x + PW), m = (a + c) / 2;
+    if (skip.some(([s0, s1]) => m > s0 && m < s1)) { b.add(boxGeo(V(ox + a, 0.16, zWall + 0.03), V(ox + c, H - 0.1, zWall + 0.045)), wd); continue; }
+    const pw = c - a - 0.06, ph = H - 0.26 - 0.06, pc = 0.16 + (H - 0.26) / 2;
+    b.add(new THREE.BoxGeometry(pw, ph, 0.012, 1, 1, 1).translate(ox + m, pc, zWall + 0.036), wd);
+    b.add(new THREE.BoxGeometry(pw - 0.08, ph - 0.08, 0.01, 1, 1, 1).translate(ox + m, pc, zWall + 0.047), wd);
+  }
+};
