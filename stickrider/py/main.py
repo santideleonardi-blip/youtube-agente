@@ -37,50 +37,28 @@ def save_state(st):
         json.dump(st, f, indent=1, ensure_ascii=False)
 
 
-OUTRO = "Dale like y síguenos: cada día, una historia real que parece inventada."  # pedido de Santi 01/12: frase fija
-
-
-QUESTIONS = ["¿Tú qué hubieras hecho en su lugar?", "¿De qué lado hubieras estado tú?", "¿Tú lo hubieras creído?"]
+# 28/12 (Santi aprobó el cambio): una sola frase de cierre, sin la pregunta hablada (queda en el primer comentario).
+# Conserva su frase de siempre ("historia real que parece inventada", 01/12) y da un motivo para seguir el canal.
+OUTRO = "Dale like y síguenos: mañana, otra historia real que parece inventada."
 
 
 def add_outro(script):
-    """Cierre: una pregunta al espectador para que comente (04/12) y después la frase fija pidiendo like y seguir
-    al canal (pedido de Santi 01/12; los personajes saludan a cámara)."""
+    """Cierre de una frase sobre la MISMA imagen del comienzo (lugar, luz, personajes y encuadre del gancho): el último
+    cuadro empalma con el primero y el video se repite sin que se note el corte."""
     if any("síguenos" in l["text"].lower() for l in script["lines"]):
         return
-    last = script["lines"][-1]
-    q = script.get("question") or QUESTIONS[len(script.get("story_key", "")) % len(QUESTIONS)]
-    script["question"] = q
-    looking = [{"id": o["id"], "act": "stand", "expr": "smile", "enter": False} for o in last["on_screen"][:3]]
+    h = script["lines"][0]
     script["lines"].append({
-        "text": q, "set": last["set"], "light": last["light"], "shot": "close" if looking else "wide",
-        "focus": looking[0]["id"] if looking else "crowd", "on_screen": looking,
-        "crowd": {"size": "none", "act": "stand", "expr": "neutral", "looks": []},
-        "props": [], "fx": "none", "caption": ""})
-    on = [{"id": o["id"], "act": "wave", "expr": "smile", "enter": False} for o in last["on_screen"][:3]]
-    if not on and script["cast"]:
-        on = [{"id": script["cast"][0]["id"], "act": "wave", "expr": "smile", "enter": False}]
-    script["lines"].append({
-        "text": OUTRO, "set": last["set"], "light": last["light"],
-        "shot": "medium" if last["shot"] != "medium" else "wide", "focus": on[0]["id"] if on else "crowd",
-        "on_screen": on, "crowd": {"size": "none", "act": "stand", "expr": "neutral", "looks": []},
-        "props": [], "fx": "none", "caption": ""})
+        "text": OUTRO, "set": h["set"], "light": h["light"], "shot": h["shot"], "focus": h["focus"],
+        "on_screen": [{**o, "enter": False} for o in h["on_screen"]], "crowd": dict(h["crowd"]),
+        "props": list(h["props"]), "fx": "none", "caption": "", "loop": True})
 
 
 def cta_times(spec, secs=2.2):
-    """Cuándo mostrar el botón de suscribirse: uno cerca de la mitad del video (sin pisar los títulos grandes de
-    arriba) y otro cuando arranca la frase final ("Dale like y síguenos")."""
+    """Cuándo mostrar el botón de suscribirse: solo cuando arranca la frase final ("Dale like y síguenos"). 28/12: se
+    sacó el de la mitad (15 videos con él: 0,9 suscriptores cada mil vistas; los 8 anteriores: 1,3)."""
     fps, total = spec["fps"], spec["total"] / spec["fps"]
-    caps = [(c["a"] / fps, c["b"] / fps) for c in spec.get("captions", [])]
-    free = lambda t: all(t + secs < a or t > b for a, b in caps)  # noqa: E731
     times = []
-    for k in range(0, 41):   # del 45 % al 65 % del video, cada medio segundo, el primero libre
-        t = total * 0.45 + k * 0.5
-        if t > total * 0.65:
-            break
-        if free(t):
-            times.append(round(t, 2))
-            break
     for g in spec.get("subs", []):
         if g["a"] / fps > total * 0.6 and any(w.lower().strip(".,!") in ("like", "síguenos") for w in g["t"]):
             times.append(round(g["a"] / fps, 2))
@@ -224,7 +202,8 @@ def main():
     rec = {"date": dt.date.today().isoformat(), "story_key": script["story_key"], "title": script["title"],
            "hook": script["lines"][0]["text"], "mood": script["mood"], "seconds": round(total_s, 1),
            "era": script.get("era", ""), "series": script.get("series", ""), "question": script.get("question", ""),
-           "first_comment": script.get("first_comment") or script.get("question", "")}
+           "first_comment": script.get("first_comment") or script.get("question", ""),
+           "version": "arranque-28-12"}   # para comparar contra los videos anteriores
     if dry or not os.getenv("YT_REFRESH_TOKEN"):
         print("[publicador] DRY_RUN o sin credenciales de StickRider: no subo")
         return

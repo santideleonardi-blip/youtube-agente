@@ -213,6 +213,7 @@ ESTABLISH = {
        for st_ in ("street", "square", "city", "western", "road", "field", "shrine", "snow")},
 }
 
+EST_FROM = 10 * FPS     # 28/12: antes de este cuadro no hay planos de presentación
 HEEL = 13              # 15/12: grados de escora cuando el barco se inclina o se hunde
 HEEL_WORDS = r"se hundi|hundi[oó]|se hundía|inclin|escor|vuelc|volc[oó]|zozobr|naufrag|tormenta|tempestad|se dio vuelta|se ladea"
 
@@ -280,7 +281,7 @@ def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
         o = next((o for o in lines[i]["on_screen"] if o["id"] == cid), None)
         if not o:
             continue
-        f = max(0, rel(i) - 2)   # la reacción cae 0-3 cuadros antes de la palabra
+        f = max(0, rel(i) - 2) if i else 0   # la reacción cae 0-3 cuadros antes de la palabra; el gancho, en pantalla desde el cuadro 0 (28/12)
         act, expr = o["act"], o["expr"]
         h = o.get("hold")
         if h in HOLDS and h != cur_hold and c["look"] not in ANIMAL_HEAD:
@@ -421,7 +422,7 @@ def build(script, timings, total_s):
     # ---- escenas: líneas seguidas con el mismo set y la misma luz ----
     scenes = []
     for i, ln in enumerate(lines):
-        if scenes and scenes[-1]["set"] == ln["set"] and scenes[-1]["light"] == ln["light"]:
+        if scenes and scenes[-1]["set"] == ln["set"] and scenes[-1]["light"] == ln["light"] and not ln.get("loop"):   # el cierre es su propia toma (28/12)
             scenes[-1]["lines"].append(i)
         else:
             scenes.append({"set": ln["set"], "light": ln["light"], "lines": [i]})
@@ -441,6 +442,10 @@ def build(script, timings, total_s):
         n = len(order)
         gap = 1.25 if st in LANE else 1.45
         pos = {cid: (round((k - (n - 1) / 2) * gap, 2), -0.35 * (k % 2)) for k, cid in enumerate(order)}
+        if si == 0:
+            pos0 = pos
+        elif lines[sc["lines"][0]].get("loop"):   # 28/12: el cierre repite el cuadro del comienzo (mismos lugares)
+            pos = {cid: pos0.get(cid, p_) for cid, p_ in pos.items()}
         has_stage = any("stage" in lines[i]["props"] for i in sc["lines"]) and st in ("square", "field", "street")
         actors = []
         for cid in order:
@@ -449,6 +454,13 @@ def build(script, timings, total_s):
         for cid, a_spec in spec_of.items():   # mira hacia los otros cuando comparte línea con alguien (diálogo), no a cámara
             if n > 1 and a_spec["x"] != 0 and any(len(lines[i]["on_screen"]) > 1 and any(o["id"] == cid for o in lines[i]["on_screen"]) for i in sc["lines"]):
                 a_spec["facing"] = 1 if a_spec["x"] < 0 else -1
+        if si == 0:
+            face0 = {cid: s_.get("facing") for cid, s_ in spec_of.items()}
+        elif lines[sc["lines"][0]].get("loop"):   # mismo perfil que en el gancho
+            for cid, s_ in spec_of.items():
+                s_.pop("facing", None)
+                if face0.get(cid):
+                    s_["facing"] = face0[cid]
         for a_spec in actors:   # caídas y pasos (sonidos de cosas que pasan de verdad en la imagen)
             P = a_spec.get("path") or []
             for k in range(1, len(P)):
@@ -471,7 +483,7 @@ def build(script, timings, total_s):
                 hw = {8: 5, 40: 8.5, 150: 15}.get(size, 10)
                 xr, zr = [-hw, hw], [-2.2 - 1.3 * hw, -2.2]
             c0 = lines[cl[0]]["crowd"]
-            cr = {"n": size, "x": xr, "z": zr, "act": c0["act"], "expr": c0["expr"] if c0["expr"] != "neutral" else None, "seed": si + 1,
+            cr = {"n": size, "x": xr, "z": zr, "act": c0["act"], "expr": c0["expr"] if c0["expr"] != "neutral" else None, "seed": 1 if lines[sc["lines"][0]].get("loop") else si + 1,
                   "looks": next((lines[i]["crowd"].get("looks") for i in cl if lines[i]["crowd"].get("looks")), None)
                   or CROWD_LOOKS.get(st, ["townsman", "townswoman"])}
             if cr["expr"] is None:
@@ -565,15 +577,15 @@ def build(script, timings, total_s):
                 if shot_k == "close" and len(subj) == 1 and not sitting:   # la cabeza va adelante del cuerpo
                     d = spec_of[subj[0]].get("facing", 0) if subj[0] in spec_of else 0
                     F = (round(F[0] + (-0.2 if d == -1 else 0.2), 2), F[1])
-            k = _camera(shot_k, F, yF, 1 if (i % 2 == 0) else -1, st, span, dy, far)
+            k = _camera(shot_k, F, yF, 1 if (i % 2 == 0 or ln.get("loop")) else -1, st, span, dy, far)   # loop: mismo lado que el gancho
             k["f"] = kf
             if j > 0:
                 k["dur"] = 14
             # 15/12: plano de presentación. La primera vez que la historia llega a un lugar que se nombra (el barco),
             # la cámara arranca desde afuera mostrándolo entero y después baja a donde está la acción.
-            est = ESTABLISH.get(st) if j == 0 and st not in shown else None   # solo la 1.ª vez que se muestra
-            if si == 0 and st not in ("sea", "castle", "desert"):
-                est = None   # el gancho arranca en el personaje; solo el barco, el castillo y las pirámides se muestran ahí
+            # 28/12: nunca en los primeros 10 s (ahí se va la gente y los personajes quedaban diminutos). Si el lugar ya
+            # apareció al comienzo, se muestra entero en la primera línea que empieza después de los 10 s.
+            est = ESTABLISH.get(st) if st not in shown and starts[i] >= EST_FROM and not ln.get("loop") else None
             if est and nxt_f - kf >= est["need"]:
                 shown.add(st)
                 for e in est["keys"]:
@@ -586,7 +598,7 @@ def build(script, timings, total_s):
                 if not sp_ or _moving(sp_, f_ - 4, f_ + PUNCH_DUR + 6):
                     return None
                 return _where(sp_, f_ + PUNCH_DUR)
-            pp = _punch(ln, timings[i], props, settled, a, cast, yF, st)
+            pp = None if ln.get("loop") else _punch(ln, timings[i], props, settled, a, cast, yF, st)   # el cierre termina quieto, como arranca el video
             if pp:
                 pose, wf, word = pp
                 f = wf - a - 1

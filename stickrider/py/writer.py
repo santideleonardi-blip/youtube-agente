@@ -133,22 +133,22 @@ def era_set(st, era, royal):
     return st
 
 
-STYLE = """Escribes Shorts de YouTube de 35-45 segundos para el canal StickRider: HISTORIAS REALES contadas por un
+STYLE = """Escribes Shorts de YouTube de 30-35 segundos para el canal StickRider: HISTORIAS REALES contadas por un
 narrador masculino sobre dibujos de personajes de palito. Todo en ESPAÑOL NEUTRO latinoamericano (tuteo, nada de
 voseo ni de modismos de un solo país; "ustedes", nunca "vosotros").
 
 LO MÁS IMPORTANTE: QUE SE ENTIENDA A LA PRIMERA Y QUE FLUYA.
 El espectador escucha una sola vez, sin poder volver atrás, y no sabe NADA del tema. Cuéntalo como se lo contarías
 a un amigo en voz alta: una historia con principio, medio y final, no una lista de datos.
-- ORDEN: de principio a fin, en orden cronológico, causa → consecuencia. Nunca saltes adelante y atrás.
+- ORDEN: después del gancho, de principio a fin, en orden cronológico, causa → consecuencia. Nunca saltes adelante y atrás.
 - HILO: cada línea sigue a la anterior. Usa conectores naturales al comienzo de muchas líneas: "Entonces", "Pero",
   "Así que", "El problema es que", "Para colmo", "Al final". Nada de frases sueltas o telegráficas
   ("Julio. París. Un hombre." está PROHIBIDO): siempre oraciones completas, con sujeto y verbo.
-- UN PROTAGONISTA: presenta claro quién es (un cocinero francés, un soldado, un rey...) y síguelo. Máximo 2 nombres
-  propios en todo el video; a los demás llámalos por su rol ("el rey", "su esposa", "los soldados").
+- UN PROTAGONISTA: di claro qué es (un cocinero francés, un soldado, un rey...) y síguelo. Llámalo por su ROL. Máximo
+  1 nombre propio de persona en todo el video, nunca en las líneas 1 y 2, y solo si la historia lo necesita.
 - PALABRAS SIMPLES: las que entiende un chico de 12 años. Si aparece algo raro (un cargo, una moneda, un lugar),
   explícalo en 3-5 palabras ("florines, la moneda holandesa"). Nada de tecnicismos ni de palabras rebuscadas.
-- POCOS NÚMEROS: máximo 3 números en todo el guion, y solo los que asombran. Redondea ("casi mil", "unos cuatrocientos").
+- POCOS NÚMEROS: máximo 2 números en todo el guion, y solo los que asombran. Redondea ("casi mil", "unos cuatrocientos").
 - SIN AMBIGÜEDADES: que nunca haya dudas de quién hace qué. Evita "él/ella/esto" si puede confundir: repite el rol.
 - DIÁLOGOS: di siempre quién habla antes de la frase: 'El general le grita al cocinero: "¡Esto es imposible!"'.
 - Oraciones de 6-15 palabras. Una idea por oración.
@@ -157,22 +157,29 @@ FÓRMULA DEL GUION (medida en 20 shorts virales del género + lo que aprendimos 
 1. GANCHO (línea 1, 7-13 palabras): la paradoja dicha como un hecho, que se entienda sola. Las PRIMERAS 3-4
    PALABRAS ya tienen que ser lo raro (quién + qué cosa imposible). PROHIBIDO empezar con el año, la fecha, el lugar
    o "En el año...": en nuestro canal TODOS los ganchos empezaban con "En mil...", y la gente se iba en los primeros
-   segundos. El año va en la línea 2 (o no va). Nada de "¿sabías que...?", ni pregunta, ni introducción.
+   segundos. Nada de "¿sabías que...?", ni pregunta, ni introducción.
+   El gancho se tiene que poder VER en un solo dibujo con el protagonista en grande haciendo lo imposible: la gente
+   decide en el primer cuadro si se queda (medido en nuestro canal: casi la mitad desliza ahí).
    Bien: "Un ejército volvió de la guerra con MÁS soldados de los que se fueron."
    Bien: "Una ciudad intentó curar una epidemia de baile... con más baile."
    Mal: "En mil ochocientos sesenta y seis, un ejército volvió de la guerra con más soldados."
-2. ESCENA (1-2 líneas): cuándo, dónde y quién, en presente, con algo concreto que se pueda ver.
-3. ESCALADA (3-5 líneas): cada momento más grande que el anterior, conectados con "Pero", "Entonces", "Para colmo".
-   Incluye 1 diálogo corto y 1 chiste de exageración.
-4. RE-GANCHO (a la mitad del video, 1 línea corta): una promesa que obliga a quedarse ("Pero lo peor todavía no
-   había pasado.", "Y ahí el plan se volvió todavía más loco."). Es donde la gente suele deslizar.
-5. MISTERIO (1 línea): la pregunta que el espectador ya se está haciendo ("¿Y por qué nadie lo detuvo?").
-6. GIRO: una línea que empieza con "Resulta que" y explica el porqué real, simple, con una comparación de la vida
+2. LÍNEA 2 = LA LOCURA SIGUE (la más importante después del gancho: medimos que entre el segundo 4 y el 10 se va la
+   mayoría). Sigue la ACCIÓN del gancho con el detalle más extremo o ridículo y deja una duda abierta. PROHIBIDO en
+   las líneas 1, 2 y 3: años, fechas, siglos y presentaciones ("En mil ciento ochenta y cuatro, el rey Enrique...").
+   Tampoco nombres de personas en las líneas 1 y 2.
+   Bien: "Pesaba doscientos cuarenta kilos y ya no podía ni subirse a su caballo."
+   Mal: "En el año novecientos cincuenta y ocho, el rey Sancho gobernaba León."
+3. ESCALADA (3-4 líneas): cada momento más grande que el anterior, conectados con "Pero", "Entonces", "Para colmo".
+   El lugar o la época entran acá, de pasada y en pocas palabras ("en la España medieval"), o no entran. El año exacto
+   casi nunca hace falta. Incluye 1 diálogo corto o 1 chiste de exageración.
+4. RE-GANCHO (a la mitad, 1 línea corta): la promesa o la pregunta que obliga a quedarse ("Pero lo peor todavía no
+   había pasado.", "¿Y por qué nadie lo detuvo?").
+5. GIRO: una línea que empieza con "Resulta que" y explica el porqué real, simple, con una comparación de la vida
    cotidiana ("Es como cuando...").
-7. REMATE (última línea): corto (máx. 12 palabras), cierra con ironía y, si se puede, vuelve a la imagen del gancho
-   (así el video "cierra el círculo" y dan ganas de verlo otra vez). Nada de moraleja ni de pedir likes: el pedido de
-   like y seguir al canal lo agrega el sistema solo, como línea final.
-- 95-125 palabras en total, 9-12 líneas (unos 35-40 segundos: los videos más cortos se ven completos más veces).
+6. REMATE (última línea): corto (máx. 10 palabras), con ironía, y VUELVE a la imagen y a las palabras del gancho, para
+   que al repetirse el video parezca que sigue. Nada de moraleja, ni preguntas, ni pedir likes: el sistema agrega solo
+   una única frase de cierre.
+- 70-82 palabras en total, 8-9 líneas. Es un límite DURO: el video entero dura 30-35 segundos. Si sobra, saca datos.
 - Cada línea tiene que poder MOSTRARSE. Los datos tienen que ser verdaderos y coincidir con las fuentes; si los
   historiadores no se ponen de acuerdo en un número, di "algunos dicen" o usa la estimación moderna. Los diálogos
   son dramatizaciones: no inventes citas presentadas como reales.
@@ -253,7 +260,7 @@ def research(state, insights):
     used = [v.get("story_key", "") for v in state.get("videos", [])][-80:]
     recent = [v.get("title", "") for v in state.get("videos", [])][-4:]
     eras = era_hint(state)
-    prompt = f"""Find ONE true, little-known, surprising story for a 40-second YouTube Short IN SPANISH for a Spanish-speaking
+    prompt = f"""Find ONE true, little-known, surprising story for a 30-second YouTube Short IN SPANISH for a Spanish-speaking
 audience (Latin America and Spain). "All kinds of real stories": history, science, crime that's funny not gory, business
 blunders, weird laws, sports, inventions, disasters with a twist, kings and fools. Mix world stories with stories from
 Latin America and Spain. It must have a paradox or ironic twist, cause and effect you can SHOW with simple
@@ -265,7 +272,8 @@ Our last videos were: {json.dumps(recent, ensure_ascii=False)}. Pick a DIFFERENT
 {eras}
 {insights}
 First brainstorm 5 candidate stories (all from allowed eras) and score each 1-10 on: (a) how jaw-dropping the paradox is in ONE sentence,
-(b) how visual and funny it is with simple cartoon characters, (c) how solid the facts are. Pick the best total
+(b) how visual and funny it is with simple cartoon characters: can the paradox itself be understood from ONE picture, with the
+sound off, showing one big character doing the impossible thing? (c) how solid the facts are. Pick the best total
 (never a story whose facts are shaky). Then research ONLY that one.
 Search the web, verify the key facts and numbers, then answer in plain text with:
 CANDIDATES (the 5, with scores, one line each):
@@ -339,14 +347,19 @@ Rules for beats:
   era: {era_sets}. Never put a modern city in an old story or a medieval lane in a modern one.
 - Keep the SAME set for consecutive lines that happen in the same place (the camera then moves continuously
   between lines instead of cutting). Change set only when the story changes place (max 4 sets per video).
-- Vary the SHOT from line to line (never the same shot 3 times in a row). Hook: crowd/wide/low with action.
+- Vary the SHOT from line to line (never the same shot 3 times in a row).
+- THE FIRST FRAME DECIDES EVERYTHING (viewers swipe in under a second). Line 1: "shot" is medium or close, "focus" is
+  the protagonist, 1 or 2 characters on_screen, "enter" false, an ACTIVE act (never stand) with an extreme expression,
+  and the objects of the paradox visible as props. A stranger with the sound off must see something impossible going
+  on. Never an empty place, a far view or people just standing. Line 2: also medium or close, same place, still action.
+  Wide, aerial and crowd views only from line 4 on.
 - The MYSTERY line and the "Resulta que" line usually switch to night light (explanation mood).
   Dialogue and jokes: close. Numbers: aerial or crowd with a caption.
 - "on_screen": the cast members visible in that line (1-4), each with act and expr that ILLUSTRATE the line
   literally (shock when surprised, laugh when mocking, dazed, pained, cheer when celebrating...).
 - "crowd": none | few (8) | many (40) | huge (150), with an act, when the story has many people.
 - "caption": optional 1-4 characters/words shown big on screen for a key number or year, written with digits
-  (e.g. "1518", "400", "$2M"); at most 3 captions per video.
+  (e.g. "240 KG", "$2M"); at most 2 captions per video. In lines 1-3 only a shocking amount, never a year.
 - Cast: 1-4 recurring characters with ids, a look that fits the era and role, and v (0-9) to vary colours/face.
 - MAKE IT ALIVE: every line has at least one character with a NON-neutral expression that matches the words, and
   the acts change during the video (walk, wave, cheer, fall, sit, dance), never a whole video of people standing.
@@ -383,7 +396,7 @@ JSON format:
  "description": "2-3 oraciones en español + 'Fuentes:' con 1-3 fuentes de la investigación (la URL si la hay; si no, el nombre del artículo, p. ej. 'Wikipedia: Tulipomanía'). Nunca inventes URLs.",
  "tags": ["8-12 tags en español"], "mood": "jig",
  "series": "the SERIES code this story belongs to ({"|".join(SERIES)}): {"; ".join(f"{k} = {v[0]}" for k, v in SERIES.items())}. Use "locuras" only if no other fits.",
- "question": "UNA pregunta de opinión en español, máx. 12 palabras, que el narrador le hace al espectador al final para que responda en los comentarios (elegir un bando, qué hubiera hecho, a quién culpa). Ej.: '¿Tú la hubieras declarado culpable?'. Nada de '¿Te gustó?'",
+ "question": "UNA pregunta de opinión en español, máx. 12 palabras, para que el espectador responda en los comentarios (va escrita, el narrador no la dice) (elegir un bando, qué hubiera hecho, a quién culpa). Ej.: '¿Tú la hubieras declarado culpable?'. Nada de '¿Te gustó?'",
  "first_comment": "el primer comentario del canal debajo del video: otra pregunta corta y divertida para responder (máx. 120 caracteres, 0-1 emoji, sin links, sin pedir suscripción). Ej.: '¿Culpable o inocente? 👇'",
  "cast": [{{"id": "anna", "name": "Anna (the name as the narrator says it, or the role: 'el juez')", "look": "townswoman", "v": 1, "costume": {{"color": "red", "accessory": "none"}}}}],
  "lines": [
@@ -408,10 +421,10 @@ Sources you may cite: {json.dumps(sources[:6])}"""
         better = validate(rev)
         better["era"] = better["era"] or draft["era"]
         print("[guionista] guion revisado y mejorado")
-        return better
+        return fix_problems(better, notes, sysmsg)
     except Exception as e:  # noqa: BLE001
         print(f"[guionista] la revisión falló ({str(e)[:120]}): uso el primer borrador")
-        return draft
+        return fix_problems(draft, notes, sysmsg)
 
 
 REVIEW = """{style}
@@ -423,25 +436,30 @@ Here is a DRAFT short (JSON). You are now the strict editor. Two goals, in this 
 (A) a viewer who knows NOTHING about the topic understands the whole story on ONE listen and could retell it;
 (B) they watch to the last second.
 Read the draft OUT LOUD in your head, line by line, as that viewer, and fix everything that fails:
-1. CLARITY: is it obvious who the protagonist is, where and when we are, and what happens? Any line that needs
+1. CLARITY: is it obvious who the protagonist is (his role) and what happens? Any line that needs
    context the viewer doesn't have, any weird word, any confusing "él/ella/esto", any unexplained place, title or
-   currency → rewrite it simply. Max 2 proper names, max 3 numbers in the whole script.
+   currency → rewrite it simply. Max 1 person's name, max 2 numbers in the whole script.
 2. FLOW: the story goes in chronological order, cause → consequence, and every line connects to the previous one
    (use "Entonces", "Pero", "Así que", "Para colmo", "Al final"...). Rewrite telegraphic or choppy lines as full,
    natural spoken sentences. Two lines in a row must never sound like separate facts from a list.
 3. HOOK: would a stranger scrolling stop on line 1, and understand it without context? Keep the strongest,
    simplest paradox (no question, no "sabías que"). Line 1 must NOT start with a year, a date, a place or "En el
-   año / En mil..." — the first 3-4 words are already the weird thing. Move the year to line 2.
+   año / En mil..." — the first 3-4 words are already the weird thing.
+3a. LINE 2 (seconds 4-10, where most viewers leave): it continues the ACTION of the hook with its most extreme or
+   ridiculous detail and leaves an open question. No year, date or century in lines 1-3, no person's name in lines 1-2,
+   no "introducing" the character. The era/place comes later in a few words, or not at all.
 3b. RE-HOOK: around the middle there is one short line that promises something even crazier is coming.
-3c. LENGTH: 95-125 words. If the draft is longer, cut the weakest facts, never the hook, the twist or the ending.
+3c. LENGTH: 70-82 words, 8-9 lines, HARD limit. Cut the weakest facts, never the hook, the twist or the ending.
+3d. FIRST FRAME: line 1 is medium or close on the protagonist, in the middle of an active act (never stand), extreme
+   expression, the paradox's objects as props. Line 2 also medium or close. Wide/aerial/crowd only from line 4 on.
 4. Every line adds something new or bigger; cut filler and repetitions; 6-15 words per sentence.
 5. One short dialogue (saying who speaks) and one exaggeration joke in the escalation; the "Resulta que" line
    explains the real reason simply with an everyday comparison; the last line is a short ironic ending (max 12
-   words) that makes clear how it all ended and, if possible, echoes the hook.
+   words) that makes clear how it all ended and goes back to the image and words of the hook (the video loops).
 6. Facts match the notes exactly; numbers and years written in letters; neutral Latin American Spanish.
 7. Visual beats: every line can be SHOWN with the vocabulary; expressions and acts illustrate the words literally;
    shot variety (never the same shot 3 times in a row); fx on the 2-4 strongest moments; era-fitting crowd looks;
-   new characters "enter"; at most 4 sets and 3 light changes; 1-3 captions on key numbers; 3-5 "punch" (camera
+   new characters "enter"; at most 3 sets and 3 light changes; 0-2 captions on shocking amounts (never a year in lines 1-3); 3-5 "punch" (camera
    to the word: the face of the scared/surprised character or the object named, with the word copied exactly from
    the line, also after you rewrite it); sfx only on physical events (bell, knock, coins, crash, boing), 1-3 times.
 7a. SAY = SHOW = DO: for EVERY line check that the picture shows what is being said at that moment: the person
@@ -466,7 +484,7 @@ Return the FULL improved short as JSON in exactly the same format as the draft: 
 Keep each cast member's "name" and "costume"."""
 
 
-_YEAR_START = re.compile(r"^\s*(en\s+(el\s+año\s+|el\s+)?(mil|dos\s+mil|\d{3,4}|el\s+siglo|los\s+años|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))[^,]*,)\s*", re.I)
+_YEAR_START = re.compile(r"^\s*(en\s+(el\s+año\s+|el\s+)?(mil|dos\s+mil|\d{3,4}|\w*cientos|quinientos|siglo|el\s+siglo|los\s+años|(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))[^,]*,)\s*", re.I)
 
 
 def fix_hook(text):
@@ -480,6 +498,119 @@ def fix_hook(text):
         return text
     print(f"[guionista] gancho sin el año al principio: {rest}")
     return rest[0].upper() + rest[1:]
+
+
+# ---- 28/12: el arranque (en 34 videos, el 47 % desliza en el primer cuadro y la caída más fuerte es del segundo 4 al 10,
+# cuando la línea 2 decía "En mil ciento ochenta y cuatro, el rey Enrique...") ----
+MAX_WORDS = 84          # con la voz Franco (~2,8 palabras/s) + la frase de cierre = unos 35 s
+EARLY_WORDS = 32        # palabras que entran en los primeros ~12 segundos
+_UNITS = (r"(cien|ciento|\w+cientos|quinientos|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|"
+          r"quince|dieci\w+|veint\w+|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)")
+_MONTHS = r"(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
+_DATE = re.compile(rf"\b(en|del?|desde|hacia|año|verano de|invierno de)\s+(el\s+)?(año\s+)?((mil|dos mil)\s+{_UNITS}\b|1\d{{3}}\b|20\d{{2}}\b)"
+                   rf"|\baño\s+(mil|dos mil|{_UNITS}|\d+)\b|\bsiglos?\s+\w+|\ben {_MONTHS}\b|\bde {_MONTHS}\b|\baños\s+(veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\b", re.I)
+_YEAR_CAPTION = re.compile(r"^\s*(1\d{3}|20\d{2}|\d{1,4}\s*[ad]\.?\s*c\.?)\s*$", re.I)
+
+
+def _early(lines):
+    """Índices de las líneas que empiezan en los primeros ~12 segundos (siempre las 3 primeras)."""
+    out, n = [], 0
+    for i, l in enumerate(lines):
+        if i < 3 or n < EARLY_WORDS:
+            out.append(i)
+        n += len(l["text"].split())
+    return out
+
+
+def _person_names(cast, text):
+    """Nombres propios de personajes del elenco que aparecen en la línea ("Enrique", no "el rey")."""
+    names = {w for c in cast for w in re.findall(r"\b[A-ZÁÉÍÓÚÑ][a-záéíóúñü]{2,}", c.get("name", "")[0:1].lower() + c.get("name", "")[1:]
+                                                if c.get("name", "").lower().startswith(("el ", "la ", "un ", "una ", "los ", "las ")) else c.get("name", ""))}
+    roles = {"rey", "reina", "juez", "capitán", "general", "soldado", "ladrón", "papa", "médico", "doctor", "príncipe", "alcalde", "sheriff", "policía"}
+    first = (re.findall(r"\w+", text) or [""])[0]
+    return sorted(n for n in names if n.lower() not in roles and re.search(rf"\b{re.escape(n)}\b", text)
+                  and not (n == first and any(c.get("name", "").lower() == n.lower() and c["look"] in ANIMALS for c in cast)))
+
+
+def problems(s):
+    """Lo que todavía rompe las reglas del arranque o de la duración (vacío = está bien)."""
+    L, out = s["lines"], []
+    words = sum(len(l["text"].split()) for l in L)
+    if words > MAX_WORDS:
+        out.append(f"The script has {words} words: cut it to 70-82 (merge or remove the weakest lines, keep hook, twist and ending).")
+    for i in _early(L):
+        m = _DATE.search(L[i]["text"])
+        if m:
+            out.append(f'Line {i + 1} says a date ("{m.group(0)}") in the first 12 seconds: remove it and keep the action going.')
+    for i in (0, 1):
+        n = _person_names(s["cast"], L[i]["text"])
+        if n:
+            out.append(f'Line {i + 1} names a person ({", ".join(n)}): use the role instead ("el rey", "el ladrón").')
+    return out
+
+
+def fix_problems(s, notes, sysmsg):
+    """28/12: hasta 2 correcciones puntuales con el modelo; si igual queda una fecha al comienzo de una línea, se la saca acá."""
+    for _ in range(2):
+        bad = problems(s)
+        if not bad:
+            break
+        print(f"[guionista] corrijo el arranque/largo: {' | '.join(bad)}"[:300])
+        try:
+            r = llm.ask_json("Fix ONLY these problems in this YouTube Short (Spanish), and change nothing else:\n- " + "\n- ".join(bad)
+                             + "\nEvery line must still connect naturally with the previous one, stay true to the notes, and keep its visual beats. "
+                             "If you rewrite a line, copy the punch word again from the new text.\n\nNOTES:\n" + notes + "\n\nSHORT:\n"
+                             + json.dumps(s, ensure_ascii=False) + "\n\nReturn the full JSON in exactly the same format, not wrapped.",
+                             system=sysmsg, temperature=0.4)
+            if isinstance(r, dict) and "lines" not in r:
+                r = next((v for v in r.values() if isinstance(v, dict) and "lines" in v), r)
+            new = validate(r)
+        except Exception as e:  # noqa: BLE001
+            print(f"[guionista] la corrección falló ({str(e)[:120]})")
+            break
+        new["era"] = new["era"] or s["era"]
+        if len(problems(new)) <= len(bad):
+            s = new
+    for i in _early(s["lines"]):
+        s["lines"][i]["text"] = fix_hook(s["lines"][i]["text"])
+    left = problems(s)
+    print("[guionista] arranque y largo OK" if not left else f"[guionista] ⚠️ quedó sin corregir: {' | '.join(left)}"[:300])
+    return s
+
+
+def strong_open(cast, lines):
+    """28/12: el primer cuadro muestra al protagonista en grande y en acción, y la línea 2 no se aleja. Sin años en
+    pantalla en los primeros ~12 segundos."""
+    for i in _early(lines):
+        cap = lines[i]["caption"]
+        if _YEAR_CAPTION.match(cap) or (re.fullmatch(r"\d{3,4}", cap.strip()) and _DATE.search(lines[i]["text"])):
+            lines[i]["caption"] = ""
+    for i, ln in enumerate(lines[:2]):
+        on = ln["on_screen"]
+        if not on and cast:
+            nxt = next((o["id"] for l in lines for o in l["on_screen"]), cast[0]["id"])
+            on.append({"id": nxt, "act": "stand", "expr": "shock", "enter": False})
+        if not on:
+            continue
+        if ln["focus"] not in [o["id"] for o in on]:
+            ln["focus"] = on[0]["id"]
+        if ln["shot"] not in ("medium", "close"):
+            ln["shot"] = "medium"
+        if i == 1:
+            for o in on:
+                if o["id"] == ln["focus"] and o["expr"] == "neutral":
+                    o["expr"] = "nervous"
+        if i == 0:
+            me = next(o for o in on if o["id"] == ln["focus"])
+            ln["on_screen"] = on = [me] + [o for o in on if o is not me][:1]   # más gente = la cámara se aleja
+            for o in on:
+                o["enter"] = False
+            if me["expr"] == "neutral":
+                me["expr"] = "shock"
+            if me["act"] == "run":      # saldría de cuadro en el gancho
+                me["act"] = "jump"
+            elif me["act"] in ("stand", "walk") and not me.get("hold"):
+                me["act"] = ("cower" if me["expr"] in SCARED_EXPRS else "cheer" if me["expr"] in ("laugh", "grin", "relief", "relief_open") else "point")
 
 
 def _pick(v, allowed, default):
@@ -558,8 +689,9 @@ def validate(s):
         })
     if len(lines) < 6:
         raise ValueError(f"guion demasiado corto ({len(lines)} líneas)")
-    sync_beats(cast, lines)
     lines[0]["text"] = fix_hook(lines[0]["text"])
+    sync_beats(cast, lines)
+    strong_open(cast, lines)
     words = sum(len(l["text"].split()) for l in lines)
     print(f"[guionista] {len(lines)} líneas, {words} palabras: {s.get('title')}")
     return {

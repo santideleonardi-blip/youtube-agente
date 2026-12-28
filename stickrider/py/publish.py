@@ -154,6 +154,14 @@ def refresh_stats(state):
             rows = r.get("rows") or []
             if rows:
                 v["avg_view_pct"] = round(float(rows[0][0]), 1); v["avg_view_s"] = round(float(rows[0][1]), 1)
+            try:   # 28/12: cuántos se quedaron (vistas interesadas / vistas) y suscriptores que dejó cada video
+                r = an.reports().query(ids="channel==MINE", startDate=pub.date().isoformat(), endDate=today,
+                                       metrics="views,engagedViews,subscribersGained", filters=f"video=={v['youtube_id']}").execute()
+                row = (r.get("rows") or [None])[0]
+                if row and row[0]:
+                    v["stay_pct"] = round(100 * float(row[1]) / float(row[0]), 1); v["subs"] = int(row[2])
+            except Exception as e:  # noqa: BLE001
+                print(f"[estadísticas] sin 'se quedaron' de {v['youtube_id']}: {str(e)[:120]}")
     except Exception as e:  # noqa: BLE001
         print(f"[estadísticas] sin retención: {str(e)[:160]}")
 
@@ -166,8 +174,9 @@ def insights(state):
         return ""
     old.sort(key=lambda v: (v.get("avg_view_pct") or 0) * 10 + v.get("views", 0) + 400 * (v.get("likes") or 0) / max(1, v.get("views") or 0) * 10, reverse=True)
     like = lambda v: round(100 * (v.get("likes") or 0) / max(1, v.get("views") or 0), 1)  # noqa: E731
-    fmt = lambda v: f'- "{v["title"]}" — hook: "{v.get("hook", "")}" — {v.get("views", 0)} views, {v.get("avg_view_pct", "?")}% watched, {like(v)}% liked'  # noqa: E731
+    fmt = lambda v: f'- "{v["title"]}" — hook: "{v.get("hook", "")}" — {v.get("views", 0)} views, {v.get("stay_pct", "?")}% stayed after the first second, {v.get("avg_view_pct", "?")}% watched, {like(v)}% liked'  # noqa: E731
     best, worst = old[:3], old[-3:]
     return ("WHAT OUR AUDIENCE LIKED (more of this kind of story and hook):\n" + "\n".join(fmt(v) for v in best) +
             "\nWHAT DID NOT WORK (avoid this kind):\n" + "\n".join(fmt(v) for v in worst) +
-            "\nRetention is our weak point: people leave at 15-20 s. Hooks that start with the year lose them.")
+            "\nOur weak point is the START: almost half swipe on the first frame, and most of the rest leave between second 4 and 10, "
+            "when the story stops to introduce a year, a name or a place. Absurd trials and unfair punishments retained best.")
