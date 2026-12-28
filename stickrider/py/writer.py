@@ -61,7 +61,9 @@ def animal_of(*names):
                     return sp
     return None
 ACTS = ["stand", "walk", "dance", "wave", "cheer", "sit", "fall", "play",
-        "point", "think", "cower", "jump", "run"]   # 07/12: señalar/acusar, pensar, temblar de miedo, saltar, salir corriendo
+        "point", "think", "cower", "jump", "run",   # 07/12: señalar/acusar, pensar, temblar de miedo, saltar, salir corriendo
+        "carry", "carry_back", "carried"]            # 28/12: cargar a otro en brazos / a caballito, y el que va cargado
+BODIES = ["normal", "fat", "thin"]                   # 28/12: contextura del personaje (puede cambiar durante la historia)
 SCARED_EXPRS = {"shock", "nervous", "pained", "dazed"}
 EXPRS = ["neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed", "pained",
          "smile", "smile_closed", "yawn"]
@@ -326,7 +328,13 @@ COSTUME (per cast member, so each character is recognisable at a glance and the 
   stand, walk, sit, fall (collapsed), dance (jumping around), wave (wagging); expressions work on animals too.
 ACTS: {", ".join(ACTS)}   (play = playing a drum/instrument; fall = lying on the ground; point = pointing at someone,
   accusing, showing; think = hand on chin, wondering, planning; cower = trembling with fear; jump = jumping for joy
-  or in fright; run = runs OUT of the frame: fleeing, escaping, chasing; walk = takes a few steps)
+  or in fright; run = runs OUT of the frame: fleeing, escaping, chasing; walk = takes a few steps;
+  carry = holds ANOTHER person in his arms; carry_back = carries ANOTHER person on his back; the person being carried
+  is also on_screen in that line with act "carried". Only one carrier per line. For a crowd where everybody carries
+  somebody use crowd act "carry" or "carry_back")
+BODY (per cast member): {", ".join(BODIES)}. fat = a hugely fat, funny round body; use it when the story is about somebody
+  very fat, thin for somebody starved or skinny. If the body changes during the story (a diet, a famine), add
+  "body" to that member inside "on_screen" from the line where it has changed on; it stays like that afterwards.
 EXPRESSIONS: {", ".join(EXPRS)}
 PROPS (optional, max 2 per line): {", ".join(PROPS)}
   (chest = open treasure chest full of gold; coins = money bags and gold coins (money, fortune, bribes, wages);
@@ -345,6 +353,9 @@ Rules for beats:
   nobles, knights or a royal court -> "castle"; cowboys, sheriffs, outlaws, gold rush -> "western"; Egypt or ancient
   deserts -> "desert"; 1900s-today -> "city" or "room"; medieval/old towns -> "street"/"square". Allowed sets per
   era: {era_sets}. Never put a modern city in an old story or a medieval lane in a modern one.
+- When the place does not matter or the scene is simply outdoors (travelling, meeting, waiting, running away, a
+  battle), prefer "road" or "field" if the era allows them: they are our best-looking backgrounds (made in Blender).
+  Never use them when the story clearly happens somewhere else.
 - Keep the SAME set for consecutive lines that happen in the same place (the camera then moves continuously
   between lines instead of cutting). Change set only when the story changes place (max 4 sets per video).
 - Vary the SHOT from line to line (never the same shot 3 times in a row).
@@ -398,7 +409,7 @@ JSON format:
  "series": "the SERIES code this story belongs to ({"|".join(SERIES)}): {"; ".join(f"{k} = {v[0]}" for k, v in SERIES.items())}. Use "locuras" only if no other fits.",
  "question": "UNA pregunta de opinión en español, máx. 12 palabras, para que el espectador responda en los comentarios (va escrita, el narrador no la dice) (elegir un bando, qué hubiera hecho, a quién culpa). Ej.: '¿Tú la hubieras declarado culpable?'. Nada de '¿Te gustó?'",
  "first_comment": "el primer comentario del canal debajo del video: otra pregunta corta y divertida para responder (máx. 120 caracteres, 0-1 emoji, sin links, sin pedir suscripción). Ej.: '¿Culpable o inocente? 👇'",
- "cast": [{{"id": "anna", "name": "Anna (the name as the narrator says it, or the role: 'el juez')", "look": "townswoman", "v": 1, "costume": {{"color": "red", "accessory": "none"}}}}],
+ "cast": [{{"id": "anna", "name": "Anna (the name as the narrator says it, or the role: 'el juez')", "look": "townswoman", "v": 1, "body": "normal", "costume": {{"color": "red", "accessory": "none"}}}}],
  "lines": [
   {{"text": "línea hablada en español", "set": "street", "light": "day", "shot": "wide", "focus": "anna or crowd",
     "on_screen": [{{"id": "anna", "act": "dance", "expr": "dazed", "enter": false}}],
@@ -602,7 +613,10 @@ def strong_open(cast, lines):
                     o["expr"] = "nervous"
         if i == 0:
             me = next(o for o in on if o["id"] == ln["focus"])
-            ln["on_screen"] = on = [me] + [o for o in on if o is not me][:1]   # más gente = la cámara se aleja
+            if me["act"] == "carried":       # el protagonista del cuadro es el que carga
+                me = next((o for o in on if o["act"] in ("carry", "carry_back")), me)
+                ln["focus"] = me["id"]
+            ln["on_screen"] = on = [me] + sorted([o for o in on if o is not me], key=lambda o: o["act"] != "carried")[:1]   # más gente = la cámara se aleja
             for o in on:
                 o["enter"] = False
             if me["expr"] == "neutral":
@@ -657,6 +671,7 @@ def validate(s):
         except (TypeError, ValueError):
             v = len(cast)
         cast.append({"id": cid, "look": look, "v": v, "name": " ".join(str(c.get("name") or "").split())[:40],
+                     "body": _pick(c.get("body"), ["fat", "thin"], ""),   # "" = la de siempre del look
                      "costume": {"color": col, "accessory": _pick(cs.get("accessory"), ACCESSORIES, "none")}})
     ids = {c["id"] for c in cast}
     era = _pick(s.get("era"), ERAS, "")
@@ -673,7 +688,7 @@ def validate(s):
             oid = re.sub(r"[^a-z0-9_]", "", str(o.get("id", "")).lower())
             if oid in ids:
                 on.append({"id": oid, "act": _pick(o.get("act"), ACTS, "stand"), "expr": _pick(o.get("expr"), EXPRS, "neutral"),
-                           "enter": bool(o.get("enter"))})
+                           "enter": bool(o.get("enter")), **({"body": o["body"]} if o.get("body") in BODIES else {})})
         cr = ln.get("crowd") or {}
         size = _pick(cr.get("size"), ["none", "few", "many", "huge"], "none")
         props = [p for p in (_pick(x, PROPS, "") for x in ln.get("props", [])[:2]) if p]
@@ -742,6 +757,11 @@ _FEELINGS = [   # (palabras, expresión, efecto)
 # lluvia" o "el mar" sueltos ya no ponen un charco a los pies del personaje.
 _WATER = (r"cay[oó] al (agua|r[ií]o|mar|lago|pozo)|cayeron al (agua|r[ií]o|mar|lago)|se tir[oó] al|se tiraron al|"
           r"salt[oó] al (agua|r[ií]o|mar|lago)|se zambull|chapuz|empapad|lo empap|la empap|un balde de agua|lo moj|la moj")
+# 28/12: cargar a otro y contextura
+_ON_BACK = r"(sobre|en|a) (la|las|su|sus) espaldas?|a cuestas|a caballito|(sobre|en) (los|sus) hombros"
+_IN_ARMS = r"en brazos|carg(ó|aron|aba|aban|ando|ar) (a|al|con) (el|la|los|las|su|sus|un|una)?\s*\w+"
+_FAT = r"gord[oa]s?|gord[ií]sim[oa]s?|obes[oa]s?|obesidad|panz[oó]n|pesaba (más de )?(ciento|doscient|trescient)\w*"
+_SLIM = r"adelgaz\w*|flac[oa]s?|baj[oó] de peso|perdi[oó] (la mitad de su|\w+) (peso|kilos)"
 _CROWD = r"multitud|miles de|cientos de|todo el pueblo|toda la ciudad|el p[uú]blico|la gente|ej[eé]rcito|los vecinos|una muchedumbre"
 _PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carruajes?|diligencias?|vag[oó]n|vagones",
                "table": r"mesas?|escritorios?|banquete", "statue": r"estatuas?", "chest": r"cofres?|ba[uú]l(es)?|tesoros?",
@@ -874,6 +894,27 @@ def sync_beats(cast, lines):
             who = (named_h or [o for o in humans if o["id"] == ln["focus"]] or [None])[0]
             if who is not None and who.get("hold") != hk:
                 who["hold"] = hk
+                changes += 1
+        # 8) 28/12: uno carga a otro ("en brazos", "sobre la espalda de sus esposas"): se tiene que ver
+        style = "carry_back" if _has(_ON_BACK, t) else "carry" if _has(_IN_ARMS, t) else ""
+        if style and not any(o["act"] in ("carry", "carry_back") for o in ln["on_screen"]):
+            hum = [o for o in ln["on_screen"] if by_id.get(o["id"], {}).get("look") not in ANIMALS]
+            if len(hum) >= 2:
+                who = next((o for o in hum if o["act"] != "carried" and o["id"] == ln["focus"]), next((o for o in hum if o["act"] != "carried"), hum[0]))
+                load = next((o for o in hum if o is not who and o["act"] == "carried"), next(o for o in hum if o is not who))
+                who["act"], load["act"] = style, "carried"
+                changes += 1
+            if ln["crowd"]["size"] != "none":
+                ln["crowd"]["act"] = style
+                changes += 1
+        # 9) 28/12: gordos y flacos: la contextura del que está en foco según lo que dice la línea
+        if me and by_id.get(me["id"], {}).get("look") not in ANIMALS:
+            c = by_id[me["id"]]
+            if _has(_SLIM, t):
+                me["body"] = "normal"
+            elif _has(_FAT, t) and "body" not in me and not c.get("body") and not any(
+                    o.get("body") for l in lines for o in l["on_screen"] if o["id"] == c["id"]):
+                c["body"] = "fat"
                 changes += 1
         # 6) "miles de personas", "el pueblo", "el ejército": que se vea la gente
         if _has(_CROWD, t) and ln["crowd"]["size"] == "none" and ln["set"] not in ("room",):

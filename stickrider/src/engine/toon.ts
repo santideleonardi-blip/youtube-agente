@@ -13,7 +13,7 @@ const SH_SKIN: C3 = [0.96, 0.86, 0.84]; // measured shadow/lit ratio on skin hea
 const SH_CLOTH: C3 = [0.64, 0.66, 0.74]; // torsos: lit side -> far side ~0.65
 const SH_FELT: C3 = [0.62, 0.62, 0.7];
 
-export type Build = "adult" | "stout" | "kid";
+export type Build = "adult" | "stout" | "kid" | "fat" | "thin";   // 28/12: + muy gordo y flaco
 export type Outfit = {
   jacket: string; pants: string; boots: string; hat?: string | null; belt?: string | null; buttons?: string; rifle?: boolean;
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
@@ -779,6 +779,8 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
   stout: { a: 118, torso: 1.15, legs: 1.32, tw: 0.92 },
   kid: { a: 112, torso: 0.85, legs: 1.0, tw: 0.72 },
+  fat: { a: 122, torso: 1.32, legs: 1.02, tw: 1.75 },    // 28/12: panza enorme, patas cortas (va en el lienzo grande)
+  thin: { a: 114, torso: 1.12, legs: 1.48, tw: 0.52 },
 };
 
 export type FrontOpts = {
@@ -787,7 +789,7 @@ export type FrontOpts = {
   /** StickRider: both arms up and swinging (dance, 0..1 cycle) or raised in a cheer (arms = "up") */
   dance?: number; arms?: "up";
   /** 07/12: poses de brazos: señalar (hacia facing), mano en el mentón (pensar), manos juntas al pecho (miedo) */
-  pose?: "point" | "think" | "cower";
+  pose?: "point" | "think" | "cower" | "carry";   // carry (28/12): sin brazos; los dibuja carryFront
   /** 19/12: objeto en la mano (espada, antorcha, carta, bolsa de monedas...) y el tiempo en segundos (llama, bandera) */
   hold?: Hold; holdT?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
@@ -811,7 +813,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
-  const legW = 5.8 * u, footW = 7.5 * u;
+  const fat = o.build === "fat", legX = fat ? 27 : 15, footX = fat ? 33 : 22;
+  const legW = (fat ? 7.5 : 5.8) * u, footW = (fat ? 9 : 7.5) * u;
   // ---- legs + feet (not rotated) ----
   p.rot = null;
   if (mode === "sit") {
@@ -839,7 +842,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const L = mode === "march" ? lift * 1.25 : mode === "stroll" ? lift * 0.55 : 0;
     for (const [side, ph] of [[-1, 0], [1, 0.5]] as const) {
       const up = Math.max(0, Math.sin(two * (phase + ph))) * L;
-      const hx = 300 + side * 15 * u, fx = 300 + side * 22 * u, fy = sole - 4 * u - up;
+      const hx = 300 + side * legX * u, fx = 300 + side * footX * u, fy = sole - 4 * u - up;
       const k: P2 = [(hx + fx) / 2 + side * (1.5 * u + up * 0.16), (hipY + fy) / 2 - up * 0.08];
       p.stroke(curve([hx, hipY], k, [fx, fy]), legW, legCol);
       footStroke(p, [fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u], footW, footCol);
@@ -850,10 +853,10 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const A = tilt + sway;
   p.rot = A ? [rad(A), 300, hipY] : null;
   const dress = !!o.dress && mode !== "sit" && mode !== "fall";
-  const T: Blob = { a: ((Bd.tw / 2) * W) / 1.06, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: o.build === "stout" ? 0.17 : 0.12,
+  const T: Blob = { a: ((Bd.tw / 2) * W) / 1.06, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: fat ? 0.16 : o.build === "stout" ? 0.17 : 0.12,
     asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
   const tcx = 300 + 3 * u * facing, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
-  const sh = (side: number): P2 => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
+  const sh = (side: number): P2 => [tcx + side * (fat ? 0.68 : 0.85) * T.a, chin + 0.12 * HH];
   const hang = (side: number, fwd: number): [P2, P2, P2] => {
     const S = sh(side), ex = tcx + side * (1.12 * T.a + 4 * u);
     const hx = ex + side * 3 * u - side * 6 * u * Math.max(0, fwd) + side * 4 * u * Math.max(0, -fwd);
@@ -865,7 +868,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
   type Arm = { pts: [P2, P2, P2]; front: boolean };
   const arms: Arm[] = [];
-  if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
+  if (pose === "carry") { /* 28/12: los brazos van encima de la persona cargada */ }
+  else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else if (dance !== undefined || armsUp) {
     // both arms raised; dancing: elbows and hands swing in opposite phase (wild, flailing)
@@ -931,7 +935,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   for (const a of arms) if (!a.front) drawArm(a);
   // torso / dress: shaded fill -> clothing clipped to it -> thick-thin ink ring
   if (dress) {
-    const D: Blob = { a: 0.5 * W * 0.98, b: 0.5 * ((sole - 0.35 * HH) - (chin - 0.2 * HH)), nTop: 2.0, nBot: 3.0, egg: 0.35, asym: 0.03 * facing, rot: 0, noise: 0.006, seed: seed + 9 };
+    const D: Blob = { a: 0.5 * W * (fat ? 1.6 : o.build === "thin" ? 0.8 : 0.98), b: 0.5 * ((sole - 0.35 * HH) - (chin - 0.2 * HH)), nTop: 2.0, nBot: 3.0, egg: 0.35, asym: 0.03 * facing, rot: 0, noise: 0.006, seed: seed + 9 };
     const dp = blobPts(300, sole - 0.35 * HH - D.b, D);
     p.gradFill(dp, o.dress!, mul(o.dress!, SH_CLOTH), light);
     p.inkRing(dp, ow, thick);
@@ -999,6 +1003,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.ell(hx, hy + 31 * u, 3.5 * u, 3.5 * u, "#2b7a4b", 1.5 * u);
     p.dot(hx, hy, 5.5 * u);
   }
+  if (fat) p.arc(tcx, chin - 0.02 * HH, 0.36 * W, 0.17 * HH, 20, 160, 3 * u, mul(skin, [0.72, 0.6, 0.56]));   // papada
   // ---- head: rotates with the body, plus its own tilt about the chin ----
   const Ah = A + headTilt, [cpx, cpy] = rotAbout([300, chin], rad(A), [300, hipY]);
   p.rot = Ah ? [rad(Ah), 300, chin, cpx - 300, cpy - chin] : null;
@@ -1020,6 +1025,54 @@ export type SideOpts = {
   hand?: [number, number];
   /** 19/12: objeto en la mano (de perfil, en la mano de adelante) */
   hold?: Hold; holdT?: number;
+};
+
+/** 28/12: una persona carga a otra. "arms": en brazos, acostada de costado; "back": a caballito, con la cabeza por encima.
+ *  Va en el lienzo grande (world.ts BIG). */
+export type CarryStyle = "arms" | "back";
+export const carryFront = (p: Pen, A: Outfit, fa: FrontOpts, B: Outfit, fb: FrontOpts, style: CarryStyle) => {
+  const g = p.g, light = fa.light ?? DEF_LIGHT, Bd = BUILD[A.build ?? "adult"], Bb = BUILD[B.build ?? "adult"];
+  const H = headBlob(fa.seed ?? 1, Bd.a, fa.facing ?? 0), W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975;
+  const torsoBot = sole - Bd.legs * HH, chin = torsoBot - Bd.torso * HH, ta = ((Bd.tw / 2) * W) / 1.06;
+  const armA = mix(A.dress ? A.jacket : A.jacket, INK, 0.5), armB = mix(B.jacket, INK, 0.5), legB = mix(B.dress ?? B.pants, INK, 0.45);
+  const body = () => bodyFront(p, A, { ...fa, mode: "stand", pose: "carry", hold: undefined, tilt: 0 });
+  p.rot = null;
+  if (style === "arms") {
+    body();
+    const yc = chin + 0.6 * HH, a = rad(-82), sway = fa.tilt ?? 0;
+    g.save();
+    g.translate(322, yc); g.rotate(a + rad(sway)); g.scale(0.92, 0.92); g.translate(-300, -(sole - (Bb.legs + 0.32) * HH));
+    bodyFront(p, B, { ...fb, mode: "stand", light: light - a, tilt: 0 });
+    g.restore();
+    p.rot = null;
+    for (const s of [-1, 1]) {   // brazos por debajo, manos agarrando desde abajo
+      const S: P2 = [300 + s * 0.8 * ta, chin + 0.13 * HH], E: P2 = [300 + s * (1.15 * ta + 16 * u), yc + 0.3 * HH], M: P2 = [300 + s * (0.55 * ta + 4 * u), yc + 0.36 * HH];
+      if (s > 0 || true) p.stroke(curve(S, [300 + s * (1.2 * ta + 10 * u), yc - 0.05 * HH], E, 8).slice(5), 5.2 * u, armA);
+      p.stroke(curve(E, [E[0] - s * 6 * u, M[1] + 5 * u], M), 5.2 * u, armA);
+      p.dot(M[0], M[1], 6 * u);
+    }
+    return;
+  }
+  // a caballito: el de atrás primero (recortado a la altura de la cintura del que carga)
+  const dx = 34 * u, dy = 1.02 * HH, hip = torsoBot - 0.1 * HH;
+  g.save(); g.beginPath(); g.rect(-400, -300, 1400, 300 + hip); g.clip(); g.translate(dx, -dy);
+  bodyFront(p, B, { ...fb, mode: "stand", pose: "carry", hold: undefined, tilt: 0, headTilt: -5 });
+  g.restore();
+  body();
+  for (const s of [-1, 1]) {
+    // piernas del pasajero alrededor de la cintura, con el pie colgando
+    const K: P2 = [300 + s * (1.05 * ta + 13 * u), torsoBot - 0.3 * HH], F: P2 = [300 + s * (1.0 * ta + 8 * u), torsoBot + 0.3 * HH];
+    p.stroke([[300 + s * 0.8 * ta, torsoBot - 0.42 * HH], K], 6.5 * u, legB); p.stroke([K, F], 6.5 * u, legB);
+    footStroke(p, [F[0] - s * 2 * u, F[1]], [F[0] + s * 12 * u, F[1] + 2 * u], 7.5 * u, B.boots);
+    // brazos del que carga: agarran las rodillas
+    const S: P2 = [300 + s * 0.88 * ta, chin + 0.13 * HH], E: P2 = [300 + s * (1.15 * ta + 14 * u), chin + 0.55 * HH];
+    p.stroke(curve(S, E, [K[0] - s * 2 * u, K[1] + 5 * u]), 5.2 * u, armA); p.dot(K[0] - s * 2 * u, K[1] + 5 * u, 6 * u);
+  }
+  // brazos del pasajero sobre el pecho del que carga
+  for (const s of [-1, 1]) {
+    const M: P2 = [300 + s * 5 * u, chin + 0.36 * HH];
+    p.stroke(curve([300 + s * 0.7 * ta, chin + 0.06 * HH], [300 + s * 0.6 * ta, chin + 0.3 * HH], M), 5.2 * u, armB); p.dot(M[0], M[1], 5.5 * u);
+  }
 };
 
 /** two-bone leg, knee bending forward (+x) */
@@ -1086,7 +1139,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   }
   // ---- upper body leans about the hip ----
   p.rot = lean ? [rad(lean), 300, hipY] : null;
-  const T: Blob = { a: (o.build === "stout" ? 0.36 : 0.31) * W, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.5, egg: 0.1, asym: 0.06,
+  const T: Blob = { a: (o.build === "fat" ? 0.62 : o.build === "stout" ? 0.36 : o.build === "thin" ? 0.23 : 0.31) * W, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.5, egg: 0.1, asym: 0.06,
     rot: 0, noise: 0.006, seed: seed + 7 };
   const tcx = 300 + 2 * u, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
   const armCol = mix(o.jacket, INK, 0.5), farArm = mix(o.jacket, INK, 0.68);

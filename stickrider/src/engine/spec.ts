@@ -1,12 +1,16 @@
 // StickRider scene spec: what a short is made of. The writer agent (Gemini) fills this JSON; the engine turns it
 // into frames. Everything is a pure function of the frame number, so any frame renders the same on any machine.
 import type { Expr } from "./toon";
+/** 28/12: persona cargada por otra */
+export type Carried = { look: Look; v?: number; costume?: { color?: string; accessory?: string }; body?: Body; expr?: Expr; style?: "arms" | "back" };
+export type Body = "normal" | "fat" | "thin";
 
 export type V3 = [number, number, number];
 export type Light = "day" | "golden" | "night";
 /** each set lives in its own corner of the world (sets.ts); x/z of actors are LOCAL to the set's origin */
 export type SetName = "street" | "square" | "road" | "shrine" | "field" | "council" | "sea" | "desert" | "snow" | "room" | "city" | "western" | "castle";
 export type Act = "stand" | "walk" | "dance" | "wave" | "cheer" | "sit" | "fall" | "play"
+  | "carry" | "carry_back"   // 28/12: carga a otra persona en brazos / a caballito
   | "point" | "think" | "cower" | "jump" | "run";   // 07/12: señalar, pensar, temblar de miedo, saltar, salir corriendo
 export type Look = "townsman" | "townswoman" | "noble" | "musician" | "priest" | "soldier" | "kid"
   | "king" | "queen" | "worker" | "suit" | "woman" | "scientist" | "sailor" | "pilot" | "farmer" | "doctor"
@@ -35,6 +39,8 @@ export type ActorSpec = {
   scale?: number;
   /** 19/12: objeto en la mano (espada, antorcha, carta...) y cambios [cuadro de la toma, objeto o null] */
   hold?: string; holdAt?: [number, string | null][];
+  /** 28/12: contextura y cambios (adelgaza durante la historia); a quién lleva cargado desde cada cuadro */
+  body?: Body; bodyAt?: [number, Body][]; carryAt?: [number, Carried | null][];
 };
 export type CrowdSpec = {
   n: number; x: [number, number]; z: [number, number]; act: Act; expr?: Expr;

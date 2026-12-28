@@ -2,7 +2,7 @@
 // Lighting, cards, ink and lens are the look engine of the MIT "claude-animated-shorts" (Mr omi), reused as is.
 import * as THREE from "three";
 import { REAL, REAL_LIGHT, realSkies, SKY_HORIZON, SKY_HORIZON_AZ, MTN_FILL, WATER_T } from "./real";
-import { Pen, bodyFront, bodySide, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, fxPuddle, fxExclaim, fxQuestion, fxSweat, fxAnger, Outfit, FrontOpts, SideOpts, Expr, INK, Hold } from "./toon";
+import { Pen, bodyFront, bodySide, carryFront, CarryStyle, soldier, KID, SKINS, fxNote, fxDrum, fxContact, fxBurst, fxStars, fxPuff, fxSplash, fxPuddle, fxExclaim, fxQuestion, fxSweat, fxAnger, Outfit, FrontOpts, SideOpts, Expr, INK, Hold } from "./toon";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -10,7 +10,7 @@ import { NOINK } from "./ink";
 import { cloudHD, ctex } from "./paint";
 import { buildSets, ORIGIN, propObject, ROOM_LIGHTS, LAMPS } from "./sets";
 import { NIGHT_GLOW } from "./city";
-import { Spec, ShotSpec, ActorSpec, Look, Act, camAt, V3 } from "./spec";
+import { Spec, ShotSpec, ActorSpec, Look, Act, Carried, camAt, V3 } from "./spec";
 import { drawAnimal, isAnimal, ANIMAL_SIZE, AnimalOpts, AnimalMode } from "./animals";
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -51,6 +51,8 @@ const SU = 0.00216; // metres per design unit: 1000 units = 2.16 m
 const BODY = (() => { const g = new THREE.PlaneGeometry(600 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
 // StickRider 02/12: los animales se dibujan en un lienzo más ancho (1400 x 1000 unidades, mismo suelo)
 const WIDE = (() => { const g = new THREE.PlaneGeometry(1400 * SU, 1000 * SU); g.translate(0, (975 - 500) * SU, 0); return g; })();
+// 28/12: lienzo grande (1400 x 1300 unidades, mismo suelo): personajes muy gordos y uno cargando a otro
+const BIG = (() => { const g = new THREE.PlaneGeometry(1400 * SU, 1300 * SU); g.translate(0, (1275 - 650) * SU, 0); return g; })();
 const CARD = new THREE.PlaneGeometry(1, 1);
 class Actor {
   mesh: THREE.Mesh; mat: THREE.MeshLambertMaterial; dmat: THREE.MeshDepthMaterial; r: Req | null = null;
@@ -181,12 +183,16 @@ const crowdExpr = (e: Expr, r: number): Expr => {
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
-type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number; wide?: boolean };
+type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number; wide?: boolean; big?: boolean };
 type FxPlaced = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; blob?: boolean };
 
 const actAt = (a: ActorSpec, f: number): Act => { let act = a.act ?? "stand"; for (const [t, x] of a.actAt ?? []) if (f >= t) act = x; return act; };
 /** 19/12: objeto en la mano en el cuadro f (null = manos libres) */
 const holdAt = (a: ActorSpec, f: number): Hold | null => { let h: Hold | null = (a.hold as Hold) ?? null; for (const [t, x] of a.holdAt ?? []) if (f >= t) h = (x as Hold) ?? null; return h; };
+/** 28/12: contextura (gordo, flaco) y a quién lleva cargado en el cuadro f */
+const bodyAt = (a: ActorSpec, f: number) => { let b = a.body; for (const [t, x] of a.bodyAt ?? []) if (f >= t) b = x; return b; };
+const carryAt = (a: ActorSpec, f: number) => { let c: Carried | null = null; for (const [t, x] of a.carryAt ?? []) if (f >= t) c = x; return c; };
+const withBody = (o: Outfit, b?: string): Outfit => (b === "fat" || b === "thin" ? { ...o, build: b } : b === "normal" && o.build === "stout" ? { ...o, build: undefined } : o);
 const exprAt = (a: ActorSpec, f: number): Expr => { let e = a.expr ?? "neutral"; for (const [t, x] of a.exprAt ?? []) if (f >= t) e = x; return e; };
 /** eyelid: a 4-frame blink every 0.5-2.3 s per character */
 const LID = [0.5, 1, 1, 0.5];
@@ -446,7 +452,7 @@ export class World {
       const moving = Math.hypot(vx, vz) > 1e-4;
       // si se mueve y no lo dice el guion, camina (o corre si va rápido); quieto, "walk"/"run" no tienen sentido
       const act = moving ? (act0 === "run" || Math.hypot(vx, vz) * this.spec.fps > 4.5 ? "run" : "walk") : (act0 === "walk" || act0 === "run" ? "stand" : act0);
-      const o = outfitOf(a.look, a.v ?? idx, a.shoes, a.costume), okey = JSON.stringify(o);
+      const o = withBody(outfitOf(a.look, a.v ?? idx, a.shoes, a.costume), bodyAt(a, fs)), okey = JSON.stringify(o);
       const blink = act === "dance" ? 0 : lidAt(f, idx);
       if (isAnimal(a.look)) {
         // animales: siempre de perfil; miran hacia donde caminan o hacia quien les habla
@@ -461,6 +467,17 @@ export class World {
       }
       // 07/12: si cruza el cuadro de costado, se lo dibuja de perfil caminando o corriendo (antes "se deslizaba" de frente)
       const across = moving && Math.abs(vx) > Math.abs(vz) * 0.8;
+      const load = carryAt(a, fs);
+      if (load && !isAnimal(load.look)) {   // 28/12: lleva a otra persona (en brazos o a caballito), con un balanceo de esfuerzo
+        const o2 = { ...withBody(outfitOf(load.look, load.v ?? 0, undefined, load.costume), load.body), rifle: false, sword: false }, st: CarryStyle = load.style ?? "arms";
+        const fa: FrontOpts = { expr, light: light2D(false), seed, facing: a.facing ?? 0, blink, tilt: q(2.5 * Math.sin(2 * Math.PI * (tt * 0.8 + ph)), 1) };
+        const fb: FrontOpts = { expr: load.expr ?? "nervous", light: light2D(false), seed: ((idx + 3) % 7) + 1, facing: 0, blink: lidAt(f, idx + 31) };
+        const wob = 0.03 * Math.sin(2 * Math.PI * (tt * 0.8 + ph));
+        places.push({ key: `C|${st}|${okey}|${JSON.stringify(o2)}|${JSON.stringify(fa)}|${JSON.stringify(fb)}`, draw: (p) => { p.g.translate(400, 300); carryFront(p, o, fa, o2, fb, st); },
+          x: x + wob, y: y0, z, mirror: false, size: [Math.round(w * 1400 / 600), Math.round(h * 1.3), k], scale: sc2, big: true });
+        contact(x, z, sc2, y0 - hop, st === "arms" ? 1.1 : 0.7);
+        return;
+      }
       if (a.side || across) {
         const mirror = across ? vx < 0 : !!a.mirror, run = act === "run";
         const so: SideOpts = { expr, mode: act === "walk" || run ? "march" : "stand", phase: q((tt * (run ? 2.6 : across ? 1.5 : 1.0) + ph) % 1), stride: run ? 1.25 : 0.8, light: light2D(mirror), seed, blink };
@@ -487,9 +504,11 @@ export class World {
           headTilt: q(3.5 * Math.sin(2 * Math.PI * (tt * 0.21 + ph * 1.7)), 1) };                              // se balancea y mueve la cabeza
         const hd = holdAt(a, fs);
         if (hd) fo = { ...fo, hold: hd, holdT: ["torch", "flag", "whiteflag"].includes(hd) ? q(tt % 2, 8) : 0 };
-        places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
+        if (o.build === "fat") places.push({ key: `F|big|${okey}|${JSON.stringify(fo)}`, draw: (p) => { p.g.translate(400, 300); bodyFront(p, o, fo); }, x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false,
+          size: [Math.round(w * 1400 / 600), Math.round(h * 1.3), k], scale: sc2, big: true });
+        else places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
       }
-      if (act !== "fall") contact(x, z, sc2, y0 - hop);
+      if (act !== "fall") contact(x, z, sc2, y0 - hop, o.build === "fat" ? 1.05 : 0.6);
     };
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     (s.actors ?? []).forEach((a, i) => person(a, i, fs + i * 7));
@@ -500,6 +519,8 @@ export class World {
         if (fs < at) continue;
         const a: ActorSpec = { look: looks[k % looks.length], v: k + ci * 3, scale: 0.9 + 0.18 * hh(seed + k, 3), /* 12/12: alturas distintas */ x: cr.x[0] + (cr.x[1] - cr.x[0]) * hh(seed + k, 1), z: cr.z[0] + (cr.z[1] - cr.z[0]) * hh(seed + k, 2),
           act: crowdAct(cr.act, hh(seed + k, 4)), y0: cr.y0, expr: crowdExpr(cr.expr ?? (cr.act === "dance" ? (["dazed", "pained", "laugh", "shock", "nervous"] as Expr[])[k % 5] : "neutral"), hh(seed + k, 5)) };
+        if (cr.act === "carry" || cr.act === "carry_back")   // 28/12: una multitud de gente cargando gente
+          a.carryAt = [[0, { look: looks[(k + 1) % looks.length], v: k + 5, style: cr.act === "carry" ? "arms" : "back", expr: crowdExpr("nervous", hh(seed + k, 6)) }]];
         person(a, 100 + ci * 300 + k, fs + k * 3);
       }
     });
@@ -550,7 +571,7 @@ export class World {
       const a = this.actor(ai++);
       a.r = this.pool.req(p.key, p.size[0], p.size[1], p.size[2], p.draw);
       a.mesh.visible = true; a.mesh.position.set(p.x, p.y, p.z);
-      a.mesh.geometry = p.wide ? WIDE : BODY;
+      a.mesh.geometry = p.big ? BIG : p.wide ? WIDE : BODY;
       a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
       a.mesh.scale.set(p.mirror ? -p.scale : p.scale, p.scale, p.scale);
       if (a.mat.emissiveMap) a.mat.emissive.set(tint);

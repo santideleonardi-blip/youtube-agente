@@ -3,6 +3,7 @@
 Gramática de cámara medida en la referencia: casi sin cortes. Las líneas seguidas en el mismo lugar son UNA toma
 continua y la cámara se mueve en ráfagas cortas (ease-out) al comienzo de cada línea; cambiar de lugar = fundido.
 """
+import copy
 import math
 import os
 import re
@@ -275,6 +276,7 @@ def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
         a_spec["costume"] = {k: v for k, v in cs.items() if v and v != "none"}
     acts, exprs, path, hidden = [], [], [], []
     holds, cur_hold = [], None   # 19/12: objeto en la mano, desde la línea que lo nombra hasta el final de la escena
+    body0, bodies = None, []     # 28/12: contextura (puede adelgazar o engordar durante la historia)
     act0 = expr0 = first = gone = None
     cur = (x, z)
     for i in sc["lines"]:
@@ -287,6 +289,11 @@ def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
         if h in HOLDS and h != cur_hold and c["look"] not in ANIMAL_HEAD:
             holds.append([f, h])
             cur_hold = h
+        bd = o.get("body") or c.get("body") or ""
+        if body0 is None:
+            body0 = bd
+        elif bd != (bodies[-1][1] if bodies else body0) and bd:
+            bodies.append([f, bd])
         arrive = (first is None and o.get("enter")) or gone is not None
         if gone is not None:
             hidden.append([gone, f])
@@ -321,6 +328,10 @@ def _actor(cid, c, sc, lines, xz, rel, st, y0, has_stage):
     a_spec.update(act=act0, expr=expr0, actAt=sorted(acts, key=lambda e: e[0]), exprAt=exprs)
     if holds:
         a_spec["holdAt"] = holds
+    if body0:
+        a_spec["body"] = body0
+    if bodies:
+        a_spec["bodyAt"] = bodies
     if path:
         a_spec["path"] = path
     if hidden:
@@ -414,9 +425,45 @@ def _camera(shot, F, y0, side, set_name, span=0.0, dy=0.0, far=1.0):
     return {"pos": [round(v, 3) for v in pos], "look": [round(v, 3) for v in look], "fov": fov, "cInf": DOF.get(shot, 0)}
 
 
+CARRY = {"carry": "arms", "carry_back": "back"}
+
+
+def _pull_carried(lines, cast):
+    """28/12: en las líneas donde uno carga a otro, el cargado sale del elenco de la línea (lo dibuja el que carga).
+    Devuelve {línea: (quien carga, ficha del cargado, su id)}. Sin a quién cargar, el que "carga" queda parado."""
+    out = {}
+    for i, ln in enumerate(lines):
+        hum = [o for o in ln["on_screen"] if o["id"] in cast and cast[o["id"]]["look"] not in ANIMAL_HEAD]
+        who = next((o for o in hum if o["act"] in CARRY), None)
+        rest = [o for o in hum if o is not who]
+        load = next((o for o in rest if o["act"] == "carried"), rest[0] if rest else None) if who else None
+        if who and load:
+            c = cast[load["id"]]
+            cs = {k: v for k, v in (c.get("costume") or {}).items() if v and v != "none"}
+            card = {"look": c["look"], "v": c["v"], "style": CARRY[who["act"]], "expr": load["expr"] if load["expr"] != "neutral" else "nervous"}
+            if cs:
+                card["costume"] = cs
+            if load.get("body") or c.get("body"):
+                card["body"] = load.get("body") or c["body"]
+            out[i] = (who["id"], card, load["id"])
+            ln["on_screen"] = [o for o in ln["on_screen"] if o is not load]
+            if ln["focus"] == load["id"]:
+                ln["focus"] = who["id"]
+            if ln["shot"] in ("close", "low"):
+                ln["shot"] = "medium"     # en un primer plano no se ve que lo carga
+            if (ln.get("punch") or {}).get("target") == load["id"]:
+                ln["punch"] = None
+            who["act"], who["enter"] = "stand", False
+        for o in ln["on_screen"]:
+            if o["act"] in CARRY or o["act"] == "carried":
+                o["act"] = "stand"
+    return out
+
+
 def build(script, timings, total_s):
-    lines = script["lines"]
+    lines = copy.deepcopy(script["lines"])
     cast = {c["id"]: c for c in script["cast"]}
+    carried = _pull_carried(lines, cast)
     starts = [round(t["start"] * FPS) for t in timings]
     total = math.ceil((total_s + 0.35) * FPS)
     # ---- escenas: líneas seguidas con el mismo set y la misma luz ----
@@ -451,6 +498,17 @@ def build(script, timings, total_s):
         for cid in order:
             actors.append(_actor(cid, cast[cid], sc, lines, pos[cid], rel, st, y0, has_stage))
         spec_of = dict(zip(order, actors))
+        for i in sc["lines"]:    # 28/12: quién carga a quién, y mientras tanto el cargado no está parado aparte
+            if i not in carried:
+                continue
+            who, card, lid_ = carried[i]
+            f0 = 0 if i == 0 else rel(i) - 2 if rel(i) > 2 else 0
+            nx = next((j for j in sc["lines"] if j > i and any(o["id"] in (who, lid_) for o in lines[j]["on_screen"])), None)
+            f1 = rel(nx) - 2 if nx is not None else 10 ** 7
+            ca = [e for e in spec_of[who].get("carryAt", []) if e[0] < f0]
+            spec_of[who]["carryAt"] = ca + [[f0, card]] + ([[f1, None]] if nx is not None else [])
+            if lid_ in spec_of:
+                spec_of[lid_].setdefault("hidden", []).append([f0, f1])
         for cid, a_spec in spec_of.items():   # mira hacia los otros cuando comparte línea con alguien (diálogo), no a cámara
             if n > 1 and a_spec["x"] != 0 and any(len(lines[i]["on_screen"]) > 1 and any(o["id"] == cid for o in lines[i]["on_screen"]) for i in sc["lines"]):
                 a_spec["facing"] = 1 if a_spec["x"] < 0 else -1
@@ -559,6 +617,13 @@ def build(script, timings, total_s):
                 F = (0.0, -4.0)
                 if shot_k not in ("wide", "aerial"):
                     shot_k = "wide"
+            if i in carried:
+                if carried[i][1]["style"] == "arms":
+                    span = max(span, 0.3)    # el cargado ocupa 1,7 m de ancho
+                if shot_k == "close":
+                    shot_k = "medium"
+            elif focus in cast and shot_k in ("medium", "low") and any((o.get("body") or cast[o["id"]].get("body")) == "fat" for o in ln["on_screen"] if o["id"] == focus):
+                span = max(span, 0.02)       # panza entera en cuadro
             mus = has_stage and focus in cast and cast[focus]["look"] == "musician"
             if mus:
                 F = (pos[focus][0], -8.6)
@@ -598,7 +663,7 @@ def build(script, timings, total_s):
                 if not sp_ or _moving(sp_, f_ - 4, f_ + PUNCH_DUR + 6):
                     return None
                 return _where(sp_, f_ + PUNCH_DUR)
-            pp = None if ln.get("loop") else _punch(ln, timings[i], props, settled, a, cast, yF, st)   # el cierre termina quieto, como arranca el video
+            pp = None if ln.get("loop") or i in carried else _punch(ln, timings[i], props, settled, a, cast, yF, st)   # el cierre termina quieto, como arranca el video
             if pp:
                 pose, wf, word = pp
                 f = wf - a - 1

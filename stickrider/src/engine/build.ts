@@ -14,7 +14,7 @@ export type Kit = Record<string, THREE.Object3D>;
 export const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
 // ---------------- materials (shared, cached) ----------------
-const mats = new Map<string, THREE.Material>();
+export const mats = new Map<string, THREE.Material>();
 /** materials whose Strands are built as real interlocking chain links (MAT pass) instead of a textured box tube */
 const CHAIN_MATS = new WeakSet<THREE.Material>();
 export const lam = (key: string, make: () => THREE.MeshLambertMaterialParameters) => {
