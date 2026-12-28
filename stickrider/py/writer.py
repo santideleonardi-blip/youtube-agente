@@ -66,7 +66,7 @@ ACTS = ["stand", "walk", "dance", "wave", "cheer", "sit", "fall", "play",
 BODIES = ["normal", "fat", "thin"]                   # 28/12: contextura del personaje (puede cambiar durante la historia)
 SCARED_EXPRS = {"shock", "nervous", "pained", "dazed"}
 EXPRS = ["neutral", "stern", "grin", "laugh", "whistle", "nervous", "shock", "relief", "relief_open", "dazed", "pained",
-         "smile", "smile_closed", "yawn"]
+         "smile", "smile_closed", "yawn", "angry", "sad", "suspicious"]   # 28/12: furioso, triste (con lágrima), desconfiado
 # 04/12: series fijas (videos de la misma familia comparten palabras: YouTube los recomienda juntos)
 SERIES = {
     "juicios": ("Juicios absurdos", "#JuiciosAbsurdos"),
@@ -336,6 +336,8 @@ BODY (per cast member): {", ".join(BODIES)}. fat = a hugely fat, funny round bod
   very fat, thin for somebody starved or skinny. If the body changes during the story (a diet, a famine), add
   "body" to that member inside "on_screen" from the line where it has changed on; it stays like that afterwards.
 EXPRESSIONS: {", ".join(EXPRS)}
+  (angry = furious, teeth; sad = tear; suspicious = squinting, distrust; shock = wide eyes. EXAGGERATE: change the
+  expression of the focus character on almost every line, so each line has its own reaction)
 PROPS (optional, max 2 per line): {", ".join(PROPS)}
   (chest = open treasure chest full of gold; coins = money bags and gold coins (money, fortune, bribes, wages);
   cannon = old bronze cannon on a wooden carriage (wars, ships, forts); well = old stone water well with a roof, a
@@ -740,12 +742,15 @@ _VERBS = [   # (verbo en la línea, acción del personaje en foco)
 # 15/12: el signo (!, ?, gotas, enojo) solo sale cuando una PERSONA siente eso en la línea (verbo de alguien), no por
 # palabras sueltas del narrador ("una historia increíble", "un misterio", "algo extraño") que antes llenaban de signos.
 _FEELINGS = [   # (palabras, expresión, efecto)
+    (r"furios|enfureci|estall[oó] de (furia|rabia)|rojo de (furia|rabia|ira)", "angry", "anger"),   # 28/12: antes que "gritó"
     (r"grit[oó]|gritaron|se asust|se horroriz|no pod[ií]a(n)? creer|qued[oó] helad|quedaron helad|en shock", "shock", "exclaim"),
     (r"asust|horroriz|sorprend|incre[ií]ble", "shock", ""),
     (r"se ri[oó]|se rieron|re[ií]an|burl|carcajad|risa", "laugh", ""),
-    (r"llor|triste|lament|dolor|herid", "pained", ""),
-    (r"se enoj|se enfureci|estall[oó] de (furia|rabia)|furios[oa] grit", "stern", "anger"),
-    (r"enoj|furi|indign|rabia", "stern", ""),
+    (r"llor|triste|lament|solo y|abandonad", "sad", ""),
+    (r"dolor|herid", "pained", ""),
+    (r"se enoj|se enfureci|estall[oó] de (furia|rabia)|furios[oa] grit", "angry", "anger"),
+    (r"enoj|furi|indign|rabia", "angry", ""),
+    (r"sospech|desconfi|raro|no le cre", "suspicious", ""),
     (r"sudaba|sudaron|se desesper", "nervous", "sweat"),
     (r"nervios|preocup|desesper|apurad", "nervous", ""),
     (r"confundid|no sab[ií]a(n)? qu[eé] hacer|no entend[ií]a(n)?", "nervous", "question"),

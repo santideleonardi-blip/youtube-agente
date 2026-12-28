@@ -453,7 +453,7 @@ export const realSkies = () => {
 
 /** per light: background/env intensity and how much the sun + hemisphere still add on top of the sky light */
 export const REAL_LIGHT: Record<string, { env: number; bg: number; sun: number; hemi: number; exposure: number }> = {
-  day: { env: 0.9, bg: 1.0, sun: 2.4, hemi: 0.25, exposure: 1.0 },
+  day: { env: 0.72, bg: 1.0, sun: 3.3, hemi: 0.18, exposure: 1.0 },
   golden: { env: 0.7, bg: 0.95, sun: 3.0, hemi: 0.2, exposure: 1.0 },   // 20/12: cielo de atardecer de verdad (belfast_sunset); sol un poco más fuerte y cálido
   night: { env: 1.6, bg: 1.4, sun: 0.35, hemi: 0.35, exposure: 1.0 },
 };

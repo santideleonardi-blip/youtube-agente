@@ -21,7 +21,7 @@ ANIMAL_HEAD = {"pig": 0.6, "dog": 0.75, "chicken": 0.5, "sheep": 0.7, "cow": 1.3
 HUMAN_HEAD = 1.5
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
 # 03/12 — cámara a la palabra ("punch"): cuando el narrador dice la palabra, la cámara va rápido a la cara o al objeto
-SCARED = {"shock", "nervous", "pained", "dazed"}
+SCARED = {"shock", "nervous", "pained", "dazed", "angry", "sad"}   # caras fuertes: la cámara va a la cara
 PROP_WORDS = {"barrel": r"barril(es)?|tonel(es)?", "wagon": r"carretas?|carros?|carruajes?|vagon(es)?",
               "table": r"mesas?|escritorios?", "statue": r"estatuas?", "chest": r"cofres?|baul(es)?|tesoros?",
               "car": r"autos?|coches?|carros?|automovil(es)?", "tent": r"carpas?|tiendas?", "rock": r"rocas?|piedras?",
@@ -102,7 +102,7 @@ def _punch(ln, tm, props, settled, a, cast, y0, st):
         if not here:
             return None
         look = cast[tgt]["look"]
-        dy, far = (ANIMAL_HEAD[look] - HUMAN_HEAD, 1.9) if look in ANIMAL_HEAD else (0.0, 1.0)
+        dy, far = (ANIMAL_HEAD[look] - HUMAN_HEAD, 1.9) if look in ANIMAL_HEAD else (low_dy(ln, [tgt], "close"), 1.0)
         pose = _camera("close", (round(here[0], 2), round(here[1], 2)), y0, 1, st, 0.0, dy, far)
         if ln["shot"] == "close":     # ya estaba cerca: más cerca todavía
             pose["pos"] = [round(pose["look"][q] + (pose["pos"][q] - pose["look"][q]) * 0.7, 3) for q in range(3)]
@@ -214,6 +214,17 @@ ESTABLISH = {
        for st_ in ("street", "square", "city", "western", "road", "field", "shrine", "snow")},
 }
 
+SIT_DY = -0.56
+COWER_DY = -0.24        # encogido de miedo: en primer plano, el subtítulo le tapaba la boca
+
+def low_dy(ln, who, shot):
+    """Cuánto baja la cámara si todos los de la toma están sentados o encogidos (28/12)."""
+    acts = [o["act"] for o in ln["on_screen"] if o["id"] in who]
+    if acts and all(a_ == "sit" for a_ in acts):
+        return SIT_DY
+    return COWER_DY if shot == "close" and acts and all(a_ == "cower" for a_ in acts) else 0.0
+
+BEAT, BEAT_MAX = 58, 78   # 28/12: cada cuánto cambia el plano dentro de una línea larga (cuadros)
 EST_FROM = 10 * FPS     # 28/12: antes de este cuadro no hay planos de presentación
 HEEL = 13              # 15/12: grados de escora cuando el barco se inclina o se hunde
 HEEL_WORDS = r"se hundi|hundi[oó]|se hundía|inclin|escor|vuelc|volc[oó]|zozobr|naufrag|tormenta|tempestad|se dio vuelta|se ladea"
@@ -642,6 +653,8 @@ def build(script, timings, total_s):
                 if shot_k == "close" and len(subj) == 1 and not sitting:   # la cabeza va adelante del cuerpo
                     d = spec_of[subj[0]].get("facing", 0) if subj[0] in spec_of else 0
                     F = (round(F[0] + (-0.2 if d == -1 else 0.2), 2), F[1])
+            elif shot_k in ("close", "medium", "low") and subj:
+                dy = low_dy(ln, subj, shot_k)       # 28/12: sentado en el piso la cara queda más abajo (tapada por los subtítulos)
             k = _camera(shot_k, F, yF, 1 if (i % 2 == 0 or ln.get("loop")) else -1, st, span, dy, far)   # loop: mismo lado que el gancho
             k["f"] = kf
             if j > 0:
@@ -673,6 +686,24 @@ def build(script, timings, total_s):
                 elif f - k["f"] >= MIN_BEFORE and nxt_f - f >= MIN_AFTER:
                     keys.append({**pose, "f": f, "dur": PUNCH_DUR})
                     punches.add((i, word))
+            # 28/12: la imagen cambia cada ~2 s: si la línea sigue más de 2,6 s sin otro movimiento, la cámara pasa de plano
+            # medio a la cara (o al revés) justo al empezar una palabra. En el gancho y la línea 2 nunca se aleja más que "medium".
+            if not ln.get("loop") and i not in carried and focus in spec_of:
+                base = "close" if shot_k != "close" else "medium"
+                last_f = max(k_["f"] for k_ in keys)
+                near = base
+                while nxt_f - last_f >= BEAT_MAX and kf >= 0:
+                    want = last_f + BEAT
+                    ws = [round(w_["a"] * FPS) - a for w_ in timings[i].get("words", [])]
+                    fq = min((w_ for w_ in ws if last_f + 40 <= w_ <= nxt_f - 24), key=lambda w_: abs(w_ - want), default=None)
+                    pf = settled(focus, fq) if fq is not None else None
+                    if pf is None:
+                        break
+                    an = cast[focus]["look"] in ANIMAL_HEAD
+                    hd = (ANIMAL_HEAD[cast[focus]["look"]] - HUMAN_HEAD) if an else low_dy(ln, [focus], near)
+                    nk = _camera(near, (round(pf[0], 2), round(pf[1], 2)), yF, -1 if len(keys) % 2 else 1, st, 0.0, hd, (1.9 if near == "close" else 1.2) if an else 1.0)
+                    keys.append({**nk, "f": fq - 1, "dur": 10})
+                    last_f, near = fq, "medium" if near == "close" else "close"
             if ln["fx"] != "none":
                 fx_at = rel(i) + 6
                 # 15/12: el efecto sale con la palabra que lo provoca ("el agua entró", "gritó", "furioso"), no al

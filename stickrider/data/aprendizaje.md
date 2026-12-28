@@ -8,6 +8,7 @@ Agregar una línea nueva cada vez que Santi opine de un video (lo que le gustó 
 - 24/11: la maratón de 1904 (historia absurda, contada como a un amigo).
 
 ## No le gusta / pidió cambiar
+- 28/12 (dibujo): Santi NO quiere cambiar de estilo (nada de personajes 3D): el mismo dibujo, mejor hecho. Referencia de calidad: caras casi blancas con cejas gruesas, contorno más fino, brazos y piernas de tinta oscura, ropa con bolsillos, costuras, cinturón y brillo, sombras proyectadas. Cada línea lleva su reacción EXAGERADA (nuevas: angry, sad, suspicious) y la imagen cambia cada 2 segundos aproximadamente. Los fondos siguen en Blender.
 - 28/12 (LO MÁS NUEVO, manda sobre todo lo anterior): Santi aprobó cambiar el arranque y la duración. 1) El primer cuadro ya
   muestra la locura, con el protagonista en grande y en acción. 2) La segunda línea sigue la acción: sin año, sin fecha y sin
   nombre de persona. 3) Video de 30-35 segundos (70-82 palabras). 4) El narrador ya no hace la pregunta final: hay una sola

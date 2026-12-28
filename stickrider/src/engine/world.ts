@@ -177,13 +177,14 @@ const crowdExpr = (e: Expr, r: number): Expr => {
     neutral: ["neutral", "neutral", "smile", "stern", "smile_closed"], shock: ["shock", "shock", "nervous", "shock", "pained"],
     laugh: ["laugh", "grin", "laugh", "relief_open", "smile_closed"], grin: ["grin", "laugh", "smile", "grin"], stern: ["stern", "stern", "neutral", "pained"],
     nervous: ["nervous", "shock", "nervous", "pained"], smile: ["smile", "smile_closed", "grin", "neutral"],
+    angry: ["angry", "stern", "angry", "suspicious"], sad: ["sad", "pained", "sad", "neutral"], suspicious: ["suspicious", "stern", "suspicious", "neutral"],
   };
   const l = fam[e]; return l ? l[Math.floor(r * l.length) % l.length] : e;
 };
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
-type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number; wide?: boolean; big?: boolean };
+type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number; wide?: boolean; big?: boolean; pop?: [number, number, number] };
 type FxPlaced = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; blob?: boolean };
 
 const actAt = (a: ActorSpec, f: number): Act => { let act = a.act ?? "stand"; for (const [t, x] of a.actAt ?? []) if (f >= t) act = x; return act; };
@@ -198,8 +199,26 @@ const exprAt = (a: ActorSpec, f: number): Expr => { let e = a.expr ?? "neutral";
 const LID = [0.5, 1, 1, 0.5];
 const lidAt = (f: number, i: number) => {
   let s = Math.round(-60 * hh(i, 9));
-  for (let n = 0; s <= f && n < 400; n++) { const k = f - s; if (k >= 0 && k < 4) return LID[k]; s += Math.round(15 + 54 * hh(i * 31 + n, 13)); }
+  for (let n = 0; s <= f && n < 400; n++) { const k = f - s; if (k >= 0 && k < 4) return LID[k]; s += Math.round(75 + 55 * hh(i * 31 + n, 13)); }   // 28/12: un parpadeo cada 2,5-4,3 s
   return 0;
+};
+
+/** 28/12: mirada: cada 1,5-3,5 s elige otro punto; los OJOS van primero (en 3 cuadros) y la cabeza los sigue 6 cuadros después */
+const gazeAt = (f: number, i: number, bias: number): { look: number; tilt: number } => {
+  let s = -Math.round(40 * hh(i, 21)), a = 0, b = 0;
+  const pick = (n: number) => { const r = hh(i * 17 + n, 23); return r < 0.45 ? bias * 0.8 : r < 0.72 ? -0.9 : 0.9; };
+  for (let n = 0; n < 400; n++) { const e = s + 45 + Math.round(60 * hh(i * 13 + n, 25)); if (f < e) { a = n ? pick(n - 1) : 0; b = pick(n); break; } s = e; }
+  const u = (d: number, l: number) => { const k = Math.max(0, Math.min(1, d / l)); return k * k * (3 - 2 * k); };
+  return { look: q(a + (b - a) * u(f - s, 3), 4), tilt: q(4.5 * (a + (b - a) * u(f - s - 6, 9)), 1) };
+};
+/** 28/12: rebote al cambiar de gesto o de acción: se achica (anticipa), se estira de más y asienta. [ancho, alto] */
+const popAt = (a: ActorSpec, fs: number): [number, number, number] => {
+  let last = -1e9;
+  for (const [t] of [...(a.exprAt ?? []), ...(a.actAt ?? []), ...(a.bodyAt ?? [])] as [number, unknown][]) if (t <= fs && t > last) last = t;
+  if (a.from !== undefined && a.from > 0 && a.from <= fs && a.from > last) last = a.from;
+  const d = fs - last; if (d > 18) return [1, 1, d];
+  const k = d < 3 ? -0.075 * (d + 1) / 3 : 0.085 * Math.exp(-(d - 3) / 4.5) * Math.cos((d - 3) * 0.72);
+  return [1 - 0.7 * k, 1 + k, d];
 };
 
 // ---------------- world ----------------
@@ -453,7 +472,9 @@ export class World {
       // si se mueve y no lo dice el guion, camina (o corre si va rápido); quieto, "walk"/"run" no tienen sentido
       const act = moving ? (act0 === "run" || Math.hypot(vx, vz) * this.spec.fps > 4.5 ? "run" : "walk") : (act0 === "walk" || act0 === "run" ? "stand" : act0);
       const o = withBody(outfitOf(a.look, a.v ?? idx, a.shoes, a.costume), bodyAt(a, fs)), okey = JSON.stringify(o);
-      const blink = act === "dance" ? 0 : lidAt(f, idx);
+      const pop = idx < 100 && !moving ? popAt(a, fs) : undefined, gz = idx < 100 ? gazeAt(f, idx, a.facing ?? 0) : { look: 0, tilt: 0 };
+      const blink = act === "dance" ? 0 : pop && pop[2] < 3 ? 1 : lidAt(f, idx);   // el cambio de gesto arranca con un parpadeo
+      const n0 = places.length;
       if (isAnimal(a.look)) {
         // animales: siempre de perfil; miran hacia donde caminan o hacia quien les habla
         const mirror = a.mirror ?? (moving && Math.abs(vx) > 1e-4 ? vx < 0 : a.facing === -1);
@@ -470,11 +491,12 @@ export class World {
       const load = carryAt(a, fs);
       if (load && !isAnimal(load.look)) {   // 28/12: lleva a otra persona (en brazos o a caballito), con un balanceo de esfuerzo
         const o2 = { ...withBody(outfitOf(load.look, load.v ?? 0, undefined, load.costume), load.body), rifle: false, sword: false }, st: CarryStyle = load.style ?? "arms";
-        const fa: FrontOpts = { expr, light: light2D(false), seed, facing: a.facing ?? 0, blink, tilt: q(2.5 * Math.sin(2 * Math.PI * (tt * 0.8 + ph)), 1) };
+        const fa: FrontOpts = { expr, light: light2D(false), seed, facing: a.facing ?? 0, blink, look: gz.look, headTilt: gz.tilt, tilt: q(2.5 * Math.sin(2 * Math.PI * (tt * 0.8 + ph)), 1) };
         const fb: FrontOpts = { expr: load.expr ?? "nervous", light: light2D(false), seed: ((idx + 3) % 7) + 1, facing: 0, blink: lidAt(f, idx + 31) };
         const wob = 0.03 * Math.sin(2 * Math.PI * (tt * 0.8 + ph));
         places.push({ key: `C|${st}|${okey}|${JSON.stringify(o2)}|${JSON.stringify(fa)}|${JSON.stringify(fb)}`, draw: (p) => { p.g.translate(400, 300); carryFront(p, o, fa, o2, fb, st); },
           x: x + wob, y: y0, z, mirror: false, size: [Math.round(w * 1400 / 600), Math.round(h * 1.3), k], scale: sc2, big: true });
+        if (pop) for (let j = n0; j < places.length; j++) places[j].pop = pop;
         contact(x, z, sc2, y0 - hop, st === "arms" ? 1.1 : 0.7);
         return;
       }
@@ -485,7 +507,7 @@ export class World {
         if (hs) { so.hold = hs; so.holdT = ["torch", "flag", "whiteflag"].includes(hs) ? q(tt % 2, 8) : 0; }
         places.push({ key: `S|${okey}|${JSON.stringify(so)}`, draw: (p) => bodySide(p, o, so), x, y: y0, z, mirror, size: [w, h, k], scale: sc2 });
       } else {
-        let fo: FrontOpts = { expr, mode: "stand", light: light2D(false), seed, facing: a.facing ?? 0, blink };
+        let fo: FrontOpts = { expr, mode: "stand", light: light2D(false), seed, facing: a.facing ?? 0, blink, look: gz.look, headTilt: gz.tilt };
         if (act === "dance") {
           const dp = q((tt * 1.8 + ph) % 1, 24);
           fo = { ...fo, mode: "march", phase: dp, lift: 95, dance: q((tt * 1.8 + ph * 0.6) % 1, 24), tilt: q(10 * Math.sin(2 * Math.PI * (tt * 0.9 + ph)), 1) };
@@ -501,13 +523,14 @@ export class World {
         else if (act === "sit") fo = { ...fo, mode: "sit" };
         else if (act === "fall") fo = { ...fo, mode: "fall" };
         else if (act === "stand" && idx < 100) fo = { ...fo, tilt: q(1.6 * Math.sin(2 * Math.PI * (tt * 0.33 + ph)), 1),   // 12/12: quieto pero vivo:
-          headTilt: q(3.5 * Math.sin(2 * Math.PI * (tt * 0.21 + ph * 1.7)), 1) };                              // se balancea y mueve la cabeza
+          headTilt: gz.tilt };                              // se balancea; la cabeza sigue a los ojos
         const hd = holdAt(a, fs);
         if (hd) fo = { ...fo, hold: hd, holdT: ["torch", "flag", "whiteflag"].includes(hd) ? q(tt % 2, 8) : 0 };
         if (o.build === "fat") places.push({ key: `F|big|${okey}|${JSON.stringify(fo)}`, draw: (p) => { p.g.translate(400, 300); bodyFront(p, o, fo); }, x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false,
           size: [Math.round(w * 1400 / 600), Math.round(h * 1.3), k], scale: sc2, big: true });
         else places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
       }
+      if (pop) for (let j = n0; j < places.length; j++) places[j].pop = pop;
       if (act !== "fall") contact(x, z, sc2, y0 - hop, o.build === "fat" ? 1.05 : 0.6);
     };
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -573,9 +596,10 @@ export class World {
       a.mesh.visible = true; a.mesh.position.set(p.x, p.y, p.z);
       a.mesh.geometry = p.big ? BIG : p.wide ? WIDE : BODY;
       a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
-      a.mesh.scale.set(p.mirror ? -p.scale : p.scale, p.scale, p.scale);
+      const [px, py] = p.pop ?? [1, 1];
+      a.mesh.scale.set((p.mirror ? -p.scale : p.scale) * px, p.scale * py, p.scale);
       if (a.mat.emissiveMap) a.mat.emissive.set(tint);
-      a.mesh.castShadow = L.actorShadow;
+      a.mesh.castShadow = L.actorShadow || REAL.on;   // 28/12: sombra proyectada de los personajes también de día y de noche
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;
     let fi = 0;

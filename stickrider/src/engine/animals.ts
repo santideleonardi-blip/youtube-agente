@@ -76,7 +76,7 @@ const mouth = (p: Pen, x: number, y: number, s: number, expr: Expr) => {
     p.ell(x, y, 20 * s, ry * s, "#5a1e28", 6);
     p.ell(x + 2 * s, y + ry * s * 0.45, 11 * s, 6 * s, "#e86e78", 0);
   } else if (["smile", "smile_closed", "relief", "lick", "whistle"].includes(expr)) p.arc(x - 6 * s, y - 8 * s, 18 * s, 14 * s, 30, 150, 7 * s);
-  else if (["stern", "pained", "nervous", "dazed"].includes(expr)) p.arc(x - 6 * s, y + 8 * s, 16 * s, 10 * s, 200, 340, 7 * s);
+  else if (["stern", "pained", "nervous", "dazed", "angry", "sad"].includes(expr)) p.arc(x - 6 * s, y + 8 * s, 16 * s, 10 * s, 200, 340, 7 * s);
 };
 
 // ---------------- pose común ----------------

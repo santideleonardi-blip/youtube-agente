@@ -460,7 +460,8 @@ def sky_sun_az(path):
 def set_light(light, fwd_b):
     hdr, sky, se, scol, el, az, hz = LIGHT.get(light, LIGHT["day"])
     env.image = bpy.data.images.load(PBR + hdr, check_existing=True); env.image.colorspace_settings.name = "Linear Rec.709"
-    if light == "day": sky, az, el = 1.5, 128, 44   # 28/12: el sol viene de atrás de la cámara (antes, a contraluz: camino y murallas oscuros)
+    if light == "day": sky, se, az, el = 1.15, 4.6, 128, 40   # 28/12: el sol viene de atrás de la cámara (antes, a contraluz: camino y murallas oscuros)
+    if MESH and light == "day": az, el, sky = 152, 46, 1.3   # castillo: más de frente, para que las torres no tapen de sombra el muro
     if MESH and light == "golden": az = 138
     wn["Background"].inputs["Strength"].default_value = sky
     for n in HAZE_NODES: n.inputs["Color"].default_value = (*hz, 1)
