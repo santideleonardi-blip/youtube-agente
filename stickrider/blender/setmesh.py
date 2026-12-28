@@ -155,6 +155,10 @@ def build(name, mat, img, pbr_dir, haze):
             c = V[:, :3]; seen = {}
             for x, y, zz in c: seen.setdefault((round(float(x) / 2), round(float(zz) / 2)), []).append((x, y, zz))
             flames += [tuple(np.mean(q, 0)) for q in seen.values()]
+        if name in ("street", "square") and bs.inputs["Base Color"].links and key != "leafBush":   # colores vivos, como en el motor
+            src = bs.inputs["Base Color"].links[0].from_socket; gm = nd.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = 1.3
+            hs = nd.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = 1.2
+            ln.new(src, gm.inputs["Color"]); ln.new(gm.outputs["Color"], hs.inputs["Color"]); ln.new(hs.outputs["Color"], bs.inputs["Base Color"])
         haze(nt, nd, ln, bs.outputs["BSDF"], 80, 900, 0.55)
         if "banner" in key:      # la niebla no puede tapar el recorte de la tela
             nt.nodes["Material Output"].inputs["Surface"].links[0].from_node.inputs["Fac"].default_value = 0

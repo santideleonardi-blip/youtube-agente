@@ -472,7 +472,7 @@ def set_light(light, fwd_b):
     if light == "day": sky, se, az, el = 1.15, 4.6, 128, 40   # 28/12: el sol viene de atrás de la cámara (antes, a contraluz: camino y murallas oscuros)
     if MESH and light == "day": az, el, sky = 152, 46, 1.3   # castillo: más de frente, para que las torres no tapen de sombra el muro
     if MESH and light == "golden": az = 138
-    if SET == "street" and light == "day": az, el, sky, se = 164, 54, 1.7, 5.2   # calle angosta: a lo largo, para que entre el sol
+    if SET == "street" and light == "day": az, el, sky, se = 164, 54, 1.35, 5.2   # calle angosta: a lo largo, para que entre el sol
     if SET == "square" and light == "day": az, el = 140, 44
     if TOWN and light == "golden": az, el, se, scol, sky = 160, 27, 8.0, (1.0, 0.6, 0.3), 0.8   # más alto: las casas tapaban el sol del atardecer
     wn["Background"].inputs["Strength"].default_value = sky
