@@ -176,7 +176,7 @@
         }
       ],
       "analyzed": true,
-      "avg_view_pct": 36.5,
+      "avg_view_pct": 36.6,
       "subs_gained": 5,
       "minutes_watched": 187
     },
@@ -1220,7 +1220,7 @@
       "comment_id": "Ugw7bwERb64fncRdzlp4AaABAg",
       "views": 3,
       "likes": 0,
-      "avg_view_pct": 9.2,
+      "avg_view_pct": 8.2,
       "subs_gained": 0,
       "minutes_watched": 1
     },
@@ -1550,7 +1550,7 @@
       "comment_id": "UgwgSTpOTrynn3uqpO94AaABAg",
       "views": 261,
       "likes": 5,
-      "avg_view_pct": 36.7,
+      "avg_view_pct": 36.5,
       "subs_gained": 0,
       "minutes_watched": 32,
       "retention_end": 0.135,
@@ -3360,7 +3360,7 @@
       "publish_at": "2026-12-22T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Could you survive even 30 seconds next to the Elephant's Foot? ☢️",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comment_id": "Ugzr4iLCx6TSV0UB9AF4AaABAg",
       "avg_view_pct": 0.0,
@@ -3431,7 +3431,7 @@
         }
       ],
       "analyzed": true,
-      "avg_view_pct": 36.2,
+      "avg_view_pct": 38.9,
       "subs_gained": 0,
       "minutes_watched": 5
     },
@@ -3529,9 +3529,9 @@
       "views": 12,
       "likes": 1,
       "comment_id": "UgwOGEU4pqgatC5nZNN4AaABAg",
-      "avg_view_pct": 43.0,
+      "avg_view_pct": 42.6,
       "subs_gained": 0,
-      "minutes_watched": 2
+      "minutes_watched": 3
     },
     {
       "job_id": "20261223_195519",
@@ -3624,9 +3624,12 @@
       "publish_at": "2026-12-25T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Could you survive inside an EF5 tornado or are you instantly cooked? Tell me below! 👇",
-      "views": 8,
+      "views": 13,
       "likes": 0,
-      "comment_id": "Ugz8Zo3YRjsNQSCEMGN4AaABAg"
+      "comment_id": "Ugz8Zo3YRjsNQSCEMGN4AaABAg",
+      "avg_view_pct": 29.8,
+      "subs_gained": 0,
+      "minutes_watched": 1
     },
     {
       "job_id": "20261224_195522",
@@ -3672,7 +3675,10 @@
       "first_comment": "Would you take kangaroo legs if it meant breaking your hips every time you kick? 👇",
       "views": 0,
       "likes": 0,
-      "comment_id": "UgwSz27JXJx59VYNuVt4AaABAg"
+      "comment_id": "UgwSz27JXJx59VYNuVt4AaABAg",
+      "avg_view_pct": 0.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261225_194418",
@@ -3804,9 +3810,12 @@
       "publish_at": "2026-12-26T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you leap into Jupiter's Great Red Spot for $1 billion? Yes or no? 👇",
-      "views": 1,
+      "views": 2,
       "likes": 0,
-      "comment_id": "UgxkiQkrJXNTbdGlUyB4AaABAg"
+      "comment_id": "UgxkiQkrJXNTbdGlUyB4AaABAg",
+      "avg_view_pct": 1.7,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261225_224611",
@@ -3856,7 +3865,10 @@
       "first_comment": "Could you survive a 1,200 BPM heart rate for even 5 seconds? Drop your guess below! 👇",
       "comment_id": "UgyT7zW3pZVNnxM8zAZ4AaABAg",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "avg_view_pct": 0.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261226_165012",
@@ -3900,7 +3912,7 @@
       "publish_at": "2026-12-27T02:00:00+00:00",
       "publish_hour_et": 21,
       "first_comment": "Would you rather shrink to ant size for a day or grow to skyscraper size? 👇",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comment_id": "Ugx_BLNiytE6icqgCnN4AaABAg"
     },
@@ -3993,7 +4005,8 @@
       "publish_hour_et": 13,
       "first_comment": "Would you jump into a hole that goes straight through the Earth? Yes or no? 👇",
       "views": 0,
-      "likes": 0
+      "likes": 0,
+      "comment_id": "UgzMSbgn0fgcf4DFyNB4AaABAg"
     },
     {
       "job_id": "20261227_184848",
@@ -4040,20 +4053,148 @@
       "uploaded_at": "2026-12-27T18:58:06.479281+00:00",
       "publish_at": "2026-12-28T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Would you try a raw meat diet for $10,000, or are you passing? 👇"
+      "first_comment": "Would you try a raw meat diet for $10,000, or are you passing? 👇",
+      "comment_id": "UgxKazlAj3wWhiiaLI94AaABAg",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261228_212837",
+      "youtube_id": "NA5sTOa00Uc",
+      "title": "What Would Happen If You Were Stranded In The Ocean For 30 Days? #OceanSurvival",
+      "topic": "What would happen if you were stranded in the open ocean for 30 days?",
+      "format": "long",
+      "series": "adventure",
+      "duration": 470.1,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you were stranded in the open ocean for thirty days, your tongue would swell into dry leather, choking your throat while your skin literally boils alive. The sea looks peaceful from space, but up close, it is an executioner."
+        },
+        {
+          "start": 13.5,
+          "narration": "A single splash of saltwater will feel like acid eating through raw, blistered flesh, as your body slowly begins cannibalizing its own vital organs just to stay alive for one more hour. Can you survive the ultimate blue void?"
+        },
+        {
+          "start": 28.44,
+          "narration": "Day One begins with absolute panic. Your ship is gone, vanished beneath thousands of feet of water, leaving you drifting in a tiny life raft. There is no shade, no horizon landmarks, and absolutely no sound except the endless slosh of water."
+        },
+        {
+          "start": 43.78,
+          "narration": "Within six hours, the tropical sun turns lethal. Seawater acts like a magnifying glass, reflecting intense ultraviolet rays directly into your face. Even through clothing, your pale skin cooks into raging second-degree burns covered in yellow, fluid-filled blisters."
+        },
+        {
+          "start": 61.11,
+          "narration": "Then comes the first night, and the real horror starts. Ocean temperatures plummet rapidly in open water. Soaked in saltwater and whipped by ocean winds, your core body temperature plunges toward hypothermia. You shiver violently, burning precious, irreplaceable energy."
+        },
+        {
+          "start": 78.2,
+          "narration": "By Day Three, the thirst is maddening. Your throat feels like sandpaper, and your brain screams at you to drink the endless ocean surrounding you. But if you take even one gulp of seawater, you trigger a fatal biological trap."
+        },
+        {
+          "start": 92.12,
+          "narration": "Seawater contains nearly four times more salt than your bloodstream can handle. To flush that deadly excess salt out, your kidneys are forced to pull water from your own cells. Drinking saltwater literally dehydrates you faster, causing rapid delirium and kidney failure."
+        },
+        {
+          "start": 108.79,
+          "narration": "By Day Five, sitting continuously in saltwater creates saltwater boils. Your skin softens and breaks down, allowing ocean bacteria to invade every hair follicle. Horrible, stinging sores erupt across your legs and back, turning every shift in posture into agony."
+        },
+        {
+          "start": 125.86,
+          "narration": "Hunger arrives as a sharp, gnawing beast. Your body has exhausted its stored liver glycogen and is now burning fat reserves. You look beneath the raft and notice life gathering. Tiny barnacles and small fish seek shade beneath your raft's rubber hull."
+        },
+        {
+          "start": 141.72,
+          "narration": "By Day Seven, survival demands absolute ruthlessness. You fashion a crude hook from clothing wire and snag a small seabird or flying fish. Eating raw fish meat provides precious calories, but eating too much protein without fresh water will destroy your kidneys."
+        },
+        {
+          "start": 158.26,
+          "narration": "So you perform a grim survivalist trick: you crack open the fish's spine. The spinal column and the back of fish eyeballs contain clear, fresh fluids that are low in salt. You squeeze the fluid straight down your parched, cracked throat."
+        },
+        {
+          "start": 172.56,
+          "narration": "On Day Nine, the raft vibrates. Something heavy rubs against the fragile rubber floor beneath your feet. You peer over the side into the dark abyss. An eight-foot oceanic whitetip shark is circling your raft, testing your vessel for weaknesses."
+        },
+        {
+          "start": 187.27,
+          "narration": "One puncture from a curious shark tooth or rough dorsal fin would deflate your only sanctuary, dumping you into a feeding frenzy. You sit dead still for three terrifying hours beneath the blazing sun until the apex predator finally glides away."
+        },
+        {
+          "start": 202.76,
+          "narration": "Day Eleven brings an ominous black wall on the horizon. A ferocious tropical squall slams into your raft with howling gale-force winds. The ocean erupts into twelve-foot churning walls of water, threatening to flip your rubber craft upside down."
+        },
+        {
+          "start": 218.56,
+          "narration": "If you're enjoying this survival breakdown, hit subscribe, because the craziest part is still coming."
+        },
+        {
+          "start": 224.76,
+          "narration": "You use the storm to your advantage. Spreading out your shirt and tarps, you frantically funnel torrential rainwater into any container you have left. You drink until your shriveled stomach cramps, saving your life just as extreme dehydration was shutting down your organs."
+        },
+        {
+          "start": 240.25,
+          "narration": "By Day Fourteen, severe malnutrition takes full hold. With your body fat drained, your metabolism begins catabolizing your own muscle tissue for amino acids. Your biceps and thighs waste away, leaving you feeling profoundly weak, barely able to sit upright without fainting."
+        },
+        {
+          "start": 257.32,
+          "narration": "Day Sixteen brings psychological devastation. Monotonous, featureless ocean in every direction deprives your sensory system of normal input. Your brain begins generating its own reality. You hear phone rings, distant music, and phantom voices whispering across the water."
+        },
+        {
+          "start": 274.8,
+          "narration": "You see neon islands and bustling cities shimmering just beyond the swell. In your delirium, you feel an overwhelming urge to step out of the raft and walk toward them. Giving into this ocean mirage means instant drowning in the cold abyss."
+        },
+        {
+          "start": 289.47,
+          "narration": "By Day Nineteen, early scurvy strikes. Deprived of vitamin C for nearly three weeks, the collagen holding your tissues together degrades. Old childhood cuts and scars miraculously rip open, your gums swell and bleed, and your teeth begin to loosen in their sockets."
+        },
+        {
+          "start": 306.27,
+          "narration": "Day Twenty-One turns the sea blinding. Salt encrusts your eyelashes like coarse glass crystals. The relentless glare off the water burns your corneas, causing solar keratitis—temporary ocean blindness. You must navigate your floating prison in agonizing, gritty darkness for days."
+        },
+        {
+          "start": 324.0,
+          "narration": "Suddenly, on Day Twenty-Three, a massive shadow dwarfs the raft. A forty-ton blue whale breaches thirty yards away, showering you in misty sea spray. For a moment, amidst the suffering, you witness the magnificent, ancient majesty of the wild open planet."
+        },
+        {
+          "start": 340.27,
+          "narration": "By Day Twenty-Five, your organs are in extreme distress. Your liver and kidneys struggle against toxic cellular waste. Your blood has thickened into a sluggish sludge, making your heart pound erratic rhythms against your ribs as your blood pressure dangerously drops."
+        },
+        {
+          "start": 356.27,
+          "narration": "A giant sea turtle drifts alongside your raft on Day Twenty-Six. In historic castaway accounts, turtles were lifesavers. Desperate survivors pulled them aboard to drink their nutrient-rich blood and eat their raw liver, gaining crucial vitamin A and life-saving hydration."
+        },
+        {
+          "start": 373.07,
+          "narration": "Day Twenty-Eight tests your final thread of sanity. Chronic sleep deprivation, constant sores, and brutal exposure make you crave death just to end the misery. But looking up, you spot something impossible cutting through the pale blue sky: a brown booby bird."
+        },
+        {
+          "start": 389.21,
+          "narration": "Pelagic birds like boobies and frigatebirds rarely fly more than forty miles from solid land. You are no longer in the endless pelagic desert; ocean currents have silently swept your rubber raft toward a distant archipelago! Hope electrifies your dying body."
+        },
+        {
+          "start": 405.66,
+          "narration": "On Day Twenty-Nine, a jagged, dark green ridge appears on the horizon. It is not an optical illusion. It doesn't dissolve as the sun climbs. Real, solid land, fringed by white crashing breakers, grows larger by the hour."
+        },
+        {
+          "start": 420.6,
+          "narration": "Day Thirty delivers the final, chaotic challenge: the reef. Roaring ocean breakers smash your fragile raft against razor-sharp coral. The raft rips open and sinks, throwing you into the violent churn. You claw through the crashing surf with your remaining strength."
+        },
+        {
+          "start": 436.6,
+          "narration": "You drag your broken, sun-blackened body onto warm sand and collapse. You have lost forty pounds, your muscles have atrophied, and your skin is covered in saltwater scars. But against every medical and biological probability, you survived thirty days alone at sea."
+        },
+        {
+          "start": 452.92,
+          "narration": "Rescuers will face a delicate medical emergency: feed you too quickly, and refeeding syndrome will trigger fatal cardiac arrest. But what would happen if you were trapped inside a collapsing subterranean sinkhole? Hit subscribe right now, so you don't miss that terrifying underground journey!"
+        }
+      ],
+      "uploaded_at": "2026-12-28T21:58:46.848402+00:00",
+      "publish_at": "2026-12-29T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Could you survive 30 days alone in the open ocean, or would the madness get you first? 🦈"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-16T20:15:19.717128+00:00",
-      "notes": [
-        "Hook viewers in the first 2 seconds by immediately showcasing the biological consequence rather than asking a rhetorical question.",
-        "Use extreme sensory and visual words in the opening hook (e.g., 'your stomach lining dissolves' rather than 'what happens if you drink lemon juice').",
-        "Eliminate any channel branding or greeting; jump straight into second-by-second bodily reactions to maintain pacing.",
-        "Deploy pattern interrupts every 4 to 6 seconds (sound effects, sudden zooms, or animated cutaways) to prevent swipe-aways during Shorts explanations."
-      ],
-      "reason": "Shorts average 119 views compared to only 2 views for long-form videos. At 11 subscribers, the channel relies entirely on Shorts for discovery and audience acquisition, making another Short optimal before scheduling the next 1-in-5 long video."
-    },
     {
       "date": "2026-12-17T17:12:38.733527+00:00",
       "notes": [
@@ -4245,12 +4386,22 @@
         "Focus narrative hooks on immediate human physical stakes (pain, body limits) rather than passive environmental facts."
       ],
       "reason": "Shorts drive significantly more discovery and initial subscriber acquisition (84 average views vs 2 for long-form). With 10 subscribers, the channel must prioritize Shorts to build its core viewer base before scaling up long-form production."
+    },
+    {
+      "date": "2026-12-28T21:32:24.243881+00:00",
+      "notes": [
+        "Hook viewers within the first 1.5 seconds by immediately presenting the severe physical consequence rather than the premise.",
+        "Eliminate all throat-clearing and setup; start directly at the point of action or impact.",
+        "Structure scripts around progressive time milestones (e.g., Hour 1, Hour 12, Hour 24) to create open loops that encourage watching until the end.",
+        "Introduce pattern interrupts (audio stings, pacing changes, or perspective shifts) every 3 to 4 seconds to reduce swipe-away rates."
+      ],
+      "reason": "Six consecutive Shorts have been published since the last long-form video, meeting the growth strategist's 20% cadence (1 long-form video for every 5 Shorts)."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 49,
-      "avg_views": 84
+      "count": 50,
+      "avg_views": 82
     },
     "long": {
       "count": 9,
@@ -4258,47 +4409,46 @@
     }
   },
   "publish_slots_et": [
-    13,
     15
   ],
   "topic_insights": [
-    "Bodily endurance challenges with explicit time constraints ('Held Your Pee For 24 Hours' at 43.0%, 'Hung Upside Down' at 36.2%) deliver the highest retention and viewership compared to abstract environmental hazards.",
-    "The 'Challenge' series remains the strongest performer (averaging 45 views vs. 19 for Adventure, 12 for Curiosity, and 8 for Classic); scripts should emphasize extreme human body tests.",
-    "Animal adaptation hypotheticals ('Hummingbird Heart', 'Kicked Like A Kangaroo') underperform compared to direct human body vulnerability.",
-    "Shorts continue to serve as the main discovery channel (84 average views vs. 2 for long-form), indicating long-form videos should maintain a minimal cadence while prioritizing Shorts for audience growth."
+    "Extreme human bodily endurance tests with explicit countdowns ('24 Hours Upside Down', 'Held Your Pee For 24 Hours') generate the strongest retention (38-43%) and outperform abstract threats.",
+    "The 'Challenge' category dominates channel performance (45 average views) compared to 'Adventure' (18 views), 'Curiosity' (11 views), and 'Classic' (7 views).",
+    "Space and cosmic scenarios ('Stepped On Venus', 'Jupiter's Red Spot') consistently underperform in engagement and retention (10.4% avg view pct) compared to immediate bodily dilemmas.",
+    "Animal feature hypotheticals ('Hummingbird Heart', 'Kicked Like A Kangaroo') fail to achieve algorithmic traction; topics must focus on human vulnerability and direct physical stakes."
   ],
   "strategy": {
-    "daily_target": 2,
+    "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Double down on the two top-performing content pillars: 'Animal Upgrades' (e.g., Mantis Shrimp, Chimp Muscles) to drive subscribers, and 'Extreme Body Survival Challenges' (e.g., 30 Days Underwater, Ghost Peppers) to push retention above 50%.",
-      "Completely ban abstract physics, environmental, and planetary topics (e.g., Friction Disappeared, Earth Stopped) which consistently get near-zero views.",
-      "Refine the visual hook: every Short must start in under 1.5 seconds with Max (the scientist avatar) experiencing immediate, visceral physical consequences before posing the core question.",
-      "Vary thumbnail framing, script structures, and title phrasing across uploads to create distinct sub-series ('Max vs Nature', 'Biological Upgrades') to prevent YouTube's automated systems from flagging the channel for repetitive or mass-produced content."
+      "Doble down on 'Animal Superpowers' and 'Extreme Body Survival', which clearly generate 90%+ of channel views and all subscriber gains (e.g. Mantis Shrimp Punch, Chimp Muscles, Ghost Peppers). Discard detached planetary/radiation topics like Chernobyl or Jupiter.",
+      "Solve the retention plateau: while view counts hit 1,000+, retention sits at 36-38% (well below the 60%+ required for viral breakout). Tighten the mid-video pacing (seconds 10-25) by eliminating scientific filler and replacing it with rapid, escalating physical consequences.",
+      "Protect against YouTube's repetitive content policy: establish distinct recurring series with unique visual intros and music themes (e.g., 'Max's Mutation Lab' vs. 'Extreme 24-Hour Challenges') and integrate Max's reactive dialogue rather than purely objective third-person narration.",
+      "Reframe hook phrasing away from monotonous titles. Instead of repeating 'What Would Happen If You Had [Animal] [Trait]?', introduce active scenario phrasing like 'What If You Tried To Punch Like A Mantis Shrimp?' or 'Could Human Bones Survive Chimp Strength?' to test algorithm pickup."
     ],
-    "cadence_changed_at": "2026-12-21T20:11:53.136120+00:00",
-    "cadence_reason": "se mantiene en 2/día (la próxima revisión es a los 7 días del último cambio)",
+    "cadence_changed_at": "2026-12-28T21:28:37.664057+00:00",
+    "cadence_reason": "baja a 1/día: las vistas por video cayeron fuerte (1 vs 22); conviene menos volumen y más calidad",
     "long_share_reason": "canal chico (10 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
       "subs": 10,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 4090,
-      "total_views": 4123,
-      "video_count": 56,
+      "shorts_views_90d": 4105,
+      "total_views": 4132,
+      "video_count": 59,
       "long_minutes_28d": 3.0,
-      "shorts_views_28d": 993
+      "shorts_views_28d": 990
     },
     "pace": {
-      "views_day": 38.6,
-      "subs_day": 0.08,
+      "views_day": 37.1,
+      "subs_day": 0.07,
       "long_hours_day": 0.0,
       "shorts_views_day": 35,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-27T17:21:30.217478+00:00",
-    "experiment": "Publish a batch of 5 '30-Day Extreme Body Challenges' Shorts (e.g., 30 Days Eating Raw Meat, 30 Days Without Sunlight) and compare their Average Percentage Viewed and Subscriber Conversion against 5 standard 'Animal Upgrade' Shorts to see if survival themes drive higher overall watch time.",
-    "summary_es": "El canal está empezando a ganar tracción gracias a los videos de superpoderes animales y desafíos de supervivencia del cuerpo, que son los que mejor retienen a la gente. Esta semana vamos a descartar del todo los temas de física abstracta que no funcionan y nos enfocaremos en experimentos físicos extremos con Max. Además, vamos a variar las estructuras de los guiones y títulos para asegurarnos de cumplir con las políticas de monetización de YouTube."
+    "last_run": "2026-12-28T21:28:37.664057+00:00",
+    "experiment": "A/B test the first 2 seconds on the next 6 Shorts: 3 videos will use the standard title-read hook, while 3 videos will start 'in media res' with Max experiencing the shock/impact before any title appears. Success will be determined by a >15% increase in the 'Viewed vs Swiped Away' metric.",
+    "summary_es": "Los videos de mejoras biológicas y retos extremos al cuerpo son los únicos que nos están trayendo visitas y suscriptores reales, mientras que los temas de espacio o radiación quedaron en cero. La prioridad ahora es levantar la retención por encima del 50% cortando tiempos muertos en el medio del video. Además, le vamos a dar más personalidad y variedad a Max para que YouTube no nos marque como contenido automatizado."
   },
   "growth_history": [
     {
@@ -4687,6 +4837,15 @@
       "views_day": 38.6,
       "daily_target": 2,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-28",
+      "subs": 10,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 4105,
+      "views_day": 37.1,
+      "daily_target": 1,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -4701,26 +4860,26 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "images": 15,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 11,
-      "avg_views": 19
+      "count": 12,
+      "avg_views": 18
     },
     "challenge": {
       "count": 17,
       "avg_views": 45
     },
     "curiosity": {
-      "count": 9,
-      "avg_views": 12
+      "count": 10,
+      "avg_views": 11
     },
     "classic": {
-      "count": 10,
-      "avg_views": 8
+      "count": 11,
+      "avg_views": 7
     }
   },
   "failures": [
