@@ -184,7 +184,7 @@ const crowdExpr = (e: Expr, r: number): Expr => {
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
-type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number; wide?: boolean; big?: boolean; pop?: [number, number, number] };
+type Placed = { key: string; draw: (p: Pen) => void; x: number; y: number; z: number; mirror: boolean; size: [number, number, number]; scale: number; wide?: boolean; big?: boolean; pop?: [number, number, number]; lean?: number };
 type FxPlaced = { key: string; cw: number; ch: number; draw: (p: Pen) => void; x: number; y: number; z: number; w: number; h: number; flat?: boolean; blob?: boolean };
 
 const actAt = (a: ActorSpec, f: number): Act => { let act = a.act ?? "stand"; for (const [t, x] of a.actAt ?? []) if (f >= t) act = x; return act; };
@@ -219,6 +219,42 @@ const popAt = (a: ActorSpec, fs: number): [number, number, number] => {
   const d = fs - last; if (d > 18) return [1, 1, d];
   const k = d < 3 ? -0.075 * (d + 1) / 3 : 0.085 * Math.exp(-(d - 3) / 4.5) * Math.cos((d - 3) * 0.72);
   return [1 - 0.7 * k, 1 + k, d];
+};
+
+/** 29/12: salto con peso. Cada salto: en el piso se agacha (amortigua la caída y toma impulso), despega estirado,
+ *  vuela en parábola y cae. d = cuadros desde que empezó a saltar (arranca agachándose: anticipación). */
+const JUMP_F = 24, JUMP_G = 0.34, JUMP_H = 0.46;
+const jumpAt = (d: number) => {
+  const u = (((d / JUMP_F) % 1) + 1) % 1;
+  if (u < JUMP_G) { const e = Math.sin((Math.PI * u) / JUMP_G); return { y: 0, sx: 1 + 0.09 * e, sy: 1 - 0.15 * e, air: false }; }
+  const s = (u - JUMP_G) / (1 - JUMP_G), st = s < 0.45 ? 0.11 * (1 - s / 0.45) : s > 0.8 ? 0.04 * (s - 0.8) / 0.2 : 0;
+  return { y: JUMP_H * 4 * s * (1 - s), sx: 1 - 0.6 * st, sy: 1 + st, air: true };
+};
+/** 29/12: arranques y frenadas de un recorrido: cuadros que faltan para arrancar (pre, anticipación), desde que arrancó
+ *  (post), desde que frenó (stop) y hacia dónde va o va a ir (dx, dz por cuadro). */
+const ANT = 7;
+const moveInfo = (a: ActorSpec, fs: number, len: number) => {
+  const segs: [number, number, number, number][] = [];   // [f0, f1, dx, dz] de los tramos con movimiento
+  if (a.path && a.path.length > 1) {
+    const P = a.path;
+    for (let k = 1; k < P.length; k++) {
+      const dx = P[k][1] - P[k - 1][1], dz = P[k][2] - P[k - 1][2], n = Math.max(1, P[k][0] - P[k - 1][0]);
+      if (Math.hypot(dx, dz) > 1e-3) segs.push([P[k - 1][0], P[k][0], dx / n, dz / n]);
+    }
+  } else if (a.to) {
+    const w0 = a.walk ? a.walk[0] : (a.from ?? 0), w1 = a.walk ? a.walk[1] : len, n = Math.max(1, w1 - w0);
+    if (Math.hypot(a.to[0] - a.x, a.to[1] - a.z) > 1e-3) segs.push([w0, w1, (a.to[0] - a.x) / n, (a.to[1] - a.z) / n]);
+  }
+  let pre = 1e9, post = 1e9, stop = 1e9, dx = 0, dz = 0, sx = 0, sz = 0;
+  for (let i = 0; i < segs.length; i++) {
+    const [f0, f1, vx, vz] = segs[i];
+    const start = i === 0 || segs[i - 1][1] < f0, end = i === segs.length - 1 || segs[i + 1][0] > f1;
+    if (start && f0 > fs && f0 - fs <= ANT && f0 - fs < pre) { pre = f0 - fs; dx = vx; dz = vz; }
+    if (start && f0 <= fs && fs - f0 < post) post = fs - f0;
+    if (end && f1 <= fs && fs - f1 < stop) { stop = fs - f1; sx = vx; sz = vz; }
+    if (fs >= f0 && fs < f1) { dx = vx; dz = vz; }
+  }
+  return { pre, post, stop, dx, dz, sx, sz };
 };
 
 // ---------------- world ----------------
@@ -464,7 +500,13 @@ export class World {
       const tt = fx2 / this.spec.fps;
       // 07/12: temblar de miedo (sacudida rápida), saltar (rebote)
       if (act0 === "cower") lx += 0.025 * Math.sin(fs * 2.3 + idx);
-      const hop = act0 === "jump" ? 0.42 * Math.abs(Math.sin(Math.PI * (tt * 1.7 + ph))) : 0;
+      // 29/12: anticipación y peso — antes de arrancar a caminar/correr se agacha y se echa para atrás; al arrancar se
+      // estira y se inclina hacia donde va; al frenar se asienta. El salto se agacha, despega, vuela y cae amortiguando.
+      const mv = moveInfo(a, fs, s.b - s.a);
+      let js = -1;
+      if (act0 === "jump") { js = a.act === "jump" ? (a.from ?? 0) : 0; let cur = a.act ?? "stand"; for (const [t, x] of a.actAt ?? []) if (t <= fs) { if (x === "jump" && cur !== "jump") js = t; cur = x; } }
+      const jp = act0 === "jump" && mv.pre > ANT ? jumpAt(fs - js + (idx >= 100 ? Math.floor(JUMP_F * hh(idx, 41)) : 0)) : null;
+      const hop = jp ? jp.y : 0;
       const x = lx + ox, z = lz + oz, sc2 = a.scale ?? 1, y0 = (a.y0 ?? 0) + hop;
       if (!this.frustum.intersectsSphere(this.sph.set(V(x, y0 + 1.1 * sc2, z), 3))) return;
       const d = cam.position.distanceTo(V(x, 1.2, z)) / sc2, [w, h, k] = tier(d);
@@ -472,7 +514,24 @@ export class World {
       // si se mueve y no lo dice el guion, camina (o corre si va rápido); quieto, "walk"/"run" no tienen sentido
       const act = moving ? (act0 === "run" || Math.hypot(vx, vz) * this.spec.fps > 4.5 ? "run" : "walk") : (act0 === "walk" || act0 === "run" ? "stand" : act0);
       const o = withBody(outfitOf(a.look, a.v ?? idx, a.shoes, a.costume), bodyAt(a, fs)), okey = JSON.stringify(o);
-      const pop = idx < 100 && !moving ? popAt(a, fs) : undefined, gz = idx < 100 ? gazeAt(f, idx, a.facing ?? 0) : { look: 0, tilt: 0 };
+      let pop = idx < 100 && !moving ? popAt(a, fs) : undefined, lean = 0;
+      {   // 29/12: anticipación / arranque / frenada (lean: inclinación en el plano del dibujo, + = la cabeza va a la izquierda de la pantalla)
+        const me = cam.matrixWorld.elements, lat = (vx2: number, vz2: number) => { const n = Math.hypot(vx2, vz2); return n > 1e-6 ? (vx2 * me[0] + vz2 * me[2]) / n : 0; };
+        const fast = (u: number) => act0 === "run" || u * this.spec.fps > 4.5, D = Math.PI / 180;
+        if (mv.pre <= ANT) {
+          const e = Math.sin((Math.PI / 2) * (1 - mv.pre / ANT)), g = fast(Math.hypot(mv.dx, mv.dz)) ? 1.4 : 1;
+          pop = [1 + 0.06 * g * e, 1 - 0.09 * g * e, 99]; lean = 5 * g * e * lat(mv.dx, mv.dz) * D;
+        } else if (moving) {
+          const g = act === "run" ? 1 : 0, k = Math.min(1, mv.post / 6), sm = k * k * (3 - 2 * k);
+          lean = -(g ? 8 : 2.5) * sm * lat(vx, vz) * D;
+          if (mv.post < 6) pop = [1 - 0.04 * (1 - k) * (1 + g), 1 + 0.06 * (1 - k) * (1 + g), 99];
+        } else if (mv.stop < 12) {
+          const k = mv.stop, g = fast(Math.hypot(mv.sx, mv.sz)) ? 1 : 0.45, e = Math.exp(-k / 3.2) * Math.cos(k * 0.75);
+          lean = -7 * g * e * lat(mv.sx, mv.sz) * D; pop = [1 + 0.05 * g * Math.max(0, e), 1 - 0.07 * g * Math.max(0, e), 99];
+        }
+        if (jp) pop = [jp.sx, jp.sy, 99];
+      }
+      const gz = idx < 100 ? gazeAt(f, idx, a.facing ?? 0) : { look: 0, tilt: 0 };
       const blink = act === "dance" ? 0 : pop && pop[2] < 3 ? 1 : lidAt(f, idx);   // el cambio de gesto arranca con un parpadeo
       const n0 = places.length;
       if (isAnimal(a.look)) {
@@ -513,7 +572,7 @@ export class World {
           fo = { ...fo, mode: "march", phase: dp, lift: 95, dance: q((tt * 1.8 + ph * 0.6) % 1, 24), tilt: q(10 * Math.sin(2 * Math.PI * (tt * 0.9 + ph)), 1) };
         } else if (act === "walk") fo = { ...fo, mode: "stroll", phase: q((tt * 1.3 + ph) % 1, 24) };
         else if (act === "run") fo = { ...fo, mode: "march", phase: q((tt * 2.6 + ph) % 1, 24), lift: 90 };
-        else if (act === "jump") fo = { ...fo, mode: "march", phase: q((tt * 1.7 + ph) % 1, 24), lift: 30, arms: "up" };
+        else if (act === "jump") fo = jp && !jp.air ? { ...fo, tilt: 0 } : { ...fo, mode: "march", phase: q((tt * 1.7 + ph) % 1, 24), lift: 30, arms: "up" };   // 29/12: agachado, brazos abajo; en el aire, arriba
         else if (act === "point") fo = { ...fo, pose: "point", facing: (a.facing || 1) as -1 | 1 };
         else if (act === "think") fo = { ...fo, pose: "think", headTilt: 6 };
         else if (act === "cower") fo = { ...fo, pose: "cower", tilt: -4 };
@@ -531,6 +590,7 @@ export class World {
         else places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
       }
       if (pop) for (let j = n0; j < places.length; j++) places[j].pop = pop;
+      if (lean) for (let j = n0; j < places.length; j++) places[j].lean = lean;
       if (act !== "fall") contact(x, z, sc2, y0 - hop, o.build === "fat" ? 1.05 : 0.6);
     };
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
@@ -595,7 +655,7 @@ export class World {
       a.r = this.pool.req(p.key, p.size[0], p.size[1], p.size[2], p.draw);
       a.mesh.visible = true; a.mesh.position.set(p.x, p.y, p.z);
       a.mesh.geometry = p.big ? BIG : p.wide ? WIDE : BODY;
-      a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), 0);
+      a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.lean ?? 0);
       const [px, py] = p.pop ?? [1, 1];
       a.mesh.scale.set((p.mirror ? -p.scale : p.scale) * px, p.scale * py, p.scale);
       if (a.mat.emissiveMap) a.mat.emissive.set(tint);
