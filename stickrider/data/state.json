@@ -14,7 +14,9 @@
    "likes": 31,
    "comments": 2,
    "avg_view_pct": 35.9,
-   "avg_view_s": 16.0
+   "avg_view_s": 16.0,
+   "stay_pct": 42.9,
+   "subs": 0
   },
   {
    "date": "2026-11-25",
@@ -29,7 +31,9 @@
    "likes": 24,
    "comments": 0,
    "avg_view_pct": 49.8,
-   "avg_view_s": 23.0
+   "avg_view_s": 23.0,
+   "stay_pct": 45.5,
+   "subs": 2
   },
   {
    "date": "2026-11-26",
@@ -44,7 +48,9 @@
    "likes": 60,
    "comments": 2,
    "avg_view_pct": 40.6,
-   "avg_view_s": 24.0
+   "avg_view_s": 24.0,
+   "stay_pct": 52.2,
+   "subs": 1
   },
   {
    "date": "2026-11-27",
@@ -59,7 +65,9 @@
    "likes": 36,
    "comments": 0,
    "avg_view_pct": 48.1,
-   "avg_view_s": 23.0
+   "avg_view_s": 23.0,
+   "stay_pct": 52.2,
+   "subs": 1
   },
   {
    "date": "2026-11-28",
@@ -74,7 +82,9 @@
    "likes": 32,
    "comments": 1,
    "avg_view_pct": 54.6,
-   "avg_view_s": 28.0
+   "avg_view_s": 28.0,
+   "stay_pct": 57.3,
+   "subs": 2
   },
   {
    "date": "2026-11-29",
@@ -89,7 +99,9 @@
    "likes": 59,
    "comments": 2,
    "avg_view_pct": 56.5,
-   "avg_view_s": 31.0
+   "avg_view_s": 31.0,
+   "stay_pct": 57.1,
+   "subs": 0
   },
   {
    "date": "2026-11-30",
@@ -104,7 +116,9 @@
    "likes": 35,
    "comments": 0,
    "avg_view_pct": 52.8,
-   "avg_view_s": 23.0
+   "avg_view_s": 23.0,
+   "stay_pct": 54.7,
+   "subs": 0
   },
   {
    "date": "2026-12-01",
@@ -121,7 +135,9 @@
    "likes": 25,
    "comments": 2,
    "avg_view_pct": 46.8,
-   "avg_view_s": 19.0
+   "avg_view_s": 19.0,
+   "stay_pct": 53.0,
+   "subs": 1
   },
   {
    "date": "2026-12-02",
@@ -138,7 +154,9 @@
    "likes": 23,
    "comments": 2,
    "avg_view_pct": 36.7,
-   "avg_view_s": 16.0
+   "avg_view_s": 16.0,
+   "stay_pct": 41.2,
+   "subs": 0
   },
   {
    "date": "2026-12-03",
@@ -155,7 +173,9 @@
    "likes": 67,
    "comments": 0,
    "avg_view_pct": 99.3,
-   "avg_view_s": 45.0
+   "avg_view_s": 45.0,
+   "stay_pct": 57.6,
+   "subs": 1
   },
   {
    "date": "2026-12-04",
@@ -172,7 +192,9 @@
    "likes": 29,
    "comments": 0,
    "avg_view_pct": 39.5,
-   "avg_view_s": 17.0
+   "avg_view_s": 17.0,
+   "stay_pct": 30.0,
+   "subs": 0
   },
   {
    "date": "2026-12-05",
@@ -192,7 +214,9 @@
    "comments": 1,
    "comment_id": "UgzEta8pfxsvtB9hc214AaABAg",
    "avg_view_pct": 50.2,
-   "avg_view_s": 23.0
+   "avg_view_s": 23.0,
+   "stay_pct": 54.6,
+   "subs": 0
   },
   {
    "date": "2026-12-06",
@@ -212,7 +236,9 @@
    "comments": 1,
    "comment_id": "Ugw0cTKICxd7w9zZe7R4AaABAg",
    "avg_view_pct": 44.3,
-   "avg_view_s": 22.0
+   "avg_view_s": 22.0,
+   "stay_pct": 58.3,
+   "subs": 0
   },
   {
    "date": "2026-12-07",
@@ -227,12 +253,14 @@
    "first_comment": "Una reunión que terminó literalmente por el caño. 👇",
    "youtube_id": "uHYBk_-i0rA",
    "publish_at": "2026-12-08T00:00:00Z",
-   "views": 1024,
+   "views": 1025,
    "likes": 13,
    "comments": 1,
    "comment_id": "UgxYNGOuSL7lOFwZl5V4AaABAg",
    "avg_view_pct": 49.7,
-   "avg_view_s": 24.0
+   "avg_view_s": 24.0,
+   "stay_pct": 40.0,
+   "subs": 0
   },
   {
    "date": "2026-12-08",
@@ -252,7 +280,9 @@
    "comments": 1,
    "comment_id": "UgzjYghb7-jKpg-bgXh4AaABAg",
    "avg_view_pct": 26.6,
-   "avg_view_s": 13.0
+   "avg_view_s": 13.0,
+   "stay_pct": 46.4,
+   "subs": 0
   },
   {
    "date": "2026-12-09",
@@ -272,7 +302,9 @@
    "comments": 1,
    "comment_id": "UgwjBQg26MnY1k_RJXN4AaABAg",
    "avg_view_pct": 45.4,
-   "avg_view_s": 19.0
+   "avg_view_s": 19.0,
+   "stay_pct": 57.3,
+   "subs": 0
   },
   {
    "date": "2026-12-10",
@@ -292,7 +324,9 @@
    "comments": 1,
    "comment_id": "UgzoAbVp06NkyonBelF4AaABAg",
    "avg_view_pct": 56.8,
-   "avg_view_s": 26.0
+   "avg_view_s": 26.0,
+   "stay_pct": 56.1,
+   "subs": 1
   },
   {
    "date": "2026-12-11",
@@ -312,7 +346,9 @@
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
    "avg_view_pct": 32.7,
-   "avg_view_s": 17.0
+   "avg_view_s": 17.0,
+   "stay_pct": 48.4,
+   "subs": 0
   },
   {
    "date": "2026-12-12",
@@ -332,7 +368,9 @@
    "comments": 1,
    "comment_id": "UgxVl-UHDSo2gqNYfx54AaABAg",
    "avg_view_pct": 106.7,
-   "avg_view_s": 52.0
+   "avg_view_s": 52.0,
+   "stay_pct": 56.4,
+   "subs": 0
   },
   {
    "date": "2026-12-13",
@@ -352,7 +390,9 @@
    "comments": 1,
    "comment_id": "UgwX-Q9BEstUJZedR5Z4AaABAg",
    "avg_view_pct": 62.4,
-   "avg_view_s": 28.0
+   "avg_view_s": 28.0,
+   "stay_pct": 47.3,
+   "subs": 0
   },
   {
    "date": "2026-12-14",
@@ -372,7 +412,9 @@
    "comments": 1,
    "comment_id": "UgyvnpoE1DU_Owvlpfh4AaABAg",
    "avg_view_pct": 37.0,
-   "avg_view_s": 15.0
+   "avg_view_s": 15.0,
+   "stay_pct": 52.5,
+   "subs": 0
   },
   {
    "date": "2026-12-15",
@@ -392,7 +434,9 @@
    "comments": 1,
    "comment_id": "Ugyyo0keVWk1KgRdAjJ4AaABAg",
    "avg_view_pct": 46.5,
-   "avg_view_s": 21.0
+   "avg_view_s": 21.0,
+   "stay_pct": 57.6,
+   "subs": 2
   },
   {
    "date": "2026-12-16",
@@ -412,7 +456,9 @@
    "comments": 1,
    "comment_id": "UgyTJ0NM67W3XhCflwB4AaABAg",
    "avg_view_pct": 78.8,
-   "avg_view_s": 40.0
+   "avg_view_s": 40.0,
+   "stay_pct": 56.5,
+   "subs": 0
   },
   {
    "date": "2026-12-17",
@@ -432,7 +478,9 @@
    "comments": 1,
    "comment_id": "UgyxJuBNuLVVZ4siYLh4AaABAg",
    "avg_view_pct": 49.8,
-   "avg_view_s": 24.0
+   "avg_view_s": 24.0,
+   "stay_pct": 44.4,
+   "subs": 0
   },
   {
    "date": "2026-12-18",
@@ -452,7 +500,9 @@
    "comments": 1,
    "comment_id": "UgxZn3kU-RCo9oyFijR4AaABAg",
    "avg_view_pct": 51.7,
-   "avg_view_s": 24.0
+   "avg_view_s": 24.0,
+   "stay_pct": 47.2,
+   "subs": 0
   },
   {
    "date": "2026-12-19",
@@ -472,7 +522,9 @@
    "comments": 1,
    "comment_id": "UgxICka-tJ5dozo_0NF4AaABAg",
    "avg_view_pct": 68.7,
-   "avg_view_s": 34.0
+   "avg_view_s": 34.0,
+   "stay_pct": 56.9,
+   "subs": 0
   },
   {
    "date": "2026-12-20",
@@ -492,7 +544,9 @@
    "comments": 1,
    "comment_id": "Ugyq_XFG2osBSTLakQd4AaABAg",
    "avg_view_pct": 95.7,
-   "avg_view_s": 45.0
+   "avg_view_s": 45.0,
+   "stay_pct": 43.8,
+   "subs": 0
   },
   {
    "date": "2026-12-21",
@@ -507,12 +561,14 @@
    "first_comment": "¿Genio del arte o bromista pesado? ¿Tú qué opinas? 👇",
    "youtube_id": "0lhfz_DUuCc",
    "publish_at": "2026-12-22T00:00:00Z",
-   "views": 994,
+   "views": 995,
    "likes": 14,
    "comments": 1,
    "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg",
    "avg_view_pct": 48.9,
-   "avg_view_s": 24.0
+   "avg_view_s": 24.0,
+   "stay_pct": 49.2,
+   "subs": 1
   },
   {
    "date": "2026-12-22",
@@ -531,8 +587,10 @@
    "likes": 34,
    "comments": 2,
    "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg",
-   "avg_view_pct": 64.4,
-   "avg_view_s": 34.0
+   "avg_view_pct": 65.7,
+   "avg_view_s": 35.0,
+   "stay_pct": 60.1,
+   "subs": 0
   },
   {
    "date": "2026-12-23",
@@ -551,8 +609,10 @@
    "likes": 28,
    "comments": 1,
    "comment_id": "UgztYu6XCcrzf5AQLnh4AaABAg",
-   "avg_view_pct": 43.1,
-   "avg_view_s": 21.0
+   "avg_view_pct": 43.7,
+   "avg_view_s": 21.0,
+   "stay_pct": 68.7,
+   "subs": 0
   },
   {
    "date": "2026-12-24",
@@ -571,8 +631,10 @@
    "likes": 27,
    "comments": 1,
    "comment_id": "UgzA2C26g2SJX8-AuBZ4AaABAg",
-   "avg_view_pct": 35.6,
-   "avg_view_s": 16.0
+   "avg_view_pct": 36.2,
+   "avg_view_s": 16.0,
+   "stay_pct": 59.9,
+   "subs": 1
   },
   {
    "date": "2026-12-25",
@@ -587,10 +649,14 @@
    "first_comment": "¿Héroe nacional o simple criminal? Déjame tu opinión 👇",
    "youtube_id": "SEMgZawtwtw",
    "publish_at": "2026-12-26T00:00:00Z",
-   "views": 1028,
+   "views": 1030,
    "likes": 43,
    "comments": 1,
-   "comment_id": "Ugz5XUsYySkr_jll7c54AaABAg"
+   "comment_id": "Ugz5XUsYySkr_jll7c54AaABAg",
+   "avg_view_pct": 58.2,
+   "avg_view_s": 28.0,
+   "stay_pct": 65.3,
+   "subs": 0
   },
   {
    "date": "2026-12-26",
@@ -605,7 +671,7 @@
    "first_comment": "¡Vaya régimen medieval! ¿Aguantarías semanas tomando solo líquidos? 👇",
    "youtube_id": "c8l3kiVATnQ",
    "publish_at": "2026-12-27T00:00:00Z",
-   "views": 1024,
+   "views": 1034,
    "likes": 43,
    "comments": 1,
    "comment_id": "UgzS2eOkb_ASahy1FMJ4AaABAg"
@@ -623,9 +689,9 @@
    "first_comment": "¿La culpa fue del que calculó o del que aprobó el plano? 🤔",
    "youtube_id": "_VdEOLRmrcY",
    "publish_at": "2026-12-28T00:00:00Z",
-   "views": 814,
-   "likes": 48,
-   "comments": 0,
+   "views": 1041,
+   "likes": 56,
+   "comments": 1,
    "comment_id": "UgxM22n3Ek7krwWmHy14AaABAg"
   },
   {
@@ -640,7 +706,26 @@
    "question": "¿Tú habrías descubierto al ladrón por su ropa limpia?",
    "first_comment": "¡El ticket de lavandería más caro de la historia! 🤠🧼",
    "youtube_id": "1NIINJTwArc",
-   "publish_at": "2026-12-29T00:00:00Z"
+   "publish_at": "2026-12-29T00:00:00Z",
+   "views": 921,
+   "likes": 13,
+   "comments": 0,
+   "comment_id": "UgxceendsphwFMZP-RJ4AaABAg"
+  },
+  {
+   "date": "2026-12-29",
+   "story_key": "heliogabalo-petalos-de-rosa",
+   "title": "El emperador que asfixió a sus invitados con flores",
+   "hook": "Un emperador romano asfixió a sus invitados con flores.",
+   "mood": "playful",
+   "seconds": 30.6,
+   "era": "ancient",
+   "series": "locuras",
+   "question": "¿Crees que fue una broma pesada o un asesinato planeado?",
+   "first_comment": "¿Broma absurda o crimen a sangre fría? Cuéntanos tu teoría 👇",
+   "version": "arranque-28-12",
+   "youtube_id": "yQEIcAtnAX8",
+   "publish_at": "2026-12-30T00:00:00Z"
   }
  ],
  "playlists": {
