@@ -2356,7 +2356,7 @@
       "publish_at": "2026-12-09T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you wear 100 lbs for 30 days if it made you jump twice as high? Yes or no? 👇",
-      "views": 41,
+      "views": 42,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
       "avg_view_pct": 30.0,
@@ -3184,7 +3184,7 @@
       "publish_hour_et": 15,
       "first_comment": "How many minutes do you think you could survive in absolute silence? 👇",
       "comment_id": "UgwcJREVuct4zHxBY5N4AaABAg",
-      "views": 28,
+      "views": 29,
       "likes": 1,
       "avg_view_pct": 56.8,
       "subs_gained": 0,
@@ -3810,7 +3810,7 @@
       "publish_at": "2026-12-26T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you leap into Jupiter's Great Red Spot for $1 billion? Yes or no? 👇",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comment_id": "UgxkiQkrJXNTbdGlUyB4AaABAg",
       "avg_view_pct": 1.7,
@@ -3912,7 +3912,7 @@
       "publish_at": "2026-12-27T02:00:00+00:00",
       "publish_hour_et": 21,
       "first_comment": "Would you rather shrink to ant size for a day or grow to skyscraper size? 👇",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comment_id": "Ugx_BLNiytE6icqgCnN4AaABAg"
     },
@@ -4055,7 +4055,7 @@
       "publish_hour_et": 15,
       "first_comment": "Would you try a raw meat diet for $10,000, or are you passing? 👇",
       "comment_id": "UgxKazlAj3wWhiiaLI94AaABAg",
-      "views": 0,
+      "views": 2,
       "likes": 0
     },
     {
@@ -4191,20 +4191,55 @@
       "uploaded_at": "2026-12-28T21:58:46.848402+00:00",
       "publish_at": "2026-12-29T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Could you survive 30 days alone in the open ocean, or would the madness get you first? 🦈"
+      "first_comment": "Could you survive 30 days alone in the open ocean, or would the madness get you first? 🦈",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261229_184547",
+      "youtube_id": "GiWWKO_Vxhk",
+      "title": "What Would Happen If You Lived In Zero Gravity? #shorts",
+      "topic": "What would happen if Max lived in zero gravity for 30 days?",
+      "format": "short",
+      "series": "challenge",
+      "duration": 48.17,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you lived in zero gravity for thirty days, your very first breath triggers violent, disorienting space sickness."
+        },
+        {
+          "start": 7.05,
+          "narration": "Without gravity, body fluid rushes straight to your skull, inflating your face like a balloon over shriveled legs."
+        },
+        {
+          "start": 14.16,
+          "narration": "Day seven. Your spine expands freely, stretching your body painfully taller like a medieval torture rack."
+        },
+        {
+          "start": 20.96,
+          "narration": "Day fourteen. Your skeleton dissolves, leaching bone density into your bloodstream and forming agonizing kidney stones."
+        },
+        {
+          "start": 28.66,
+          "narration": "Day twenty-one. Floating requires zero cardiovascular effort, so your heart physically shrinks into a withered muscle."
+        },
+        {
+          "start": 36.06,
+          "narration": "Day thirty. You drop back to Earth, but your atrophied legs instantly buckle under your crushing weight."
+        },
+        {
+          "start": 42.06,
+          "narration": "Collapsed on the floor, you cannot even stand, begging doctors to throw you back into zero gravity."
+        }
+      ],
+      "uploaded_at": "2026-12-29T18:56:24.700205+00:00",
+      "publish_at": "2026-12-30T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you spend 30 days in space if it meant you couldn't walk for a week? Yes or no? 🚀"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-17T17:12:38.733527+00:00",
-      "notes": [
-        "Hook the audience within the first 2 seconds by stating the extreme consequence immediately (e.g., 'Your stomach would dissolve from the inside out...').",
-        "Avoid slow backstories or theoretical explanations at the start; dive straight into bodily reactions and immediate stakes.",
-        "Use pattern interrupts (visual changes, sound effects, zoom-ins) every 3-5 seconds to maintain visual engagement in Shorts.",
-        "For dietary/challenge concepts ('30 Days' themes), structure the narrative by timeline progression (Day 1 vs. Day 15 vs. Day 30) to create open loops that keep viewers until the end."
-      ],
-      "reason": "Shorts generate exponentially higher reach (115 avg views) compared to long-form videos (2 avg views) for a small channel with 11 subscribers. Relying on Shorts for discovery aligns with the current channel stage before expanding long-form output."
-    },
     {
       "date": "2026-12-18T16:45:00.222210+00:00",
       "notes": [
@@ -4396,6 +4431,16 @@
         "Introduce pattern interrupts (audio stings, pacing changes, or perspective shifts) every 3 to 4 seconds to reduce swipe-away rates."
       ],
       "reason": "Six consecutive Shorts have been published since the last long-form video, meeting the growth strategist's 20% cadence (1 long-form video for every 5 Shorts)."
+    },
+    {
+      "date": "2026-12-29T18:46:45.123259+00:00",
+      "notes": [
+        "Hook viewers within the first 2 seconds with an immediate, high-stakes bodily consequence rather than setting up background lore.",
+        "Implement a clear progression or countdown structure (e.g., Hour 1, Hour 12, Hour 24) to create sustained open loops throughout the video.",
+        "Incorporate visual and auditory pattern interrupts every 4 to 5 seconds to break pacing monotony and prevent mid-video drop-offs.",
+        "Avoid cold openings based on abstract science exposition; always frame the scenario through direct physical sensations the viewer can imagine feeling."
+      ],
+      "reason": "Shorts average 82 views compared to just 2 views for long-form videos, making them essential for channel discovery and subscriber growth at 11 subscribers. Because the most recent upload was a long video, returning to Shorts maintains the 80/20 target distribution."
     }
   ],
   "format_stats": {
@@ -4404,7 +4449,7 @@
       "avg_views": 82
     },
     "long": {
-      "count": 9,
+      "count": 10,
       "avg_views": 2
     }
   },
@@ -4412,43 +4457,43 @@
     15
   ],
   "topic_insights": [
-    "Extreme human bodily endurance tests with explicit countdowns ('24 Hours Upside Down', 'Held Your Pee For 24 Hours') generate the strongest retention (38-43%) and outperform abstract threats.",
-    "The 'Challenge' category dominates channel performance (45 average views) compared to 'Adventure' (18 views), 'Curiosity' (11 views), and 'Classic' (7 views).",
-    "Space and cosmic scenarios ('Stepped On Venus', 'Jupiter's Red Spot') consistently underperform in engagement and retention (10.4% avg view pct) compared to immediate bodily dilemmas.",
-    "Animal feature hypotheticals ('Hummingbird Heart', 'Kicked Like A Kangaroo') fail to achieve algorithmic traction; topics must focus on human vulnerability and direct physical stakes."
+    "Bodily endurance and biological survival tests with explicit countdowns ('Held Your Pee For 24 Hours') generate peak retention (42.6%) and reliable view counts.",
+    "The 'Challenge' category dominates channel performance with an average of 43 views, outperforming 'Adventure' (18 views), 'Curiosity' (10 views), and 'Classic' (7 views).",
+    "Deep space and planetary hypotheticals ('Stepped On Venus', 'Jupiter's Great Red Spot') suffer severe drop-offs (1.7% - 10.4% retention) and should be deprioritized.",
+    "Animal physiology adaptations ('Hummingbird Heart', 'Kicked Like A Kangaroo', 'Healed Like An Axolotl') fail to gain algorithmic traction; concepts must center on direct human vulnerability."
   ],
   "strategy": {
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Doble down on 'Animal Superpowers' and 'Extreme Body Survival', which clearly generate 90%+ of channel views and all subscriber gains (e.g. Mantis Shrimp Punch, Chimp Muscles, Ghost Peppers). Discard detached planetary/radiation topics like Chernobyl or Jupiter.",
-      "Solve the retention plateau: while view counts hit 1,000+, retention sits at 36-38% (well below the 60%+ required for viral breakout). Tighten the mid-video pacing (seconds 10-25) by eliminating scientific filler and replacing it with rapid, escalating physical consequences.",
-      "Protect against YouTube's repetitive content policy: establish distinct recurring series with unique visual intros and music themes (e.g., 'Max's Mutation Lab' vs. 'Extreme 24-Hour Challenges') and integrate Max's reactive dialogue rather than purely objective third-person narration.",
-      "Reframe hook phrasing away from monotonous titles. Instead of repeating 'What Would Happen If You Had [Animal] [Trait]?', introduce active scenario phrasing like 'What If You Tried To Punch Like A Mantis Shrimp?' or 'Could Human Bones Survive Chimp Strength?' to test algorithm pickup."
+      "Break title and hook monotony to evade YouTube's repetitive content filters: replace the rigid 'What Would Happen If You Had [X]?' formula with urgent action stakes, such as 'What Happens If You Unleash Mantis Shrimp Speed?' or 'Could Your Skeleton Handle Chimp Muscles?'.",
+      "Radically overhaul the first 3 seconds to tackle the sub-40% retention ceiling: eliminate introductory throat-clearing and open immediately on visual destruction, sound design impact, and Max experiencing the direct consequence before explaining the biological mechanics.",
+      "Inject distinct narrative identity through Max: ensure Max has spoken reactions, physical animations of panic/humor, and recurring catchphrases rather than passive documentary narration, proving authentic editorial value to YouTube reviewers.",
+      "Repurpose winning animal combat data into our first 20% long-form video (4-6 minutes): produce a deep dive comparing 'Top 5 Deadly Animal Superpowers Given to Humans' to jumpstart our long-form watch hours (currently stalled at 0.1)."
     ],
     "cadence_changed_at": "2026-12-28T21:28:37.664057+00:00",
-    "cadence_reason": "baja a 1/día: las vistas por video cayeron fuerte (1 vs 22); conviene menos volumen y más calidad",
-    "long_share_reason": "canal chico (10 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
+    "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
+    "long_share_reason": "canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía",
     "metrics": {
-      "subs": 10,
+      "subs": 11,
       "watch_hours_365d": 0.1,
       "shorts_views_90d": 4105,
-      "total_views": 4132,
+      "total_views": 4130,
       "video_count": 59,
       "long_minutes_28d": 3.0,
-      "shorts_views_28d": 990
+      "shorts_views_28d": 906
     },
     "pace": {
-      "views_day": 37.1,
-      "subs_day": 0.07,
+      "views_day": 35.3,
+      "subs_day": 0.08,
       "long_hours_day": 0.0,
-      "shorts_views_day": 35,
+      "shorts_views_day": 32,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-28T21:28:37.664057+00:00",
-    "experiment": "A/B test the first 2 seconds on the next 6 Shorts: 3 videos will use the standard title-read hook, while 3 videos will start 'in media res' with Max experiencing the shock/impact before any title appears. Success will be determined by a >15% increase in the 'Viewed vs Swiped Away' metric.",
-    "summary_es": "Los videos de mejoras biológicas y retos extremos al cuerpo son los únicos que nos están trayendo visitas y suscriptores reales, mientras que los temas de espacio o radiación quedaron en cero. La prioridad ahora es levantar la retención por encima del 50% cortando tiempos muertos en el medio del video. Además, le vamos a dar más personalidad y variedad a Max para que YouTube no nos marque como contenido automatizado."
+    "last_run": "2026-12-29T18:45:47.948540+00:00",
+    "experiment": "Test 'Immediate Consequence Hooks' against standard question hooks across the next 6 Shorts: 3 videos will start with an instant physical shock/failure event in second 0-2 (e.g. bones snapping, shockwaves shattering glass), while 3 maintain the standard hypothetical question intro. Success will be determined by achieving >55% average percentage viewed and under 30% swipe-away rate.",
+    "summary_es": "El canal viene rindiendo bien cuando hablamos de superpoderes animales o límites del cuerpo, pero la retención sigue clavada en 37% y varios videos recientes quedaron en cero vistas. Esta semana vamos a cambiar la estructura de los títulos y ganchos para que YouTube no lo detecte como contenido repetitivo y meterle más chispa y humor a Max. También vamos a armar el primer video largo temático para empezar a sumar horas de reproducción en serio."
   },
   "growth_history": [
     {
@@ -4846,6 +4891,15 @@
       "views_day": 37.1,
       "daily_target": 1,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-29",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 4105,
+      "views_day": 35.3,
+      "daily_target": 1,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -4860,8 +4914,8 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-28",
-    "images": 15,
+    "date": "2026-12-29",
+    "images": 7,
     "exhausted": false
   },
   "series_stats": {
@@ -4870,12 +4924,12 @@
       "avg_views": 18
     },
     "challenge": {
-      "count": 17,
-      "avg_views": 45
+      "count": 18,
+      "avg_views": 43
     },
     "curiosity": {
-      "count": 10,
-      "avg_views": 11
+      "count": 11,
+      "avg_views": 10
     },
     "classic": {
       "count": 11,

@@ -1,42 +1,42 @@
 # Reporte de crecimiento — WhatWouldHappenIf?
 
-_Actualizado: 28/12/2026 18:28 (Argentina). Lo escribe solo el agente Estratega una vez por día._
+_Actualizado: 29/12/2026 15:45 (Argentina). Lo escribe solo el agente Estratega una vez por día._
 
 ## Resumen
-Los videos de mejoras biológicas y retos extremos al cuerpo son los únicos que nos están trayendo visitas y suscriptores reales, mientras que los temas de espacio o radiación quedaron en cero. La prioridad ahora es levantar la retención por encima del 50% cortando tiempos muertos en el medio del video. Además, le vamos a dar más personalidad y variedad a Max para que YouTube no nos marque como contenido automatizado.
+El canal viene rindiendo bien cuando hablamos de superpoderes animales o límites del cuerpo, pero la retención sigue clavada en 37% y varios videos recientes quedaron en cero vistas. Esta semana vamos a cambiar la estructura de los títulos y ganchos para que YouTube no lo detecte como contenido repetitivo y meterle más chispa y humor a Max. También vamos a armar el primer video largo temático para empezar a sumar horas de reproducción en serio.
 
 ## Camino a la monetización (reglas desde el 1/2/2027)
 Hacen falta **1.000 suscriptores** y además **una** de estas dos: 8.000 horas de videos largos en 12 meses **o** 20 millones de vistas de Shorts en 90 días.
 
 | Requisito | Ahora | Objetivo | Avance | Cuándo |
 |---|---|---|---|---|
-| Suscriptores | 10 | 1.000 | `░░░░░░░░░░░░░░░░░░░░ 1.0%` | ~14143 días al ritmo actual |
+| Suscriptores | 11 | 1.000 | `░░░░░░░░░░░░░░░░░░░░ 1.1%` | ~12363 días al ritmo actual |
 | Horas de videos largos (12 meses) | 0 | 8.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | sin ritmo todavía |
 | Vistas de Shorts (90 días) | 4.105 | 20.000.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | ritmo: 0.0% del objetivo cada 90 días |
 
-Primer escalón (membresías y Super Thanks, sin anuncios): 500 suscriptores + 3.000 h o 3M de vistas de Shorts — suscriptores 10/500.
+Primer escalón (membresías y Super Thanks, sin anuncios): 500 suscriptores + 3.000 h o 3M de vistas de Shorts — suscriptores 11/500.
 
 ## Ritmo (promedio últimos 28 días)
-- Vistas por día: **37**
+- Vistas por día: **35**
 - Suscriptores nuevos por día: **0,1**
 - Horas de videos largos por día: **0,0**
 
 ## Plan de producción
-- Videos por día: **1** — baja a 1/día: las vistas por video cayeron fuerte (1 vs 22); conviene menos volumen y más calidad
-- Videos largos: **20%** — canal chico (10 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía
-- Experimento de la semana: A/B test the first 2 seconds on the next 6 Shorts: 3 videos will use the standard title-read hook, while 3 videos will start 'in media res' with Max experiencing the shock/impact before any title appears. Success will be determined by a >15% increase in the 'Viewed vs Swiped Away' metric.
+- Videos por día: **1** — se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)
+- Videos largos: **20%** — canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía
+- Experimento de la semana: Test 'Immediate Consequence Hooks' against standard question hooks across the next 6 Shorts: 3 videos will start with an instant physical shock/failure event in second 0-2 (e.g. bones snapping, shockwaves shattering glass), while 3 maintain the standard hypothetical question intro. Success will be determined by achieving >55% average percentage viewed and under 30% swipe-away rate.
 
 ### Series de Max (vistas promedio, videos con +48 h)
-- Max's Adventures: 19 vistas en 11 videos
+- Max's Adventures: 18 vistas en 12 videos
 - Max's Challenges: 45 vistas en 17 videos
-- Max's Curiosities: 12 vistas en 9 videos
-- What Would Happen If?: 8 vistas en 10 videos
+- Max's Curiosities: 11 vistas en 10 videos
+- What Would Happen If?: 7 vistas en 11 videos
 
 ### Notas de foco para el investigador y el guionista
-- Doble down on 'Animal Superpowers' and 'Extreme Body Survival', which clearly generate 90%+ of channel views and all subscriber gains (e.g. Mantis Shrimp Punch, Chimp Muscles, Ghost Peppers). Discard detached planetary/radiation topics like Chernobyl or Jupiter.
-- Solve the retention plateau: while view counts hit 1,000+, retention sits at 36-38% (well below the 60%+ required for viral breakout). Tighten the mid-video pacing (seconds 10-25) by eliminating scientific filler and replacing it with rapid, escalating physical consequences.
-- Protect against YouTube's repetitive content policy: establish distinct recurring series with unique visual intros and music themes (e.g., 'Max's Mutation Lab' vs. 'Extreme 24-Hour Challenges') and integrate Max's reactive dialogue rather than purely objective third-person narration.
-- Reframe hook phrasing away from monotonous titles. Instead of repeating 'What Would Happen If You Had [Animal] [Trait]?', introduce active scenario phrasing like 'What If You Tried To Punch Like A Mantis Shrimp?' or 'Could Human Bones Survive Chimp Strength?' to test algorithm pickup.
+- Break title and hook monotony to evade YouTube's repetitive content filters: replace the rigid 'What Would Happen If You Had [X]?' formula with urgent action stakes, such as 'What Happens If You Unleash Mantis Shrimp Speed?' or 'Could Your Skeleton Handle Chimp Muscles?'.
+- Radically overhaul the first 3 seconds to tackle the sub-40% retention ceiling: eliminate introductory throat-clearing and open immediately on visual destruction, sound design impact, and Max experiencing the direct consequence before explaining the biological mechanics.
+- Inject distinct narrative identity through Max: ensure Max has spoken reactions, physical animations of panic/humor, and recurring catchphrases rather than passive documentary narration, proving authentic editorial value to YouTube reviewers.
+- Repurpose winning animal combat data into our first 20% long-form video (4-6 minutes): produce a deep dive comparing 'Top 5 Deadly Animal Superpowers Given to Humans' to jumpstart our long-form watch hours (currently stalled at 0.1).
 
 ## Mejores videos
 - What Would Happen If You Punched Like A Mantis Shrimp? #shorts — 1.251 vistas, 36.6% visto, +5 subs
