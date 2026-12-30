@@ -841,6 +841,8 @@ export type FrontOpts = {
   dance?: number; arms?: "up";
   /** 07/12: poses de brazos: señalar (hacia facing), mano en el mentón (pensar), manos juntas al pecho (miedo) */
   pose?: "point" | "think" | "cower" | "carry";   // carry (28/12): sin brazos; los dibuja carryFront
+  /** 30/12: señalar con golpe: -1 brazo colgando, 0 brazo recogido al pecho (preparación), 1 estirado, >1 pasado (latigazo) */
+  pointK?: number;
   /** 19/12: objeto en la mano (espada, antorcha, carta, bolsa de monedas...) y el tiempo en segundos (llama, bandera) */
   hold?: Hold; holdT?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
@@ -854,7 +856,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1, dance, arms: armsUp, pose, hold, holdT = 0 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, dance, arms: armsUp, pose, hold, holdT = 0, pointK = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, face = paper(skin), two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -917,7 +919,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; top?: boolean };
   const arms: Arm[] = [];
   if (pose === "carry") { /* 28/12: los brazos van encima de la persona cargada */ }
   else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
@@ -932,9 +934,17 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     }
   }
   else if (pose === "point") {
-    const s = facing || 1, S = sh(s);
+    // 30/12: brazo entero estirado a la altura del hombro (antes medía 2/3 de un brazo y quedaba tapado por el pelo),
+    // con preparación (recoge el brazo al pecho) y latigazo; va por delante del pelo (top) y en el lienzo grande
+    const s = facing || 1, S = sh(s), k = pointK;
     arms.push({ pts: hang(-s, 0), front: false });
-    arms.push({ pts: [S, [tcx + s * (1.2 * T.a + 16 * u), S[1] - 0.04 * HH], [tcx + s * (1.25 * T.a + 44 * u), S[1] - 0.16 * HH]], front: false });
+    const Hh = hang(s, 0);
+    const C: [P2, P2] = [[tcx + s * (1.12 * T.a + 12 * u), S[1] + 0.40 * HH], [tcx + s * (0.55 * T.a + 6 * u), S[1] + 0.16 * HH]];   // codo, mano: recogido
+    const L = 80 * u * Math.max(1, k), dir: P2 = [s * 0.94, -0.34];
+    const F: [P2, P2] = [[S[0] + dir[0] * 0.5 * L, S[1] + dir[1] * 0.5 * L + 3 * u], [S[0] + dir[0] * L, S[1] + dir[1] * L]];
+    const e = (A: P2, B: P2, t: number): P2 => [A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t];
+    const pts: [P2, P2, P2] = k < 0 ? [S, e(C[0], Hh[1], -k), e(C[1], Hh[2], -k)] : [S, e(C[0], F[0], Math.min(1, k)), e(C[1], F[1], Math.min(1, k))];
+    arms.push({ pts, front: true, top: true });
   } else if (pose === "think") {
     const S = sh(1);
     arms.push({ pts: hang(-1, 0), front: false });
@@ -985,7 +995,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     p.clip(cp, () => { for (let k = -4; k <= 4; k++) { const x1 = tcx + (k / 4.4) * wb + swing; p.stroke(curve([tcx + (k / 4) * 0.7 * T.a, yt], [tcx + (k / 4) * T.a, (yt + yb) / 2], [x1, yb + 0.08 * HH]), 1.6 * u, mix(o.cape!, INK, 0.5)); } });
     p.poly(cp, null, ow * 0.85);
   }
-  for (const a of arms) if (!a.front) drawArm(a);
+  for (const a of arms) if (!a.front && !a.top) drawArm(a);
   // torso / dress: shaded fill -> clothing clipped to it -> thick-thin ink ring
   if (dress) {
     const D: Blob = { a: 0.5 * W * (fat ? 1.6 : o.build === "thin" ? 0.8 : 0.98), b: 0.5 * ((sole - 0.35 * HH) - (chin - 0.2 * HH)), nTop: 2.0, nBot: 3.0, egg: 0.35, asym: 0.03 * facing, rot: 0, noise: 0.006, seed: seed + 9 };
@@ -1035,12 +1045,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
     p.inkRing(tp, ow, thick);
   }
-  if (pose === "point") {   // dedo índice estirado
-    const [hx, hy] = arms[1].pts[2], s = facing || 1;
-    p.stroke([[hx, hy], [hx + s * 13 * u, hy - 4 * u]], 3.6 * u);
-  }
   // in front of the body: hands holding props
-  for (const a of arms) if (a.front) {
+  for (const a of arms) if (a.front && !a.top) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
     if (prop === "icecream") {
@@ -1082,6 +1088,20 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && !["hair", "bonnet", "cap", "crown", "wig", "hood", "nemes", "beret", "toque"].includes(o.hat);
   faceFront(p, 300, hc, W, expr, facing, look, lid, brim, face, o.moustache, o.build === "stout", { beard: o.beard, glasses: o.glasses, eyepatch: o.eyepatch });
+  // 30/12: el brazo que señala va por delante del pelo y la ropa: puño, dedo índice largo y pulgar
+  for (const a of arms) if (a.top) {
+    p.rot = A ? [rad(A), 300, hipY] : null;
+    const [S, E, Hd] = a.pts;
+    p.stroke(curve(S, E, Hd), 6.2 * u, armCol);
+    const dx = Hd[0] - E[0], dy = Hd[1] - E[1], n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n;
+    const ext = clamp(pointK, 0, 1);   // el dedo se estira con el brazo
+    p.dot(Hd[0], Hd[1], 8.5 * u);
+    if (ext > 0.3) {
+      const fl = 21 * u * ext;
+      p.stroke([[Hd[0] + ux * 3 * u, Hd[1] + uy * 3 * u - 2 * u], [Hd[0] + ux * (3 * u + fl), Hd[1] + uy * (3 * u + fl) - 2 * u]], 5.2 * u);
+      p.stroke([[Hd[0] + ux * 2 * u, Hd[1] - 5 * u], [Hd[0] + ux * 8 * u, Hd[1] - 11 * u]], 4.2 * u);   // pulgar
+    }
+  }
   p.rot = null;
 };
 

@@ -573,7 +573,14 @@ export class World {
         } else if (act === "walk") fo = { ...fo, mode: "stroll", phase: q((tt * 1.3 + ph) % 1, 24) };
         else if (act === "run") fo = { ...fo, mode: "march", phase: q((tt * 2.6 + ph) % 1, 24), lift: 90 };
         else if (act === "jump") fo = jp && !jp.air ? { ...fo, tilt: 0 } : { ...fo, mode: "march", phase: q((tt * 1.7 + ph) % 1, 24), lift: 30, arms: "up" };   // 29/12: agachado, brazos abajo; en el aire, arriba
-        else if (act === "point") fo = { ...fo, pose: "point", facing: (a.facing || 1) as -1 | 1 };
+        else if (act === "point") {   // 30/12: recoge el brazo (4 cuadros), lo dispara con latigazo (3) y se asienta; el cuerpo se va hacia donde señala
+          let ps = a.act === "point" ? (a.from ?? 0) : 0, cur = a.act ?? "stand";
+          for (const [t, x] of a.actAt ?? []) if (t <= fs) { if (x === "point" && cur !== "point") ps = t; cur = x; }
+          const n = Math.max(0, fs - ps) + (idx >= 100 ? Math.floor(14 * hh(idx, 43)) : 0), sm = (v: number) => v * v * (3 - 2 * v);
+          const k = n < 4 ? -1 + sm(n / 4) : n < 7 ? 1.14 * sm((n - 4) / 3) : 1 + 0.14 * Math.exp(-(n - 7) / 2.2) * Math.cos((n - 7) * 0.9);
+          const pk = Math.round(k * 20) / 20, sf = (a.facing || 1) as -1 | 1;
+          fo = { ...fo, pose: "point", pointK: pk, facing: sf, tilt: q(sf * 5 * Math.max(0, Math.min(1.1, pk)), 2) };
+        }
         else if (act === "think") fo = { ...fo, pose: "think", headTilt: 6 };
         else if (act === "cower") fo = { ...fo, pose: "cower", tilt: -4 };
         else if (act === "wave") fo = { ...fo, wave: q(0.5 + 0.5 * Math.sin(tt * 7 + ph * 6), 12) };
@@ -585,7 +592,7 @@ export class World {
           headTilt: gz.tilt };                              // se balancea; la cabeza sigue a los ojos
         const hd = holdAt(a, fs);
         if (hd) fo = { ...fo, hold: hd, holdT: ["torch", "flag", "whiteflag"].includes(hd) ? q(tt % 2, 8) : 0 };
-        if (o.build === "fat") places.push({ key: `F|big|${okey}|${JSON.stringify(fo)}`, draw: (p) => { p.g.translate(400, 300); bodyFront(p, o, fo); }, x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false,
+        if (o.build === "fat" || act === "point") places.push({ key: `F|big|${okey}|${JSON.stringify(fo)}`, draw: (p) => { p.g.translate(400, 300); bodyFront(p, o, fo); }, x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false,
           size: [Math.round(w * 1400 / 600), Math.round(h * 1.3), k], scale: sc2, big: true });
         else places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });
       }
