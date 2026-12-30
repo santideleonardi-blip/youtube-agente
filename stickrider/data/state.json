@@ -78,7 +78,7 @@
    "seconds": 52.6,
    "youtube_id": "-sJwTz-EJM0",
    "publish_at": "2026-11-29T00:00:00Z",
-   "views": 1216,
+   "views": 1217,
    "likes": 32,
    "comments": 1,
    "avg_view_pct": 54.6,
@@ -215,7 +215,7 @@
    "comment_id": "UgzEta8pfxsvtB9hc214AaABAg",
    "avg_view_pct": 50.2,
    "avg_view_s": 23.0,
-   "stay_pct": 54.6,
+   "stay_pct": 54.4,
    "subs": 0
   },
   {
@@ -567,7 +567,7 @@
    "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg",
    "avg_view_pct": 48.9,
    "avg_view_s": 24.0,
-   "stay_pct": 49.2,
+   "stay_pct": 49.1,
    "subs": 1
   },
   {
@@ -583,13 +583,13 @@
    "first_comment": "¿Culpable por estar muerto? 👇",
    "youtube_id": "F5VoZWqxYu8",
    "publish_at": "2026-12-23T00:00:00Z",
-   "views": 1025,
+   "views": 1026,
    "likes": 34,
    "comments": 2,
    "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg",
    "avg_view_pct": 65.7,
    "avg_view_s": 35.0,
-   "stay_pct": 60.1,
+   "stay_pct": 59.8,
    "subs": 0
   },
   {
@@ -631,7 +631,7 @@
    "likes": 27,
    "comments": 1,
    "comment_id": "UgzA2C26g2SJX8-AuBZ4AaABAg",
-   "avg_view_pct": 36.2,
+   "avg_view_pct": 35.8,
    "avg_view_s": 16.0,
    "stay_pct": 59.9,
    "subs": 1
@@ -671,10 +671,14 @@
    "first_comment": "¡Vaya régimen medieval! ¿Aguantarías semanas tomando solo líquidos? 👇",
    "youtube_id": "c8l3kiVATnQ",
    "publish_at": "2026-12-27T00:00:00Z",
-   "views": 1034,
+   "views": 1036,
    "likes": 43,
    "comments": 1,
-   "comment_id": "UgzS2eOkb_ASahy1FMJ4AaABAg"
+   "comment_id": "UgzS2eOkb_ASahy1FMJ4AaABAg",
+   "avg_view_pct": 49.2,
+   "avg_view_s": 23.0,
+   "stay_pct": 56.0,
+   "subs": 0
   },
   {
    "date": "2026-12-27",
@@ -689,7 +693,7 @@
    "first_comment": "¿La culpa fue del que calculó o del que aprobó el plano? 🤔",
    "youtube_id": "_VdEOLRmrcY",
    "publish_at": "2026-12-28T00:00:00Z",
-   "views": 1041,
+   "views": 1042,
    "likes": 56,
    "comments": 1,
    "comment_id": "UgxM22n3Ek7krwWmHy14AaABAg"
@@ -707,9 +711,9 @@
    "first_comment": "¡El ticket de lavandería más caro de la historia! 🤠🧼",
    "youtube_id": "1NIINJTwArc",
    "publish_at": "2026-12-29T00:00:00Z",
-   "views": 921,
+   "views": 939,
    "likes": 13,
-   "comments": 0,
+   "comments": 1,
    "comment_id": "UgxceendsphwFMZP-RJ4AaABAg"
   },
   {
@@ -725,7 +729,26 @@
    "first_comment": "¿Broma absurda o crimen a sangre fría? Cuéntanos tu teoría 👇",
    "version": "arranque-28-12",
    "youtube_id": "yQEIcAtnAX8",
-   "publish_at": "2026-12-30T00:00:00Z"
+   "publish_at": "2026-12-30T00:00:00Z",
+   "views": 928,
+   "likes": 15,
+   "comments": 1,
+   "comment_id": "Ugxj2lv4Cp7ZVjmy1u94AaABAg"
+  },
+  {
+   "date": "2026-12-30",
+   "story_key": "capitan-kopenick-1906",
+   "title": "El zapatero que secuestró un ayuntamiento vestido de capitán",
+   "hook": "Un zapatero secuestró un ayuntamiento usando un uniforme usado.",
+   "mood": "playful",
+   "seconds": 33.3,
+   "era": "1900s",
+   "series": "enganos",
+   "question": "¿Qué habrías hecho tú si te muestra el recibo oficial?",
+   "first_comment": "¡Casi se sale con la suya por la obediencia de los soldados! 😂👇",
+   "version": "arranque-28-12",
+   "youtube_id": "4oVPbATPpLY",
+   "publish_at": "2026-12-31T00:00:00Z"
   }
  ],
  "playlists": {
