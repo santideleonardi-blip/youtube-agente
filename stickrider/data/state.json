@@ -257,9 +257,9 @@
    "likes": 13,
    "comments": 1,
    "comment_id": "UgxYNGOuSL7lOFwZl5V4AaABAg",
-   "avg_view_pct": 49.7,
-   "avg_view_s": 24.0,
-   "stay_pct": 40.0,
+   "avg_view_pct": 48.8,
+   "avg_view_s": 23.0,
+   "stay_pct": 40.6,
    "subs": 0
   },
   {
@@ -565,9 +565,9 @@
    "likes": 14,
    "comments": 1,
    "comment_id": "UgyKFnGja0Yrozrl_zl4AaABAg",
-   "avg_view_pct": 48.9,
+   "avg_view_pct": 48.8,
    "avg_view_s": 24.0,
-   "stay_pct": 49.1,
+   "stay_pct": 49.2,
    "subs": 1
   },
   {
@@ -653,9 +653,9 @@
    "likes": 43,
    "comments": 1,
    "comment_id": "Ugz5XUsYySkr_jll7c54AaABAg",
-   "avg_view_pct": 58.2,
+   "avg_view_pct": 57.2,
    "avg_view_s": 28.0,
-   "stay_pct": 65.3,
+   "stay_pct": 64.9,
    "subs": 0
   },
   {
@@ -675,8 +675,8 @@
    "likes": 43,
    "comments": 1,
    "comment_id": "UgzS2eOkb_ASahy1FMJ4AaABAg",
-   "avg_view_pct": 49.2,
-   "avg_view_s": 23.0,
+   "avg_view_pct": 51.5,
+   "avg_view_s": 24.0,
    "stay_pct": 56.0,
    "subs": 0
   },
@@ -693,10 +693,14 @@
    "first_comment": "¿La culpa fue del que calculó o del que aprobó el plano? 🤔",
    "youtube_id": "_VdEOLRmrcY",
    "publish_at": "2026-12-28T00:00:00Z",
-   "views": 1042,
+   "views": 1044,
    "likes": 56,
    "comments": 1,
-   "comment_id": "UgxM22n3Ek7krwWmHy14AaABAg"
+   "comment_id": "UgxM22n3Ek7krwWmHy14AaABAg",
+   "avg_view_pct": 53.7,
+   "avg_view_s": 24.0,
+   "stay_pct": 61.7,
+   "subs": 0
   },
   {
    "date": "2026-12-28",
@@ -711,7 +715,7 @@
    "first_comment": "¡El ticket de lavandería más caro de la historia! 🤠🧼",
    "youtube_id": "1NIINJTwArc",
    "publish_at": "2026-12-29T00:00:00Z",
-   "views": 939,
+   "views": 1030,
    "likes": 13,
    "comments": 1,
    "comment_id": "UgxceendsphwFMZP-RJ4AaABAg"
@@ -730,9 +734,9 @@
    "version": "arranque-28-12",
    "youtube_id": "yQEIcAtnAX8",
    "publish_at": "2026-12-30T00:00:00Z",
-   "views": 928,
-   "likes": 15,
-   "comments": 1,
+   "views": 958,
+   "likes": 17,
+   "comments": 2,
    "comment_id": "Ugxj2lv4Cp7ZVjmy1u94AaABAg"
   },
   {
@@ -748,7 +752,26 @@
    "first_comment": "¡Casi se sale con la suya por la obediencia de los soldados! 😂👇",
    "version": "arranque-28-12",
    "youtube_id": "4oVPbATPpLY",
-   "publish_at": "2026-12-31T00:00:00Z"
+   "publish_at": "2026-12-31T00:00:00Z",
+   "views": 460,
+   "likes": 11,
+   "comments": 0,
+   "comment_id": "UgzAo03Q5JW89Nk_2oJ4AaABAg"
+  },
+  {
+   "date": "2026-12-31",
+   "story_key": "timothy-dexter-caribe-1790",
+   "title": "El comerciante que se hizo millonario con la peor idea del mundo",
+   "hook": "Un comerciante se volvió millonario vendiendo sartenes de cama en el trópico.",
+   "mood": "jig",
+   "seconds": 33.8,
+   "era": "early-modern",
+   "series": "locuras",
+   "question": "¿Aceptarías consejos de negocios de tus peores rivales?",
+   "first_comment": "¿Fue un genio de los negocios o solo tuvo una suerte ridícula? 👇",
+   "version": "arranque-28-12",
+   "youtube_id": "DzOJWyeBIFI",
+   "publish_at": "2027-01-01T00:00:00Z"
   }
  ],
  "playlists": {
