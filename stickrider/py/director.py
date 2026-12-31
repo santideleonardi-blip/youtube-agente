@@ -60,6 +60,55 @@ def _word_frame(tm, word):
     return None
 
 
+# 31/12: diálogo. Si la línea hace hablar a alguien ("El capitán gritó: ¡suelten las velas!", "Su esposa le dice: "..."),
+# a ese personaje se le mueve la boca con las palabras que dice (las otras las dice el narrador y la boca queda quieta).
+SPEECH = (r"(dijo|dice|decia|dijeron|grito|grita|gritaron|gritaba|respondio|responde|contesto|contesta|pregunto|pregunta|"
+          r"exclamo|ordeno|ordena|anuncio|anuncia|declaro|susurro|murmuro|aviso|insistio|explico|juro|suplico|rogo|repetia|repitio|"
+          r"protesto|reclamo|confeso|sentencio|proclamo|advirtio|ruge|rugio|chillo)")
+NOT_SPEAKER = r"(ley|leyes|cartel|carta|letrero|nota|decreto|mensaje|sentencia|diario|periodico|titular|documento|contrato|reglamento|libro|biblia|telegrama|cuenta|cuentan|historia|regla)"
+
+
+def _syl(w):
+    return max(1, len(re.findall(r"[aeiouáéíóúü]+", str(w).lower())))
+
+
+def _dialogue(ln, tm, cast):
+    """(quién habla, [(a, b, sílabas) en segundos]) o None."""
+    words = tm.get("words") or []
+    toks = ln["text"].split()
+    if not words or len(words) != len(toks):
+        return None
+    span = None
+    q0 = next((k for k, t in enumerate(toks) if t[:1] in "\"«“"), None)
+    if q0 is not None:   # entre comillas
+        q1 = next((k for k in range(q0, len(toks)) if toks[k].rstrip(".,!?;")[-1:] in "\"»”" and (k > q0 or len(toks[k]) > 1)), len(toks) - 1)
+        span = (q0, q1, toks[:q0])
+    else:                # verbo de decir + dos puntos
+        c = next((k for k, t in enumerate(toks) if t.endswith(":")), None)
+        if c is not None and c + 1 < len(toks) and any(re.fullmatch(SPEECH, _norm(t)) for t in toks[max(0, c - 3):c + 1]):
+            end = next((k for k in range(c + 1, len(toks)) if toks[k][-1:] in ".!?"), len(toks) - 1)
+            span = (c + 1, end, toks[:c + 1])
+    if not span:
+        return None
+    q0, q1, before = span
+    nb = [_norm(t) for t in before]
+    if any(re.fullmatch(NOT_SPEAKER, t) for t in nb[-6:]):
+        return None
+    ids = [o["id"] for o in ln["on_screen"]]
+    who = None
+    for cid in ids:   # nombrado antes del verbo (por nombre, id o rol)
+        c_ = cast.get(cid, {})
+        keys = {_norm(cid)} | {_norm(x) for x in str(c_.get("name") or "").split() if len(x) > 2}
+        if keys & set(nb):
+            who = cid
+            break
+    if who is None:
+        who = ln.get("focus") if ln.get("focus") in ids else (ids[0] if len(ids) == 1 else None)
+    if who is None or cast.get(who, {}).get("look") in ANIMAL_HEAD:
+        return None
+    return who, [(w["a"], w["b"], _syl(w["w"])) for w in words[q0:q1 + 1]]
+
+
 def _punch(ln, tm, props, settled, a, cast, y0, st):
     """¿A qué palabra de la línea va la cámara, y a dónde? Devuelve (pose, cuadro de la palabra, palabra) o None.
     Lo pide el guion ("punch"); si no, automático: el objeto que se nombra, o la cara del que se asusta.
@@ -520,6 +569,11 @@ def build(script, timings, total_s):
             spec_of[who]["carryAt"] = ca + [[f0, card]] + ([[f1, None]] if nx is not None else [])
             if lid_ in spec_of:
                 spec_of[lid_].setdefault("hidden", []).append([f0, f1])
+        for i in sc["lines"]:   # 31/12: el que habla mueve la boca con sus palabras
+            dl = _dialogue(lines[i], timings[i], cast)
+            if dl and dl[0] in spec_of:
+                spec_of[dl[0]].setdefault("talk", []).extend(
+                    [max(0, round(w0 * FPS) - a), max(1, round(w1 * FPS) - a), n_] for w0, w1, n_ in dl[1])
         for cid, a_spec in spec_of.items():   # mira hacia los otros cuando comparte línea con alguien (diálogo), no a cámara
             if n > 1 and a_spec["x"] != 0 and any(len(lines[i]["on_screen"]) > 1 and any(o["id"] == cid for o in lines[i]["on_screen"]) for i in sc["lines"]):
                 a_spec["facing"] = 1 if a_spec["x"] < 0 else -1

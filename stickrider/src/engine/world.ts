@@ -194,6 +194,15 @@ const holdAt = (a: ActorSpec, f: number): Hold | null => { let h: Hold | null = 
 const bodyAt = (a: ActorSpec, f: number) => { let b = a.body; for (const [t, x] of a.bodyAt ?? []) if (f >= t) b = x; return b; };
 const carryAt = (a: ActorSpec, f: number) => { let c: Carried | null = null; for (const [t, x] of a.carryAt ?? []) if (f >= t) c = x; return c; };
 const withBody = (o: Outfit, b?: string): Outfit => (b === "fat" || b === "thin" ? { ...o, build: b } : b === "normal" && o.build === "stout" ? { ...o, build: undefined } : o);
+/** 31/12: boca al hablar: por cada palabra del diálogo, cada sílaba abre (2, a veces 1) y cierra; entre palabras, la boca del gesto */
+const talkAt = (a: ActorSpec, fs: number): number => {
+  for (const [f0, f1, ns] of a.talk ?? []) if (fs >= f0 && fs < f1) {
+    const d = (f1 - f0) / Math.max(1, ns), j = Math.floor((fs - f0) / d), u = (fs - f0 - j * d) / d;
+    if (d < 3) return j % 2 ? 1 : 2;
+    return u < 0.25 || u > 0.8 ? 1 : hh(f0 + j, 5) < 0.3 ? 1 : 2;
+  }
+  return 0;
+};
 const exprAt = (a: ActorSpec, f: number): Expr => { let e = a.expr ?? "neutral"; for (const [t, x] of a.exprAt ?? []) if (f >= t) e = x; return e; };
 /** eyelid: a 4-frame blink every 0.5-2.3 s per character */
 const LID = [0.5, 1, 1, 0.5];
@@ -533,6 +542,7 @@ export class World {
       }
       const gz = idx < 100 ? gazeAt(f, idx, a.facing ?? 0) : { look: 0, tilt: 0 };
       const blink = act === "dance" ? 0 : pop && pop[2] < 3 ? 1 : lidAt(f, idx);   // el cambio de gesto arranca con un parpadeo
+      const tk = idx < 100 ? talkAt(a, fs) : 0;
       const n0 = places.length;
       if (isAnimal(a.look)) {
         // animales: siempre de perfil; miran hacia donde caminan o hacia quien les habla
@@ -564,6 +574,7 @@ export class World {
         const so: SideOpts = { expr, mode: act === "walk" || run ? "march" : "stand", phase: q((tt * (run ? 2.6 : across ? 1.5 : 1.0) + ph) % 1), stride: run ? 1.25 : 0.8, light: light2D(mirror), seed, blink };
         const hs = holdAt(a, fs);
         if (hs) { so.hold = hs; so.holdT = ["torch", "flag", "whiteflag"].includes(hs) ? q(tt % 2, 8) : 0; }
+        if (tk) so.talk = tk;
         places.push({ key: `S|${okey}|${JSON.stringify(so)}`, draw: (p) => bodySide(p, o, so), x, y: y0, z, mirror, size: [w, h, k], scale: sc2 });
       } else {
         let fo: FrontOpts = { expr, mode: "stand", light: light2D(false), seed, facing: a.facing ?? 0, blink, look: gz.look, headTilt: gz.tilt };
@@ -592,6 +603,7 @@ export class World {
           headTilt: gz.tilt };                              // se balancea; la cabeza sigue a los ojos
         const hd = holdAt(a, fs);
         if (hd) fo = { ...fo, hold: hd, holdT: ["torch", "flag", "whiteflag"].includes(hd) ? q(tt % 2, 8) : 0 };
+        if (tk) fo = { ...fo, talk: tk };
         if (o.build === "fat" || act === "point") places.push({ key: `F|big|${okey}|${JSON.stringify(fo)}`, draw: (p) => { p.g.translate(400, 300); bodyFront(p, o, fo); }, x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false,
           size: [Math.round(w * 1400 / 600), Math.round(h * 1.3), k], scale: sc2, big: true });
         else places.push({ key: `F|${okey}|${JSON.stringify(fo)}`, draw: (p) => bodyFront(p, o, fo), x, y: y0 + (act === "fall" ? -0.25 : 0), z, mirror: false, size: [w, h, k], scale: sc2 });

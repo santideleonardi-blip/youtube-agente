@@ -348,9 +348,24 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
   }
 };
 
+/** 31/12: boca que habla (lvl 1 = entreabierta, 2 = abierta), según la boca del gesto: sonriendo habla sonriendo,
+ *  enojado grita con los dientes, asustado con la "O". */
+const SMILEY: MouthK[] = ["smile", "smileWide", "grin", "laugh", "smirk", "lick"];
+const talkMouth = (p: Pen, base: MouthK, lvl: number, mx: number, my: number, u: number, k = 1) => {
+  if (base === "O") { if (lvl >= 2) mouth(p, "O", mx, my, u, k); else p.ell(mx, my + 2 * u, 6 * u * k, 7 * u, MOUTH, 3 * u); return; }
+  if (SMILEY.includes(base)) { if (lvl >= 2) dmouth(p, mx, my - 2 * u, 11 * u * k, 10 * u, u, true); else dmouth(p, mx, my - 2 * u, 9.5 * u * k, 5.5 * u, u); return; }
+  if (base === "teeth") { if (lvl >= 2) dmouth(p, mx, my - 3 * u, 13 * u * k, 12 * u, u, true); else mouth(p, "teeth", mx, my, u, k); return; }
+  if (lvl >= 2) {
+    p.ell(mx, my + u, 7.5 * u * k, 8 * u, MOUTH, 0);
+    p.clip([[mx - 9 * u * k, my - 8 * u], [mx + 9 * u * k, my - 8 * u], [mx + 9 * u * k, my - 4 * u], [mx - 9 * u * k, my - 4 * u]], () => p.ell(mx, my + u, 7.5 * u * k, 8 * u, WHITE, 0));
+    p.ell(mx + u, my + 5.5 * u, 4 * u * k, 3 * u, TONGUE, 0);
+    p.ell(mx, my + u, 7.5 * u * k, 8 * u, null, 3 * u);
+  } else p.ell(mx, my + u, 6 * u * k, 3.6 * u, MOUTH, 3 * u);
+};
+
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
-type FaceX = { beard?: string; glasses?: boolean; eyepatch?: boolean };
+type FaceX = { beard?: string; glasses?: boolean; eyepatch?: boolean; talk?: number };
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
   skin: string, moustache?: string, stout = false, X: FaceX = {}) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
@@ -371,7 +386,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     else taper(p, [x - side * 8 * u, by + up(dI)], [x + side * 10 * u, by + up(dO)], 6.4 * u, 2.8 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u);
+  if (X.talk) talkMouth(p, F.mouth, X.talk, mx, my, u); else mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
@@ -388,7 +403,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
 };
 
 /** profile face (facing screen-right): one eye, brow, nose tick, mouth near the front edge; no skin bump nose, no ear */
-const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false) => {
+const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: number, brim: boolean, skin: string, moustache?: string, stout = false, talk = 0) => {
   const u = W / 100, F = FACE[expr], ex = hx + 27 * u, ey = hy;
   const kind = eyeKind(F.eye[1], lid);
   eye(p, kind, ex, ey, u, 1, 0.6, skin);
@@ -396,7 +411,7 @@ const faceSide = (p: Pen, hx: number, hy: number, W: number, expr: Expr, lid: nu
   if (kind === "shock" || kind === "shockHalf") p.arc(ex, by - (brim ? 1.5 : 6) * u, 9 * u, 3 * u, 200, 340, 4.4 * u);
   else taper(p, [ex + 9 * u, by + up(dI)], [ex - 7 * u, by - u + up(dO)], 6.4 * u, 2.8 * u);
   p.stroke([[hx + 44 * u, hy + 4 * u], [hx + 47.5 * u, hy + 9 * u], [hx + 43 * u, hy + 10 * u]], 3 * u);
-  mouth(p, F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
+  if (talk) talkMouth(p, F.mouth, talk, hx + 33 * u, hy + 21 * u, u, 0.62); else mouth(p, F.mouth, hx + 33 * u, hy + 21 * u, u, 0.62);
   if (moustache) taper(p, [hx + 41 * u, hy + 13.5 * u], [hx + 25 * u, hy + (stout ? 11.5 : 16) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(hx - 30 * u, hy - 24 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
 };
@@ -845,6 +860,8 @@ export type FrontOpts = {
   pointK?: number;
   /** 19/12: objeto en la mano (espada, antorcha, carta, bolsa de monedas...) y el tiempo en segundos (llama, bandera) */
   hold?: Hold; holdT?: number;
+  /** 31/12: habla (0 boca del gesto, 1 entreabierta, 2 abierta) */
+  talk?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -856,7 +873,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1, dance, arms: armsUp, pose, hold, holdT = 0, pointK = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, dance, arms: armsUp, pose, hold, holdT = 0, pointK = 1, talk = 0 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, face = paper(skin), two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -1087,7 +1104,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && !["hair", "bonnet", "cap", "crown", "wig", "hood", "nemes", "beret", "toque"].includes(o.hat);
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, face, o.moustache, o.build === "stout", { beard: o.beard, glasses: o.glasses, eyepatch: o.eyepatch });
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, face, o.moustache, o.build === "stout", { beard: o.beard, glasses: o.glasses, eyepatch: o.eyepatch, talk });
   // 30/12: el brazo que señala va por delante del pelo y la ropa: puño, dedo índice largo y pulgar
   for (const a of arms) if (a.top) {
     p.rot = A ? [rad(A), 300, hipY] : null;
@@ -1113,6 +1130,7 @@ export type SideOpts = {
   hand?: [number, number];
   /** 19/12: objeto en la mano (de perfil, en la mano de adelante) */
   hold?: Hold; holdT?: number;
+  talk?: number;
 };
 
 /** 28/12: una persona carga a otra. "arms": en brazos, acostada de costado; "back": a caballito, con la cabeza por encima.
@@ -1176,7 +1194,7 @@ const SWING_HIP = 733;
 /** side view facing screen-right; march footfalls land at phase 0 (near foot) and 0.5 (far foot), like the front view.
  *  The stance foot is planted: it slides back at exactly the walking speed while the hip rises and falls over it. */
 export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
-  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1 } = opts;
+  const { phase = 0, expr = "neutral", mode = "march", blink = false, stomp = 1, pose = 0, stride = 1, light = DEF_LIGHT, seed = 1, talk = 0 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, face = paper(skin), two = Math.PI * 2, lid = lidOf(blink);
   const H: Blob = { ...headBlob(seed, Bd.a, 1), asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
@@ -1283,7 +1301,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
   const brim = !!o.hat && !["hair", "bonnet", "cap", "crown", "wig", "hood", "nemes", "beret", "toque"].includes(o.hat);
-  faceSide(p, hx, hc, W, expr, lid, true, face, o.moustache, o.build === "stout");
+  faceSide(p, hx, hc, W, expr, lid, true, face, o.moustache, o.build === "stout", talk);
   p.rot = null;
 };
 

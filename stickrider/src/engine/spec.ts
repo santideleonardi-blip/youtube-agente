@@ -41,6 +41,8 @@ export type ActorSpec = {
   hold?: string; holdAt?: [number, string | null][];
   /** 28/12: contextura y cambios (adelgaza durante la historia); a quién lleva cargado desde cada cuadro */
   body?: Body; bodyAt?: [number, Body][]; carryAt?: [number, Carried | null][];
+  /** 31/12: habla: palabras que dice [desde, hasta, sílabas] (cuadros de la toma); la boca se abre y cierra con la voz */
+  talk?: [number, number, number][];
 };
 export type CrowdSpec = {
   n: number; x: [number, number]; z: [number, number]; act: Act; expr?: Expr;
