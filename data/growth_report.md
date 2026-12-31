@@ -1,42 +1,42 @@
 # Reporte de crecimiento — WhatWouldHappenIf?
 
-_Actualizado: 30/12/2026 15:25 (Argentina). Lo escribe solo el agente Estratega una vez por día._
+_Actualizado: 31/12/2026 15:39 (Argentina). Lo escribe solo el agente Estratega una vez por día._
 
 ## Resumen
-El canal viene sumando de a poco y la data muestra clarísimo que los videos donde combinamos habilidades animales extremas con el cuerpo humano (camarón mantis, chimpancé) son los que traen visitas y suscriptores. Para evitar que YouTube nos catalogue como contenido masivo o repetitivo y para levantar la retención que viene baja, le vamos a dar más protagonismo a Max con remates visuales inmediatos. Además, esta semana largamos el primer video largo temático para empezar a sumar de verdad las horas de reproducción que necesitamos.
+Los videos sobre superpoderes animales aplicados al cuerpo humano están siendo nuestros mejores generadores de vistas y suscriptores. Para evitar que YouTube marque el canal como contenido repetitivo y para mejorar la retención, vamos a variar los títulos y arrancar los videos directo con acción. Esta semana lanzamos también el primer video largo para empezar a juntar horas de reproducción reales.
 
 ## Camino a la monetización (reglas desde el 1/2/2027)
 Hacen falta **1.000 suscriptores** y además **una** de estas dos: 8.000 horas de videos largos en 12 meses **o** 20 millones de vistas de Shorts en 90 días.
 
 | Requisito | Ahora | Objetivo | Avance | Cuándo |
 |---|---|---|---|---|
-| Suscriptores | 11 | 1.000 | `░░░░░░░░░░░░░░░░░░░░ 1.1%` | ~12363 días al ritmo actual |
+| Suscriptores | 11 | 1.000 | `░░░░░░░░░░░░░░░░░░░░ 1.1%` | ~8242 días al ritmo actual |
 | Horas de videos largos (12 meses) | 0 | 8.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | sin ritmo todavía |
-| Vistas de Shorts (90 días) | 4.115 | 20.000.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | ritmo: 0.0% del objetivo cada 90 días |
+| Vistas de Shorts (90 días) | 0 | 20.000.000 | `░░░░░░░░░░░░░░░░░░░░ 0.0%` | ritmo: 0.0% del objetivo cada 90 días |
 
 Primer escalón (membresías y Super Thanks, sin anuncios): 500 suscriptores + 3.000 h o 3M de vistas de Shorts — suscriptores 11/500.
 
 ## Ritmo (promedio últimos 28 días)
-- Vistas por día: **31**
+- Vistas por día: **26**
 - Suscriptores nuevos por día: **0,1**
 - Horas de videos largos por día: **0,0**
 
 ## Plan de producción
 - Videos por día: **1** — se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)
 - Videos largos: **20%** — canal chico (11 suscriptores): 1 de cada 5 videos es largo; los Shorts traen los primeros suscriptores y los largos casi no se recomiendan todavía
-- Experimento de la semana: Test 'Instant Chaos Hook' vs. 'Question Hook' across the next 6 Shorts: 3 videos opening directly with Max suffering the chaotic consequence within 0.5s with dialogue/SFX vs. 3 videos opening with the narrated question. We will evaluate success if the 'Instant Chaos' cohort achieves an Average Percentage Viewed (APV) > 50% compared to our current baseline of ~36%.
+- Experimento de la semana: A/B test title packaging and opening hooks: Upload 3 Shorts with classic titles ('What Would Happen If...') vs. 3 Shorts with action/curiosity titles ('What If Your Bones Were...') paired with an instant sound-effect hook. Success metric: reach >45% average percentage viewed and a higher shown-in-feed ratio on the action titles within 7 days.
 
 ### Series de Max (vistas promedio, videos con +48 h)
-- Max's Adventures: 18 vistas en 12 videos
+- Max's Adventures: 17 vistas en 13 videos
 - Max's Challenges: 43 vistas en 18 videos
 - Max's Curiosities: 10 vistas en 11 videos
 - What Would Happen If?: 7 vistas en 11 videos
 
 ### Notas de foco para el investigador y el guionista
-- Capitalize on the 'Animal Biology vs. Human Physics' sweet spot (Mantis Shrimp and Chimp Muscles generated 80%+ of total views and subs), but diversify the angle to prevent repetitive content flags: introduce distinct sub-series formats like 'Biological Glitches' or 'Forbidden Evolution' rather than cloning the exact phrasing.
-- Combat zero-view distribution drops and title fatigue by shaking up the packaging: test phrasing variations such as 'Could You Survive Mantis Shrimp Punches?' or 'We Gave Max Chimp Muscles (Big Mistake)' instead of starting every single upload identically with 'What Would Happen If You...'.
-- Target the sub-40% retention ceiling by shifting to an 'In Media Res' script structure: cut all question setups in the first 2 seconds; start directly with the catastrophic physical outcome happening to Max (sound effects, sudden bone snap, extreme visual reaction), then explain the science as he deals with the aftermath.
-- Execute the 20% long-form mandate by stitching winning concepts into a structured 5-to-7 minute deep-dive: '5 Animal Superpowers That Would Instantly Kill A Human', establishing chapter markers, genuine scientific citations, and narrative continuity with Max to finally build the 8,000 required watch hours.
+- Double down on the high-performing 'Animal Superpowers vs. Human Physics' theme, but pivot to a structured sub-series called 'Max's Illegal Upgrades' to establish narrative brand identity and avoid mass-production flags.
+- Eliminate title pattern repetition: shift from standard 'What Would Happen If You...' framing to dynamic alternatives like 'What If You Had Mantis Shrimp Fists?' or 'Human Spine vs. 100x Flea Jump' to avoid algorithm suppression and repetitive content flags.
+- Hook Optimization for Retention: Mandate an immediate 'In Media Res' visual start within 0.5 seconds—showing Max experiencing a violent/funny physical consequence immediately—before explaining the biological science to push average retention above 45%.
+- Deploy the first long-form asset (6-8 minutes): '5 Animal Superpowers That Would Instantly Destroy The Human Body', combining proven Short concepts with deeper scientific analysis, chapter markers, and continuous character storytelling to start accumulating long watch hours.
 
 ## Mejores videos
 - What Would Happen If You Punched Like A Mantis Shrimp? #shorts — 1.251 vistas, 36.6% visto, +5 subs

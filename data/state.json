@@ -2359,7 +2359,7 @@
       "views": 42,
       "likes": 0,
       "comment_id": "Ugy0YX0aYNZOE9B-JJ94AaABAg",
-      "avg_view_pct": 30.0,
+      "avg_view_pct": 28.7,
       "subs_gained": 0,
       "minutes_watched": 4,
       "retention_end": 0.182,
@@ -3531,7 +3531,7 @@
       "comment_id": "UgwOGEU4pqgatC5nZNN4AaABAg",
       "avg_view_pct": 42.6,
       "subs_gained": 0,
-      "minutes_watched": 3
+      "minutes_watched": 2
     },
     {
       "job_id": "20261223_195519",
@@ -3575,7 +3575,7 @@
       "publish_at": "2026-12-24T18:00:00+00:00",
       "publish_hour_et": 13,
       "first_comment": "Would you rather step barefoot in melted ice cream or hot dog water? 👇",
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comment_id": "UgwRdlpD-y1XG-E9DKR4AaABAg",
       "avg_view_pct": 0.0,
@@ -3813,7 +3813,7 @@
       "views": 3,
       "likes": 0,
       "comment_id": "UgxkiQkrJXNTbdGlUyB4AaABAg",
-      "avg_view_pct": 1.7,
+      "avg_view_pct": 0.8,
       "subs_gained": 0,
       "minutes_watched": 0
     },
@@ -4012,7 +4012,10 @@
       "first_comment": "Would you jump into a hole that goes straight through the Earth? Yes or no? 👇",
       "views": 0,
       "likes": 0,
-      "comment_id": "UgzMSbgn0fgcf4DFyNB4AaABAg"
+      "comment_id": "UgzMSbgn0fgcf4DFyNB4AaABAg",
+      "avg_view_pct": 0.0,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261227_184848",
@@ -4062,7 +4065,10 @@
       "first_comment": "Would you try a raw meat diet for $10,000, or are you passing? 👇",
       "comment_id": "UgxKazlAj3wWhiiaLI94AaABAg",
       "views": 3,
-      "likes": 0
+      "likes": 0,
+      "avg_view_pct": 9.4,
+      "subs_gained": 0,
+      "minutes_watched": 0
     },
     {
       "job_id": "20261228_212837",
@@ -4198,7 +4204,7 @@
       "publish_at": "2026-12-29T20:00:00+00:00",
       "publish_hour_et": 15,
       "first_comment": "Could you survive 30 days alone in the open ocean, or would the madness get you first? 🦈",
-      "views": 1,
+      "views": 3,
       "likes": 0,
       "comment_id": "Ugzc31-j-IGyBs3hrj14AaABAg"
     },
@@ -4289,20 +4295,55 @@
       "uploaded_at": "2026-12-30T18:50:59.794297+00:00",
       "publish_at": "2026-12-31T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Would you strap on wings and fly over Titan's methane lakes? Yes or no? 🪽"
+      "first_comment": "Would you strap on wings and fly over Titan's methane lakes? Yes or no? 🪽",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20261231_183929",
+      "youtube_id": "LaMGmf_udMk",
+      "title": "What Would Happen If A Box Jellyfish Stung You? #shorts",
+      "topic": "What would happen if you were stung by a box jellyfish?",
+      "format": "short",
+      "series": "classic",
+      "duration": 45.01,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you brushed against a box jellyfish, a single touch would feel like branding your skin with liquid fire."
+        },
+        {
+          "start": 6.6,
+          "narration": "Your survival countdown starts immediately. Countless microscopic harpoons punch through your flesh faster than a bullet."
+        },
+        {
+          "start": 14.1,
+          "narration": "Within thirty seconds, agonizing whip-like welts erupt as pure cellular venom floods straight into your veins."
+        },
+        {
+          "start": 21.13,
+          "narration": "By minute two, your muscles lock into violent spasms, but that's not even the worst part."
+        },
+        {
+          "start": 26.66,
+          "narration": "The venom punctures your blood cells, flooding your bloodstream with potassium to freeze your heart mid-beat."
+        },
+        {
+          "start": 32.93,
+          "narration": "In under four minutes, cardiac arrest strikes, unless vinegar neutralizes the tentacles before your pulse quits."
+        },
+        {
+          "start": 39.83,
+          "narration": "Otherwise, your life ends the exact moment you brushed against a box jellyfish."
+        }
+      ],
+      "uploaded_at": "2026-12-31T18:48:42.644019+00:00",
+      "publish_at": "2027-01-01T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you rather swim with a great white shark or a box jellyfish? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-19T15:51:47.813447+00:00",
-      "notes": [
-        "Hook immediately within the first 1-2 seconds with the primary visual stakes; never open with greetings or slow scene-setting.",
-        "Structure scripts around a progressive timeline (e.g., 'Day 1... Day 7... Day 30') to create natural open loops that pull viewers toward the conclusion.",
-        "Implement pattern interrupts every 4 to 6 seconds using sound design, camera zooms, or abrupt animated shifts to prevent viewer drop-off.",
-        "Delay the ultimate consequence or medical twist until the final 5 seconds to maximize average view percentage."
-      ],
-      "reason": "Only 3 shorts have been published since the last long-form video ('Death Zone'), so producing another short aligns with the 1-in-5 (20%) long-form cadence while maximizing subscriber acquisition where avg views (111) dramatically outpace long-form (2)."
-    },
     {
       "date": "2026-12-20T16:09:32.262906+00:00",
       "notes": [
@@ -4494,12 +4535,22 @@
         "Deploy open loops halfway through the video ('Before your organs fail, something stranger happens...') to keep viewers past the 50% mark."
       ],
       "reason": "Shorts deliver significantly higher average reach (81 views vs. 2 views for long-form) and are essential for converting new viewers into subscribers at this channel size (11 subs)."
+    },
+    {
+      "date": "2026-12-31T18:41:31.683299+00:00",
+      "notes": [
+        "Hook within the first 1.5 seconds: avoid ambient or slow scenic introductions; start directly with immediate high stakes or physical consequence.",
+        "Introduce a ticking clock or structured timeframe early (e.g., 'Minute 1 vs Minute 10' or 'Day 1 to Day 30') to create open loops that hold viewers across the full runtime.",
+        "Incorporate sensory and high-peril details: videos focused on extreme physical disruption (e.g., tornado winds, severe bodily stress) out-retain abstract animal adaptations.",
+        "Add visual or auditory pattern interrupts every 3 to 4 seconds to combat steep early drop-offs, especially in the first 5 seconds."
+      ],
+      "reason": "With only 11 subscribers and long-form videos averaging just 2 views vs 79 on shorts, Shorts remain the vital engine for channel discovery and algorithmic testing; the target 1-in-5 (20%) long mix is satisfied with 10 longs out of 62 total videos (~16%), making Shorts the right priority right now."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 51,
-      "avg_views": 81
+      "count": 52,
+      "avg_views": 79
     },
     "long": {
       "count": 10,
@@ -4510,19 +4561,19 @@
     15
   ],
   "topic_insights": [
-    "The 'Challenge' category dominates channel performance with an average of 43 views, outperforming 'Adventure' (17 views), 'Curiosity' (10 views), and 'Classic' (7 views).",
-    "Bodily endurance and biological survival tests with explicit countdowns ('Held Your Pee For 24 Hours') generate peak retention (42.6%) and reliable view counts.",
-    "Deep space and planetary hypotheticals ('Jupiter's Great Red Spot') suffer severe drop-offs (1.7% retention, 3 views) and should be deprioritized.",
-    "Animal physiology adaptations ('Hummingbird Heart', 'Kicked Like A Kangaroo', 'Axolotl Healed') fail to gain algorithmic traction; concepts must center on direct human vulnerability."
+    "The 'Challenge' series maintains a strong lead with an average of 41 views, outperforming 'Adventure' (17), 'Curiosity' (10), and 'Classic' (7).",
+    "Extreme immediate peril and visceral human survival scenarios (like 'EF5 Tornado' at 30.9% retention) drastically outperform abstract animal biological quirks ('Hummingbird Heart', 'Kicked Like A Kangaroo', 'Healed Like An Axolotl' with flat zero traction).",
+    "Space and planetary scenarios ('Titan', 'Jupiter's Great Red Spot') consistently underperform in click-through and retention; topics should remain grounded in direct human jeopardy.",
+    "Time-bound biological challenges ('Ate Raw Meat For 30 Days') sustain interest better than standalone curious anatomy facts ('Feet Could Taste')."
   ],
   "strategy": {
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Capitalize on the 'Animal Biology vs. Human Physics' sweet spot (Mantis Shrimp and Chimp Muscles generated 80%+ of total views and subs), but diversify the angle to prevent repetitive content flags: introduce distinct sub-series formats like 'Biological Glitches' or 'Forbidden Evolution' rather than cloning the exact phrasing.",
-      "Combat zero-view distribution drops and title fatigue by shaking up the packaging: test phrasing variations such as 'Could You Survive Mantis Shrimp Punches?' or 'We Gave Max Chimp Muscles (Big Mistake)' instead of starting every single upload identically with 'What Would Happen If You...'.",
-      "Target the sub-40% retention ceiling by shifting to an 'In Media Res' script structure: cut all question setups in the first 2 seconds; start directly with the catastrophic physical outcome happening to Max (sound effects, sudden bone snap, extreme visual reaction), then explain the science as he deals with the aftermath.",
-      "Execute the 20% long-form mandate by stitching winning concepts into a structured 5-to-7 minute deep-dive: '5 Animal Superpowers That Would Instantly Kill A Human', establishing chapter markers, genuine scientific citations, and narrative continuity with Max to finally build the 8,000 required watch hours."
+      "Double down on the high-performing 'Animal Superpowers vs. Human Physics' theme, but pivot to a structured sub-series called 'Max's Illegal Upgrades' to establish narrative brand identity and avoid mass-production flags.",
+      "Eliminate title pattern repetition: shift from standard 'What Would Happen If You...' framing to dynamic alternatives like 'What If You Had Mantis Shrimp Fists?' or 'Human Spine vs. 100x Flea Jump' to avoid algorithm suppression and repetitive content flags.",
+      "Hook Optimization for Retention: Mandate an immediate 'In Media Res' visual start within 0.5 seconds—showing Max experiencing a violent/funny physical consequence immediately—before explaining the biological science to push average retention above 45%.",
+      "Deploy the first long-form asset (6-8 minutes): '5 Animal Superpowers That Would Instantly Destroy The Human Body', combining proven Short concepts with deeper scientific analysis, chapter markers, and continuous character storytelling to start accumulating long watch hours."
     ],
     "cadence_changed_at": "2026-12-28T21:28:37.664057+00:00",
     "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
@@ -4530,23 +4581,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 4115,
-      "total_views": 4138,
-      "video_count": 60,
+      "shorts_views_90d": 0,
+      "total_views": 4142,
+      "video_count": 61,
       "long_minutes_28d": 5.0,
-      "shorts_views_28d": 801
+      "shorts_views_28d": 675
     },
     "pace": {
-      "views_day": 31.2,
-      "subs_day": 0.08,
+      "views_day": 26.5,
+      "subs_day": 0.12,
       "long_hours_day": 0.0,
-      "shorts_views_day": 29,
+      "shorts_views_day": 24,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-30T18:25:31.710676+00:00",
-    "experiment": "Test 'Instant Chaos Hook' vs. 'Question Hook' across the next 6 Shorts: 3 videos opening directly with Max suffering the chaotic consequence within 0.5s with dialogue/SFX vs. 3 videos opening with the narrated question. We will evaluate success if the 'Instant Chaos' cohort achieves an Average Percentage Viewed (APV) > 50% compared to our current baseline of ~36%.",
-    "summary_es": "El canal viene sumando de a poco y la data muestra clarísimo que los videos donde combinamos habilidades animales extremas con el cuerpo humano (camarón mantis, chimpancé) son los que traen visitas y suscriptores. Para evitar que YouTube nos catalogue como contenido masivo o repetitivo y para levantar la retención que viene baja, le vamos a dar más protagonismo a Max con remates visuales inmediatos. Además, esta semana largamos el primer video largo temático para empezar a sumar de verdad las horas de reproducción que necesitamos."
+    "last_run": "2026-12-31T18:39:29.173979+00:00",
+    "experiment": "A/B test title packaging and opening hooks: Upload 3 Shorts with classic titles ('What Would Happen If...') vs. 3 Shorts with action/curiosity titles ('What If Your Bones Were...') paired with an instant sound-effect hook. Success metric: reach >45% average percentage viewed and a higher shown-in-feed ratio on the action titles within 7 days.",
+    "summary_es": "Los videos sobre superpoderes animales aplicados al cuerpo humano están siendo nuestros mejores generadores de vistas y suscriptores. Para evitar que YouTube marque el canal como contenido repetitivo y para mejorar la retención, vamos a variar los títulos y arrancar los videos directo con acción. Esta semana lanzamos también el primer video largo para empezar a juntar horas de reproducción reales."
   },
   "growth_history": [
     {
@@ -4962,6 +5013,15 @@
       "views_day": 31.2,
       "daily_target": 1,
       "long_share": 0.2
+    },
+    {
+      "date": "2026-12-31",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 0,
+      "views_day": 26.5,
+      "daily_target": 1,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -4976,7 +5036,7 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "images": 7,
     "exhausted": false
   },
@@ -4986,8 +5046,8 @@
       "avg_views": 17
     },
     "challenge": {
-      "count": 18,
-      "avg_views": 43
+      "count": 19,
+      "avg_views": 41
     },
     "curiosity": {
       "count": 11,
