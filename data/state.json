@@ -3529,7 +3529,7 @@
       "views": 12,
       "likes": 1,
       "comment_id": "UgwOGEU4pqgatC5nZNN4AaABAg",
-      "avg_view_pct": 42.6,
+      "avg_view_pct": 43.0,
       "subs_gained": 0,
       "minutes_watched": 2
     },
@@ -4066,7 +4066,7 @@
       "comment_id": "UgxKazlAj3wWhiiaLI94AaABAg",
       "views": 3,
       "likes": 0,
-      "avg_view_pct": 9.4,
+      "avg_view_pct": 29.4,
       "subs_gained": 0,
       "minutes_watched": 0
     },
@@ -4341,20 +4341,55 @@
       "uploaded_at": "2026-12-31T18:48:42.644019+00:00",
       "publish_at": "2027-01-01T20:00:00+00:00",
       "publish_hour_et": 15,
-      "first_comment": "Would you rather swim with a great white shark or a box jellyfish? 👇"
+      "first_comment": "Would you rather swim with a great white shark or a box jellyfish? 👇",
+      "views": 0,
+      "likes": 0
+    },
+    {
+      "job_id": "20270101_185034",
+      "youtube_id": "f7nSicH-IEw",
+      "title": "What Would Happen If You Swam In Liquid Mercury? #shorts",
+      "topic": "What would happen if Max tried to swim in a pool of liquid mercury?",
+      "format": "short",
+      "series": "adventure",
+      "duration": 44.25,
+      "scenes": [
+        {
+          "start": 0.0,
+          "narration": "If you cannonballed into a pool of liquid mercury, your body wouldn’t splash—it would smash like hitting solid concrete!"
+        },
+        {
+          "start": 7.6,
+          "narration": "Because this metal is heavier than lead, you can’t sink. You’re trapped bobbing on the shiny surface."
+        },
+        {
+          "start": 13.43,
+          "narration": "Try to stand up, and your feet skid instantly, sending you face-planting into the metallic mirror."
+        },
+        {
+          "start": 19.39,
+          "narration": "By second thirty, you scramble toward the pool ladder, but the real assassin isn't the liquid below."
+        },
+        {
+          "start": 25.59,
+          "narration": "Invisible mercury vapors fill your lungs, searing your airways and targeting your central nervous system."
+        },
+        {
+          "start": 32.09,
+          "narration": "Hallucinations blur your vision and tremors shake your limbs as you claw your way onto the tile deck."
+        },
+        {
+          "start": 38.23,
+          "narration": "You survive by inches, swearing to never cannonball into a pool of liquid mercury again."
+        }
+      ],
+      "uploaded_at": "2027-01-01T19:06:03.212525+00:00",
+      "publish_at": "2027-01-02T20:00:00+00:00",
+      "publish_hour_et": 15,
+      "first_comment": "Would you try floating on liquid mercury if you had a full hazard suit? Yes or no? 👇"
     }
   ],
   "feedback": [
-    {
-      "date": "2026-12-20T16:09:32.262906+00:00",
-      "notes": [
-        "Avoid wordy, overly melodramatic prose early in the script; retention dropped up to 18.2% at seconds 1.9 and 5.1 during descriptive phrases like 'grinding agony' and 'fiery bacterial wildfire'.",
-        "Keep the opening hook (0-2s) direct, visual, and punchy without intro filler to stop immediate drop-offs.",
-        "Double down on '30 Days' personal endurance and dietary extremes, which achieve peak view percentages (e.g., Lemon Juice at 73.5% and Ramen at 51.2%).",
-        "Pace mid-video narration tightly between seconds 5 and 12 to prevent viewer fatigue during descriptive explanations."
-      ],
-      "reason": "Shorts generate 108 average views compared to just 2 views for long-form videos, making Shorts the primary growth engine for acquiring subscribers on a small channel."
-    },
     {
       "date": "2026-12-21T20:16:57.463764+00:00",
       "notes": [
@@ -4546,12 +4581,22 @@
         "Add visual or auditory pattern interrupts every 3 to 4 seconds to combat steep early drop-offs, especially in the first 5 seconds."
       ],
       "reason": "With only 11 subscribers and long-form videos averaging just 2 views vs 79 on shorts, Shorts remain the vital engine for channel discovery and algorithmic testing; the target 1-in-5 (20%) long mix is satisfied with 10 longs out of 62 total videos (~16%), making Shorts the right priority right now."
+    },
+    {
+      "date": "2027-01-01T18:51:17.540733+00:00",
+      "notes": [
+        "Hook within the first 1.5 seconds by plunging the viewer straight into danger or extreme consequence without intro greetings or filler.",
+        "Prioritize immediate physical peril and visceral human bodily reactions over speculative animal traits or abstract physics.",
+        "Use micro-open loops every 10-15 seconds (e.g., 'At second 5, your lungs do this, but by second 20, things get horrifying') to curb mid-video drop-offs.",
+        "Ensure sound effects and visual pacing shift drastically every 3-4 seconds to reset viewer attention spans on Shorts."
+      ],
+      "reason": "Shorts average 78 views compared to just 2 views for long-form content, making them crucial for discovering an audience at 11 subscribers. Following the 1-in-5 long-form rule, recent uploads include long-form tests like 'Jupiter's Great Red Spot' and 'Ocean For 30 Days', so the channel should continue pushing Shorts to seed reach and subscriber growth."
     }
   ],
   "format_stats": {
     "short": {
-      "count": 52,
-      "avg_views": 79
+      "count": 53,
+      "avg_views": 78
     },
     "long": {
       "count": 10,
@@ -4562,19 +4607,19 @@
     15
   ],
   "topic_insights": [
-    "The 'Challenge' series maintains a strong lead with an average of 41 views, outperforming 'Adventure' (17), 'Curiosity' (10), and 'Classic' (7).",
-    "Extreme immediate peril and visceral human survival scenarios (like 'EF5 Tornado' at 30.9% retention) drastically outperform abstract animal biological quirks ('Hummingbird Heart', 'Kicked Like A Kangaroo', 'Healed Like An Axolotl' with flat zero traction).",
-    "Space and planetary scenarios ('Titan', 'Jupiter's Great Red Spot') consistently underperform in click-through and retention; topics should remain grounded in direct human jeopardy.",
-    "Time-bound biological challenges ('Ate Raw Meat For 30 Days') sustain interest better than standalone curious anatomy facts ('Feet Could Taste')."
+    "The 'Challenge' series continues to lead channel performance at an average of 41 views, dominating 'Adventure' (16), 'Curiosity' (10), and 'Classic' (7).",
+    "Visceral immediate peril and environmental catastrophe (e.g., 'EF5 Tornado' at 30.9% retention) consistently outperform abstract animal adaptations ('Kangaroo Kick', 'Axolotl Healing' with near-zero views).",
+    "Time-bound survival experiments ('Ate Raw Meat For 30 Days' with 29.4% retention) outperform purely observational space/planetary scenarios ('Jupiter's Great Red Spot', 'Titan').",
+    "Space and planetary scenarios struggle significantly to attract clicks and retention on a small channel; focus should remain on relatable human jeopardy on Earth."
   ],
   "strategy": {
     "daily_target": 1,
     "long_share": 0.2,
     "focus_notes": [
-      "Double down on the high-performing 'Animal Superpowers vs. Human Physics' theme, but pivot to a structured sub-series called 'Max's Illegal Upgrades' to establish narrative brand identity and avoid mass-production flags.",
-      "Eliminate title pattern repetition: shift from standard 'What Would Happen If You...' framing to dynamic alternatives like 'What If You Had Mantis Shrimp Fists?' or 'Human Spine vs. 100x Flea Jump' to avoid algorithm suppression and repetitive content flags.",
-      "Hook Optimization for Retention: Mandate an immediate 'In Media Res' visual start within 0.5 seconds—showing Max experiencing a violent/funny physical consequence immediately—before explaining the biological science to push average retention above 45%.",
-      "Deploy the first long-form asset (6-8 minutes): '5 Animal Superpowers That Would Instantly Destroy The Human Body', combining proven Short concepts with deeper scientific analysis, chapter markers, and continuous character storytelling to start accumulating long watch hours."
+      "Romper la saturación algorítmica variando los títulos: abandonar la fórmula estricta y repetitiva 'What Would Happen If You [Verb]...' que provocó que los últimos 5 shorts quedaran en 0 vistas. Probar giros como 'What Would Happen If Human Bones Were Titanium?' o 'What If Your Heart Beat 1,000 Times Per Second?'.",
+      "Capitalizar el nicho de 'Límites del Cuerpo Humano / Resistencia Extrema': videos como 'Ghost Peppers' (49.2% retención) y 'Underwater 30 Days' (53.9%) muestran alta retención. Enfocar los próximos guiones en umbrales biológicos extremos (privación de oxígeno, adrenalina descontrolada, temperaturas extremas) usando al personaje Max.",
+      "Hook inmediato 'Cero Relleno': en Shorts, eliminar cualquier introducción hablada de la pregunta. Empezar en el frame 0 con el impacto visual y sonoro de Max sufriendo la consecuencia antes de explicar la ciencia, para superar el 50% de retención promedio.",
+      "Lanzar el primer video largo (8-10 minutos): cumpliendo la cuota del 20%, publicar un video profundo y estructurado como 'What Would Happen If You Survived Earth's 5 Deadliest Environments?', con capítulos, humor científico y Max como hilo conductor para comenzar a sumar horas de visualización hacia la monetización."
     ],
     "cadence_changed_at": "2026-12-28T21:28:37.664057+00:00",
     "cadence_reason": "se mantiene en 1/día (la próxima revisión es a los 7 días del último cambio)",
@@ -4582,23 +4627,23 @@
     "metrics": {
       "subs": 11,
       "watch_hours_365d": 0.1,
-      "shorts_views_90d": 0,
+      "shorts_views_90d": 4117,
       "total_views": 4142,
-      "video_count": 61,
+      "video_count": 62,
       "long_minutes_28d": 5.0,
-      "shorts_views_28d": 675
+      "shorts_views_28d": 665
     },
     "pace": {
-      "views_day": 26.5,
+      "views_day": 26.2,
       "subs_day": 0.12,
       "long_hours_day": 0.0,
       "shorts_views_day": 24,
       "long_path_fraction": 0.0,
       "shorts_path_fraction": 0.0
     },
-    "last_run": "2026-12-31T18:39:29.173979+00:00",
-    "experiment": "A/B test title packaging and opening hooks: Upload 3 Shorts with classic titles ('What Would Happen If...') vs. 3 Shorts with action/curiosity titles ('What If Your Bones Were...') paired with an instant sound-effect hook. Success metric: reach >45% average percentage viewed and a higher shown-in-feed ratio on the action titles within 7 days.",
-    "summary_es": "Los videos sobre superpoderes animales aplicados al cuerpo humano están siendo nuestros mejores generadores de vistas y suscriptores. Para evitar que YouTube marque el canal como contenido repetitivo y para mejorar la retención, vamos a variar los títulos y arrancar los videos directo con acción. Esta semana lanzamos también el primer video largo para empezar a juntar horas de reproducción reales."
+    "last_run": "2027-01-01T18:50:34.637362+00:00",
+    "experiment": "Probar en 4 Shorts consecutivos el gancho de 'Impacto Inmediato' (comenzar directamente con el efecto sonoro y visual de la consecuencia en el segundo 0, sin decir la pregunta en voz alta) frente a la estructura clásica de pregunta verbal; consideraremos éxito si la tasa de 'Viewed vs. Swiped Away' supera el 65% y la retención media pasa del 37% al 45%.",
+    "summary_es": "Los videos de modificaciones físicas son los que mejor traccionan, pero los últimos Shorts quedaron estancados en cero vistas probablemente por repetición de títulos idénticos que YouTube detecta como contenido en serie. Esta semana vamos a renovar los títulos y ganchos visuales con Max para reactivar el algoritmo, y estrenaremos el primer video largo para empezar a acumular horas de reproducción."
   },
   "growth_history": [
     {
@@ -5023,6 +5068,15 @@
       "views_day": 26.5,
       "daily_target": 1,
       "long_share": 0.2
+    },
+    {
+      "date": "2027-01-01",
+      "subs": 11,
+      "watch_hours_365d": 0.1,
+      "shorts_views_90d": 4117,
+      "views_day": 26.2,
+      "daily_target": 1,
+      "long_share": 0.2
     }
   ],
   "quota_hits": [
@@ -5037,14 +5091,14 @@
     "2026-11-19T22:22:05.507976+00:00"
   ],
   "cf_usage": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "images": 7,
     "exhausted": false
   },
   "series_stats": {
     "adventure": {
-      "count": 13,
-      "avg_views": 17
+      "count": 14,
+      "avg_views": 16
     },
     "challenge": {
       "count": 19,
