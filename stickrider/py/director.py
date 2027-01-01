@@ -19,6 +19,7 @@ ENTER = 40  # cuadros que tarda un personaje en entrar caminando
 HOLDS = ("sword", "spear", "torch", "scroll", "map", "bag", "lantern", "book", "flag", "whiteflag", "cup", "flower", "key", "spyglass")
 ANIMAL_HEAD = {"pig": 0.6, "dog": 0.75, "chicken": 0.5, "sheep": 0.7, "cow": 1.3, "horse": 1.75}
 HUMAN_HEAD = 1.5
+CLOSE_LIFT = 0.28      # 01/01: en primer plano (personas) la cámara baja entera: la cara sube en el cuadro y queda arriba del subtítulo
 DOF = {"close": 14, "medium": 8, "low": 6, "wide": 0, "crowd": 4, "aerial": 0}
 # 03/12 — cámara a la palabra ("punch"): cuando el narrador dice la palabra, la cámara va rápido a la cara o al objeto
 SCARED = {"shock", "nervous", "pained", "dazed", "angry", "sad"}   # caras fuertes: la cámara va a la cara
@@ -463,6 +464,9 @@ def _camera(shot, F, y0, side, set_name, span=0.0, dy=0.0, far=1.0):
     }
     pos, look, fov = presets.get(shot, presets["medium"])
     pos, look = list(pos), list(look)
+    if shot == "close" and far == 1.0:   # 01/01: cara en el tercio de arriba; el subtítulo (y 1235) le tapaba la boca
+        pos[1] -= CLOSE_LIFT
+        look[1] -= CLOSE_LIFT
     if dy and shot in ("close", "medium", "low"):   # sujeto animal: bajar la cámara a la altura de su cabeza
         pos[1] = max(y0 + 0.25, pos[1] + dy)
         look[1] = max(y0 + 0.2, look[1] + dy)
