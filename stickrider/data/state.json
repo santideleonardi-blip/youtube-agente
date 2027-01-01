@@ -81,9 +81,9 @@
    "views": 1217,
    "likes": 32,
    "comments": 1,
-   "avg_view_pct": 54.6,
+   "avg_view_pct": 54.4,
    "avg_view_s": 28.0,
-   "stay_pct": 57.3,
+   "stay_pct": 57.6,
    "subs": 2
   },
   {
@@ -341,7 +341,7 @@
    "first_comment": "¿Te habrías dado cuenta del olor a calzoncillo quemado? 😂👇",
    "youtube_id": "3HdRafsdEA4",
    "publish_at": "2026-12-12T00:00:00Z",
-   "views": 1143,
+   "views": 1144,
    "likes": 18,
    "comments": 1,
    "comment_id": "UgzY-5j91qPXgdNVuaN4AaABAg",
@@ -363,7 +363,7 @@
    "first_comment": "¿Tú te hubieras hecho el valiente frente a piratas armados? 👇",
    "youtube_id": "j9oX-usDA_E",
    "publish_at": "2026-12-13T00:00:00Z",
-   "views": 1112,
+   "views": 1113,
    "likes": 25,
    "comments": 1,
    "comment_id": "UgxVl-UHDSo2gqNYfx54AaABAg",
@@ -589,7 +589,7 @@
    "comment_id": "UgxBoOBrrxzncc5ImpZ4AaABAg",
    "avg_view_pct": 65.7,
    "avg_view_s": 35.0,
-   "stay_pct": 59.8,
+   "stay_pct": 59.4,
    "subs": 0
   },
   {
@@ -675,9 +675,9 @@
    "likes": 43,
    "comments": 1,
    "comment_id": "UgzS2eOkb_ASahy1FMJ4AaABAg",
-   "avg_view_pct": 51.5,
-   "avg_view_s": 24.0,
-   "stay_pct": 56.0,
+   "avg_view_pct": 51.0,
+   "avg_view_s": 23.0,
+   "stay_pct": 56.6,
    "subs": 0
   },
   {
@@ -693,13 +693,13 @@
    "first_comment": "¿La culpa fue del que calculó o del que aprobó el plano? 🤔",
    "youtube_id": "_VdEOLRmrcY",
    "publish_at": "2026-12-28T00:00:00Z",
-   "views": 1044,
+   "views": 1045,
    "likes": 56,
    "comments": 1,
    "comment_id": "UgxM22n3Ek7krwWmHy14AaABAg",
-   "avg_view_pct": 53.7,
+   "avg_view_pct": 53.4,
    "avg_view_s": 24.0,
-   "stay_pct": 61.7,
+   "stay_pct": 61.9,
    "subs": 0
   },
   {
@@ -715,10 +715,14 @@
    "first_comment": "¡El ticket de lavandería más caro de la historia! 🤠🧼",
    "youtube_id": "1NIINJTwArc",
    "publish_at": "2026-12-29T00:00:00Z",
-   "views": 1030,
+   "views": 1031,
    "likes": 13,
    "comments": 1,
-   "comment_id": "UgxceendsphwFMZP-RJ4AaABAg"
+   "comment_id": "UgxceendsphwFMZP-RJ4AaABAg",
+   "avg_view_pct": 69.4,
+   "avg_view_s": 34.0,
+   "stay_pct": 43.8,
+   "subs": 0
   },
   {
    "date": "2026-12-29",
@@ -734,8 +738,8 @@
    "version": "arranque-28-12",
    "youtube_id": "yQEIcAtnAX8",
    "publish_at": "2026-12-30T00:00:00Z",
-   "views": 958,
-   "likes": 17,
+   "views": 1024,
+   "likes": 16,
    "comments": 2,
    "comment_id": "Ugxj2lv4Cp7ZVjmy1u94AaABAg"
   },
@@ -753,9 +757,9 @@
    "version": "arranque-28-12",
    "youtube_id": "4oVPbATPpLY",
    "publish_at": "2026-12-31T00:00:00Z",
-   "views": 460,
-   "likes": 11,
-   "comments": 0,
+   "views": 923,
+   "likes": 31,
+   "comments": 1,
    "comment_id": "UgzAo03Q5JW89Nk_2oJ4AaABAg"
   },
   {
@@ -771,7 +775,26 @@
    "first_comment": "¿Fue un genio de los negocios o solo tuvo una suerte ridícula? 👇",
    "version": "arranque-28-12",
    "youtube_id": "DzOJWyeBIFI",
-   "publish_at": "2027-01-01T00:00:00Z"
+   "publish_at": "2027-01-01T00:00:00Z",
+   "views": 917,
+   "likes": 28,
+   "comments": 0,
+   "comment_id": "Ugw5MTbfjnuICFQrEhx4AaABAg"
+  },
+  {
+   "date": "2027-01-01",
+   "story_key": "caballero-apuesta-mosca-medieval",
+   "title": "El caballero que perdió su fortuna por una mosca",
+   "hook": "Un caballero perdió todas sus tierras apostando a una mosca.",
+   "mood": "playful",
+   "seconds": 29.6,
+   "era": "medieval",
+   "series": "locuras",
+   "question": "¿Tú habrías pagado una apuesta tan absurda?",
+   "first_comment": "¿Habrías pagado todas tus tierras o habrías huido del reino? 👇",
+   "version": "arranque-28-12",
+   "youtube_id": "zOI7YHdlQTk",
+   "publish_at": "2027-01-02T00:00:00Z"
   }
  ],
  "playlists": {
