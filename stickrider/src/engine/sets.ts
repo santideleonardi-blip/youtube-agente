@@ -21,6 +21,7 @@ import { castleGate, castleWindow, royalCarpet, castleThrone, clothBanner, realT
 import { treasureChest, cannon, moneyBags, realTable } from "./props";
 import { roomCurtain, curtainRod, oilPainting, roomDoor, baseboard, roomSideboard, roomVase, roomCandlestick, roomFloorLamp, roomWainscot } from "./room";
 import { realWell } from "./well";
+import { snowTerrain, snowY } from "./snow";
 const glow = (m: THREE.Material) => { if (!NIGHT_GLOW.includes(m)) NIGHT_GLOW.push(m); return m; };
 /** 07/12: de noche en el cuarto, la lámpara de pie y la vela dan luz cálida (world.ts) */
 export const ROOM_LIGHTS: [number, number, number, number][] = [[4.4, 1.7, -4.6, 1], [0.5, 1.35, -5.45, 0.25]];
@@ -193,7 +194,7 @@ const hillShape = (L: (typeof HILLS)[number], px: number, pz: number) => {
   const und = fbm(px / L.rx * 2.4 + L.sd, pz / L.rx * 2.4, 4) - 0.5;                         // ondulaciones
   return L.h * bell * (1 + 0.35 * und) + L.h * 0.05 * und * Math.sin(Math.PI * t);
 };
-export const hillY = (x: number, z: number) => { let y = 0; for (const L of HILLS) y = Math.max(y, hillShape(L, x, z)); return y; };
+export const hillY = (x: number, z: number) => { let y = snowY(x, z); for (const L of HILLS) y = Math.max(y, hillShape(L, x, z)); return y; };   // 02/01: + lomadas de nieve
 const realHill = (b: Batch, x: number, z: number, rx: number, h: number) => {
   const L = { x, z, rx, h, sd: (x * 0.13 + z * 0.07) % 53 }; HILLS.push(L);
   const NR = 30, NS = 64, R = rx * 1.3 * 1.15;
@@ -908,7 +909,8 @@ export const buildSets = (root: THREE.Object3D) => {
   // ---------- snow: snowy plain, pine forest, mountains ----------
   {
     const [ox, oz] = ORIGIN.snow;
-    ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.snowG, 5);
+    // 02/01/2027: con el look real, nieve de verdad (snow.ts): lomadas de nieve acumulada, surcos del viento y destellos
+    if (REAL.on) snowTerrain(b, ox, oz); else ground(b, ox - 400, ox + 400, oz - 400, oz + 400, m.snowG, 5);
     for (let k = 0; k < 50; k++) { const x = ox + (r() - 0.5) * 140, z = oz - 12 - r() * 120; if (Math.abs(x - ox) < 6 && z > oz - 30) continue; pine(b, m, x, z, 6 + r() * 6, true, z < oz - 70); }
     mountain(b, m, ox - 70, oz - 300, 120, REAL.on ? 140 : 200, true); mountain(b, m, ox + 90, oz - 330, 130, REAL.on ? 165 : 230, true);
   }
